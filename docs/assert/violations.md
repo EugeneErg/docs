@@ -45,6 +45,16 @@ try {
 }
 ```
 
+### An exception of your own
+
+A closure in place of the message makes the exception from the violations, only when the rule fails. PHPStan then expects that exception in `@throws`, not `ValidationException`:
+
+```php
+$rule->assert($data, static fn (array $violations) => new OrderRejected($violations));
+```
+
+The [adapters](./frameworks) use it to throw the exceptions of Laravel and Symfony.
+
 ## An API response
 
 The path and code are enough to build the usual error format:

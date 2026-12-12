@@ -81,6 +81,13 @@ Assert::key('user')->keys(required: ['id', 'email'], optional: ['name'])->violat
 
 With `extra: true`, other keys are allowed and only the required ones are checked. It works with arrays, `Traversable` objects and the public properties of plain objects; `"1"` and `1` are the same key.
 
+`eachKey()` checks every key by a rule, `Assert::value()` being the key; a violation lies at the path of its element:
+
+```php
+Assert::eachKey(Assert::ref('roles'), Assert::isString(Assert::value()))->violations(['roles' => [7 => 'x']]);
+// roles[7] must be of type string, int given
+```
+
 ## Strings
 
 | Rule | Message |

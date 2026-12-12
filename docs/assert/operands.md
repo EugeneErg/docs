@@ -9,6 +9,7 @@ Every argument of a rule is an **operand**: either a literal, or an expression t
 | `Assert::ref('a', 'b')` | `$value['a']['b']` | `a.b` |
 | `Assert::parent(2, 'max')` | two levels up, then `['max']` | `max` |
 | `Assert::length($x)` | characters in a string (not bytes) | `length of name` |
+| `Assert::byteLength($x)` | bytes in a string, as `strlen()` counts them | `byte length of name` |
 | `Assert::count($x)` | elements of an array or a `Countable` | `count of lines` |
 
 ## Paths

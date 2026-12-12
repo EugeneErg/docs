@@ -32,6 +32,8 @@ php artisan i18n:sync --dry-run        # which files would be written
 php artisan i18n:sync --show-machine   # write them, and list the keys a provider made
 ```
 
+A translation that cannot be a Laravel line (a provider put `|` into it) is left out of its file and listed as `not written: key — reason`; the rest is written, and the command exits with 1, so the job fails where you see it.
+
 The same commands exist for Symfony (`bin/console icu-i18n:sync`), CodeIgniter (`php spark icu-i18n:sync`), Yii (`./yii icu-i18n:sync`) and WordPress (`wp icu-i18n sync`). The free Google endpoint refuses addresses it takes for a data centre, CI runners among them: there, put another provider first.
 
 ## A folder of files without a framework

@@ -25,7 +25,7 @@ What it gives you:
 
 ## When not to use it
 
-- **Mapping with transformations.** `Assert::hydrate()` builds an object from data that passed its attributes, by the names and types of its constructor. Renamed keys, computed fields, or data that come in several shapes need a mapper (Symfony Serializer, Valinor): check before it or after.
+- **Mapping with transformations.** `Assert::hydrate()` and `Assert::extract()` turn data into objects and back, keys renamed by `#[From]` and `#[Keys]` included. Computed fields, or data that come in several shapes, need a mapper (Symfony Serializer, Valinor): check before it or after.
 - **Validation tied to a framework's UI.** The [adapters](/assert/frameworks) put the errors where Laravel and Symfony put theirs, but the profiler of Symfony, or rules of Laravel that read the database (`unique:users`), stay theirs: keep those rules in the framework and the rest in Assert.
 - **Rules of many countries.** Phone numbers, postal codes, national IDs: Respect\Validation has them ready.
 

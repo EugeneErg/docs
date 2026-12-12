@@ -32,7 +32,7 @@ The type of a property is a rule of its own, before its attributes:
 - a key that may be missing has a default or is nullable; the rest must exist, and a missing one is reported as `exists`;
 - `int`, `string`, `bool`, `array` are checked strictly; `float` takes an int too, as PHP does;
 - a class of yours is checked by its own attributes (data as an array, or an object of it); a class inside itself works;
-- a backed enum takes its case or one of its values;
+- an enum takes its case, or one of its values; an enum with no values, the name of a case;
 - a date (`DateTimeImmutable`, `DateTimeInterface`) takes an object, or a string of JSON Schema's `date-time` or `date`; with `#[Date]`, `#[DateTime]` or `#[DateFormat('d.m.Y')]` the attribute tells its format;
 - a collection of [eugeneerg/collections](/collections/) is checked by the types it declares: each element, and each key of a map;
 - a union with a class, or a class of PHP other than a date, is not checked by its type.
@@ -49,6 +49,25 @@ One attribute per rule, named as the rule: `#[A\Length(1, 36)]`, `#[A\Regex('/^[
 
 `A\Field` refers to a sibling property; a default of a property counts when the key is missing.
 
+## Keys other than the names
+
+The data may name a property otherwise: `#[From]` on the property, or `#[Keys]` on the class for all of them.
+
+```php
+#[A\Keys(A\KeyCase::Snake)]            // $firstName from "first_name"; Kebab and Pascal too
+final readonly class Customer
+{
+    public function __construct(
+        public string $firstName,
+        #[A\From('mail')]                // its own key wins
+        #[A\Email]
+        public string $emailAddress,
+    ) {}
+}
+```
+
+The checks and their messages use the key (`mail must be an email address`), `A\Field('firstName')` reads it, `hydrate()` takes it and `extract()` writes it. A parameter of the constructor that is no property takes `#[From]` too.
+
 ## Building the object
 
 `Assert::hydrate(Order::class, $data, $message = null)` checks first and throws what [`assert()`](./violations#the-exception) throws, so the object is built only from data that passed:
@@ -59,6 +78,16 @@ One attribute per rule, named as the rule: `#[A\Length(1, 36)]`, `#[A\Regex('/^[
 - an array of a collection becomes the collection, its elements built too;
 - the elements of `#[Each(Line::class)]` become `Line`, in arrays of arrays too;
 - an object of the class is returned as it is.
+
+## Back to the data
+
+`Assert::extract($object)` gives the data `hydrate()` takes back: the public properties at their keys, the objects inside as their data, a case as its value (or its name), a date in the format of its attribute (`#[Date]` as `2026-12-12`, `#[DateFormat]` in its own, RFC 3339 by default), a collection as an array. Nothing is checked: the object is built already.
+
+```php
+return new JsonResponse(Assert::extract($order));
+```
+
+One class then describes a request and a response, and [eugene-erg/assert-open-api](/assert/packages/open-api) makes its schema with the same keys.
 
 ## Rules from the documentation
 

@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "printf format parser"
+msgstr "Analizador de formato printf"
+
+#. paragraph
+#, fuzzy
+msgid "printf format strings in three dialects, parsed exactly and converted to and from <a href=\"https://unicode-org.github.io/icu/userguide/format_parse/messages/\">ICU MessageFormat</a> — where both print the same."
+msgstr "Cadenas de formato printf en tres dialectos, analizadas exactamente y convertidas hacia y desde <a href=\"https://unicode-org.github.io/icu/userguide/format_parse/messages/\">ICU MessageFormat</a> — donde ambas imprimen lo mismo."
+
+#. table cell
+#, fuzzy
+msgid "Dialect"
+msgstr "Dialecto"
+
+#. table cell
+#, fuzzy
+msgid "Used by"
+msgstr "Usado por"
+
+#. table cell
+#, fuzzy
+msgid "Specific"
+msgstr "Específico"
+
+#. table cell
+#, fuzzy
+msgid "Android string resources (<code>java.util.Formatter</code>)"
+msgstr "Recursos de cadenas de Android (<code>java.util.Formatter</code>)"
+
+#. table cell
+#, fuzzy
+msgid "<code>%n</code>, <code>%b</code>, <code>%,d</code>, <code>%(d</code>; strict flag rules"
+msgstr "<code>%n</code>, <code>%b</code>, <code>%,d</code>, <code>%(d</code>; reglas estrictas de indicadores"
+
+#. table cell
+#, fuzzy
+msgid "gettext <code>c-format</code>, POSIX printf"
+msgstr "gettext <code>c-format</code>, printf POSIX"
+
+#. table cell
+#, fuzzy
+msgid "iOS / macOS <code>NSString</code> formats"
+msgstr "Formatos <code>NSString</code> de iOS / macOS"
+
+#. table cell
+#, fuzzy
+msgid "C plus <code>%@</code>"
+msgstr "C más <code>%@</code>"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Instalación"
+
+#. heading
+#, fuzzy
+msgid "Parsing"
+msgstr "Análisis"
+
+#. paragraph
+#, fuzzy
+msgid "The Java dialect follows <code>java.util.Formatter</code>: a flag or precision a conversion does not accept makes the text not a format (<code>%.2d</code>, <code>%-s</code>, <code>%,o</code>), so a percent sign in ordinary text is recognised as text."
+msgstr "El dialecto Java sigue <code>java.util.Formatter</code>: una bandera o precisión que una conversión no acepta hace que el texto no sea un formato (<code>%.2d</code>, <code>%-s</code>, <code>%,o</code>), por lo que un signo de porcentaje en texto ordinario se reconoce como texto."
+
+#. heading
+#, fuzzy
+msgid "ICU"
+msgstr "ICU"
+
+#. paragraph
+#, fuzzy
+msgid "The printf argument N is the ICU variable <code>{N-1}</code>. Every conversion is checked against ICU itself: the ICU message prints what printf prints."
+msgstr "El argumento N de printf es la variable ICU <code>{N-1}</code>. Cada conversión se comprueba contra el propio ICU: el mensaje ICU imprime lo que imprime printf."
+
+#. list item
+#, fuzzy
+msgid "<code>%d</code> has no grouping (<code>1234567</code>), <code>%,d</code> (<code>%'d</code> in C) has it."
+msgstr "<code>%d</code> no tiene agrupación (<code>1234567</code>), <code>%,d</code> (<code>%'d</code> en C) sí la tiene."
+
+#. list item
+#, fuzzy
+msgid "<code>%.2f</code> keeps its digits: <code>3.10</code>, so the skeleton is <code>.00</code>, not <code>.##</code>."
+msgstr "<code>%.2f</code> conserva sus dígitos: <code>3.10</code>, por lo que el esqueleto es <code>.00</code>, no <code>.##</code>."
+
+#. list item
+#, fuzzy
+msgid "Java rounds HALF_UP (<code>-0.005</code> → <code>-0.01</code>), so its fractions carry <code>rounding-mode-half-up</code>; C ones carry ICU's default <code>rounding-mode-half-even</code>. The rounding mode also marks a fraction: <code>%.0f</code> comes back as <code>%.0f</code>, not as <code>%d</code>, which would fail with a double."
+msgstr "Java redondea HALF_UP (<code>-0.005</code> → <code>-0.01</code>), por lo que sus fracciones llevan <code>rounding-mode-half-up</code>; las de C llevan el valor predeterminado de ICU, <code>rounding-mode-half-even</code>. El modo de redondeo también marca una fracción: <code>%.0f</code> vuelve como <code>%.0f</code>, no como <code>%d</code>, que fallaría con un double."
+
+#. list item
+#, fuzzy
+msgid "<code>%05d</code> → <code>integer-width/*00000</code>, <code>%+d</code> → <code>sign-always</code>, Java <code>%(d</code> → <code>sign-accounting</code>."
+msgstr "<code>%05d</code> → <code>integer-width/*00000</code>, <code>%+d</code> → <code>sign-always</code>, Java <code>%(d</code> → <code>sign-accounting</code>."
+
+#. list item
+#, fuzzy
+msgid "Without arguments a message is plain text: <code>50% off</code> stays <code>50% off</code>, with arguments <code>%</code> becomes <code>%%</code>."
+msgstr "Sin argumentos, un mensaje es texto plano: <code>50% off</code> se mantiene como <code>50% off</code>; con argumentos, <code>%</code> se convierte en <code>%%</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What has no exact counterpart throws <code>UnsupportedFormatException</code> instead of changing the output: padding with spaces (<code>%5d</code>, <code>%-10s</code>), <code>%x</code>, <code>%o</code>, <code>%e</code>, <code>%c</code>, <code>%b</code>, <code>%S</code>; on the ICU side plurals, selects, dates, named variables without a position, <code>{n, number}</code> without a skeleton (ICU groups and shows up to 3 digits, printf has no such format)."
+msgstr "Lo que no tiene contraparte exacta lanza <code>UnsupportedFormatException</code> en lugar de cambiar la salida: relleno con espacios (<code>%5d</code>, <code>%-10s</code>), <code>%x</code>, <code>%o</code>, <code>%e</code>, <code>%c</code>, <code>%b</code>, <code>%S</code>; en el lado de ICU, plurales, selecciones, fechas, variables con nombre sin posición, <code>{n, number}</code> sin esqueleto (ICU agrupa y muestra hasta 3 dígitos, printf no tiene ese formato)."
+
+#. paragraph
+#, fuzzy
+msgid "Known differences, not hidden by the converter: a negative zero-padded number (<code>%05d</code> of <code>-42</code> is <code>-0042</code>, ICU prints <code>-00042</code>), and C rounds the binary value of a double (<code>%.2f</code> of <code>2.675</code> is <code>2.67</code>), ICU the decimal one."
+msgstr "Diferencias conocidas, no ocultadas por el conversor: un número negativo con relleno de ceros (<code>%05d</code> de <code>-42</code> es <code>-0042</code>, ICU imprime <code>-00042</code>), y C redondea el valor binario de un double (<code>%.2f</code> de <code>2.675</code> es <code>2.67</code>), ICU el decimal."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Desarrollo"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licencia"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versiones compatibles"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versión"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Desde"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correcciones de errores"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correcciones de seguridad"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "hasta 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "hasta 2028-12-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Lo que prometen las filas y cómo reportar una vulnerabilidad: la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">política de soporte</a> y la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">política de seguridad</a>."

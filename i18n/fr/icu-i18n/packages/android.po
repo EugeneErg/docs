@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Android resources formatter"
+msgstr "Formateur de ressources Android"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> files for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: import the strings of an app, export translations that the app uses natively, with <code>getString()</code> and <code>getQuantityString()</code>."
+msgstr "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> fichiers pour <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> : importez les chaînes d'une application, exportez les traductions que l'application utilise nativement, avec <code>getString()</code> et <code>getQuantityString()</code>."
+
+#. heading
+#, fuzzy
+msgid "Two formatters"
+msgstr "Deux formateurs"
+
+#. table cell
+#, fuzzy
+msgid "Strings in the file"
+msgstr "Chaînes dans le fichier"
+
+#. table cell
+#, fuzzy
+msgid "printf: <code>Hi %1$s, %2$d new</code>"
+msgstr "printf : <code>Hi %1$s, %2$d new</code>"
+
+#. table cell
+#, fuzzy
+msgid "ICU: <code>Hi {name}, {count, plural, …}</code>"
+msgstr "ICU : <code>Hi {name}, {count, plural, …}</code>"
+
+#. table cell
+#, fuzzy
+msgid "The app formats with"
+msgstr "L'application formate avec"
+
+#. table cell
+#, fuzzy
+msgid "<code>android.icu.text.MessageFormat</code> (API 24+)"
+msgstr "<code>android.icu.text.MessageFormat</code> (API 24+)"
+
+#. table cell
+#, fuzzy
+msgid "Plurals"
+msgstr "Pluriels"
+
+#. table cell
+#, fuzzy
+msgid "an ICU plural inside a <code>&lt;string&gt;</code>"
+msgstr "un pluriel ICU à l'intérieur d'un <code>&lt;string&gt;</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, two plurals"
+msgstr "<code>select</code>, <code>selectordinal</code>, deux pluriels"
+
+#. table cell
+#, fuzzy
+msgid "refused: native resources have none"
+msgstr "refusé : les ressources natives n'en ont pas"
+
+#. table cell
+#, fuzzy
+msgid "yes"
+msgstr "oui"
+
+#. paragraph
+#, fuzzy
+msgid "Native Android resources have no <code>select</code>: a message with one fails in <code>AndroidXmlFormatter</code> with the resource name. Write such strings as ICU with <code>AndroidIcuXmlFormatter</code>, as Google advises for gender and other selects. The grammatical gender of the user (Android 14, <code>values-fr-feminine/</code>) is a set of resource folders, not a select, and is not supported yet."
+msgstr "Les ressources natives Android n'ont pas de <code>select</code> : un message qui en contient échoue dans <code>AndroidXmlFormatter</code> avec le nom de la ressource. Écrivez ces chaînes au format ICU avec <code>AndroidIcuXmlFormatter</code>, comme Google le conseille pour le genre et les autres sélecteurs. Le genre grammatical de l'utilisateur (Android 14, <code>values-fr-feminine/</code>) est un ensemble de dossiers de ressources, pas un sélecteur, et n'est pas encore pris en charge."
+
+#. heading
+#, fuzzy
+msgid "What is handled"
+msgstr "Ce qui est géré"
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b> are resolved on import and written back on export: <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. An apostrophe is always escaped on export, because an unescaped one breaks the build. Whitespace collapses as aapt collapses it, and <code>\"quoted\"</code> spans keep their spaces. Spaces that aapt would drop are written as <code>\\u0020</code>."
+msgstr "<b>Échappements</b> : ils sont résolus à l'importation et réécrits à l'exportation : <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. Une apostrophe est toujours échappée à l'exportation, car une apostrophe non échappée casse la compilation. Les espaces blancs se réduisent comme aapt les réduit, et les plages <code>\"quoted\"</code> conservent leurs espaces. Les espaces que aapt supprimerait sont écrits <code>\\u0020</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Markup</b> stays in the text: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. Both formatters implement <code>MarkupFormatterInterface</code> (core 4.4), so the translator keeps it: providers see only the words, every tag is a placeholder that must come back once and nest, <code>&lt;xliff:g&gt;</code> with its content (<code>%1$s</code>, an example) is not translated, and a translation with other markup is not imported. CDATA is words: its HTML is text, and a translation writes it escaped (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), which is the same string to Android. If a provider breaks a tag, the text is written escaped, so the app still builds."
+msgstr "<b>Balisage</b> : il reste dans le texte : <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. Les deux formateurs implémentent <code>MarkupFormatterInterface</code> (core 4.4), donc le traducteur le conserve : les fournisseurs ne voient que les mots, chaque balise est un espace réservé qui doit revenir une fois et être imbriquée, <code>&lt;xliff:g&gt;</code> avec son contenu (<code>%1$s</code>, un exemple) n'est pas traduit, et une traduction avec un autre balisage n'est pas importée. CDATA est du texte : son HTML est du texte, et une traduction l'écrit échappé (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), ce qui est la même chaîne pour Android. Si un fournisseur casse une balise, le texte est écrit échappé, donc l'application se compile toujours."
+
+#. list item
+#, fuzzy
+msgid "<b>Not imported</b>: <code>translatable=\"false\"</code>, references (<code>@string/other</code>, <code>?attr/x</code>) and other resource types (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). These are not texts to translate."
+msgstr "<b>Non importé</b> : <code>translatable=\"false\"</code>, références (<code>@string/other</code>, <code>?attr/x</code>) et autres types de ressources (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). Ce ne sont pas des textes à traduire."
+
+#. list item
+#, fuzzy
+msgid "<b>printf ↔ ICU</b> comes from <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> in its Java dialect. <code>%1$.2f</code> becomes <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>, which prints exactly what Android prints. Formats without an exact ICU counterpart (<code>%x</code>, <code>%5d</code>, <code>%e</code>) fail with the resource name, not silently."
+msgstr "<b>printf ↔ ICU</b> provient de <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> dans son dialecte Java. <code>%1$.2f</code> devient <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>, qui affiche exactement ce qu'Android affiche. Les formats sans équivalent ICU exact (<code>%x</code>, <code>%5d</code>, <code>%e</code>) échouent avec le nom de la ressource, et non silencieusement."
+
+#. list item
+#, fuzzy
+msgid "<b>Plain text</b>: <code>50% off</code>, or <code>formatted=\"false\"</code>, is not a format. It is imported as text, and a text with <code>%</code> and no arguments is exported with <code>formatted=\"false\"</code>."
+msgstr "<b>Texte brut</b> : <code>50% off</code>, ou <code>formatted=\"false\"</code>, n'est pas un format. Il est importé comme du texte, et un texte avec <code>%</code> et sans arguments est exporté avec <code>formatted=\"false\"</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Plurals</b>: <code>&lt;plurals name=\"files\"&gt;</code> becomes <code>{files, plural, one {…} other {…}}</code>. In Android the quantity is a separate argument of <code>getQuantityString()</code>, so the selector is named after the resource and the items keep their own <code>%1$d</code>. All CLDR categories (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) map one to one."
+msgstr "<b>Pluriels</b> : <code>&lt;plurals name=\"files\"&gt;</code> devient <code>{files, plural, one {…} other {…}}</code>. Dans Android, la quantité est un argument distinct de <code>getQuantityString()</code>, donc le sélecteur porte le nom de la ressource et les éléments conservent leur propre <code>%1$d</code>. Toutes les catégories CLDR (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) correspondent une à une."
+
+#. list item
+#, fuzzy
+msgid "<b>A plural inside a sentence</b> (<code>You have {0, plural, …} in {1}</code>) is moved to the top on export, since <code>&lt;plurals&gt;</code> covers a whole string. <code>#</code> of a numbered selector becomes <code>%1$d</code>."
+msgstr "<b>Un pluriel dans une phrase</b> (<code>You have {0, plural, …} in {1}</code>) est déplacé en haut à l'exportation, car <code>&lt;plurals&gt;</code> couvre une chaîne entière. <code>#</code> d'un sélecteur numéroté devient <code>%1$d</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What Android cannot express fails with the resource name instead of being changed: <code>select</code>, <code>selectordinal</code>, two plurals in one string, exact numbers (<code>=0</code>), an offset, named variables, and <code>#</code> of a named selector."
+msgstr "Ce qu'Android ne peut pas exprimer échoue avec le nom de la ressource au lieu d'être modifié : <code>select</code>, <code>selectordinal</code>, deux pluriels dans une seule chaîne, nombres exacts (<code>=0</code>), un décalage, variables nommées, et <code>#</code> d'un sélecteur nommé."
+
+#. heading
+#, fuzzy
+msgid "Version 1.0.0"
+msgstr "Version 1.0.0"
+
+#. paragraph
+#, fuzzy
+msgid "Do not use 1.0.0. It passed messages to the translator as strings, which the translator stores as plain text, so <code>Hello %1$s</code> came back as <code>Hello {0}</code>. 2.0 works with translator 3.0, and a test runs the whole import and export path through the real translator."
+msgstr "N'utilisez pas la version 1.0.0. Elle transmettait les messages au traducteur sous forme de chaînes, que le traducteur stocke comme du texte brut, donc <code>Hello %1$s</code> revenait sous la forme <code>Hello {0}</code>. La version 2.0 fonctionne avec le traducteur 3.0, et un test exécute l'ensemble du chemin d'importation et d'exportation via le traducteur réel."
+
+#. heading
+#, fuzzy
+msgid "Updating a file"
+msgstr "Mise à jour d'un fichier"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> (core 3.1) writes the texts into the file as it is:"
+msgstr "<code>updateFile()</code> (core 3.1) écrit les textes dans le fichier tel quel :"
+
+#. list item
+#, fuzzy
+msgid "a resource that already says the same is not touched: its escaping, CDATA and printf form (<code>%s</code> rather than <code>%1$s</code>) stay;"
+msgstr "une ressource qui dit déjà la même chose n'est pas modifiée : ses échappements, son CDATA et sa forme printf (<code>%s</code> plutôt que <code>%1$s</code>) restent ;"
+
+#. list item
+#, fuzzy
+msgid "a changed resource keeps its element and attributes (<code>tools:ignore</code>…); one that changed its kind (a string that became plurals) is replaced;"
+msgstr "une ressource modifiée conserve son élément et ses attributs (<code>tools:ignore</code>…) ; une ressource qui a changé de type (une chaîne devenue pluriels) est remplacée ;"
+
+#. list item
+#, fuzzy
+msgid "comments, <code>translatable=\"false\"</code> strings, references and other resources (<code>dimen</code>, <code>integer-array</code>…) stay;"
+msgstr "les commentaires, les chaînes <code>translatable=\"false\"</code>, les références et les autres ressources (<code>dimen</code>, <code>integer-array</code>…) restent ;"
+
+#. list item
+#, fuzzy
+msgid "resources no longer in the source are removed; new ones are written after the resource before them in the source, in its order."
+msgstr "les ressources qui ne figurent plus dans la source sont supprimées ; les nouvelles sont écrites après la ressource qui les précède dans la source, dans son ordre."
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code> builds the file from the translator's tree: comments, <code>tools:</code> attributes and the resources that are not strings are not in it."
+msgstr "<code>getFile()</code> construit le fichier à partir de l'arborescence du traducteur : les commentaires, les attributs <code>tools:</code> et les ressources qui ne sont pas des chaînes n'y figurent pas."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Développement"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licence"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versions supportées"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Version"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Depuis"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correctifs de bogues"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correctifs de sécurité"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "jusqu'à 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "jusqu'au 2028-12-01"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-01"
+msgstr "jusqu'au 2027-06-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Ce que promettent les lignes, et comment signaler une vulnérabilité : la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">politique de support</a> et la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">politique de sécurité</a>."

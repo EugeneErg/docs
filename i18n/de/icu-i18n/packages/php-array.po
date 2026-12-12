@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "PHP array formatter"
+msgstr "PHP-Array-Formatter"
+
+#. paragraph
+#, fuzzy
+msgid "PHP array translation files, as Laravel keeps them in <code>lang/en/*.php</code>, for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>."
+msgstr "PHP-Array-Übersetzungsdateien, wie Laravel sie in <code>lang/en/*.php</code> speichert, für <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>."
+
+#. heading
+#, fuzzy
+msgid "The file is never executed"
+msgstr "Die Datei wird nie ausgeführt"
+
+#. paragraph
+#, fuzzy
+msgid "A translation file can come from anyone: a translator, an agency, an upload. Including it would run its code. So it is <b>parsed</b> with <a href=\"https://github.com/nikic/PHP-Parser\">nikic/php-parser</a>, and only data is accepted:"
+msgstr "Eine Übersetzungsdatei kann von jedem stammen: einem Übersetzer, einer Agentur, einem Upload. Ihr Einbinden würde ihren Code ausführen. Deshalb wird sie <b>geparst</b> mit <a href=\"https://github.com/nikic/PHP-Parser\">nikic/php-parser</a>, und es werden nur Daten akzeptiert:"
+
+#. list item
+#, fuzzy
+msgid "<code>return [...]</code> or <code>return array(...)</code>, optionally after <code>declare(strict_types=1);</code> and comments"
+msgstr "<code>return [...]</code> oder <code>return array(...)</code>, optional nach <code>declare(strict_types=1);</code> und Kommentaren"
+
+#. list item
+#, fuzzy
+msgid "string and integer keys, items without keys (<code>['Mon', 'Tue']</code>)"
+msgstr "String- und Integer-Schlüssel, Elemente ohne Schlüssel (<code>['Mon', 'Tue']</code>)"
+
+#. list item
+#, fuzzy
+msgid "string literals in single or double quotes, nowdoc, heredoc without variables, and <code>'a' . 'b'</code> concatenation"
+msgstr "String-Literale in einfachen oder doppelten Anführungszeichen, Nowdoc, Heredoc ohne Variablen und <code>'a' . 'b'</code>-Verkettung"
+
+#. list item
+#, fuzzy
+msgid "nested arrays"
+msgstr "verschachtelte Arrays"
+
+#. paragraph
+#, fuzzy
+msgid "Anything else is refused with the key and line instead of being run or skipped: a function call, a constant, a variable inside a string, a statement before <code>return</code>, a computed key."
+msgstr "Alles andere wird mit Schlüssel und Zeile verweigert, anstatt ausgeführt oder übersprungen zu werden: ein Funktionsaufruf, eine Konstante, eine Variable innerhalb eines Strings, eine Anweisung vor <code>return</code>, ein berechneter Schlüssel."
+
+#. heading
+#, fuzzy
+msgid "Writing"
+msgstr "Schreiben"
+
+#. paragraph
+#, fuzzy
+msgid "The output is formatted like Laravel's own files: short arrays, 4 spaces, single quotes, trailing commas, keys in their order. PHP reads it back exactly (checked by a test). Pass <code>strictTypes: true</code> to add <code>declare(strict_types=1);</code>."
+msgstr "Die Ausgabe wird wie Laravels eigene Dateien formatiert: kurze Arrays, 4 Leerzeichen, einfache Anführungszeichen, nachgestellte Kommas, Schlüssel in ihrer Reihenfolge. PHP liest es exakt zurück (von einem Test geprüft). Übergeben Sie <code>strictTypes: true</code>, um <code>declare(strict_types=1);</code> hinzuzufügen."
+
+#. heading
+#, fuzzy
+msgid "Writing over a file"
+msgstr "Überschreiben einer Datei"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> (and <code>php artisan i18n:sync</code> of the Laravel package) writes the texts into an existing file instead of writing it anew:"
+msgstr "<code>updateFile()</code> (und <code>php artisan i18n:sync</code> des Laravel-Pakets) schreibt die Texte in eine vorhandene Datei, anstatt sie neu zu schreiben:"
+
+#. list item
+#, fuzzy
+msgid "only the values that changed are replaced (a changed concatenation or heredoc becomes one literal; comments inside it go after the new literal);"
+msgstr "nur die geänderten Werte werden ersetzt (eine geänderte Verkettung oder ein geändertes Heredoc wird zu einem Literal; Kommentare darin stehen danach hinter dem neuen Literal);"
+
+#. list item
+#, fuzzy
+msgid "missing keys are added at the end of their array, with its indentation; in a list, without keys;"
+msgstr "fehlende Schlüssel werden am Ende ihres Arrays hinzugefügt, mit dessen Einrückung; in einer Liste ohne Schlüssel;"
+
+#. list item
+#, fuzzy
+msgid "keys the source no longer has are removed with their comma and line; comments above them stay;"
+msgstr "Schlüssel, die die Quelle nicht mehr hat, werden mit ihrem Komma und ihrer Zeile entfernt; Kommentare darüber bleiben;"
+
+#. list item
+#, fuzzy
+msgid "everything else — comments, order, quotes, alignment, <code>declare</code>, <code>array()</code> — stays as it is."
+msgstr "alles andere — Kommentare, Reihenfolge, Anführungszeichen, Ausrichtung, <code>declare</code>, <code>array()</code> — bleibt wie es ist."
+
+#. paragraph
+#, fuzzy
+msgid "The result is read back and compared with what was meant before it is returned; if they differ, nothing is written and <code>PhpArrayFormatException</code> says so."
+msgstr "Das Ergebnis wird zurückgelesen und mit dem beabsichtigten Inhalt verglichen, bevor es zurückgegeben wird; wenn sie sich unterscheiden, wird nichts geschrieben und <code>PhpArrayFormatException</code> meldet dies."
+
+#. heading
+#, fuzzy
+msgid "Message syntax"
+msgstr "Nachrichtensyntax"
+
+#. paragraph
+#, fuzzy
+msgid "Messages are ICU by default: <code>{name}</code>, <code>{count, plural, …}</code>. Laravel's own syntax — <code>:name</code> placeholders and <code>apple|apples</code> pluralization — needs <code>LaravelSyntax</code> (package <code>eugene-erg/laravel-syntax-icu-i18n-translator</code>):"
+msgstr "Nachrichten sind standardmäßig ICU: <code>{name}</code>, <code>{count, plural, …}</code>. Laravels eigene Syntax — <code>:name</code>-Platzhalter und <code>apple|apples</code>-Pluralisierung — benötigt <code>LaravelSyntax</code> (Paket <code>eugene-erg/laravel-syntax-icu-i18n-translator</code>):"
+
+#. paragraph
+#, fuzzy
+msgid "It turns Laravel messages into ICU for the translator and back, so the files stay native Laravel."
+msgstr "Es wandelt Laravel-Nachrichten für den Übersetzer in ICU und zurück, sodass die Dateien natives Laravel bleiben."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Entwicklung"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Lizenz"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Unterstützte Versionen"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Version"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Seit"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Fehlerbehebungen"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Sicherheitsupdates"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "bis 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "bis 2028-12-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Was die Zeilen versprechen und wie Sie eine Sicherheitslücke melden: die <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">Support-Richtlinie</a> und die <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">Sicherheitsrichtlinie</a>."

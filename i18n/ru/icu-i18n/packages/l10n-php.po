@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "l10n-php-formatter-icu-i18n-translator"
+msgstr "l10n-php-formatter-icu-i18n-переводчик"
+
+#. paragraph
+#, fuzzy
+msgid "WordPress <code>.l10n.php</code> files for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: the PHP arrays WordPress 6.5+ loads before a MO file, as <code>wp i18n make-php</code> writes them. Plural forms, contexts and printf placeholders are handled as in <a href=\"https://github.com/EugeneErg/po-formatter-icu-i18n-translator\">PO files</a>, whose formatter this one builds on."
+msgstr "Файлы WordPress <code>.l10n.php</code> для <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: массивы PHP WordPress 6.5+ загружаются перед файлом MO, поскольку <code>wp i18n make-php</code> записывает их. Формы множественного числа, контексты и заполнители printf обрабатываются так же, как в <a href=\"https://github.com/EugeneErg/po-formatter-icu-i18n-translator\">PO-файлах</a>, на основе которого построен этот форматтер."
+
+#. heading
+#, fuzzy
+msgid "Keep the PO file as the one that is edited"
+msgstr "Сохраняйте файл PO как тот, который редактируется."
+
+#. paragraph
+#, fuzzy
+msgid "A <code>.l10n.php</code> file is what a PO file holds without its comments and flags, and less:"
+msgstr "Файл <code>.l10n.php</code> — это то, что хранится в PO-файле без комментариев и флагов и не только:"
+
+#. list item
+#, fuzzy
+msgid "It cannot say which translations wait for a person (<code>fuzzy</code> in PO). <b>Written</b>, machine translations are included by default, so a site shows them at once; pass <code>new L10nPhpFormatter(machine: false)</code> to write only the checked ones. <b>Read</b>, every translation is taken as a person's."
+msgstr "Он не может сказать, какие переводы ждут человека (<code>fuzzy</code> в PO). <b>Письменный</b>, машинный перевод включен по умолчанию, поэтому сайт показывает его сразу; передайте <code>new L10nPhpFormatter(machine: false)</code>, чтобы записать только проверенные. <b>Читайте</b>, каждый перевод воспринимается как человеческий."
+
+#. list item
+#, fuzzy
+msgid "It keeps no plural text: WordPress looks a plural up by its singular. <b>Read</b>, a plural has its singular as its plural text too."
+msgstr "Он не хранит текст во множественном числе: WordPress ищет множественное число по единственному числу. <b>Читайте</b>, в тексте множественного числа также есть единственное число."
+
+#. paragraph
+#, fuzzy
+msgid "So edit the PO file and make this one from it. With <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">eugene-erg/sync-icu-i18n-translator</a> it is a derived file: written anew after its PO file, never read back."
+msgstr "Так что отредактируйте файл PO и сделайте из него этот. В случае с <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">eugene-erg/sync-icu-i18n-translator</a> это производный файл: он записывается заново после PO-файла и никогда не читается обратно."
+
+#. heading
+#, fuzzy
+msgid "The file"
+msgstr "Файл"
+
+#. list item
+#, fuzzy
+msgid "A context is joined to its text by EOT (<code>\\x04</code>), the plural forms by NUL, as WordPress does."
+msgstr "Контекст присоединяется к своему тексту с помощью EOT (<code>\\x04</code>), форма множественного числа — с помощью NUL, как это делает WordPress."
+
+#. list item
+#, fuzzy
+msgid "The headers are the translation's own, <code>language</code> and <code>plural-forms</code>, from the PO formatter; WordPress takes the plural forms from them. Other headers stay in the PO file."
+msgstr "Заголовки являются собственными переводами, <code>language</code> и <code>plural-forms</code>, из форматтера PO; WordPress берет от них формы множественного числа. Остальные заголовки остаются в файле PO."
+
+#. list item
+#, fuzzy
+msgid "The file keeps no <code>php-format</code> flag: a text read back is printf when it has a printf conversion (<code>%s</code>, <code>%1$d</code>…)."
+msgstr "В файле нет флага <code>php-format</code>: считываемый текст является printf, если он имеет преобразование printf (<code>%s</code>, <code>%1$d</code>…)."
+
+#. paragraph
+#, fuzzy
+msgid "<b>A file is read without running it.</b> Running a translation file would run whatever code it holds, so the file is tokenized and only <code>&lt;?php return …;</code> with arrays (<code>[]</code> or <code>array()</code>), strings, whole numbers and <code>.</code> between strings is taken — what <code>var_export</code> and WP-CLI write. Anything else — a call, a variable, a constant, code after the return — throws <code>L10nPhpException</code> (<code>TranslatorExceptionInterface</code>), as does an array without <code>messages</code> or a header or message that is not a text."
+msgstr "<b>Файл читается без его запуска.</b> При запуске файла перевода будет выполняться любой содержащийся в нем код, поэтому файл маркируется и берется только <code>&lt;?php return …;</code> с массивами (<code>[]</code> или <code>array()</code>), строками, целыми числами и <code>.</code> между строками — то, что пишут <code>var_export</code> и WP-CLI. Все остальное — вызов, переменная, константа, код после возврата — выдает <code>L10nPhpException</code> (<code>TranslatorExceptionInterface</code>), как и массив без <code>messages</code>, заголовок или сообщение, не являющееся текстом."
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "Тестирование"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Лицензия"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "Массачусетский технологический институт"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Поддерживаемые версии"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Версия"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "С"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Исправления ошибок"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Исправления уязвимостей"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "до 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "до 2028-12-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Что обещают строки, и как сообщить об уязвимости: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">политика поддержки</a> и <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">политика безопасности</a>."

@@ -135,7 +135,11 @@ A file is an `SplFileInfo` (an uploaded file of Symfony or Laravel is one) or an
 | `extension($x, ['jpg', 'png'])` | `avatar must be a file with the extension jpg, png` |
 
 - `mimeType` tells the type by the content (ext-fileinfo), not by the name or by what the client said; `image/*` takes every image.
-- `extension` reads the name the file was sent with (`getClientOriginalName()`, `getClientFilename()`), not the temporary path; case does not matter.
+- `extension` reads the name the file was sent with, not the temporary path; case does not matter. An uploaded file of PSR-7 tells it (`getClientFilename()`). Assert knows no framework: an uploaded file of Symfony or Laravel is named by its adapter, which adds a reader to `FileNames` once installed; anything else of your own the same way:
+
+```php
+FileNames::add(fn (SplFileInfo $file): ?string => $file instanceof MyUpload ? $file->originalName() : null);
+```
 - As attributes: `#[A\FileSize(max: 5_000_000)]`, `#[A\MimeType('image/*')]`, `#[A\Extension('jpg', 'png')]`.
 
 ## Formats

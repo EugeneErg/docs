@@ -91,7 +91,7 @@ One class then describes a request and a response, and [eugene-erg/assert-open-a
 
 ## Rules from the documentation
 
-[eugene-erg/assert-open-api](/assert/packages/open-api) writes these classes from an OpenAPI document: one class per schema, with the attributes that check it, and what an attribute cannot say listed in its comment.
+[eugene-erg/assert-open-api](/assert/packages/open-api) writes these classes from an OpenAPI document: one class per schema, with the attributes that check it, and what an attribute cannot say listed in its comment. Keys such as `user_name` become camelCase properties with `#[Keys]` or `#[From]`, so the data keeps its keys.
 
 ```php
 foreach ((new DtoPrinter())->print($openapi->components->schemas->items, 'App\Dto') as $class => $code) {

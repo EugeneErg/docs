@@ -35,7 +35,8 @@ The type of a property is a rule of its own, before its attributes:
 - an enum takes its case, or one of its values; an enum with no values, the name of a case;
 - a date (`DateTimeImmutable`, `DateTimeInterface`) takes an object, or a string of JSON Schema's `date-time` or `date`; with `#[Date]`, `#[DateTime]` or `#[DateFormat('d.m.Y')]` the attribute tells its format;
 - a collection of [eugeneerg/collections](/collections/) is checked by the types it declares: each element, and each key of a map;
-- a union with a class, or a class of PHP other than a date, is not checked by its type.
+- a class of PHP other than a date (`SplFileInfo`, an uploaded file), an interface or an abstract class takes only an object of it: nothing is built of an array;
+- a union with a class is not checked by its type.
 
 ## Attributes
 

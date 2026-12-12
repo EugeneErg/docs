@@ -59,6 +59,25 @@ A property by a rule: an attribute names the static method that makes it, `#[Mat
 
 The violations keep the code of Assert and lie at property paths (`lines[1].qty`), so forms show each at its field.
 
+## Any request
+
+A field of a class can come from anywhere in a request, not only its body: [eugene-erg/assert-http](/assert/packages/http) reads the path, the query, the headers and the cookies, in the styles of OpenAPI, makes their strings the types of the fields, and says where a value was.
+
+```php
+final readonly class ShowOrders
+{
+    public function __construct(
+        #[Path] #[A\Positive] public int $customer,
+        #[Header('X-Request-Id')] #[A\Uuid] public string $requestId,
+        #[Query] #[A\Positive] public int $page = 1,
+    ) {}
+}
+
+$orders = Input::of($request)->hydrate(ShowOrders::class);   // query.page must be greater than 0
+```
+
+It works with a request of Symfony or Laravel, of PSR-7, or the parts of any other, and takes decoders of bodies of your own.
+
 ## Messages
 
 The messages are English. For other languages, translate the violations with [eugene-erg/assert-icu-i18n-translator](/assert/packages/icu-i18n-translator) before they reach the framework.

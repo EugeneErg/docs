@@ -82,7 +82,7 @@ The checks and their messages use the key (`mail must be an email address`), `A\
 
 ## Back to the data
 
-`Assert::extract($object)` gives the data `hydrate()` takes back: the public properties at their keys, the objects inside as their data, a case as its value (or its name), a date in the format of its attribute (`#[Date]` as `2026-12-12`, `#[DateFormat]` in its own, RFC 3339 by default), a collection as an array. Nothing is checked: the object is built already.
+`Assert::extract($object)` gives the data `hydrate()` takes back: the public properties at their keys, the objects inside as their data, a case as its value (or its name), a date in the format of its attribute (`#[Date]` as `2026-12-12`, `#[DateFormat]` in its own, RFC 3339 by default), a collection as an array, a file as it is. Nothing is checked: the object is built already.
 
 ```php
 return new JsonResponse(Assert::extract($order));

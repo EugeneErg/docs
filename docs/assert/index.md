@@ -1,0 +1,32 @@
+---
+layout: home
+
+hero:
+  name: Assert
+  text: Composable validation rules for PHP
+  tagline: Build a rule once, run it on any data. Compare one field with another, negate anything correctly, and get every failure back with its path, code and parameters.
+  actions:
+    - theme: brand
+      text: Get started
+      link: /assert/getting-started
+    - theme: alt
+      text: Why this library?
+      link: /assert/why
+    - theme: alt
+      text: Comparison
+      link: /assert/comparison
+
+features:
+  - title: One entry point
+    details: Assert::lessThan(Assert::ref('min'), Assert::ref('max')). The subject comes first, and any argument is either a literal or a reference into the data.
+  - title: References between fields
+    details: Compare from with to, a line's qty with a limit two levels up, or the length of a string with a number. Missing keys resolve to null; exists() requires them.
+  - title: Negation done right
+    details: not() flips any rule, including all, any, each and some, by De Morgan's laws. Type preconditions are never negated, so not(lessThan(x, 5)) still rejects null.
+  - title: Every failure, structured
+    details: Each violation carries a code, a path like items[1].qty, a message and its parameters, ready to return from an API or to translate.
+  - title: Documentation from the rules
+    details: eugene-erg/assert-open-api turns a rule into an OpenAPI schema, and lists what JSON Schema cannot say instead of dropping it.
+  - title: Tested to the last mutant
+    details: PHP 8.3+, PHPStan at max with strict rules, 100% line coverage and a 100% mutation score with Infection, no runtime dependencies.
+---

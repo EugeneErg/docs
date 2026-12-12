@@ -5,6 +5,8 @@ pageClass: comparison-page
 
 # Comparison
 
+Symfony Validator and Laravel validation are what most PHP applications already use; Respect\Validation has the most rules; webmozart/assert is the usual guard of function arguments. The facts were checked on 12 December 2026.
+
 ## Features
 
 | | Assert | Symfony Validator | Respect\Validation | Laravel validation | webmozart/assert |
@@ -14,8 +16,10 @@ pageClass: comparison-page
 | Negation of any rule | `not()`, composites by De Morgan | no | `not()` | no | no |
 | All failures at once | yes | yes | `assert()` | yes | no, stops at the first |
 | Failure as data | code, path, parameters | violations with path, code, parameters | a tree of exceptions | messages by field | an exception message |
-| Ready rules | ~65 | ~70 | 150+ | ~100 | ~90 |
-| Attributes on DTOs | no | yes | no | no | no |
+| Ready rules | ~80 | ~70 | 150+ | ~100 | ~90 |
+| Attributes on DTOs | [yes](./classes) | yes | no | no | no |
+| An object built from the data checked | [`hydrate()`](./classes#building-the-object) | with the Serializer, a second description | no | no | no |
+| In the framework's own validation | [Laravel, Symfony](./frameworks) | itself | no | itself | no |
 | PHPStan knows the type after a check | yes | no | no | no | yes, with a plugin |
 | OpenAPI schemas from the rules and back | [yes](/assert/packages/open-api) | no | no | no | no |
 | PHP | 8.3+ | 8.2+ for 7.4 | 8.5+ for 3.x | 8.3+ for 13.x | |
@@ -51,6 +55,6 @@ The numbers depend on the machine; the script is in the repository, so you can r
 ## When to pick something else
 
 - **You only guard function arguments** and want Psalm to narrow types after the check, or want no objects at all: webmozart/assert. With PHPStan, Assert [narrows types too](./phpstan).
-- **You validate DTOs in a Symfony application** and want constraints as attributes, forms and the profiler: Symfony Validator.
-- **You are inside Laravel forms** and want its error bags, translations and `old()` input: Laravel validation.
+- **You live in the Symfony profiler** or need its constraints that reach outside the data (`UniqueEntity`): Symfony Validator; Assert's [adapter](./frameworks) still runs beside it.
+- **Your rules read the database** (`exists:users,id`, `unique:...`) inside Laravel forms: Laravel validation for those, Assert for the rest through its [adapter](./frameworks).
 - **You need one of 150+ ready rules** (phone numbers, postal codes, national IDs of many countries): Respect\Validation.

@@ -39,9 +39,23 @@ When the answer is no, the rule itself is asked for the violations. So messages,
 
 ## What becomes code
 
-Types, comparisons and `between`, strict `equal` and `in`, `empty`, `exists`, patterns, `length()` and `count()`, chains with `optional()` and `nullable()`, `all`, `any`, `not`, `when`, `each` and `some`, references up the data with `parent()`.
+Types, comparisons and `between`, strict `equal` and `in`, `empty`, `exists`, patterns, formats, `length()`, `byteLength()` and `count()`, callbacks (called as they are), chains with `optional()` and `nullable()`, `all`, `any`, `not`, `when`, `each` and `some`, references up the data with `parent()`.
 
-Everything else still works: a callback, a rule or an expression class of your own, loose comparisons, `keys()` and formats are called from the code as objects, in the node of the data they stand in.
+Everything else still works: a rule or an expression class of your own, loose comparisons, `keys()` and `eachKey()` are called from the code as objects, in the node of the data they stand in.
+
+The code is pruned as it is written: a check already made on the same path is not made again (`isString()->length()` checks the type once), and a length, a count or a proven int needs no guard before a comparison. Data that pass make no object at all: the node of the data is made only when a rule of your own asks for it.
+
+## A plain function
+
+For a hot path, the check alone, with no method call around it:
+
+```php
+$valid = Assert::compile($rule)->closure();   // Closure(mixed): bool
+
+$valid($callbackData) || throw new InvalidArgumentException('callback_data: 1 to 64 bytes');
+```
+
+A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns for the same `if` written by hand.
 
 ## When to compile
 

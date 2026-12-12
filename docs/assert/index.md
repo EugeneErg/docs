@@ -17,8 +17,8 @@ hero:
       link: /assert/comparison
 
 features:
-  - title: One entry point
-    details: Assert::lessThan(Assert::ref('min'), Assert::ref('max')). The subject comes first, and any argument is either a literal or a reference into the data.
+  - title: Classes check and build
+    details: Attributes on a DTO are its rules; Assert::hydrate() checks the data and builds the object, its nested classes, enums, dates and collections too.
   - title: References between fields
     details: Compare from with to, a line's qty with a limit two levels up, or the length of a string with a number. Missing keys resolve to null; exists() requires them.
   - title: Negation done right

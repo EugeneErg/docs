@@ -21,7 +21,7 @@ function notify(Users $users): void { /* every element is a User, guaranteed */ 
 
 ## When not to use it
 
-- **Hot loops over millions of scalars.** A collection is an object around an array; for raw number crunching, an array is faster. For building collections in a loop, use a [builder](/collections/lists-sets-maps#building-in-a-loop), which is close to array speed.
+- **Hot loops over millions of scalars.** A collection is an object around an array; for raw number crunching, an array is faster. The numbers are in [Performance](./performance).
 - **Data you only pass through.** A decoded JSON payload that goes straight into a template does not need a type.
 - **You need mutation.** These collections are immutable by design; there is no mutable variant.
 

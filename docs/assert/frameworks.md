@@ -76,7 +76,7 @@ final readonly class ShowOrders
 $orders = Input::of($request)->hydrate(ShowOrders::class);   // query.page must be greater than 0
 ```
 
-It works with a request of Symfony or Laravel, of PSR-7, or the parts of any other, and takes decoders of bodies of your own.
+It works with a request of Symfony or Laravel, of PSR-7, or the parts of any other, and takes decoders of bodies of your own. The same class goes the other way too: `Output::of($object)` writes a request to an API you call or your response, and `Input::ofClient($response)` checks what the API answered.
 
 ## Messages
 

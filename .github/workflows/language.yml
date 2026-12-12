@@ -10,8 +10,10 @@
 # The free tier answers 50 requests a day, about the pages of one language. A run stopped by it keeps what it has
 # translated on the branch, and the next one — every night, or the issue closed and reopened — goes on from there.
 #
-# Every night the languages the site has are brought up to date first: the texts that are new in English (a README
-# changed) are translated into them, in the pull request "Update translations" (job update).
+# Every night the languages the site has are brought up to date first, one after another in the order of
+# i18n/languages.json: the texts that are new in English (a README changed) are translated into them, in the pull
+# request "Update translations" (job update). Run by hand with the code of a language the site has, it brings that
+# one up to date at once.
 #
 # Every night with nothing left unfinished and no language waiting for its merge, the run takes the next language
 # of i18n/queue.json — the languages most people read, in order — that the site has not, and was not turned down.
@@ -25,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       language:
-        description: Language code (de, fr, ja, pt-BR, zh-CN)
+        description: Language code (de, fr, ja, pt-BR, zh-CN); one the site has is brought up to date
         required: true
 
 permissions:
@@ -50,7 +52,10 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+          if [ -n "$INPUT" ] && jq -e --arg l "$INPUT" 'index($l) != null' i18n/languages.json > /dev/null; then
+            # a language the site has, asked for by hand: the job update brings it up to date
+            list='[]'
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
             # the branches of languages that never had a pull request: their runs stopped before the end (one
             # closed without merging was turned down: only a new request takes it up again)
             had=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --limit 1000 --json headRefName --jq '[.[].headRefName]')
@@ -78,7 +83,9 @@ jobs:
   # the languages the site has, brought up to date: what is new in English translated into them, the catalogs
   # as the memory (a text they have is not asked again). Few requests, so before a new language takes the day's.
   update:
-    if: github.event_name == 'schedule'
+    needs: ask
+    # every night, or by hand for a language the site has (ask gave no language to add)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && needs.ask.outputs.languages == '[]')
     runs-on: ubuntu-latest
     concurrency:
       group: update-translations
@@ -135,7 +142,12 @@ jobs:
             echo "::error::The secret OPENROUTER_API_KEY is not set."
             exit 1
           fi
-          php bin/translate.php
+          # one language after another, in the order of i18n/languages.json: the first is finished before the
+          # next takes the free requests of the day
+          only="${{ github.event_name == 'workflow_dispatch' && inputs.language || '' }}"
+          for language in $(if [ -n "$only" ]; then echo "$only"; else jq -r '.[]' i18n/languages.json; fi); do
+            php bin/translate.php --language="$language"
+          done
 
       - name: Open the pull request
         if: steps.there.outputs.done != 'true'

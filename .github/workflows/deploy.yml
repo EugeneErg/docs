@@ -1,5 +1,6 @@
 # Builds the site and publishes it to GitHub Pages: on every push to main, by hand, and every night, so the
-# package pages follow the readmes of their repositories and the regex playground the latest releases.
+# package pages follow the readmes of their repositories and the regex playground the latest releases. The pages
+# in other languages are written from their catalogs (i18n/), see bin/translate.php and language.yml.
 # Before the build: every product is checked against STRUCTURE.md, and every PHP example of the OpenAPI pages
 # is run against the released package.
 name: Deploy
@@ -42,10 +43,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, pdo_sqlite
+          tools: composer
       - run: npm ci
-      - run: npm run build
+      - run: composer install --no-interaction --no-progress
+      - run: npm run prepare-site
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # the pages in other languages, written from their catalogs (i18n/) with the ICU i18n translator itself,
+      # offline: the catalogs in git are the translations (see language.yml), and a text they do not have yet stays
+      # in English
+      - run: php bin/translate.php --offline
+      # the translator the browser runs for any other language: PHP compiled to WebAssembly, with this PHAR
+      - run: composer install --working-dir=wasm --no-dev --no-interaction --no-progress
+      - run: php -d phar.readonly=0 wasm/build.php
+      - run: npx vitepress build docs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

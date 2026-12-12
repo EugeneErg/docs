@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "sync-icu-i18n-translator"
+msgstr "sync-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Keeps a folder of translation files in step with its source language, through <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: every file of the source language is given to the translator, and the file of every other language is written — a new one from the translator, an existing one over itself, so what a person wrote there is kept and only what is missing is translated."
+msgstr "Mantiene una carpeta de archivos de traducción sincronizada con su idioma fuente, a través de <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: cada archivo del idioma fuente se entrega al traductor, y el archivo de cada otro idioma se escribe — uno nuevo del traductor, uno existente sobre sí mismo, así lo que una persona escribió allí se conserva y solo lo que falta se traduce."
+
+#. paragraph
+#, fuzzy
+msgid "It knows nothing of frameworks: a layout is a list of path templates. The Laravel and Symfony packages are built on it."
+msgstr "No sabe nada de frameworks: un diseño es una lista de plantillas de ruta. Los paquetes de Laravel y Symfony están construidos sobre él."
+
+#. heading
+#, fuzzy
+msgid "Patterns"
+msgstr "Patrones"
+
+#. paragraph
+#, fuzzy
+msgid "A template is a path relative to the folder, with placeholders:"
+msgstr "Una plantilla es una ruta relativa a la carpeta, con marcadores de posición:"
+
+#. table cell
+#, fuzzy
+msgid "Placeholder"
+msgstr "Marcador de posición"
+
+#. table cell
+#, fuzzy
+msgid "Matches"
+msgstr "Coincidencias"
+
+#. table cell
+#, fuzzy
+msgid "the language; every template has it once"
+msgstr "el idioma; cada plantilla lo tiene una vez"
+
+#. table cell
+#, fuzzy
+msgid "any part of a path, folders included: <code>admin/users</code>"
+msgstr "cualquier parte de una ruta, incluidas las carpetas: <code>admin/users</code>"
+
+#. table cell
+#, fuzzy
+msgid "any other, e.g. <code>{domain}</code>"
+msgstr "cualquier otro, por ejemplo <code>{domain}</code>"
+
+#. table cell
+#, fuzzy
+msgid "one part of a file or folder name, without <code>/</code>"
+msgstr "una parte de un nombre de archivo o carpeta, sin <code>/</code>"
+
+#. paragraph
+#, fuzzy
+msgid "The second argument is the name of the formatter in the translator (<code>formatters: ['php' =&gt; …]</code>). The third is the name the translator keeps the file under — the same for every language, so it has every placeholder of the template but <code>{locale}</code>. By default it is the template with <code>*</code> for the locale (<code>translations/messages+intl-icu.*.yaml</code>). Keep it stable: the translator keeps the keys of a file under its name."
+msgstr "El segundo argumento es el nombre del formateador en el traductor (<code>formatters: ['php' =&gt; …]</code>). El tercero es el nombre bajo el cual el traductor guarda el archivo — el mismo para todos los idiomas, por lo que tiene todos los marcadores de posición de la plantilla excepto <code>{locale}</code>. Por defecto es la plantilla con <code>*</code> para la configuración regional (<code>translations/messages+intl-icu.*.yaml</code>). Manténgalo estable: el traductor conserva las claves de un archivo bajo su nombre."
+
+#. paragraph
+#, fuzzy
+msgid "Only the folder before the first placeholder is scanned (<code>lang/</code>, <code>translations/</code>). A file that matches several patterns belongs to the first."
+msgstr "Solo se escanea la carpeta antes del primer marcador de posición (<code>lang/</code>, <code>translations/</code>). Un archivo que coincide con varios patrones pertenece al primero."
+
+#. heading
+#, fuzzy
+msgid "A source of its own"
+msgstr "Una fuente propia"
+
+#. paragraph
+#, fuzzy
+msgid "When the source language has a file of its own, not where the template puts the others — a gettext <code>.pot</code> beside the <code>.po</code> files — the fourth argument is its template, with the placeholders of the template but <code>{locale}</code>:"
+msgstr "Cuando el idioma fuente tiene un archivo propio, no donde la plantilla coloca los demás — un <code>.pot</code> de gettext junto a los archivos <code>.po</code> — el cuarto argumento es su plantilla, con los marcadores de posición de la plantilla excepto <code>{locale}</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "The source file is read and never written; the files of the other languages are written from it. A new file is written over it, as <code>msginit</code> makes a <code>.po</code> of a <code>.pot</code>: the references, notes for translators and flags of the template stay, in its layout (a format that cannot write over a file writes it anew). A file already there is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the references, notes and flags are taken anew from the template, the translator's comments and the header of the file stay (<code>updateFileFromTemplate()</code>; a format without templates is written over the file alone)."
+msgstr "El archivo fuente se lee y nunca se escribe; los archivos de los demás idiomas se escriben a partir de él. Un archivo nuevo se escribe sobre él, como <code>msginit</code> crea un <code>.po</code> de un <code>.pot</code>: las referencias, notas para traductores y marcas de la plantilla se mantienen, en su diseño (un formato que no puede escribir sobre un archivo lo escribe de nuevo). Un archivo ya existente se actualiza con él, como <code>msgmerge</code> actualiza un <code>.po</code> a partir de su <code>.pot</code>: las referencias, notas y marcas se toman de nuevo de la plantilla, los comentarios del traductor y el encabezado del archivo se mantienen (<code>updateFileFromTemplate()</code>; un formato sin plantillas se escribe sobre el archivo solo)."
+
+#. heading
+#, fuzzy
+msgid "A source in another format"
+msgstr "Una fuente en otro formato"
+
+#. paragraph
+#, fuzzy
+msgid "Documents are translated as po4a translates them: the source page is read into its texts, a person corrects the translations in a catalog (PO), and the page in a language is the source page with its texts translated. The source is in its own format (<code>sourceFormat</code>), the catalog is the pattern's, and the page is a derived file written over the source (<code>overSource</code>, <code>updateFile()</code> over the source file):"
+msgstr "Los documentos se traducen como po4a los traduce: la página fuente se lee en sus textos, una persona corrige las traducciones en un catálogo (PO), y la página en un idioma es la página fuente con sus textos traducidos. La fuente está en su propio formato (<code>sourceFormat</code>), el catálogo es el del patrón, y la página es un archivo derivado escrito sobre la fuente (<code>overSource</code>, <code>updateFile()</code> sobre el archivo fuente):"
+
+#. paragraph
+#, fuzzy
+msgid "The texts are translated as the source format reads them, before the catalog is written: the markup of that format (inline code of Markdown) is kept from providers, while the catalog's format may have none. The source is not a template of the catalog: a new catalog is written anew, an existing one over itself (<code>updateFile()</code>), and a <code>DerivedFiles</code> gets no template."
+msgstr "Los textos se traducen como el formato fuente los lee, antes de que se escriba el catálogo: el marcado de ese formato (código en línea de Markdown) se conserva de los proveedores, mientras que el formato del catálogo puede no tener ninguno. La fuente no es una plantilla del catálogo: un catálogo nuevo se escribe de nuevo, uno existente sobre sí mismo (<code>updateFile()</code>), y un <code>DerivedFiles</code> no recibe plantilla."
+
+#. heading
+#, fuzzy
+msgid "Derived files"
+msgstr "Archivos derivados"
+
+#. paragraph
+#, fuzzy
+msgid "A file made from another one for a program to read — a gettext <code>.mo</code> beside its <code>.po</code>, WordPress's <code>.l10n.php</code> — is a <code>DerivedFile</code> of the pattern, with the placeholders of its template:"
+msgstr "Un archivo hecho a partir de otro para que un programa lo lea — un <code>.mo</code> de gettext junto a su <code>.po</code>, el <code>.l10n.php</code> de WordPress — es un <code>DerivedFile</code> del patrón, con los marcadores de posición de su plantilla:"
+
+#. paragraph
+#, fuzzy
+msgid "It is written anew from the translator after its file in every language, and never read back: a compiled format may not say which texts a person checked, so reading it would take machine texts for theirs. An edit of it is replaced on the next sync; edit its file instead."
+msgstr "Se escribe de nuevo a partir del traductor después de su archivo en cada idioma, y nunca se vuelve a leer: un formato compilado puede no indicar qué textos revisó una persona, así que leerlo tomaría textos de máquina por los suyos. Una edición de él se reemplaza en la siguiente sincronización; edite su archivo en su lugar."
+
+#. paragraph
+#, fuzzy
+msgid "Files made from one file as many as it holds — WordPress's JSON translations of scripts, one per script the texts of a <code>.po</code> come from — are made by a <code>DerivedFiles</code> among the derived files. After the file is written in a language, <code>files()</code> gets its path, what it holds and the template of the pattern (<code>null</code> without one) and gives the files by their paths relative to the folder:"
+msgstr "Archivos hechos a partir de un archivo, tantos como contiene — las traducciones JSON de WordPress para scripts, una por script de los textos de un <code>.po</code> — los crea un <code>DerivedFiles</code> entre los archivos derivados. Después de que se escribe el archivo en un idioma, <code>files()</code> obtiene su ruta, lo que contiene y la plantilla del patrón (<code>null</code> sin una) y entrega los archivos por sus rutas relativas a la carpeta:"
+
+#. paragraph
+#, fuzzy
+msgid "They are written like a <code>DerivedFile</code>: anew, never read back. A path outside the folder is an error. A dry run plans them from the file as it is, so none for a file that is not there yet. A file no longer made (a script that is gone) stays: a sync does not delete files."
+msgstr "Se escriben como un <code>DerivedFile</code>: de nuevo, nunca se leen de vuelta. Una ruta fuera de la carpeta es un error. Una prueba en seco los planifica a partir del archivo tal como está, así que ninguno para un archivo que aún no existe. Un archivo que ya no se crea (un script que ya no existe) permanece: una sincronización no borra archivos."
+
+#. heading
+#, fuzzy
+msgid "What a sync does"
+msgstr "Lo que hace una sincronización"
+
+#. paragraph
+#, fuzzy
+msgid "For each file of the source language:"
+msgstr "Para cada archivo del idioma fuente:"
+
+#. list item
+#, fuzzy
+msgid "the file is given to the translator (<code>addFile()</code>): its messages are what the translator keeps for the name;"
+msgstr "el archivo se entrega al traductor (<code>addFile()</code>): sus mensajes son lo que el traductor conserva para el nombre;"
+
+#. list item
+#, fuzzy
+msgid "for each language:"
+msgstr "para cada idioma:"
+
+#. list item
+#, fuzzy
+msgid "<b>no file yet:</b> it is written from the translator (<code>getFile()</code>), missing texts translated first;"
+msgstr "<b>sin archivo aún:</b> se escribe a partir del traductor (<code>getFile()</code>), traduciendo primero los textos faltantes;"
+
+#. list item
+#, fuzzy
+msgid "<b>a file:</b> what a person changed in it is read in first (<code>importTranslations()</code> with <code>ImportMode::Changes</code>), so it becomes theirs and is never sent to a provider; then the file is written over itself (<code>updateFile()</code>): comments, order and layout stay. With a template of its own (a <code>.pot</code>), it is brought up to date with it instead (<code>updateFileFromTemplate()</code>), as <code>msgmerge</code> does. A format that cannot write over a file is written anew, its texts kept."
+msgstr "<b>un archivo:</b> lo que una persona cambió en él se lee primero (<code>importTranslations()</code> con <code>ImportMode::Changes</code>), así se vuelve suyo y nunca se envía a un proveedor; luego el archivo se escribe sobre sí mismo (<code>updateFile()</code>): comentarios, orden y diseño se mantienen. Con una plantilla propia (un <code>.pot</code>), se actualiza con ella en su lugar (<code>updateFileFromTemplate()</code>), como hace <code>msgmerge</code>. Un formato que no puede escribir sobre un archivo se escribe de nuevo, conservando sus textos."
+
+#. paragraph
+#, fuzzy
+msgid "Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+msgstr "Cada <code>SyncedFile</code> indica su <code>path</code>, su <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) y las <code>machineKeys</code>: claves (unidas con puntos) cuyo texto creó un proveedor y ninguna persona ha aprobado — revíselas antes de confirmar."
+
+#. paragraph
+#, fuzzy
+msgid "<code>sync($source, $locales, dryRun: true)</code> only says which files would be created or updated: nothing is read into the translator and nothing is written."
+msgstr "<code>sync($source, $locales, dryRun: true)</code> solo dice qué archivos se crearían o actualizarían: nada se lee en el traductor y nada se escribe."
+
+#. paragraph
+#, fuzzy
+msgid "Errors are a <code>SyncException</code> naming the file or the pattern: no files of the source language, a file that cannot be read or written, a format the translator has no formatter for."
+msgstr "Los errores son una <code>SyncException</code> que nombra el archivo o el patrón: ningún archivo del idioma fuente, un archivo que no se puede leer o escribir, un formato para el que el traductor no tiene formateador."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Desarrollo"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licencia"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versiones compatibles"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versión"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Desde"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correcciones de errores"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correcciones de seguridad"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "hasta 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-02"
+msgstr "hasta 2028-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Lo que prometen las filas y cómo reportar una vulnerabilidad: la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">política de soporte</a> y la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">política de seguridad</a>."

@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Android resources formatter"
+msgstr "Средство форматирования ресурсов Android"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> files for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: import the strings of an app, export translations that the app uses natively, with <code>getString()</code> and <code>getQuantityString()</code>."
+msgstr "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> файлы для <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: импортируйте строки приложения, экспортируйте переводы, которые приложение использует изначально, с помощью <code>getString()</code> и <code>getQuantityString()</code>."
+
+#. heading
+#, fuzzy
+msgid "Two formatters"
+msgstr "Два форматтера"
+
+#. table cell
+#, fuzzy
+msgid "Strings in the file"
+msgstr "Строки в файле"
+
+#. table cell
+#, fuzzy
+msgid "printf: <code>Hi %1$s, %2$d new</code>"
+msgstr "печатьf: <code>Hi %1$s, %2$d new</code>"
+
+#. table cell
+#, fuzzy
+msgid "ICU: <code>Hi {name}, {count, plural, …}</code>"
+msgstr "ОИТ: <code>Hi {name}, {count, plural, …}</code>"
+
+#. table cell
+#, fuzzy
+msgid "The app formats with"
+msgstr "Приложение форматируется с помощью"
+
+#. table cell
+#, fuzzy
+msgid "<code>android.icu.text.MessageFormat</code> (API 24+)"
+msgstr "<code>android.icu.text.MessageFormat</code> (API 24+)"
+
+#. table cell
+#, fuzzy
+msgid "Plurals"
+msgstr "Множественное число"
+
+#. table cell
+#, fuzzy
+msgid "an ICU plural inside a <code>&lt;string&gt;</code>"
+msgstr "множественное число отделения интенсивной терапии внутри <code>&lt;string&gt;</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, two plurals"
+msgstr "<code>select</code>, <code>selectordinal</code>, два множественного числа"
+
+#. table cell
+#, fuzzy
+msgid "refused: native resources have none"
+msgstr "отказался: на родных ресурсах их нет"
+
+#. table cell
+#, fuzzy
+msgid "yes"
+msgstr "да"
+
+#. paragraph
+#, fuzzy
+msgid "Native Android resources have no <code>select</code>: a message with one fails in <code>AndroidXmlFormatter</code> with the resource name. Write such strings as ICU with <code>AndroidIcuXmlFormatter</code>, as Google advises for gender and other selects. The grammatical gender of the user (Android 14, <code>values-fr-feminine/</code>) is a set of resource folders, not a select, and is not supported yet."
+msgstr "Собственные ресурсы Android не имеют <code>select</code>: сообщение с одним из них не соответствует <code>AndroidXmlFormatter</code> с именем ресурса. Напишите такие строки, как ICU, с помощью <code>AndroidIcuXmlFormatter</code>, как рекомендует Google для выбора пола и других параметров. Грамматический пол пользователя (Android 14, <code>values-fr-feminine/</code>) представляет собой набор папок ресурсов, а не выбор, и пока не поддерживается."
+
+#. heading
+#, fuzzy
+msgid "What is handled"
+msgstr "Что обрабатывается"
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b> are resolved on import and written back on export: <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. An apostrophe is always escaped on export, because an unescaped one breaks the build. Whitespace collapses as aapt collapses it, and <code>\"quoted\"</code> spans keep their spaces. Spaces that aapt would drop are written as <code>\\u0020</code>."
+msgstr "<b>Эскейпы</b> разрешаются при импорте и записываются обратно при экспорте: <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. Апостроф всегда экранируется при экспорте, поскольку неэкранированный апостроф нарушает сборку. Пробелы сворачиваются, как и aapt, а промежутки <code>\"quoted\"</code> сохраняют свои пробелы. Пробелы, которые aapt отбрасывает, записываются как <code>\\u0020</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Markup</b> stays in the text: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. Both formatters implement <code>MarkupFormatterInterface</code> (core 4.4), so the translator keeps it: providers see only the words, every tag is a placeholder that must come back once and nest, <code>&lt;xliff:g&gt;</code> with its content (<code>%1$s</code>, an example) is not translated, and a translation with other markup is not imported. CDATA is words: its HTML is text, and a translation writes it escaped (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), which is the same string to Android. If a provider breaks a tag, the text is written escaped, so the app still builds."
+msgstr "<b>Разметка</b> остается в тексте: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. Оба форматтера реализуют <code>MarkupFormatterInterface</code> (ядро 4.4), поэтому переводчик сохраняет его: поставщики видят только слова, каждый тег представляет собой заполнитель, который должен вернуться один раз и вложиться, <code>&lt;xliff:g&gt;</code> с его содержимым (<code>%1$s</code>, пример) не переводится, а перевод с другой разметкой не импортируется. CDATA — это слова: его HTML — это текст, а перевод записывает его в экранированном виде (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), что является той же строкой для Android. Если провайдер нарушает тег, текст записывается в экранированном виде, поэтому приложение все равно собирается."
+
+#. list item
+#, fuzzy
+msgid "<b>Not imported</b>: <code>translatable=\"false\"</code>, references (<code>@string/other</code>, <code>?attr/x</code>) and other resource types (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). These are not texts to translate."
+msgstr "<b>Не импортировано</b>: <code>translatable=\"false\"</code>, ссылки (<code>@string/other</code>, <code>?attr/x</code>) и другие типы ресурсов (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). Это не тексты для перевода."
+
+#. list item
+#, fuzzy
+msgid "<b>printf ↔ ICU</b> comes from <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> in its Java dialect. <code>%1$.2f</code> becomes <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>, which prints exactly what Android prints. Formats without an exact ICU counterpart (<code>%x</code>, <code>%5d</code>, <code>%e</code>) fail with the resource name, not silently."
+msgstr "<b>printf ↔ ICU</b> происходит от <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> на его диалекте Java. <code>%1$.2f</code> становится <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>, что печатает именно то, что печатает Android. Форматы без точного аналога ICU (<code>%x</code>, <code>%5d</code>, <code>%e</code>) терпят неудачу с именем ресурса, а не автоматически."
+
+#. list item
+#, fuzzy
+msgid "<b>Plain text</b>: <code>50% off</code>, or <code>formatted=\"false\"</code>, is not a format. It is imported as text, and a text with <code>%</code> and no arguments is exported with <code>formatted=\"false\"</code>."
+msgstr "<b>Обычный текст</b>: <code>50% off</code> или <code>formatted=\"false\"</code> не является форматом. Он импортируется как текст, а текст с <code>%</code> и без аргументов экспортируется с <code>formatted=\"false\"</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Plurals</b>: <code>&lt;plurals name=\"files\"&gt;</code> becomes <code>{files, plural, one {…} other {…}}</code>. In Android the quantity is a separate argument of <code>getQuantityString()</code>, so the selector is named after the resource and the items keep their own <code>%1$d</code>. All CLDR categories (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) map one to one."
+msgstr "<b>Множественное число</b>: <code>&lt;plurals name=\"files\"&gt;</code> становится <code>{files, plural, one {…} other {…}}</code>. В Android количество является отдельным аргументом <code>getQuantityString()</code>, поэтому селектор называется в честь ресурса, а элементы сохраняют свои собственные <code>%1$d</code>. Все категории CLDR (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) сопоставляются один в один."
+
+#. list item
+#, fuzzy
+msgid "<b>A plural inside a sentence</b> (<code>You have {0, plural, …} in {1}</code>) is moved to the top on export, since <code>&lt;plurals&gt;</code> covers a whole string. <code>#</code> of a numbered selector becomes <code>%1$d</code>."
+msgstr "<b>Множественное число внутри предложения</b> (<code>You have {0, plural, …} in {1}</code>) при экспорте перемещается вверх, поскольку <code>&lt;plurals&gt;</code> охватывает всю строку. <code>#</code> нумерованного селектора становится <code>%1$d</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What Android cannot express fails with the resource name instead of being changed: <code>select</code>, <code>selectordinal</code>, two plurals in one string, exact numbers (<code>=0</code>), an offset, named variables, and <code>#</code> of a named selector."
+msgstr "То, что Android не может выразить, не может быть изменено с помощью имени ресурса: <code>select</code>, <code>selectordinal</code>, два множественных числа в одной строке, точные числа (<code>=0</code>), смещение, именованные переменные и <code>#</code> именованного селектора."
+
+#. heading
+#, fuzzy
+msgid "Version 1.0.0"
+msgstr "Версия 1.0.0"
+
+#. paragraph
+#, fuzzy
+msgid "Do not use 1.0.0. It passed messages to the translator as strings, which the translator stores as plain text, so <code>Hello %1$s</code> came back as <code>Hello {0}</code>. 2.0 works with translator 3.0, and a test runs the whole import and export path through the real translator."
+msgstr "Не используйте 1.0.0. Он передавал сообщения переводчику в виде строк, которые переводчик сохранял в виде обычного текста, поэтому <code>Hello %1$s</code> возвращался как <code>Hello {0}</code>. 2.0 работает с переводчиком 3.0, и при тестировании весь путь импорта и экспорта проходит через настоящий переводчик."
+
+#. heading
+#, fuzzy
+msgid "Updating a file"
+msgstr "Обновление файла"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> (core 3.1) writes the texts into the file as it is:"
+msgstr "<code>updateFile()</code> (ядро 3.1) записывает тексты в файл как есть:"
+
+#. list item
+#, fuzzy
+msgid "a resource that already says the same is not touched: its escaping, CDATA and printf form (<code>%s</code> rather than <code>%1$s</code>) stay;"
+msgstr "ресурс, который уже говорит то же самое, не затрагивается: его экранирование, форма CDATA и printf (<code>%s</code>, а не <code>%1$s</code>) остаются;"
+
+#. list item
+#, fuzzy
+msgid "a changed resource keeps its element and attributes (<code>tools:ignore</code>…); one that changed its kind (a string that became plurals) is replaced;"
+msgstr "измененный ресурс сохраняет свой элемент и атрибуты (<code>tools:ignore</code>…); заменяется строка, изменившая свой вид (строка, ставшая множественной);"
+
+#. list item
+#, fuzzy
+msgid "comments, <code>translatable=\"false\"</code> strings, references and other resources (<code>dimen</code>, <code>integer-array</code>…) stay;"
+msgstr "комментарии, строки <code>translatable=\"false\"</code>, ссылки и другие ресурсы (<code>dimen</code>, <code>integer-array</code>…) остаются;"
+
+#. list item
+#, fuzzy
+msgid "resources no longer in the source are removed; new ones are written after the resource before them in the source, in its order."
+msgstr "ресурсы, которых больше нет в источнике, удаляются; новые записываются после ресурса перед ними в исходнике, в его порядке."
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code> builds the file from the translator's tree: comments, <code>tools:</code> attributes and the resources that are not strings are not in it."
+msgstr "<code>getFile()</code> строит файл из дерева переводчика: в нем нет комментариев, атрибутов <code>tools:</code> и ресурсов, не являющихся строками."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Развитие"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Лицензия"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "Массачусетский технологический институт"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Поддерживаемые версии"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Версия"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "С"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Исправления ошибок"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Исправления уязвимостей"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "до 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "до 2028-12-01"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-01"
+msgstr "до 2027-06-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Что обещают строки, и как сообщить об уязвимости: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">политика поддержки</a> и <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">политика безопасности</a>."

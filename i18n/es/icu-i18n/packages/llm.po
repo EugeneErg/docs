@@ -1,0 +1,217 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "LLM ICU i18n Translator"
+msgstr "Traductor LLM ICU i18n"
+
+#. paragraph
+#, fuzzy
+msgid "A translation provider for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> that works with any language model: a hosted API, a local server, or a command-line tool."
+msgstr "Un proveedor de traducciones para <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> que funciona con cualquier modelo de lenguaje: una API alojada, un servidor local o una herramienta de línea de comandos."
+
+#. paragraph
+#, fuzzy
+msgid "The library keeps two concerns apart:"
+msgstr "La biblioteca separa dos responsabilidades:"
+
+#. list item
+#, fuzzy
+msgid "<b>the translation core</b> (<code>LlmTranslator</code>): prompts, batching, the answer format and its checks. Same for every model;"
+msgstr "<b>el núcleo de traducción</b> (<code>LlmTranslator</code>): indicaciones, procesamiento por lotes, el formato de respuesta y sus comprobaciones. Igual para cada modelo;"
+
+#. list item
+#, fuzzy
+msgid "<b>the transport</b>: how to reach a model. Adding a model means writing a transport, nothing else."
+msgstr "<b>el transporte</b>: cómo llegar a un modelo. Añadir un modelo significa escribir un transporte, nada más."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Instalación"
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>ext-intl</code>, <code>eugene-erg/icu-i18n-translator</code> ^4.0 and any PSR-18 HTTP client for HTTP transports."
+msgstr "Requiere PHP 8.2+, <code>ext-intl</code>, <code>eugene-erg/icu-i18n-translator</code> ^4.0 y cualquier cliente HTTP PSR-18 para los transportes HTTP."
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "Uso"
+
+#. heading
+#, fuzzy
+msgid "OpenAI and compatible servers"
+msgstr "OpenAI y servidores compatibles"
+
+#. paragraph
+#, fuzzy
+msgid "The same transport covers OpenAI, OpenRouter, DeepSeek, Mistral and local servers (Ollama, LM Studio, vLLM, llama.cpp server):"
+msgstr "El mismo transporte cubre OpenAI, OpenRouter, DeepSeek, Mistral y servidores locales (Ollama, LM Studio, vLLM, servidor llama.cpp):"
+
+#. paragraph
+#, fuzzy
+msgid "A server without structured output (older Ollama, some llama.cpp builds) is used as a text model:"
+msgstr "Un servidor sin salida estructurada (Ollama antiguo, algunas compilaciones de llama.cpp) se usa como modelo de texto:"
+
+#. heading
+#, fuzzy
+msgid "Command-line tools"
+msgstr "Herramientas de línea de comandos"
+
+#. paragraph
+#, fuzzy
+msgid "The tool reads the prompt from stdin and prints the answer. It is run without a shell, and it signs in on its own, so the library never sees credentials:"
+msgstr "La herramienta lee el indicador desde la entrada estándar e imprime la respuesta. Se ejecuta sin shell y inicia sesión por sí sola, por lo que la biblioteca nunca ve las credenciales:"
+
+#. heading
+#, fuzzy
+msgid "Options"
+msgstr "Opciones"
+
+#. paragraph
+#, fuzzy
+msgid "Put it into the translator alone or as one of the providers of a <code>ProviderChain</code>."
+msgstr "Póngalo en el traductor solo o como uno de los proveedores de un <code>ProviderChain</code>."
+
+#. heading
+#, fuzzy
+msgid "How a translation is checked"
+msgstr "Cómo se comprueba una traducción"
+
+#. list item
+#, fuzzy
+msgid "Variables become <code>{{0}}</code>, <code>{{1}}</code> and the model never sees ICU syntax, so it cannot break it."
+msgstr "Las variables se convierten en <code>{{0}}</code>, <code>{{1}}</code> y el modelo nunca ve la sintaxis ICU, por lo que no puede romperla."
+
+#. list item
+#, fuzzy
+msgid "Texts travel as JSON with ids, so quotes, new lines and markup in a text are not confused with the instructions."
+msgstr "Los textos viajan como JSON con identificadores, por lo que las comillas, los saltos de línea y el marcado de un texto no se confunden con las instrucciones."
+
+#. list item
+#, fuzzy
+msgid "Every answer is checked: the same placeholders as many times as in the original, nothing empty, no unknown or duplicated ids. Spaces around the text are restored from the original."
+msgstr "Se comprueba cada respuesta: los mismos marcadores de posición tantas veces como en el original, nada vacío, sin identificadores desconocidos ni duplicados. Los espacios alrededor del texto se restauran del original."
+
+#. list item
+#, fuzzy
+msgid "A text that fails the check is asked again on its own; if it fails again, the call throws and a <code>ProviderChain</code> moves on to the next provider. A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>."
+msgstr "Un texto que no supera la comprobación se solicita de nuevo por sí solo; si falla de nuevo, la llamada lanza una excepción y un <code>ProviderChain</code> pasa al siguiente proveedor. El traductor no reintenta un error de red: el cliente HTTP ya reintentó los límites de velocidad y las sobrecargas (429, 5xx, 529, respetando <code>Retry-After</code>), consulte <code>RetryPolicy</code>."
+
+#. list item
+#, fuzzy
+msgid "Texts without letters (<code>{{0}} %</code>, <code>42</code>) are not sent at all."
+msgstr "Los textos sin letras (<code>{{0}} %</code>, <code>42</code>) no se envían en absoluto."
+
+#. list item
+#, fuzzy
+msgid "A text that already contains <code>{{N}}</code> cannot be told from a variable and is refused (<code>UntranslatableTextException</code>)."
+msgstr "Un texto que ya contiene <code>{{N}}</code> no se puede distinguir de una variable y se rechaza (<code>UntranslatableTextException</code>)."
+
+#. heading
+#, fuzzy
+msgid "Whole messages"
+msgstr "Mensajes completos"
+
+#. paragraph
+#, fuzzy
+msgid "<code>LlmTranslator</code> is also a <code>MessageTranslatorInterface</code> provider: for files and <code>translateMessage()</code> the translator sends whole ICU messages, and the model writes every plural form and select branch at once, agreed with the target language. Russian gets <code>one</code>, <code>few</code>, <code>many</code> and <code>other</code> for an English <code>one</code>/<code>other</code>; the prompt lists the categories of the target language with sample numbers (CLDR, from php-intl), and the ordinal ones when a message uses <code>selectordinal</code>."
+msgstr "<code>LlmTranslator</code> también es un proveedor de <code>MessageTranslatorInterface</code>: para archivos y <code>translateMessage()</code>, el traductor envía mensajes ICU completos, y el modelo escribe cada forma plural y rama select a la vez, acordadas con el idioma de destino. El ruso obtiene <code>one</code>, <code>few</code>, <code>many</code> y <code>other</code> para un inglés <code>one</code>/<code>other</code>; el indicador enumera las categorías del idioma de destino con números de ejemplo (CLDR, de php-intl), y las ordinales cuando un mensaje usa <code>selectordinal</code>."
+
+#. list item
+#, fuzzy
+msgid "Messages travel as JSON with ids, their context and the note the file has for a translator (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, a String Catalog comment); the answer has a JSON Schema of its own."
+msgstr "Los mensajes viajan como JSON con identificadores, su contexto y la nota que el archivo tiene para un traductor (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, un comentario de String Catalog); la respuesta tiene su propio esquema JSON."
+
+#. list item
+#, fuzzy
+msgid "An answer that is not a valid ICU message, is empty or comes twice is left out; the missing ones are asked once more in one request."
+msgstr "Se descarta una respuesta que no sea un mensaje ICU válido, que esté vacía o que se repita; las que faltan se solicitan una vez más en una sola petición."
+
+#. list item
+#, fuzzy
+msgid "What is still missing is left to the translator: it checks every answer against the original (the same arguments and selectors, the plural forms of the language) and translates the rest variant by variant, as above."
+msgstr "Lo que aún falte queda a cargo del traductor: comprueba cada respuesta frente al original (los mismos argumentos y selectores, las formas plurales del idioma) y traduce el resto variante por variante, como se ha descrito."
+
+#. paragraph
+#, fuzzy
+msgid "Nothing to configure: registering <code>LlmTranslator</code> as a provider enables both paths."
+msgstr "Sin nada que configurar: registrar <code>LlmTranslator</code> como proveedor habilita ambas rutas."
+
+#. heading
+#, fuzzy
+msgid "Trying it with a local model"
+msgstr "Probarlo con un modelo local"
+
+#. paragraph
+#, fuzzy
+msgid "Small models (under 3B parameters) translate poorly and lose placeholders more often; the checks catch that, but expect more retries. Placeholders survive in mid-size models too, but instructions such as the form of address are followed less reliably: in our run Claude Haiku mixed \"ты\" and the infinitive where Claude Sonnet did not. For production translations use a strong model."
+msgstr "Los modelos pequeños (menos de 3B parámetros) traducen mal y pierden marcadores de posición con más frecuencia; las comprobaciones lo detectan, pero espere más reintentos. Los marcadores de posición también sobreviven en modelos de tamaño medio, pero las instrucciones, como el tratamiento, se siguen con menos fiabilidad: en nuestra prueba Claude Haiku mezcló \"tú\" y el infinitivo, mientras que Claude Sonnet no lo hizo. Para traducciones de producción, use un modelo potente."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Desarrollo"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licencia"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versiones compatibles"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versión"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Desde"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correcciones de errores"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correcciones de seguridad"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "hasta 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-11-30"
+msgstr "hasta 2028-11-30"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Lo que prometen las filas y cómo reportar una vulnerabilidad: la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">política de soporte</a> y la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">política de seguridad</a>."

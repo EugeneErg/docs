@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Google Informal ICU i18n Translator"
+msgstr "Google Informal ICU i18n Translator"
+
+#. paragraph
+#, fuzzy
+msgid "A translation provider for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> backed by the free (informal) Google Translate endpoint. The translator hands the provider plain texts with <code>{{_N_}}</code> placeholders, never ICU structure: plural and select forms are handled by the translator itself."
+msgstr "Un fournisseur de traduction pour <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> basé sur le point de terminaison Google Translate gratuit (informel). Le traducteur remet au fournisseur des textes simples avec des espaces réservés <code>{{_N_}}</code>, jamais la structure ICU : les formes plural et select sont gérées par le traducteur lui-même."
+
+#. quote
+#, fuzzy
+msgid "The informal endpoint has no SLA and can change or rate-limit at any time. Use it for development and drafts, and put a reliable provider first in a <code>ProviderChain</code> for production."
+msgstr "Le point de terminaison informel n'a pas de SLA et peut changer ou être limité en taux à tout moment. Utilisez-le pour le développement et les brouillons, et placez un fournisseur fiable en premier dans une <code>ProviderChain</code> pour la production."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Installation"
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>ext-intl</code> and <code>eugene-erg/icu-i18n-translator</code> 2.x, 3.x or 4.x."
+msgstr "Nécessite PHP 8.2+, <code>ext-intl</code> et <code>eugene-erg/icu-i18n-translator</code> 2.x, 3.x ou 4.x."
+
+#. paragraph
+#, fuzzy
+msgid "Then a PSR-18 HTTP client with PSR-17 factories, for example <code>guzzlehttp/guzzle</code> with <code>guzzlehttp/psr7</code>, or <code>symfony/http-client</code> with <code>nyholm/psr7</code>."
+msgstr "Puis un client HTTP PSR-18 avec des fabriques PSR-17, par exemple <code>guzzlehttp/guzzle</code> avec <code>guzzlehttp/psr7</code>, ou <code>symfony/http-client</code> avec <code>nyholm/psr7</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Up to 2.x the package was named <code>eugene-erg/google-informal-icu-i18n-translate</code>, unlike its repository; from 3.0 it is <code>eugene-erg/google-informal-icu-i18n-translator</code>. The code is the same: replace the name in <code>composer.json</code>."
+msgstr "Jusqu'à la version 2.x, le paquet s'appelait <code>eugene-erg/google-informal-icu-i18n-translate</code>, contrairement à son dépôt ; à partir de 3.0, il s'appelle <code>eugene-erg/google-informal-icu-i18n-translator</code>. Le code est le même : remplacez le nom dans <code>composer.json</code>."
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "Utilisation"
+
+#. paragraph
+#, fuzzy
+msgid "Pass it to the translator as a provider (alone or inside a <code>ProviderChain</code>)."
+msgstr "Passez-le au traducteur en tant que fournisseur (seul ou à l'intérieur d'une <code>ProviderChain</code>)."
+
+#. paragraph
+#, fuzzy
+msgid "<code>translateWithDetect()</code> lets Google detect the source language and returns it with the translation; <code>canTranslate($to, $from)</code> says whether Google supports the languages. The list of languages is asked once and cached for a day in the PSR-16 cache (key <code>GoogleInformalTranslator:getSupportedLanguages</code>)."
+msgstr "<code>translateWithDetect()</code> permet à Google de détecter la langue source et de la retourner avec la traduction ; <code>canTranslate($to, $from)</code> indique si Google prend en charge les langues. La liste des langues est demandée une fois et mise en cache pour un jour dans le cache PSR-16 (clé <code>GoogleInformalTranslator:getSupportedLanguages</code>)."
+
+#. heading
+#, fuzzy
+msgid "The client"
+msgstr "Le client"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Client</code> is the endpoint itself, for what the translator does not need: alternative translations, the dictionary, romanization."
+msgstr "<code>Client</code> est le point de terminaison lui-même, pour ce dont le traducteur n'a pas besoin : traductions alternatives, dictionnaire, romanisation."
+
+#. paragraph
+#, fuzzy
+msgid "<code>GoogleTranslateType</code> chooses what Google returns: <code>Translation</code> (<code>t</code>), <code>AlternativeTranslations</code> (<code>at</code>), <code>Romanization</code> (<code>rm</code>), <code>Dictionary</code> (<code>bd</code>), <code>QualityCheck</code> (<code>qc</code>), <code>Examples</code> (<code>ex</code>), <code>Synonyms</code> (<code>ss</code>), <code>RelatedWords</code> (<code>rw</code>), <code>Morphology</code> (<code>md</code>); fields of the types not asked for are <code>null</code>."
+msgstr "<code>GoogleTranslateType</code> choisit ce que Google renvoie : <code>Translation</code> (<code>t</code>), <code>AlternativeTranslations</code> (<code>at</code>), <code>Romanization</code> (<code>rm</code>), <code>Dictionary</code> (<code>bd</code>), <code>QualityCheck</code> (<code>qc</code>), <code>Examples</code> (<code>ex</code>), <code>Synonyms</code> (<code>ss</code>), <code>RelatedWords</code> (<code>rw</code>), <code>Morphology</code> (<code>md</code>) ; les champs des types non demandés sont <code>null</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The second argument of <code>Client</code> is the base URL (<code>https://translate.googleapis.com</code>), for a proxy or a test server. The transport is <code>ClientInterface::sendRequest($method, $uri, $body, $headers)</code>: <code>PsrClient</code> implements it over PSR-18, and a decorator of it adds logging, retries or authentication."
+msgstr "Le deuxième argument de <code>Client</code> est l'URL de base (<code>https://translate.googleapis.com</code>), pour un proxy ou un serveur de test. Le transport est <code>ClientInterface::sendRequest($method, $uri, $body, $headers)</code> : <code>PsrClient</code> l'implémente sur PSR-18, et un décorateur de celui-ci ajoute la journalisation, les nouvelles tentatives ou l'authentification."
+
+#. paragraph
+#, fuzzy
+msgid "Errors are under <code>EugeneErg\\GoogleInformalIcuI18nTranslator\\Client\\Exceptions</code>, all extending <code>Exception</code> (a <code>RuntimeException</code>):"
+msgstr "Les erreurs sont sous <code>EugeneErg\\GoogleInformalIcuI18nTranslator\\Client\\Exceptions</code>, toutes étendant <code>Exception</code> (un <code>RuntimeException</code>) :"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "Exception"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Quand"
+
+#. table cell
+#, fuzzy
+msgid "a 4xx response or another PSR-18 error"
+msgstr "une réponse 4xx ou une autre erreur PSR-18"
+
+#. table cell
+#, fuzzy
+msgid "<code>NetworkException</code> (a <code>ClientException</code>)"
+msgstr "<code>NetworkException</code> (un <code>ClientException</code>)"
+
+#. table cell
+#, fuzzy
+msgid "a 5xx response or a PSR-18 network error"
+msgstr "une réponse 5xx ou une erreur réseau PSR-18"
+
+#. table cell
+#, fuzzy
+msgid "<code>TimeoutException</code> (a <code>ClientException</code>)"
+msgstr "<code>TimeoutException</code> (un <code>ClientException</code>)"
+
+#. table cell
+#, fuzzy
+msgid "a PSR-18 request error: timeout or abort"
+msgstr "une erreur de requête PSR-18 : délai d'attente ou abandon"
+
+#. table cell
+#, fuzzy
+msgid "a 2xx response whose body is not JSON"
+msgstr "une réponse 2xx dont le corps n'est pas du JSON"
+
+#. heading
+#, fuzzy
+msgid "Locales"
+msgstr "Paramètres régionaux"
+
+#. paragraph
+#, fuzzy
+msgid "ICU locales are mapped to Google language codes:"
+msgstr "Les paramètres régionaux ICU sont mappés sur les codes de langue Google :"
+
+#. table cell
+#, fuzzy
+msgid "Locale"
+msgstr "Paramètre régional"
+
+#. table cell
+#, fuzzy
+msgid "Google"
+msgstr "Google"
+
+#. paragraph
+#, fuzzy
+msgid "Languages detected by Google come back as ICU locales (<code>zh-CN</code> → <code>zh_CN</code>), and Google's legacy codes are understood both ways (<code>iw</code> = <code>he</code>, <code>jw</code> = <code>jv</code>, <code>in</code> = <code>id</code>)."
+msgstr "Les langues détectées par Google reviennent sous forme de paramètres régionaux ICU (<code>zh-CN</code> → <code>zh_CN</code>), et les codes hérités de Google sont compris dans les deux sens (<code>iw</code> = <code>he</code>, <code>jw</code> = <code>jv</code>, <code>in</code> = <code>id</code>)."
+
+#. heading
+#, fuzzy
+msgid "Batches"
+msgstr "Lots"
+
+#. paragraph
+#, fuzzy
+msgid "<code>GoogleInformalTranslator</code> implements <code>BatchTranslatorInterface</code>: the translator sends all texts of a message in one call. They are joined with numbered separators into requests of at most <code>maxBatchLength</code> characters. Texts are sent in a POST form body (Google rejects URLs longer than about 16 KB, which is only ~3 000 Cyrillic characters). If Google damages or reorders a separator, that request falls back to one request per text, so a batch never mixes up translations. The default, 30 000 characters, is the largest Google was seen to keep whole: at 60 000 it lost a separator, and the fallback would ask hundreds of requests instead of one."
+msgstr "<code>GoogleInformalTranslator</code> implémente <code>BatchTranslatorInterface</code> : le traducteur envoie tous les textes d'un message en un seul appel. Ils sont joints avec des séparateurs numérotés dans des requêtes d'au plus <code>maxBatchLength</code> caractères. Les textes sont envoyés dans un corps de formulaire POST (Google rejette les URLs de plus d'environ 16 Ko, soit seulement ~3 000 caractères cyrilliques). Si Google endommage ou réordonne un séparateur, cette requête revient à une requête par texte, de sorte qu'un lot ne mélange jamais les traductions. La valeur par défaut, 30 000 caractères, est le plus grand que Google ait été vu conserver intact : à 60 000, il a perdu un séparateur, et la solution de repli demanderait des centaines de requêtes au lieu d'une."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Développement"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licence"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versions supportées"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Version"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Depuis"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correctifs de bogues"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correctifs de sécurité"
+
+#. table cell
+#, fuzzy
+msgid "3.x — LTS"
+msgstr "3.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 4.0"
+msgstr "jusqu'à 4.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-02"
+msgstr "jusqu'au 2028-12-02"
+
+#. table cell
+#, fuzzy
+msgid "2.x"
+msgstr "2.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-02"
+msgstr "jusqu'au 2027-06-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Ce que promettent les lignes, et comment signaler une vulnérabilité : la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">politique de support</a> et la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">politique de sécurité</a>."

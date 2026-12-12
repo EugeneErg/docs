@@ -1,0 +1,771 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Laravel ICU i18n Translate"
+msgstr "Laravel ICU i18n Перевод"
+
+#. paragraph
+#, fuzzy
+msgid "A Laravel package that wires <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> into a standard Laravel application, providing Eloquent-backed repositories, auto-registered database migrations, and a pre-configured service container binding."
+msgstr "Пакет Laravel, который подключает <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> к стандартному приложению Laravel, предоставляя репозитории на базе Eloquent, автоматически регистрируемые миграции баз данных и предварительно настроенную привязку сервисного контейнера."
+
+#. heading
+#, fuzzy
+msgid "Table of Contents"
+msgstr "Оглавление"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#overview\">Overview</a>"
+msgstr "<a href=\"#overview\">Обзор</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#architecture\">Architecture</a>"
+msgstr "<a href=\"#architecture\">Архитектура</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#requirements\">Requirements</a>"
+msgstr "<a href=\"#requirements\">Требования</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#installation\">Installation</a>"
+msgstr "<a href=\"#installation\">Установка</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#database-setup\">Database Setup</a>"
+msgstr "<a href=\"#database-setup\">Настройка базы данных</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#configuration\">Configuration</a>"
+msgstr "<a href=\"#configuration\">Конфигурация</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#usage\">Usage</a>"
+msgstr "<a href=\"#usage\">Использование</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#translating-plain-text\">Translating plain text</a>"
+msgstr "<a href=\"#translating-plain-text\">Перевод обычного текста</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#translating-icu-messages\">Translating ICU messages</a>"
+msgstr "<a href=\"#translating-icu-messages\">Перевод сообщений отделения интенсивной терапии</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#adding-an-externalai-neural-translator\">Adding an external AI/neural translator</a>"
+msgstr "<a href=\"#adding-an-externalai-neural-translator\">Добавление внешнего ИИ/нейронного переводчика</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#working-with-files-and-formatters\">Working with files and formatters</a>"
+msgstr "<a href=\"#working-with-files-and-formatters\">Работа с файлами и форматтерами</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#translating-lang-with-i18nsync\">Translating lang/ with i18n:sync</a>"
+msgstr "<a href=\"#translating-lang-with-i18nsync\">Перевод языка/ с помощью i18n:sync</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#managing-translations-manually\">Managing translations manually</a>"
+msgstr "<a href=\"#managing-translations-manually\">Управление переводами вручную</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#comparison-with-laravels-built-in-localisation\">Comparison with Laravel's built-in localisation</a>"
+msgstr "<a href=\"#comparison-with-laravels-built-in-localisation\">Сравнение со встроенной локализацией Laravel</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-5x\">Upgrading to 5.x</a>"
+msgstr "<a href=\"#upgrading-to-5x\">Обновление до версии 5.x</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-4x\">Upgrading to 4.x</a>"
+msgstr "<a href=\"#upgrading-to-4x\">Обновление до версии 4.x</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-3x\">Upgrading to 3.x</a>"
+msgstr "<a href=\"#upgrading-to-3x\">Обновление до версии 3.x</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-2x\">Upgrading to 2.x</a>"
+msgstr "<a href=\"#upgrading-to-2x\">Обновление до версии 2.x</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#testing\">Testing</a>"
+msgstr "<a href=\"#testing\">Тестирование</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#contributing\">Contributing</a>"
+msgstr "<a href=\"#contributing\">Содействие</a>"
+
+#. heading
+msgid "Overview"
+msgstr "Обзор"
+
+#. paragraph
+#, fuzzy
+msgid "This package provides the Laravel-specific <b>persistence layer</b> (Eloquent models + repositories) for the <code>eugene-erg/icu-i18n-translator</code> core library. The core library understands ICU Message Format patterns and can route translation requests through pluggable external translators (e.g. DeepL, Google Translate, GPT) and formatters (e.g. JSON, YAML localisation files). This package stores the results in your app's database so every translated string is cached and reused on subsequent requests."
+msgstr "Этот пакет предоставляет специальный <b>уровень сохраняемости</b> (модели Eloquent + репозитории) для основной библиотеки <code>eugene-erg/icu-i18n-translator</code>, характерный для Laravel. Базовая библиотека понимает шаблоны формата сообщений ICU и может направлять запросы на перевод через подключаемые внешние переводчики (например, DeepL, Google Translate, GPT) и средства форматирования (например, файлы локализации JSON, YAML). Этот пакет сохраняет результаты в базе данных вашего приложения, поэтому каждая переведенная строка кэшируется и повторно используется при последующих запросах."
+
+#. heading
+#, fuzzy
+msgid "Key features"
+msgstr "Ключевые особенности"
+
+#. list item
+#, fuzzy
+msgid "Full ICU Message Format support: plurals, genders, selects, date/number formatting."
+msgstr "Полная поддержка формата сообщений ICU: множественное число, род, выбор, форматирование даты/числа."
+
+#. list item
+#, fuzzy
+msgid "Database-cached translations — the external translator API is called at most once per unique string per locale."
+msgstr "Переводы в кэше базы данных — API внешнего переводчика вызывается не чаще одного раза для каждой уникальной строки для каждой локали."
+
+#. list item
+#, fuzzy
+msgid "Optional source-language detection when the original locale is unknown."
+msgstr "Необязательное определение исходного языка, если исходный языковой стандарт неизвестен."
+
+#. list item
+#, fuzzy
+msgid "File-path tree for organising translation keys the same way as traditional <code>lang/</code> files."
+msgstr "Дерево путей к файлам для организации ключей перевода так же, как и в традиционных файлах <code>lang/</code>."
+
+#. list item
+#, fuzzy
+msgid "Auto-discoverable via Laravel's package discovery — zero config for the <code>ServiceProvider</code>."
+msgstr "Автоматическое обнаружение с помощью обнаружения пакетов Laravel — нулевая конфигурация для <code>ServiceProvider</code>."
+
+#. heading
+#, fuzzy
+msgid "Architecture"
+msgstr "Архитектура"
+
+#. heading
+#, fuzzy
+msgid "Database schema"
+msgstr "Схема базы данных"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "Таблица"
+
+#. table cell
+#, fuzzy
+msgid "Purpose"
+msgstr "Цель"
+
+#. table cell
+#, fuzzy
+msgid "One row per unique ICU pattern + context + source locale combination (unique <code>hash</code> + <code>locale</code>)"
+msgstr "Одна строка на уникальную комбинацию шаблона ICU + контекст + локаль источника (уникальный <code>hash</code> + <code>locale</code>)"
+
+#. table cell
+#, fuzzy
+msgid "One row per unique translated pattern per locale"
+msgstr "Одна строка на уникальный переведенный шаблон для каждой локали."
+
+#. table cell
+#, fuzzy
+msgid "Pivot: maps a group variant key to a translated pattern"
+msgstr "Поворот: сопоставляет ключ варианта группы с переведенным шаблоном."
+
+#. table cell
+#, fuzzy
+msgid "Hierarchical key tree for file-based translation organisation; <code>note</code> keeps what a file explains about a message to a translator"
+msgstr "Иерархическое дерево ключей для организации файлового перевода; <code>note</code> сохраняет то, что файл объясняет переводчику о сообщении."
+
+#. heading
+#, fuzzy
+msgid "Requirements"
+msgstr "Требования"
+
+#. list item
+#, fuzzy
+msgid "PHP 8.2+"
+msgstr "PHP 8.2+"
+
+#. list item
+#, fuzzy
+msgid "Laravel 12 or 13"
+msgstr "Ларавел 12 или 13"
+
+#. list item
+#, fuzzy
+msgid "<code>php-intl</code> extension (for <code>MessageFormatter</code> and ICU support)"
+msgstr "Расширение <code>php-intl</code> (для поддержки <code>MessageFormatter</code> и отделения интенсивной терапии)"
+
+#. list item
+#, fuzzy
+msgid "<code>php-mbstring</code> extension"
+msgstr "<code>php-mbstring</code> расширение"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Установка"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel's package auto-discovery registers the <code>ServiceProvider</code> automatically. No entry in <code>config/app.php</code> is needed."
+msgstr "Автоматическое обнаружение пакета Laravel автоматически регистрирует <code>ServiceProvider</code>. Никакая запись в <code>config/app.php</code> не требуется."
+
+#. heading
+#, fuzzy
+msgid "Database Setup"
+msgstr "Настройка базы данных"
+
+#. paragraph
+#, fuzzy
+msgid "Run the included migrations to create the four tables:"
+msgstr "Запустите включенные миграции, чтобы создать четыре таблицы:"
+
+#. paragraph
+#, fuzzy
+msgid "The package loads its own migrations via <code>$this-&gt;loadMigrationsFrom(...)</code> in the service provider, so the migration files don't need to be published to your <code>database/migrations</code> folder."
+msgstr "Пакет загружает собственные миграции через <code>$this-&gt;loadMigrationsFrom(...)</code> у поставщика услуг, поэтому файлы миграции не нужно публиковать в папке <code>database/migrations</code>."
+
+#. paragraph
+#, fuzzy
+msgid "To keep the translator's tables in a database of their own, name its connection before migrating:"
+msgstr "Чтобы сохранить таблицы переводчика в собственной базе данных, перед миграцией назовите ее соединение:"
+
+#. paragraph
+#, fuzzy
+msgid "The migrations and the models use that connection."
+msgstr "Миграции и модели используют это соединение."
+
+#. heading
+#, fuzzy
+msgid "Configuration"
+msgstr "Конфигурация"
+
+#. paragraph
+#, fuzzy
+msgid "The service provider binds <code>Translator</code> into the container, with two lists you can override in your own service provider:"
+msgstr "Поставщик услуг привязывает <code>Translator</code> к контейнеру с двумя списками, которые вы можете переопределить у своего поставщика услуг:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>) holds the settings of <code>i18n:sync</code> and the database connection."
+msgstr "<code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>) содержит настройки <code>i18n:sync</code> и подключения к базе данных."
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "Использование"
+
+#. paragraph
+#, fuzzy
+msgid "Resolve the <code>Translator</code> class from the container wherever you need it:"
+msgstr "Разрешите класс <code>Translator</code> из контейнера там, где он вам нужен:"
+
+#. heading
+#, fuzzy
+msgid "Translating plain text"
+msgstr "Перевод обычного текста"
+
+#. heading
+#, fuzzy
+msgid "Translating ICU messages"
+msgstr "Перевод сообщений отделения интенсивной терапии"
+
+#. paragraph
+#, fuzzy
+msgid "ICU Message Format lets you embed pluralisation, date formatting, and conditional logic directly in your strings:"
+msgstr "Формат сообщения ICU позволяет встраивать множественное число, форматирование даты и условную логику непосредственно в ваши строки:"
+
+#. paragraph
+#, fuzzy
+msgid "The translator understands which \"case\" applies for the given values, looks up or creates only the necessary database entries, and returns the formatted string."
+msgstr "Переводчик понимает, какой «регистр» применим к данным значениям, ищет или создает только необходимые записи в базе данных и возвращает отформатированную строку."
+
+#. heading
+#, fuzzy
+msgid "Adding an external AI/neural translator"
+msgstr "Добавление внешнего AI/нейронного переводчика"
+
+#. paragraph
+#, fuzzy
+msgid "Implement <code>TranslatorInterface</code> from the core package:"
+msgstr "Реализуйте <code>TranslatorInterface</code> из основного пакета:"
+
+#. paragraph
+#, fuzzy
+msgid "Then register it:"
+msgstr "Затем зарегистрируйте его:"
+
+#. paragraph
+#, fuzzy
+msgid "Language models translate whole ICU messages (<code>MessageTranslatorInterface</code>): take <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">eugene-erg/llm-icu-i18n-translator</a> or <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">eugene-erg/claude-icu-i18n-translator</a> and put the <code>LlmTranslator</code> in the same list, before the text translators."
+msgstr "Языковые модели переводят целые сообщения ICU (<code>MessageTranslatorInterface</code>): возьмите <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">eugene-erg/llm-icu-i18n-translator</a> или <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">eugene-erg/claude-icu-i18n-translator</a> и поместите <code>LlmTranslator</code> в тот же список перед текстовыми переводчиками."
+
+#. heading
+#, fuzzy
+msgid "Working with files and formatters"
+msgstr "Работа с файлами и форматтерами"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>Translator</code> can import and export translation files in any format you provide a formatter for:"
+msgstr "<code>Translator</code> может импортировать и экспортировать файлы перевода в любом формате, для которого вы предоставляете форматтер:"
+
+#. paragraph
+#, fuzzy
+msgid "Ready formats are packages: JSON, PHP arrays (<code>lang/*/*.php</code>, parsed, never executed), YAML, Android <code>strings.xml</code>. See <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#3-choose-file-formats\">the core README</a> for the list and for writing your own <code>FormatterInterface</code>."
+msgstr "Готовые форматы — пакеты: JSON, массивы PHP (<code>lang/*/*.php</code>, анализируются, никогда не выполняются), YAML, Android <code>strings.xml</code>. См. <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#3-choose-file-formats\">основной README</a> для получения списка и написания собственного <code>FormatterInterface</code>."
+
+#. heading
+#, fuzzy
+msgid "Translating lang/ with i18n:sync"
+msgstr "Перевод lang/ с помощью i18n:sync"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php artisan i18n:sync</code> writes <code>lang/</code> in every configured language from its source language:"
+msgstr "<code>php artisan i18n:sync</code> записывает <code>lang/</code> на каждом настроенном языке из исходного языка:"
+
+#. list item
+#, fuzzy
+msgid "The source files are <code>lang/{source}/**/*.php</code> and <code>lang/{source}.json</code>; <code>lang/vendor/</code> is left alone."
+msgstr "Исходные файлы: <code>lang/{source}/**/*.php</code> и <code>lang/{source}.json</code>; <code>lang/vendor/</code> остался один."
+
+#. list item
+#, fuzzy
+msgid "A missing file is created. An existing one is read first: what a person wrote there is kept and never sent to a provider again; only missing texts are translated. The file is written over itself: comments, key order and layout stay, keys the source no longer has are removed (php-array and json formatters 1.2+; an older formatter writes the file anew, keeping its texts but not its comments and layout)."
+msgstr "Создан отсутствующий файл. Существующий читается первым: то, что там написал человек, сохраняется и никогда больше не отправляется провайдеру; переводятся только недостающие тексты. Файл записывается поверх себя: комментарии, порядок ключей и макет остаются, ключи, которых больше нет в исходном коде, удаляются (форматеры php-array и json 1.2+; более старый форматтер записывает файл заново, сохраняя его тексты, но не комментарии и макет)."
+
+#. list item
+#, fuzzy
+msgid "Every file says how many of its texts a provider made: PHP arrays have no place for a \"needs review\" mark, so review them before you commit. A text you correct in the file becomes manual on the next run; to approve texts as they are, import the file yourself: <code>importTranslations('php', 'lang/messages.php', $content, 'ru')</code>."
+msgstr "В каждом файле указано, сколько текстов создал провайдер: в массивах PHP нет места для отметки «требуется проверка», поэтому просмотрите их перед фиксацией. Текст, который вы исправляете в файле, при следующем запуске становится ручным; чтобы утвердить тексты в том виде, в каком они есть, импортируйте файл самостоятельно: <code>importTranslations('php', 'lang/messages.php', $content, 'ru')</code>."
+
+#. list item
+#, fuzzy
+msgid "The command uses the formatters named in <code>icu-i18n.formats</code> (<code>php</code> and <code>json</code>), which are registered by default with the Laravel syntax. If you bind your own list, keep them in it:"
+msgstr "Команда использует форматтеры, указанные в <code>icu-i18n.formats</code> (<code>php</code> и <code>json</code>), которые по умолчанию зарегистрированы в синтаксисе Laravel. Если вы привяжете свой собственный список, сохраните их в нем:"
+
+#. paragraph
+#, fuzzy
+msgid "The command is a thin wrapper for scripts and CI; the work is done by <code>LangSync</code>, which code can call itself. It is <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> set up for <code>lang/</code>:"
+msgstr "Команда представляет собой тонкую оболочку для скриптов и CI; работу выполняет <code>LangSync</code>, код которого может вызывать сам себя. Это <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> настроено для <code>lang/</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>SyncedFile</code>, <code>SyncAction</code> and <code>SyncException</code> are the sync package's (<code>EugeneErg\\SyncIcuI18nTranslator\\…</code>)."
+msgstr "<code>SyncedFile</code>, <code>SyncAction</code> и <code>SyncException</code> — это пакеты синхронизации (<code>EugeneErg\\SyncIcuI18nTranslator\\…</code>)."
+
+#. paragraph
+#, fuzzy
+msgid "Machine translations a person checked are approved in code, with the core's <code>$translator-&gt;approveMachineTranslations($groupId, 'ru')</code> (translator 4.2)."
+msgstr "Машинные переводы, которые проверял человек, утверждаются в коде с помощью <code>$translator-&gt;approveMachineTranslations($groupId, 'ru')</code> ядра (транслятор 4.2)."
+
+#. heading
+#, fuzzy
+msgid "Managing translations manually"
+msgstr "Управление переводами вручную"
+
+#. paragraph
+#, fuzzy
+msgid "You can read, update, or delete translations without going through the external API:"
+msgstr "Вы можете читать, обновлять или удалять переводы, не обращаясь к внешнему API:"
+
+#. heading
+#, fuzzy
+msgid "Comparison with Laravel's built-in localisation"
+msgstr "Сравнение со встроенной локализацией Laravel"
+
+#. table cell
+#, fuzzy
+msgid "Feature"
+msgstr "Особенность"
+
+#. table cell
+#, fuzzy
+msgid "Laravel <code>lang/</code> files"
+msgstr "Файлы Laravel: <code>lang/</code>"
+
+#. table cell
+#, fuzzy
+msgid "This package"
+msgstr "Этот пакет"
+
+#. table cell
+#, fuzzy
+msgid "Format"
+msgstr "Формат"
+
+#. table cell
+#, fuzzy
+msgid "PHP arrays / JSON files"
+msgstr "PHP-массивы/файлы JSON"
+
+#. table cell
+#, fuzzy
+msgid "ICU Message Format"
+msgstr "Формат сообщения отделения интенсивной терапии"
+
+#. table cell
+#, fuzzy
+msgid "Pluralisation"
+msgstr "Плюрализация"
+
+#. table cell
+#, fuzzy
+msgid "<code>trans_choice</code>, <code>|</code> syntax"
+msgstr "<code>trans_choice</code>, <code>|</code> синтаксис"
+
+#. table cell
+#, fuzzy
+msgid "Full ICU <code>plural</code>, <code>select</code>, <code>selectordinal</code>"
+msgstr "Полное отделение интенсивной терапии <code>plural</code>, <code>select</code>, <code>selectordinal</code>"
+
+#. table cell
+#, fuzzy
+msgid "Date/number formatting"
+msgstr "Форматирование даты/числа"
+
+#. table cell
+#, fuzzy
+msgid "Manual"
+msgstr "Руководство"
+
+#. table cell
+#, fuzzy
+msgid "Built-in ICU formatting via <code>php-intl</code>"
+msgstr "Встроенное форматирование ICU через <code>php-intl</code>"
+
+#. table cell
+#, fuzzy
+msgid "Auto-translation"
+msgstr "Автоперевод"
+
+#. table cell
+#, fuzzy
+msgid "✔ via pluggable external translators"
+msgstr "✔ через подключаемые внешние переводчики"
+
+#. table cell
+#, fuzzy
+msgid "Storage"
+msgstr "Хранение"
+
+#. table cell
+#, fuzzy
+msgid "Files"
+msgstr "Файлы"
+
+#. table cell
+#, fuzzy
+msgid "Database (cached, reusable)"
+msgstr "База данных (кэшированная, многоразовая)"
+
+#. table cell
+#, fuzzy
+msgid "Translation caching"
+msgstr "Кэширование перевода"
+
+#. table cell
+#, fuzzy
+msgid "None (files always read)"
+msgstr "Нет (файлы всегда читаются)"
+
+#. table cell
+#, fuzzy
+msgid "DB cache — external API called once per string"
+msgstr "Кэш БД — внешний API, вызываемый один раз для каждой строки"
+
+#. table cell
+#, fuzzy
+msgid "Source language detection"
+msgstr "Определение исходного языка"
+
+#. table cell
+#, fuzzy
+msgid "✔ (requires a detector-capable driver)"
+msgstr "✔ (требуется драйвер с поддержкой детектора)"
+
+#. table cell
+#, fuzzy
+msgid "Context-aware translation"
+msgstr "Контекстно-зависимый перевод"
+
+#. table cell
+#, fuzzy
+msgid "✔ via <code>context</code> parameter"
+msgstr "✔ через параметр <code>context</code>"
+
+#. table cell
+#, fuzzy
+msgid "File import/export"
+msgstr "Импорт/экспорт файлов"
+
+#. table cell
+#, fuzzy
+msgid "N/A"
+msgstr "Н/Д"
+
+#. table cell
+#, fuzzy
+msgid "✔ via <code>FormatterInterface</code>"
+msgstr "✔ через <code>FormatterInterface</code>"
+
+#. table cell
+#, fuzzy
+msgid "PHP version"
+msgstr "PHP-версия"
+
+#. table cell
+#, fuzzy
+msgid "Laravel version"
+msgstr "Версия Ларавел"
+
+#. table cell
+#, fuzzy
+msgid "All"
+msgstr "Все"
+
+#. paragraph
+#, fuzzy
+msgid "Use this package when you need machine translation, ICU-standard plural rules (especially for non-European languages), or want to manage translations from a database/admin UI. Stick with Laravel's built-in system when you manage translations manually through source-controlled files."
+msgstr "Используйте этот пакет, если вам нужен машинный перевод, правила множественного числа по стандарту ICU (особенно для неевропейских языков) или вы хотите управлять переводами из базы данных/интерфейса администратора. Придерживайтесь встроенной системы Laravel, когда вы управляете переводами вручную через файлы с контролем исходного кода."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "Обновление до 5.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 5 lets a key be longer than 255 characters (a key of <code>lang/*.json</code> is a whole sentence) and runs on PostgreSQL, MySQL and MariaDB as on SQLite. Run the migrations:"
+msgstr "Версия 5 допускает длину ключа более 255 символов (ключ <code>lang/*.json</code> представляет собой целое предложение) и работает в PostgreSQL, MySQL и MariaDB так же, как и в SQLite. Запустите миграции:"
+
+#. list item
+#, fuzzy
+msgid "<code>icu_i18n_paths.value</code> becomes <code>TEXT</code>; keys are found by a new <code>value_hash</code> column (md5 of the key), unique per parent. Rolling the migration back fails while a key is longer than 255 characters."
+msgstr "<code>icu_i18n_paths.value</code> становится <code>TEXT</code>; ключи находятся по новому столбцу <code>value_hash</code> (md5 ключа), уникальному для каждого родителя. Откат миграции невозможен, если длина ключа превышает 255 символов."
+
+#. list item
+#, fuzzy
+msgid "<code>i18n:sync</code> runs on <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a>: <code>SyncedFile</code>, <code>SyncAction</code> and <code>SyncException</code> moved from <code>EugeneErg\\LaravelIcuI18nTranslate\\Sync</code> to <code>EugeneErg\\SyncIcuI18nTranslator</code>, and <code>LangSync::files()</code> returns its <code>CatalogFile</code>s; <code>LangFile</code> is gone. The files, their names in the translator and the output of the command stay the same."
+msgstr "<code>i18n:sync</code> выполняется на <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a>: <code>SyncedFile</code>, <code>SyncAction</code> и <code>SyncException</code> перемещены из <code>EugeneErg\\LaravelIcuI18nTranslate\\Sync</code> в <code>EugeneErg\\SyncIcuI18nTranslator</code>, а <code>LangSync::files()</code> возвращает свои <code>CatalogFile</code>; <code>LangFile</code> пропал. Файлы, их имена в трансляторе и вывод команды остаются прежними."
+
+#. list item
+#, fuzzy
+msgid "Fixed: a fresh install on MySQL or MariaDB failed on the paths index (an expression index MySQL does not take in that form), and storing a translation link on PostgreSQL asked for an <code>id</code> column the links table does not have."
+msgstr "Исправлено: при новой установке MySQL или MariaDB произошел сбой в индексе путей (индекс выражения MySQL не принимает такую форму), а при сохранении ссылки перевода в PostgreSQL запрашивался столбец <code>id</code>, которого нет в таблице ссылок."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "Обновление до 4.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 4 uses the translator 4: a file can say more about a message than its text. A context (PO <code>msgctxt</code>) tells apart the same text, and a note for translators (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, a String Catalog comment) is kept with the key and given to language-model providers. Run the migrations:"
+msgstr "Версия 4 использует переводчик 4: файл может сказать о сообщении больше, чем его текст. Контекст (PO <code>msgctxt</code>) различает один и тот же текст, а примечание для переводчиков (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, комментарий каталога строк) сохраняется вместе с ключом и передается поставщикам языковой модели. Запустите миграции:"
+
+#. list item
+#, fuzzy
+msgid "<code>icu_i18n_paths</code> gets a nullable <code>note</code> column."
+msgstr "<code>icu_i18n_paths</code> получает столбец <code>note</code>, допускающий значение NULL."
+
+#. list item
+#, fuzzy
+msgid "Your own formatters wrap their messages in <code>Message</code>; see the core's <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-4x\">Upgrading to 4.x</a>."
+msgstr "Ваши собственные форматировщики оборачивают свои сообщения в <code>Message</code>; см. <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-4x\">Обновление ядра до 4.x</a>."
+
+#. list item
+#, fuzzy
+msgid "Update the formatter packages together with this one: their versions for the translator 4 are json, php-array, yaml 1.1, xliff and xcstrings 1.2, po 1.1, android 2.2."
+msgstr "Обновите пакеты форматтера вместе с этим: их версии для транслятора 4 — json, php-array, yaml 1.1, xliff и xcstrings 1.2, po 1.1, android 2.2."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 3.x"
+msgstr "Обновление до 3.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 3 uses the translator 3: formats get a <code>TranslationFile</code> (a file can hold several languages, as XLIFF and PO do) and parse messages with a <code>MessageSyntaxInterface</code>. There are no new migrations."
+msgstr "Версия 3 использует транслятор 3: форматы получают <code>TranslationFile</code> (файл может содержать несколько языков, как это делают XLIFF и PO) и анализируют сообщения с помощью <code>MessageSyntaxInterface</code>. Новых миграций нет."
+
+#. list item
+#, fuzzy
+msgid "<code>addFile(..., asTranslation: true)</code> is now <code>importTranslations($format, $name, $content, $locale)</code>."
+msgstr "<code>addFile(..., asTranslation: true)</code> теперь <code>importTranslations($format, $name, $content, $locale)</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>getFile($format, $name, ...$locales)</code>: the locale is positional, <code>locale:</code> is no longer a named argument."
+msgstr "<code>getFile($format, $name, ...$locales)</code>: локаль является позиционной, <code>locale:</code> больше не является именованным аргументом."
+
+#. list item
+#, fuzzy
+msgid "Your own formatters implement the new <code>FormatterInterface</code>; see the core's <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-3x\">Upgrading to 3.x</a>."
+msgstr "Ваши собственные средства форматирования реализуют новый <code>FormatterInterface</code>; см. раздел <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-3x\">Обновление ядра до версии 3.x</a>."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Обновление до 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 2 uses <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\"><code>eugene-erg/icu-i18n-translator</code> 2</a> (plural form slots, translation import, machine/manual translations, batch translation, locale normalization). Run the migrations:"
+msgstr "Версия 2 использует <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\"><code>eugene-erg/icu-i18n-translator</code> 2</a> (слоты форм множественного числа, импорт перевода, машинный/ручной перевод, пакетный перевод, нормализация локали). Запустите миграции:"
+
+#. list item
+#, fuzzy
+msgid "<code>locale</code> columns grow to 35 characters: ICU spellings such as <code>zh_Hant_TW</code> or <code>sr_Latn_RS</code> did not fit into 8."
+msgstr "Столбцы <code>locale</code> увеличиваются до 35 символов: варианты написания ICU, такие как <code>zh_Hant_TW</code> или <code>sr_Latn_RS</code>, не помещаются в 8."
+
+#. list item
+#, fuzzy
+msgid "A group is unique per text, context <b>and locale</b>: the same text may be a message in several source languages (before, the second one failed on the unique index)."
+msgstr "Группа уникальна для каждого текста, контекста <b>и локали</b>: один и тот же текст может быть сообщением на нескольких исходных языках (ранее второй из них не смог найти уникальный индекс)."
+
+#. list item
+#, fuzzy
+msgid "Stored locales are rewritten to the spelling the translator uses now (<code>en-US</code> → <code>en_US</code>, <code>EN</code> → <code>en</code>). Rows that become duplicates are merged into the oldest one; when both merged groups have a translation for the same key and language, the one of the oldest group is kept."
+msgstr "Сохраненные локали перезаписываются в соответствии с написанием, которое сейчас использует переводчик (<code>en-US</code> → <code>en_US</code>, <code>EN</code> → <code>en</code>). Строки, которые становятся дубликатами, объединяются с самой старой; когда обе объединенные группы имеют перевод для одного и того же ключа и языка, сохраняется одна из самых старых групп."
+
+#. paragraph
+#, fuzzy
+msgid "No code changes are needed in your application unless you implemented the translator interfaces yourself: <code>ReadTranslateRepositoryInterface</code> has a new method <code>groupLinksByKey()</code> (implemented here), and <code>Translator::addFile()</code> now returns an <code>ImportResult</code>."
+msgstr "Никаких изменений кода в вашем приложении не требуется, если только вы не реализовали интерфейсы переводчика самостоятельно: <code>ReadTranslateRepositoryInterface</code> имеет новый метод <code>groupLinksByKey()</code> (реализован здесь), а <code>Translator::addFile()</code> теперь возвращает <code>ImportResult</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Also fixed in this version: <code>getFiles()</code> listed every path instead of the files only, and <code>getGroups()</code>/<code>getFiles()</code> pages had no stable order."
+msgstr "Также исправлено в этой версии: <code>getFiles()</code> перечислял все пути, а не только файлы, а страницы <code>getGroups()</code>/<code>getFiles()</code> не имели стабильного порядка."
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "Тестирование"
+
+#. paragraph
+#, fuzzy
+msgid "The package ships with a feature test suite that covers the repositories, the migrations and <code>i18n:sync</code> against an SQLite in-memory database using Orchestra Testbench; CI runs it on PostgreSQL, MySQL and MariaDB too."
+msgstr "Пакет поставляется с набором тестов функций, который охватывает репозитории, миграции и <code>i18n:sync</code> для базы данных SQLite в памяти с использованием Orchestra Testbench; CI также запускает его на PostgreSQL, MySQL и MariaDB."
+
+#. paragraph
+#, fuzzy
+msgid "The database a server URL names is wiped by the tests. To add your own tests, extend <code>Tests\\Feature\\RepositoryTestCase</code>, which configures the database and runs the package migrations."
+msgstr "База данных с именами URL-адресов серверов очищается в ходе тестов. Чтобы добавить свои собственные тесты, расширьте <code>Tests\\Feature\\RepositoryTestCase</code>, который настраивает базу данных и запускает миграцию пакетов."
+
+#. heading
+#, fuzzy
+msgid "Contributing"
+msgstr "Содействие"
+
+#. list item
+#, fuzzy
+msgid "Fork the repository."
+msgstr "Форкните репозиторий."
+
+#. list item
+#, fuzzy
+msgid "Create a feature branch."
+msgstr "Создайте ветку функций."
+
+#. list item
+#, fuzzy
+msgid "Fix one of the known bugs listed above, or add a new feature."
+msgstr "Исправьте одну из известных ошибок, перечисленных выше, или добавьте новую функцию."
+
+#. list item
+#, fuzzy
+msgid "Add tests that cover the change."
+msgstr "Добавьте тесты, охватывающие изменения."
+
+#. list item
+#, fuzzy
+msgid "Run <code>./vendor/bin/phpunit</code> and <code>./vendor/bin/phpstan analyse</code> — both must pass."
+msgstr "Запустите <code>./vendor/bin/phpunit</code> и <code>./vendor/bin/phpstan analyse</code> — оба должны пройти."
+
+#. list item
+#, fuzzy
+msgid "Open a pull request."
+msgstr "Откройте запрос на вытягивание."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Поддерживаемые версии"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Версия"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "С"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Исправления ошибок"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Исправления уязвимостей"
+
+#. table cell
+#, fuzzy
+msgid "5.x — LTS"
+msgstr "5.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 6.0"
+msgstr "до 6.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-02"
+msgstr "до 2028-12-02"
+
+#. table cell
+#, fuzzy
+msgid "4.x"
+msgstr "4.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-02"
+msgstr "до 2027-06-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Что обещают строки, и как сообщить об уязвимости: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">политика поддержки</a> и <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">политика безопасности</a>."

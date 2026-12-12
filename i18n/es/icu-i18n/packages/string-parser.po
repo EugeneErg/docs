@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "string-parser"
+msgstr "string-parser"
+
+#. paragraph
+#, fuzzy
+msgid "Splits a string into a tree of named regions described by a small grammar: each region starts and ends at a regular expression and may contain other regions."
+msgstr "Divide una cadena en un árbol de regiones con nombre descritas por una pequeña gramática: cada región comienza y termina en una expresión regular y puede contener otras regiones."
+
+#. quote
+#, fuzzy
+msgid "<b>Superseded by <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>.</b> This package gets no new features. The ecosystem no longer uses it: since 3.0 <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> parses with peg-parser, and so does the PO formatter. A region becomes a <code>Peg::node()</code> between its start and end patterns; unlike this package, peg-parser also says where and why a string does not match."
+msgstr "<b>Reemplazado por <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>.</b> Este paquete no recibe nuevas funciones. El ecosistema ya no lo usa: desde la versión 3.0 <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> analiza con peg-parser, y también lo hace el formateador PO. Una región se convierte en un <code>Peg::node()</code> entre sus patrones de inicio y fin; a diferencia de este paquete, peg-parser también indica dónde y por qué una cadena no coincide."
+
+#. paragraph
+#, fuzzy
+msgid "The subject is read character by character (UTF-8). At every character the children of the current region are tried first, then its end pattern. Patterns are PCRE without delimiters, matched with the <code>u</code> and <code>s</code> flags."
+msgstr "La cadena se lee carácter por carácter (UTF-8). En cada carácter se prueban primero los hijos de la región actual y luego su patrón de fin. Los patrones son PCRE sin delimitadores, se comparan con las marcas <code>u</code> y <code>s</code>."
+
+#. heading
+#, fuzzy
+msgid "Grammar"
+msgstr "Gramática"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Root</code> is the outer region, <code>Item</code> a region inside another; their options:"
+msgstr "<code>Root</code> es la región exterior, <code>Item</code> una región dentro de otra; sus opciones:"
+
+#. table cell
+#, fuzzy
+msgid "Option"
+msgstr "Opción"
+
+#. table cell
+#, fuzzy
+msgid "Default"
+msgstr "Predeterminado"
+
+#. table cell
+#, fuzzy
+msgid "Meaning"
+msgstr "Significado"
+
+#. table cell
+#, fuzzy
+msgid "(Root: <code>null</code>, from the start)"
+msgstr "(Root: <code>null</code>, desde el inicio)"
+
+#. table cell
+#, fuzzy
+msgid "where the region begins"
+msgstr "donde comienza la región"
+
+#. table cell
+#, fuzzy
+msgid "(Root: <code>null</code>, to the end)"
+msgstr "(Root: <code>null</code>, hasta el final)"
+
+#. table cell
+#, fuzzy
+msgid "where it ends"
+msgstr "donde termina"
+
+#. table cell
+#, fuzzy
+msgid "the start is the beginning of the region's text instead of being skipped"
+msgstr "el inicio es el comienzo del texto de la región en lugar de omitirse"
+
+#. table cell
+#, fuzzy
+msgid "Item <code>true</code>, Root <code>false</code>"
+msgstr "Item <code>true</code>, Root <code>false</code>"
+
+#. table cell
+#, fuzzy
+msgid "the end is consumed and kept as the last value of the region"
+msgstr "el final se consume y se conserva como el último valor de la región"
+
+#. table cell
+#, fuzzy
+msgid "<code>false</code> leaves the text of the region out; <code>null</code> (Item) puts its values into the parent"
+msgstr "<code>false</code> deja fuera el texto de la región; <code>null</code> (Item) inserta sus valores en el padre"
+
+#. table cell
+#, fuzzy
+msgid "removed from every value: <b>whitespace is left out by default</b>"
+msgstr "eliminado de cada valor: <b>el espacio en blanco se omite de forma predeterminada</b>"
+
+#. table cell
+#, fuzzy
+msgid "a value matching it throws <code>ParseException</code>"
+msgstr "un valor que coincida con él lanza <code>ParseException</code>"
+
+#. table cell
+#, fuzzy
+msgid "regions that can start inside, by name"
+msgstr "regiones que pueden comenzar dentro, por nombre"
+
+#. heading
+#, fuzzy
+msgid "Things to know"
+msgstr "Cosas que saber"
+
+#. list item
+#, fuzzy
+msgid "<b>Whitespace is removed by default</b> (<code>exclude: '\\s'</code>). For text, pass <code>exclude: null</code>."
+msgstr "<b>El espacio en blanco se elimina de forma predeterminada</b> (<code>exclude: '\\s'</code>). Para texto, pase <code>exclude: null</code>."
+
+#. list item
+#, fuzzy
+msgid "<b><code>includeEnd: false</code> does not consume the end</b>: the parent reads it again, as text or as the start of another region. <code>a(b)c</code> with a <code>(</code>…<code>)</code> region that excludes its end gives <code>a</code>, <code>group(b)</code>, <code>)c</code>."
+msgstr "<b><code>includeEnd: false</code> no consume el final</b>: el padre lo lee de nuevo, como texto o como el inicio de otra región. <code>a(b)c</code> con una región <code>(</code>…<code>)</code> que excluye su final da <code>a</code>, <code>group(b)</code>, <code>)c</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b>: a quoted string with <code>\\\"</code> ends at <code>(?&lt;!\\\\)(?:\\\\\\\\)*\"</code>, a quote after an even number of backslashes. <code>(?&lt;!\\\\)\"</code> alone does not end <code>\"C:\\\\\"</code>. The backslashes before the closing quote are in the end value, so join the values to get the text."
+msgstr "<b>Escapes</b>: una cadena entre comillas con <code>\\\"</code> termina en <code>(?&lt;!\\\\)(?:\\\\\\\\)*\"</code>, una comilla después de un número par de barras invertidas. <code>(?&lt;!\\\\)\"</code> solo no termina <code>\"C:\\\\\"</code>. Las barras invertidas antes de la comilla de cierre están en el valor final, así que una los valores para obtener el texto."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Errores"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ParseException</code> (a <code>LogicException</code>) says where: <code>lineNumber</code>, <code>column</code> (from 1, in characters) and <code>offset</code> (from 0). An unclosed region is reported where it was opened:"
+msgstr "<code>ParseException</code> (una <code>LogicException</code>) indica dónde: <code>lineNumber</code>, <code>column</code> (desde 1, en caracteres) y <code>offset</code> (desde 0). Una región no cerrada se notifica donde se abrió:"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Desarrollo"

@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "dbal-icu-i18n-translator"
+msgstr "dbal-icu-i18n-переводчик"
+
+#. paragraph
+#, fuzzy
+msgid "Storage for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> on <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: the translation memory in MySQL, MariaDB, PostgreSQL or SQLite, in any PHP project. The Symfony bundle uses it; Laravel has its own Eloquent storage."
+msgstr "Хранилище для <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> в <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: память переводов в MySQL, MariaDB, PostgreSQL или SQLite в любом PHP-проекте. Пакет Symfony использует его; У Laravel есть собственное хранилище Eloquent."
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+msgstr "Требуется PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "Таблицы"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "Таблица"
+
+#. table cell
+#, fuzzy
+msgid "Holds"
+msgstr "держит"
+
+#. table cell
+#, fuzzy
+msgid "messages: one row per text, context and language"
+msgstr "сообщения: одна строка на текст, контекст и язык."
+
+#. table cell
+#, fuzzy
+msgid "translations: one row per text and language, shared by every message that has it"
+msgstr "переводы: одна строка для каждого текста и языка, общая для каждого сообщения, в котором она есть."
+
+#. table cell
+#, fuzzy
+msgid "which translation a message has for each variant and plural form, and whether a provider made it (<code>source_id</code>)"
+msgstr "какой перевод имеет сообщение для каждого варианта и формы множественного числа, и сделал ли его провайдер (<code>source_id</code>)"
+
+#. table cell
+#, fuzzy
+msgid "the key trees of files: a root per file, keys under it, messages at the leaves"
+msgstr "деревья ключей файлов: корень для каждого файла, ключи под ним, сообщения на листьях"
+
+#. paragraph
+#, fuzzy
+msgid "Long texts — messages, translations and keys of files, which can be whole sentences — are found by their md5 hashes, so no index limit is hit. <code>new Tables('app_i18n_')</code> puts the tables under another prefix; pass it to <code>DbalStorage</code>."
+msgstr "Длинные тексты — сообщения, переводы и ключи файлов, которые могут представлять собой целые предложения — находятся по их хэшам md5, поэтому ограничение индекса не достигается. <code>new Tables('app_i18n_')</code> помещает таблицы под другой префикс; передайте его <code>DbalStorage</code>."
+
+#. heading
+#, fuzzy
+msgid "Creating the tables"
+msgstr "Создание таблиц"
+
+#. list item
+#, fuzzy
+msgid "<b>By itself:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> creates the missing tables and brings existing ones up to date; other tables are not looked at. <code>sql($connection)</code> returns the statements without running them."
+msgstr "<b>Самостоятельно:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> создает недостающие таблицы и обновляет существующие; другие таблицы не просматриваются. <code>sql($connection)</code> возвращает операторы, не выполняя их."
+
+#. list item
+#, fuzzy
+msgid "<b>With your migrations:</b> <code>$storage-&gt;schema()-&gt;tables()</code> are DBAL <code>Table</code> objects and <code>addTo($schema)</code> returns your schema with them, for Doctrine Migrations or <code>doctrine:schema:update</code>."
+msgstr "<b>При ваших миграциях:</b> <code>$storage-&gt;schema()-&gt;tables()</code> являются объектами DBAL <code>Table</code>, и <code>addTo($schema)</code> возвращает вместе с ними вашу схему для Doctrine Migrations или <code>doctrine:schema:update</code>."
+
+#. paragraph
+#, fuzzy
+msgid "On MySQL and MariaDB the tables are <code>utf8mb4</code> whatever the database's default: a <code>latin1</code> database would refuse or mangle every text outside it. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> gives other DBAL table options; other platforms ignore them."
+msgstr "В MySQL и MariaDB таблицы <code>utf8mb4</code> независимо от настроек базы данных по умолчанию: база данных <code>latin1</code> будет отклонять или искажать каждый текст вне ее. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> предоставляет другие параметры таблицы DBAL; другие платформы их игнорируют."
+
+#. heading
+#, fuzzy
+msgid "Deleting"
+msgstr "Удаление"
+
+#. paragraph
+#, fuzzy
+msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message; a deleted file key takes its subtree. The translator itself never deletes messages: they are memory shared by every file."
+msgstr "Удаления очищают себя в коде, а не только через внешние ключи (которые SQLite применяет только по указанию): удаленный перевод не оставляет ссылок, а сообщения, переведенные из него, не сохраняют источника; удаленное сообщение оставляет ключи файлов без сообщения; ключ удаленного файла принимает свое поддерево. Сам переводчик никогда не удаляет сообщения: они являются общей памятью каждого файла."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Развитие"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs them on SQLite, PostgreSQL 16, MySQL 8.4 and MariaDB 11."
+msgstr "CI запускает их на SQLite, PostgreSQL 16, MySQL 8.4 и MariaDB 11."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Лицензия"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "Массачусетский технологический институт"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Поддерживаемые версии"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Версия"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "С"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Исправления ошибок"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Исправления уязвимостей"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "до 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-02"
+msgstr "до 2028-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Что обещают строки, и как сообщить об уязвимости: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">политика поддержки</a> и <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">политика безопасности</a>."

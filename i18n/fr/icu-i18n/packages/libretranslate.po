@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "libretranslate-icu-i18n-translator"
+msgstr "libretranslate-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://libretranslate.com\">LibreTranslate</a> as a translation provider of <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: open-source machine translation on your own server (texts never leave it), or libretranslate.com with a key."
+msgstr "<a href=\"https://libretranslate.com\">LibreTranslate</a> comme fournisseur de traduction de <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> : traduction automatique open-source sur votre propre serveur (les textes ne le quittent jamais), ou libretranslate.com avec une clé."
+
+#. list item
+#, fuzzy
+msgid "<b>Placeholders survive.</b> The arguments of a message (and the tags of markup) travel as <code>&lt;span translate=\"no\"&gt;</code> that the server leaves untranslated. The translator checks every text that comes back, so a text whose placeholders were lost fails alone and goes to the next provider."
+msgstr "<b>Les balises de remplacement survivent.</b> Les arguments d'un message (et les balises de balisage) voyagent sous la forme de <code>&lt;span translate=\"no\"&gt;</code> que le serveur ne traduit pas. Le traducteur vérifie chaque texte qui revient, donc un texte dont les balises de remplacement ont été perdues échoue seul et passe au fournisseur suivant."
+
+#. list item
+#, fuzzy
+msgid "<b>Batches</b> within the limits of your server (<code>--batch-limit</code>, <code>--char-limit</code>): 25 texts and 5,000 characters per request by default, both settings. Texts without words (<code>{count} %</code>, <code>—</code>) are not sent."
+msgstr "<b>Lots</b> dans les limites de votre serveur (<code>--batch-limit</code>, <code>--char-limit</code>) : 25 textes et 5 000 caractères par requête par défaut, pour les deux réglages. Les textes sans mots (<code>{count} %</code>, <code>—</code>) ne sont pas envoyés."
+
+#. list item
+#, fuzzy
+msgid "<b>Languages from the server.</b> A language translates into its own targets, as the server lists them; the closest code is picked: <code>pt_BR</code> → <code>pt-BR</code>, <code>zh_TW</code> → <code>zh-Hant</code>, <code>de_AT</code> → <code>de</code>."
+msgstr "<b>Langues du serveur.</b> Une langue se traduit vers ses propres cibles, telles que le serveur les liste ; le code le plus proche est choisi : <code>pt_BR</code> → <code>pt-BR</code>, <code>zh_TW</code> → <code>zh-Hant</code>, <code>de_AT</code> → <code>de</code>."
+
+#. list item
+#, fuzzy
+msgid "Temporary errors asked again; the key never in URLs or exceptions."
+msgstr "Les erreurs temporaires sont redemandées ; la clé n'apparaît jamais dans les URL ni les exceptions."
+
+#. paragraph
+#, fuzzy
+msgid "LibreTranslate takes no context, so the context of a message is not sent. Its quality is below DeepL's and the language models': it fits as the provider of a closed network, or as the last of a chain."
+msgstr "LibreTranslate ne prend aucun contexte, donc le contexte d'un message n'est pas envoyé. Sa qualité est inférieure à celle de DeepL et des modèles de langage : il convient comme fournisseur d'un réseau fermé, ou en dernier d'une chaîne."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Installation"
+
+#. paragraph
+#, fuzzy
+msgid "It speaks HTTP through <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a>: bring any client, for example <code>symfony/http-client</code> or <code>guzzlehttp/guzzle</code>, and PSR-17 factories such as <code>nyholm/psr7</code>. A server of your own: <code>docker run -p 5000:5000 libretranslate/libretranslate</code>."
+msgstr "Il communique en HTTP via <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> : utilisez n'importe quel client, par exemple <code>symfony/http-client</code> ou <code>guzzlehttp/guzzle</code>, et des fabriques PSR-17 telles que <code>nyholm/psr7</code>. Un serveur personnel : <code>docker run -p 5000:5000 libretranslate/libretranslate</code>."
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "Utilisation"
+
+#. table cell
+#, fuzzy
+msgid "Argument"
+msgstr "Argument"
+
+#. table cell
+#, fuzzy
+msgid "Default"
+msgstr "Défaut"
+
+#. table cell
+#, fuzzy
+msgid "per request; a request the server refuses as too big fails with its message"
+msgstr "par requête ; une requête que le serveur refuse comme trop volumineuse échoue avec son message"
+
+#. table cell
+#, fuzzy
+msgid "none, <code>86400</code>"
+msgstr "aucune, <code>86400</code>"
+
+#. table cell
+#, fuzzy
+msgid "the language list in a PSR-16 cache; without one it is asked once per object"
+msgstr "la liste des langues dans un cache PSR-16 ; sans elle, elle est demandée une fois par objet"
+
+#. table cell
+#, fuzzy
+msgid "change it when one cache serves two servers"
+msgstr "modifiez-la lorsqu'un cache sert deux serveurs"
+
+#. paragraph
+#, fuzzy
+msgid "<code>HttpJsonClient</code> and its <code>RetryPolicy</code> come from <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">eugene-erg/http-provider-icu-i18n-translator</a>, shared by the HTTP providers: by default three attempts on 408, 429, 5xx and throttling errors, waits of 1 s, 2 s … or the server's <code>Retry-After</code>, at most 30 s. <code>RetryPolicy::none()</code> turns it off."
+msgstr "<code>HttpJsonClient</code> et sa <code>RetryPolicy</code> proviennent de <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">eugene-erg/http-provider-icu-i18n-translator</a>, partagés par les fournisseurs HTTP : par défaut trois tentatives sur les erreurs 408, 429, 5xx et de throttling, des attentes de 1 s, 2 s … ou l'en-tête <code>Retry-After</code> du serveur, au plus 30 s. <code>RetryPolicy::none()</code> la désactive."
+
+#. heading
+#, fuzzy
+msgid "In Laravel, Symfony, CodeIgniter and Yii"
+msgstr "Dans Laravel, Symfony, CodeIgniter et Yii"
+
+#. paragraph
+#, fuzzy
+msgid "Put the translator in the list of providers of the integration: <a href=\"https://github.com/EugeneErg/laravel-icu-i18n-translate\">Laravel</a> (<code>TranslatorInterface::class . '[]'</code>), <a href=\"https://github.com/EugeneErg/symfony-icu-i18n-translator\">Symfony</a> (tag <code>icu_i18n.provider</code>), <a href=\"https://github.com/EugeneErg/codeigniter-icu-i18n-translator\">CodeIgniter</a> (<code>IcuI18n::providers()</code>), <a href=\"https://github.com/EugeneErg/yii-icu-i18n-translator\">Yii</a> (<code>providers</code> of the params)."
+msgstr "Ajoutez le traducteur à la liste des fournisseurs de l'intégration : <a href=\"https://github.com/EugeneErg/laravel-icu-i18n-translate\">Laravel</a> (<code>TranslatorInterface::class . '[]'</code>), <a href=\"https://github.com/EugeneErg/symfony-icu-i18n-translator\">Symfony</a> (tag <code>icu_i18n.provider</code>), <a href=\"https://github.com/EugeneErg/codeigniter-icu-i18n-translator\">CodeIgniter</a> (<code>IcuI18n::providers()</code>), <a href=\"https://github.com/EugeneErg/yii-icu-i18n-translator\">Yii</a> (<code>providers</code> des paramètres)."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Erreurs"
+
+#. paragraph
+#, fuzzy
+msgid "Everything thrown about the service implements <code>ProviderExceptionInterface</code> (namespace <code>EugeneErg\\HttpProviderIcuI18nTranslator\\Exceptions</code>):"
+msgstr "Tout ce qui est levé concernant le service implémente <code>ProviderExceptionInterface</code> (espace de noms <code>EugeneErg\\HttpProviderIcuI18nTranslator\\Exceptions</code>) :"
+
+#. list item
+#, fuzzy
+msgid "<code>TransportException</code>: no connection, or an HTTP error after the retries, with the server's message; its code is the status (<code>403</code> for a wrong key, <code>429</code> for too many requests)."
+msgstr "<code>TransportException</code> : pas de connexion, ou une erreur HTTP après les tentatives, avec le message du serveur ; son code est le statut (<code>403</code> pour une clé incorrecte, <code>429</code> pour trop de requêtes)."
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidResponseException</code>: an answer this package does not understand."
+msgstr "<code>InvalidResponseException</code> : une réponse que ce paquet ne comprend pas."
+
+#. paragraph
+#, fuzzy
+msgid "A direction the server does not translate throws the translator's <code>UnexpectedTranslateDirectionException</code>; <code>canTranslate()</code> tells it beforehand. The translator moves on to the next provider in every case."
+msgstr "Une direction que le serveur ne traduit pas lève l'exception <code>UnexpectedTranslateDirectionException</code> du traducteur ; <code>canTranslate()</code> l'indique à l'avance. Le traducteur passe au fournisseur suivant dans tous les cas."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Mise à niveau vers 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "The HTTP client, the retries, the exceptions and the placeholders moved to <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">eugene-erg/http-provider-icu-i18n-translator</a>:"
+msgstr "Le client HTTP, les tentatives, les exceptions et les balises de substitution ont été déplacés vers <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">eugene-erg/http-provider-icu-i18n-translator</a> :"
+
+#. list item
+#, fuzzy
+msgid "<code>LibreTranslateIcuI18nTranslator\\Http\\HttpJsonClient</code> and <code>RetryPolicy</code> are <code>EugeneErg\\HttpProviderIcuI18nTranslator\\Http\\…</code>;"
+msgstr "<code>LibreTranslateIcuI18nTranslator\\Http\\HttpJsonClient</code> et <code>RetryPolicy</code> sont <code>EugeneErg\\HttpProviderIcuI18nTranslator\\Http\\…</code> ;"
+
+#. list item
+#, fuzzy
+msgid "<code>LibreTranslateIcuI18nTranslator\\Exceptions\\…</code> are <code>EugeneErg\\HttpProviderIcuI18nTranslator\\Exceptions\\…</code>, and <code>LibreTranslateExceptionInterface</code> is <code>ProviderExceptionInterface</code>; <code>TransportException</code> keeps the type of the error the service named in <code>$errorType</code>."
+msgstr "<code>LibreTranslateIcuI18nTranslator\\Exceptions\\…</code> sont <code>EugeneErg\\HttpProviderIcuI18nTranslator\\Exceptions\\…</code>, et <code>LibreTranslateExceptionInterface</code> est <code>ProviderExceptionInterface</code> ; <code>TransportException</code> conserve le type de l'erreur que le service a nommé dans <code>$errorType</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The behaviour is the same."
+msgstr "Le comportement est le même."
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "Tests"
+
+#. paragraph
+#, fuzzy
+msgid "The tests answer from a fake PSR-18 client; nothing is sent to a server."
+msgstr "Les tests répondent à partir d'un client PSR-18 factice ; rien n'est envoyé à un serveur."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licence"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versions supportées"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Version"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Depuis"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correctifs de bogues"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correctifs de sécurité"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "jusqu'à 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "jusqu'au 2028-12-03"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-03"
+msgstr "jusqu'au 2027-06-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Ce que promettent les lignes, et comment signaler une vulnérabilité : la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">politique de support</a> et la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">politique de sécurité</a>."

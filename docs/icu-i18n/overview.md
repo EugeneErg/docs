@@ -14,7 +14,10 @@ A message is ICU MessageFormat:
 1. **The message is split into variants.** The translator parses it and takes every plain sentence it can show:
    `{count} item`, `{count} items`. Selectors (`plural`, `select`, `selectordinal`) are never sent to a provider.
 2. **Each language gets its own forms.** Russian has `one`, `few`, `many` and `other`; Japanese only `other`. The
-   translator lays the message out for the target language, so every form gets its own text.
+   translator lays the message out for the target language, so every form gets its own text. A form the message
+   has not is translated with a number of it: for Russian `few` the provider gets "2 items", not "{count} items",
+   and declines it as Russian declines 2; the 2 in the answer becomes the plural's number again. An answer that
+   lost the number is not taken: the form keeps the text of `other`.
 3. **Providers translate, the translator checks.** Arguments go to providers as numbered placeholders that must come
    back, once each. A provider of whole messages (a language model) may translate the message at once instead; its
    answer is stored only if it has the same arguments, selectors and the plural forms of the language. Whatever a

@@ -11,6 +11,7 @@ Every argument of a rule is an **operand**: either a literal, or an expression t
 | `Assert::length($x)` | characters in a string (not bytes) | `length of name` |
 | `Assert::byteLength($x)` | bytes in a string, as `strlen()` counts them | `byte length of name` |
 | `Assert::count($x)` | elements of an array or a `Countable` | `count of lines` |
+| `Assert::fileSize($x)` | bytes of a file: an `SplFileInfo` or an uploaded file of PSR-7 | `size of avatar` |
 
 ## Paths
 

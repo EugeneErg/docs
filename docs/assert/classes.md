@@ -40,7 +40,7 @@ The type of a property is a rule of its own, before its attributes:
 
 ## Attributes
 
-One attribute per rule, named as the rule: `#[A\Length(1, 36)]`, `#[A\Regex('/^[A-Z]+$/')]`, `#[A\Between(1, 100)]`, `#[A\In(['a', 'b'])]`, `#[A\Email]`, `#[A\ByteLength(max: 64)]` and the [rest](./rules). Three are about structure:
+One attribute per rule, named as the rule: `#[A\Length(1, 36)]`, `#[A\Regex('/^[A-Z]+$/')]`, `#[A\Between(1, 100)]`, `#[A\In(['a', 'b'])]`, `#[A\Email]`, `#[A\ByteLength(max: 64)]`, `#[A\MimeType('image/*')]` and the [rest](./rules). Three are about structure:
 
 ```php
 #[A\Each(Line::class)]                          // each element is a Line

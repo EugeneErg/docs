@@ -50,6 +50,7 @@ export const products = [
         { link: 'domain-collections', text: 'Domain collections' },
         { link: 'static-analysis', text: 'Static analysis' },
         { link: 'json-and-frameworks', text: 'JSON and frameworks' },
+        { link: 'performance', text: 'Performance' },
       ] },
     ],
     extras: [],

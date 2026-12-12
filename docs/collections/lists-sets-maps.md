@@ -54,10 +54,7 @@ foreach ($rows as $row) {
 $users = $builder->build(); // Users, invariants checked once
 ```
 
-| 5000 elements, PHP 8.3 | time |
-|---|---|
-| `append()` in a loop | 35 ms |
-| `builder()->add()` + `build()` | 1.5 ms |
+If you already have an array, `fromIterable()` is faster still: see [Performance](./performance).
 
 Map builders have `put()`, `putAll()` and `putMerged($key, $value, $combine)`, which combines a value with the one already under the key.
 

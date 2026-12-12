@@ -79,6 +79,25 @@ return (new ResponseWriter())->write(Output::of($orders), 200);
 
 The package knows no framework: it reads and writes PSR-7, and its interfaces are implemented by the adapters. `RequestReader` and `ResponseWriter` above are those of `EugeneErg\AssertLaravel\Http` or `EugeneErg\AssertSymfony\Http`; for Laravel the path is the parameters of the route as they were in the URL, for Symfony its `_route_params`. The same class goes the other way too: `ClientRequestWriter` sends `Output::of($query)` to an API you call with the client of the framework, and `ClientResponseReader` checks what the API answered, whatever its status.
 
+## Controllers
+
+A class marked `#[FromRequest]` (eugene-erg/assert-http) is what a controller takes as it is, and a `Reply` is what it returns:
+
+```php
+#[FromRequest]
+final readonly class ShowOrder
+{
+    public function __construct(#[Path] #[A\Positive] public int $id, #[Query] public int $page = 1) {}
+}
+
+public function show(ShowOrder $query): Reply
+{
+    return new Reply($this->orders->view($query), 200);
+}
+```
+
+In Laravel the service provider is discovered, and a violation is its `ValidationException` (a 422 with `path.id`, `query.page`). In Symfony add `AssertBundle` to `config/bundles.php`; a violation is a 422 whose previous is the `ValidationFailedException` of the validator, as `#[MapRequestPayload]` throws. A body not in its format is a 400 in both. The class itself knows no framework.
+
 ## Messages
 
 The messages are English. For other languages, translate the violations with [eugene-erg/assert-icu-i18n-translator](/assert/packages/icu-i18n-translator) before they reach the framework.

@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Compiling"
+msgstr "コンパイル"
+
+#. paragraph
+#, fuzzy
+msgid "A rule that runs many times can be compiled: its check is written once as plain PHP code that reads the data directly, with no objects per rule."
+msgstr "何度も実行されるルールはコンパイルできます。そのチェックは、データを直接読み取るプレーンな PHP コードとして一度だけ記述され、ルールごとにオブジェクトは作られません。"
+
+#. heading
+#, fuzzy
+msgid "How it works"
+msgstr "仕組み"
+
+#. paragraph
+#, fuzzy
+msgid "The compiled code only answers one question: do the data pass? For the rule above it looks like this:"
+msgstr "コンパイルされたコードが答えるのはたった一つの質問だけです：データは通過するか？上記のルールでは、次のようになります："
+
+#. paragraph
+#, fuzzy
+msgid "When the answer is no, the rule itself is asked for the violations. So messages, paths, translations and <code>anyOf</code> alternatives are always those of the rule: there is no second implementation to drift apart. Invalid data take as long as without compiling; the code stops at the first failure."
+msgstr "答えが no の場合、ルール自体に違反を尋ねます。そのため、メッセージ、パス、翻訳、<code>anyOf</code> の代替案は常にルールのものです：ずれていく二番目の実装は存在しません。無効なデータはコンパイルなしと同じ時間がかかります；コードは最初の失敗で停止します。"
+
+#. heading
+#, fuzzy
+msgid "What becomes code"
+msgstr "コードになるもの"
+
+#. paragraph
+#, fuzzy
+msgid "Types, comparisons and <code>between</code>, strict <code>equal</code> and <code>in</code>, <code>empty</code>, <code>exists</code>, patterns, formats, <code>length()</code>, <code>byteLength()</code> and <code>count()</code>, callbacks (called as they are), chains with <code>optional()</code> and <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> and <code>some</code>, references up the data with <code>parent()</code>."
+msgstr "型、比較、<code>between</code>、厳密な <code>equal</code> と <code>in</code>、<code>empty</code>、<code>exists</code>、パターン、フォーマット、<code>length()</code>、<code>byteLength()</code>、<code>count()</code>、コールバック（そのまま呼び出されます）、<code>optional()</code> と <code>nullable()</code> を使ったチェーン、<code>all</code>、<code>any</code>、<code>not</code>、<code>when</code>、<code>each</code>、<code>some</code>、<code>parent()</code> によるデータの上位への参照。"
+
+#. paragraph
+#, fuzzy
+msgid "Everything else still works: a rule or an expression class of your own, loose comparisons, <code>keys()</code> and <code>eachKey()</code> are called from the code as objects, in the node of the data they stand in."
+msgstr "その他のものはすべてまだ動作します：独自のルールや式クラス、緩い比較、<code>keys()</code> と <code>eachKey()</code> は、それらが位置するデータのノードで、コードからオブジェクトとして呼び出されます。"
+
+#. paragraph
+#, fuzzy
+msgid "The code is pruned as it is written: a check already made on the same path is not made again (<code>isString()-&gt;length()</code> checks the type once), and a length, a count or a proven int needs no guard before a comparison. Data that pass make no object at all: the node of the data is made only when a rule of your own asks for it."
+msgstr "コードは書かれる際に削られます：同じパスで既に行われたチェックは二度と行われません（<code>isString()-&gt;length()</code> は型を一度だけチェックします）、また、長さ、カウント、または証明済みの int は比較の前にガードを必要としません。通過するデータはオブジェクトをまったく作成しません：データのノードは、独自のルールがそれを要求した場合にのみ作成されます。"
+
+#. heading
+#, fuzzy
+msgid "A plain function"
+msgstr "プレーンな関数"
+
+#. paragraph
+#, fuzzy
+msgid "For a hot path, the check alone, with no method call around it:"
+msgstr "ホットパスでは、周囲にメソッド呼び出しのないチェックだけを："
+
+#. paragraph
+#, fuzzy
+msgid "A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns for the same <code>if</code> written by hand."
+msgstr "1 から 64 文字の文字列は、この方法で約 75 ns かかります。手書きの同じ <code>if</code> に対しては 25–40 ns です。"
+
+#. heading
+#, fuzzy
+msgid "When to compile"
+msgstr "コンパイルすべき時"
+
+#. list item
+#, fuzzy
+msgid "<b>The rule is reused</b>: a request body checked on every call, a list of records. Compiling takes longer than one check, so build the compiled rule once and keep it, as you keep the rule."
+msgstr "<b>ルールが再利用される</b>：すべての呼び出しでチェックされるリクエストボディ、レコードのリスト。コンパイルは一度のチェックよりも時間がかかるため、コンパイル済みルールを一度構築して保持し、ルールと同じように扱ってください。"
+
+#. list item
+#, fuzzy
+msgid "<b>Most data are valid</b>: that is where the time goes. On invalid data compiling changes nothing."
+msgstr "<b>ほとんどのデータは有効</b>：そこに時間がかかります。無効なデータに対してコンパイルは何も変えません。"
+
+#. paragraph
+#, fuzzy
+msgid "A compiled rule is a rule: it can be put inside other rules, negated, and translated like any other."
+msgstr "コンパイル済みルールはルールです：他のルールの中に入れたり、否定したり、他のルールと同じように翻訳したりできます。"
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "速度"
+
+#. paragraph
+#, fuzzy
+msgid "1 000 lines of a valid order, from the <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">benchmark</a>:"
+msgstr "有効な注文の 1,000 行、<a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">ベンチマーク</a>より："
+
+#. table cell
+#, fuzzy
+msgid "Assert"
+msgstr "Assert"
+
+#. table cell
+#, fuzzy
+msgid "Assert, compiled"
+msgstr "Assert, コンパイル済み"
+
+#. table cell
+#, fuzzy
+msgid "Respect\\Validation"
+msgstr "Respect\\Validation"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "8.7 ms"
+msgstr "8.7 ms"
+
+#. table cell
+#, fuzzy
+msgid "0.40 ms"
+msgstr "0.40 ms"
+
+#. table cell
+#, fuzzy
+msgid "6.0 ms"
+msgstr "6.0 ms"
+
+#. table cell
+#, fuzzy
+msgid "157 ms"
+msgstr "157 ms"

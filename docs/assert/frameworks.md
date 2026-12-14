@@ -90,13 +90,27 @@ final readonly class ShowOrder
     public function __construct(#[Path] #[A\Positive] public int $id, #[Query] public int $page = 1) {}
 }
 
+#[Responds(OrderView::class, 200)]
+#[Responds(status: 404)]
 public function show(ShowOrder $query): Reply
 {
     return new Reply($this->orders->view($query), 200);
 }
 ```
 
-In Laravel the service provider is discovered, and a violation is its `ValidationException` (a 422 with `path.id`, `query.page`). In Symfony add `AssertBundle` to `config/bundles.php`; a violation is a 422 whose previous is the `ValidationFailedException` of the validator, as `#[MapRequestPayload]` throws. A body not in its format is a 400 in both. The class itself knows no framework.
+In Laravel the service provider is discovered; in Symfony add `AssertBundle` to `config/bundles.php`. The class itself knows no framework.
+
+A request it refuses is answered as a `Problem` (RFC 9457) in `application/problem+json`: a violation a 422 with its errors, a body not in its format a 400.
+
+```json
+{"title": "Unprocessable Content", "status": 422, "type": "about:blank",
+ "detail": "The request breaks the rules of its fields.",
+ "errors": [{"in": "path", "pointer": "/id", "code": "greaterThan", "detail": "path.id must be greater than 0"}]}
+```
+
+Only these are written so: any other exception the framework writes as it does. In Laravel, `assert.errors` set to `laravel` keeps its own errors instead (`{message, errors: {"path.id": [...]}}`, as Precognition and forms of JSON expect).
+
+`#[Responds]` says what the method answers, as many as it has; the OpenAPI document of the route is made of them. In debug (dev and the tests) a `Reply` none of them declares is an error naming the attribute to add, so the document cannot drift from the code. A closure route in Laravel is not checked.
 
 ## Messages
 

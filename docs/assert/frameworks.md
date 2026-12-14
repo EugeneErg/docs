@@ -110,7 +110,14 @@ A request it refuses is answered as a `Problem` (RFC 9457) in `application/probl
 
 Only these are written so: any other exception the framework writes as it does. In Laravel, `assert.errors` set to `laravel` keeps its own errors instead (`{message, errors: {"path.id": [...]}}`, as Precognition and forms of JSON expect).
 
-`#[Responds]` says what the method answers, as many as it has; the OpenAPI document of the route is made of them. In debug (dev and the tests) a `Reply` none of them declares is an error naming the attribute to add, so the document cannot drift from the code. A closure route in Laravel is not checked.
+`#[Responds]` says what the method answers, as many as it has; the OpenAPI document of the route is made of them. In debug (dev and the tests) a `Reply` none of them declares is an error naming the attribute to add, so the document cannot drift from the code. A closure a route calls declares the same way, and is checked as well (in Laravel cached by `route:cache` or not):
+
+```php
+Route::get('/orders/{id}', #[Responds(OrderView::class)] fn(ShowOrder $query) => new Reply($orders->view($query)))
+    ->name('orders.show');
+```
+
+Give such a route a name: the document takes the name of the operation from it.
 
 ## Messages
 

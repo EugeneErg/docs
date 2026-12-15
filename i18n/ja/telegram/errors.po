@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "エラー"
+
+#. paragraph
+#, fuzzy
+msgid "Every exception implements <code>Exception\\TelegramExceptionInterface</code>; temporary ones also implement <code>RetryableExceptionInterface</code>."
+msgstr "すべての例外は <code>Exception\\TelegramExceptionInterface</code> を実装し、一時的な例外は <code>RetryableExceptionInterface</code> も実装します。"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "例外"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "発生時"
+
+#. table cell
+#, fuzzy
+msgid "the API answered with the matching error code"
+msgstr "API が一致するエラーコードで応答した"
+
+#. table cell
+#, fuzzy
+msgid "flood control; <code>getRetryAfter(): Duration</code> (<code>-&gt;seconds</code>, <code>-&gt;toInterval()</code>)"
+msgstr "フラッド制御; <code>getRetryAfter(): Duration</code> (<code>-&gt;seconds</code>, <code>-&gt;toInterval()</code>)"
+
+#. table cell
+#, fuzzy
+msgid "a group became a supergroup; <code>getMigrateToChatId(): ChatId</code>"
+msgstr "グループがスーパーグループになった; <code>getMigrateToChatId(): ChatId</code>"
+
+#. table cell
+#, fuzzy
+msgid "5xx"
+msgstr "5xx"
+
+#. table cell
+#, fuzzy
+msgid "the request never left (DNS, connection, TLS): repeating it is safe"
+msgstr "リクエストが送信されませんでした (DNS, 接続, TLS): 繰り返しは安全です"
+
+#. table cell
+#, fuzzy
+msgid "the request was or may have been sent, but no answer came (a reset, a timeout): Telegram may have processed it, so repeating a send may duplicate the message"
+msgstr "リクエストが送信されたか、送信された可能性がありますが、応答はありませんでした (リセット, タイムアウト): Telegram が処理した可能性があるため、送信を繰り返すとメッセージが重複する可能性があります"
+
+#. table cell
+#, fuzzy
+msgid "a file could not be downloaded: the local file is missing or the server answered with an error"
+msgstr "ファイルをダウンロードできませんでした: ローカルファイルが見つからないか、サーバーがエラーで応答しました"
+
+#. table cell
+#, fuzzy
+msgid "the answer does not match the model"
+msgstr "応答がモデルと一致しません"
+
+#. table cell
+#, fuzzy
+msgid "a value breaks a rule of the Bot API; thrown when the object is created, before any request"
+msgstr "値が Bot API のルールに違反しています。オブジェクト作成時にスローされます (リクエスト前)"
+
+#. paragraph
+#, fuzzy
+msgid "Only the built-in cURL client can tell \"never left\" from \"may have arrived\". With another PSR-18 client a network error is always a <code>DeliveryUnknownException</code>."
+msgstr "組み込みの cURL クライアントだけが「送信されなかった」と「到着した可能性がある」を区別できます。別の PSR-18 クライアントでは、ネットワークエラーは常に <code>DeliveryUnknownException</code> です。"
+
+#. heading
+#, fuzzy
+msgid "Retries"
+msgstr "リトライ"
+
+#. paragraph
+#, fuzzy
+msgid "By default the client retries nothing and never sleeps: an error is thrown at once, and the exception tells you what you need to decide. Whether to wait, queue the message for later or give up is your application's call. In a webhook handler, for instance, sleeping out a <code>retry_after</code> of tens of seconds would hold the HTTP request until Telegram times out and sends the update again."
+msgstr "デフォルトではクライアントは何もリトライせず、スリープもしません。エラーはすぐにスローされ、例外が判断に必要な情報を伝えます。待機するか、後でキューに入れるか、諦めるかはアプリケーション次第です。例えば、Webhook ハンドラで数十秒の <code>retry_after</code> をスリープさせると、HTTP リクエストが Telegram のタイムアウトまで保持され、更新が再送信されます。"
+
+#. paragraph
+#, fuzzy
+msgid "For scripts where waiting is fine, retries can be turned on with <code>maxAttempts</code> (see <a href=\"/telegram/configuration\">Configuration</a>). The client then repeats only what is safe:"
+msgstr "待機が許容されるスクリプトでは、<code>maxAttempts</code> でリトライを有効にできます (<a href=\"/telegram/configuration\">Configuration</a> を参照)。クライアントは安全なものだけを繰り返します:"
+
+#. table cell
+#, fuzzy
+msgid "reading methods (<code>get*</code>)"
+msgstr "読み取りメソッド (<code>get*</code>)"
+
+#. table cell
+#, fuzzy
+msgid "everything else"
+msgstr "その他すべて"
+
+#. table cell
+#, fuzzy
+msgid "429 Too Many Requests"
+msgstr "429 Too Many Requests"
+
+#. table cell
+#, fuzzy
+msgid "retried after <code>retry_after</code>"
+msgstr "<code>retry_after</code> 後にリトライ"
+
+#. table cell
+#, fuzzy
+msgid "5xx, network errors"
+msgstr "5xx, ネットワークエラー"
+
+#. table cell
+#, fuzzy
+msgid "retried after a short pause"
+msgstr "短い休止後にリトライ"
+
+#. table cell
+#, fuzzy
+msgid "thrown: a send must not happen twice"
+msgstr "スロー: 送信は二度行われてはなりません"
+
+#. paragraph
+#, fuzzy
+msgid "It stops after <code>maxAttempts</code> tries in all and then throws. An HTTP client cannot make this choice for you: every Bot API method is a POST, so <code>getMe</code> and <code>sendMessage</code> look the same to it, and <code>retry_after</code> comes in the body of the response."
+msgstr "<code>maxAttempts</code> 回の試行の後に停止し、スローします。HTTP クライアントがこの選択を代行することはできません。すべての Bot API メソッドは POST なので、<code>getMe</code> も <code>sendMessage</code> も同じに見え、<code>retry_after</code> はレスポンスのボディに含まれます。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>LongPolling::listen()</code> waits out flood control and temporary errors on its own whatever <code>maxAttempts</code> is: it is a loop you run precisely to wait for updates."
+msgstr "<code>LongPolling::listen()</code> は <code>maxAttempts</code> に関係なく、フラッド制御と一時的なエラーを独自に待機します。これは更新を待つために実行するループです。"
+
+#. heading
+#, fuzzy
+msgid "Errors in update listeners"
+msgstr "更新リスナーのエラー"
+
+#. paragraph
+#, fuzzy
+msgid "An exception in a listener stops <code>UpdateDispatcher::dispatchAll()</code> unless you give it an error handler; see <a href=\"/telegram/updates\">Receiving updates</a>."
+msgstr "リスナー内の例外は、エラーハンドラを指定しない限り <code>UpdateDispatcher::dispatchAll()</code> を停止します。<a href=\"/telegram/updates\">Receiving updates</a> を参照してください。"

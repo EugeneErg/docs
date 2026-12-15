@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "l10n-php-formatter-icu-i18n-translator"
+msgstr "l10n-php-formatter-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "WordPress <code>.l10n.php</code> files for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: the PHP arrays WordPress 6.5+ loads before a MO file, as <code>wp i18n make-php</code> writes them. Plural forms, contexts and printf placeholders are handled as in <a href=\"https://github.com/EugeneErg/po-formatter-icu-i18n-translator\">PO files</a>, whose formatter this one builds on."
+msgstr "WordPress <code>.l10n.php</code>ファイルは、<a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>用のものです。WordPress 6.5+がMOファイルより先に読み込むPHP配列で、<code>wp i18n make-php</code>が書き出す形式です。複数形、コンテキスト、printfプレースホルダーは<a href=\"https://github.com/EugeneErg/po-formatter-icu-i18n-translator\">POファイル</a>と同様に扱われ、このフォーマッターはその上に構築されています。"
+
+#. heading
+#, fuzzy
+msgid "Keep the PO file as the one that is edited"
+msgstr "POファイルは編集元のまま保持してください"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>.l10n.php</code> file is what a PO file holds without its comments and flags, and less:"
+msgstr "<code>.l10n.php</code>ファイルは、POファイルからコメントとフラグを除き、さらに少ない情報を持ったものです："
+
+#. list item
+#, fuzzy
+msgid "It cannot say which translations wait for a person (<code>fuzzy</code> in PO). <b>Written</b>, machine translations are included by default, so a site shows them at once; pass <code>new L10nPhpFormatter(machine: false)</code> to write only the checked ones. <b>Read</b>, every translation is taken as a person's."
+msgstr "どの翻訳が人の確認を待っているか（POでの<code>fuzzy</code>）は示せません。<b>書き出し時</b>、機械翻訳はデフォルトで含まれるため、サイトはすぐにそれらを表示します。確認済みのものだけを書き出すには<code>new L10nPhpFormatter(machine: false)</code>を渡してください。<b>読み込み時</b>、すべての翻訳は人の翻訳として扱われます。"
+
+#. list item
+#, fuzzy
+msgid "It keeps no plural text: WordPress looks a plural up by its singular. <b>Read</b>, a plural has its singular as its plural text too."
+msgstr "複数形のテキストは保持されません。WordPressは単数形から複数形を引きます。<b>読み込み時</b>、複数形はその単数形を複数形のテキストとしても持ちます。"
+
+#. paragraph
+#, fuzzy
+msgid "So edit the PO file and make this one from it. With <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">eugene-erg/sync-icu-i18n-translator</a> it is a derived file: written anew after its PO file, never read back."
+msgstr "そのため、POファイルを編集し、そこからこのファイルを作成してください。<a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">eugene-erg/sync-icu-i18n-translator</a>を使えば、これは派生ファイルです。POファイルの後に新たに書き出され、読み戻されることは決してありません。"
+
+#. heading
+#, fuzzy
+msgid "The file"
+msgstr "ファイル"
+
+#. list item
+#, fuzzy
+msgid "A context is joined to its text by EOT (<code>\\x04</code>), the plural forms by NUL, as WordPress does."
+msgstr "コンテキストはEOT（<code>\\x04</code>）でテキストと結合され、複数形はNULで結合されます。これはWordPressの仕様に従います。"
+
+#. list item
+#, fuzzy
+msgid "The headers are the translation's own, <code>language</code> and <code>plural-forms</code>, from the PO formatter; WordPress takes the plural forms from them. Other headers stay in the PO file."
+msgstr "ヘッダーはPOフォーマッターからの<code>language</code>と<code>plural-forms</code>で、翻訳固有のものです。WordPressはこれらから複数形を取得します。その他のヘッダーはPOファイルに残ります。"
+
+#. list item
+#, fuzzy
+msgid "The file keeps no <code>php-format</code> flag: a text read back is printf when it has a printf conversion (<code>%s</code>, <code>%1$d</code>…)."
+msgstr "このファイルは<code>php-format</code>フラグを保持しません。読み戻されたテキストは、printf変換（<code>%s</code>、<code>%1$d</code>…）を持つ場合にprintfとして扱われます。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>A file is read without running it.</b> Running a translation file would run whatever code it holds, so the file is tokenized and only <code>&lt;?php return …;</code> with arrays (<code>[]</code> or <code>array()</code>), strings, whole numbers and <code>.</code> between strings is taken — what <code>var_export</code> and WP-CLI write. Anything else — a call, a variable, a constant, code after the return — throws <code>L10nPhpException</code> (<code>TranslatorExceptionInterface</code>), as does an array without <code>messages</code> or a header or message that is not a text."
+msgstr "<b>ファイルは実行せずに読み込まれます。</b> 翻訳ファイルを実行すれば、そこに含まれるどんなコードも実行されてしまうため、ファイルはトークン化され、<code>&lt;?php return …;</code>と配列（<code>[]</code>または<code>array()</code>）、文字列、整数、および文字列間の<code>.</code>のみが取り込まれます。これは<code>var_export</code>とWP-CLIが書き出す形式です。それ以外（関数呼び出し、変数、定数、return後のコードなど）は<code>L10nPhpException</code>（<code>TranslatorExceptionInterface</code>）をスローします。<code>messages</code>やヘッダーを持たない配列、またはヘッダーやメッセージがテキストでない場合も同様です。"
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "テスト"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "サポート対象バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "開始"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "バグ修正"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "セキュリティ修正"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "2.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "2028-12-03 まで"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行が約束する内容と脆弱性の報告方法: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">サポートポリシー</a> と <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">セキュリティポリシー</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

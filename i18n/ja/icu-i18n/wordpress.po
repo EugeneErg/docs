@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "WordPress"
+msgstr "WordPress"
+
+#. paragraph
+#, fuzzy
+msgid "The <a href=\"/icu-i18n/packages/wordpress\">plugin</a> translates the <code>.pot</code> of a plugin or theme into <code>.po</code>, <code>.mo</code> and <code>.l10n.php</code> files, and keeps what people wrote. Its translation memory lives in the site's database, so a text translated once is not sent to a provider again."
+msgstr "この <a href=\"/icu-i18n/packages/wordpress\">プラグイン</a> は、プラグインやテーマの <code>.pot</code> を <code>.po</code>、<code>.mo</code>、<code>.l10n.php</code> ファイルに翻訳し、人が書いた内容を保持します。翻訳メモリはサイトのデータベースに保存されるため、一度翻訳されたテキストは再びプロバイダに送信されません。"
+
+#. heading
+#, fuzzy
+msgid "Installing"
+msgstr "インストール"
+
+#. list item
+#, fuzzy
+msgid "<b>Without Composer:</b> the zip of the <a href=\"https://github.com/EugeneErg/wordpress-icu-i18n-translator/releases/latest\">latest release</a>, uploaded in <i>Plugins → Add New</i>. It carries its libraries, renamed so that another plugin's copies of them never meet these, and the seven providers; it updates itself from the releases, under <i>Dashboard → Updates</i>, installing a zip only when its SHA-256 is the digest GitHub published."
+msgstr "<b>Composer なし:</b> <a href=\"https://github.com/EugeneErg/wordpress-icu-i18n-translator/releases/latest\">最新リリース</a> の zip を <i>プラグイン → 新規追加</i> にアップロードします。ライブラリを同梱し、他のプラグインのコピーと衝突しないよう名前を変更しています。7 つのプロバイダも含まれ、<i>ダッシュボード → 更新</i> からリリース経由で自動更新されます。zip は GitHub が公開したダイジェストと SHA-256 が一致した場合のみインストールされます。"
+
+#. list item
+#, fuzzy
+msgid "<b>With Composer:</b> <code>composer require eugene-erg/wordpress-icu-i18n-translator</code>."
+msgstr "<b>Composer あり:</b> <code>composer require eugene-erg/wordpress-icu-i18n-translator</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Activation makes the tables — on every site of a network when activated for it, and on sites made later; <code>wp icu-i18n install</code> makes or updates them where the plugin is loaded without activation. It needs MySQL or MariaDB, as WordPress does."
+msgstr "有効化するとテーブルが作成されます。ネットワークで有効化した場合はネットワーク内のすべてのサイトと、後から作成されたサイトに対して作成されます。<code>wp icu-i18n install</code> は、有効化せずにプラグインが読み込まれる場所でテーブルを作成または更新します。WordPress と同様に、MySQL または MariaDB が必要です。"
+
+#. heading
+#, fuzzy
+msgid "Providers"
+msgstr "プロバイダ"
+
+#. paragraph
+#, fuzzy
+msgid "<i>Settings → ICU i18n Translator</i> (in the network admin when the plugin is active for a network): for each provider its keys, whether it is used and in what order, and <i>Save and try</i>, which translates \"Hello\" with what was saved. Keys are kept encrypted with the salts of <code>wp-config.php</code> and never shown again."
+msgstr "<i>設定 → ICU i18n Translator</i>（ネットワークでプラグインが有効な場合はネットワーク管理画面）：各プロバイダについて、キー、使用有無、順序を設定し、<i>保存して試す</i> で保存した内容で「Hello」を翻訳します。キーは <code>wp-config.php</code> のソルトで暗号化されて保存され、二度と表示されません。"
+
+#. paragraph
+#, fuzzy
+msgid "Claude, any OpenAI-compatible model (OpenAI, OpenRouter, Ollama…), DeepL, Google Cloud, Azure, Amazon and LibreTranslate are there; requests go through the HTTP API of WordPress (the site's proxy and certificates). The same settings are constants of <code>wp-config.php</code>, which win and lock their fields — keys out of the database:"
+msgstr "Claude、OpenAI 互換のモデル（OpenAI、OpenRouter、Ollama…）、DeepL、Google Cloud、Azure、Amazon、LibreTranslate が利用可能です。リクエストは WordPress の HTTP API（サイトのプロキシと証明書）を経由します。同じ設定は <code>wp-config.php</code> の定数としても指定でき、そちらが優先されフィールドがロックされます（データベース外のキー）:"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>icu_i18n_translator_providers</code> filter gets them and can add any other — a model through a command-line tool, a provider of yours."
+msgstr "<code>icu_i18n_translator_providers</code> フィルタでこれらを取得し、その他のプロバイダ（コマンドラインツール経由のモデル、独自のプロバイダなど）を追加できます。"
+
+#. heading
+#, fuzzy
+msgid "The files"
+msgstr "ファイル"
+
+#. paragraph
+#, fuzzy
+msgid "From <code>languages/{domain}.pot</code>, <code>languages/{domain}-{locale}.po</code> is written as <code>msginit</code> writes it: the notes for translators, the references and the <code>php-format</code> flags of <code>make-pot</code> stay. A text a provider translated is marked <code>fuzzy</code>, for review in Poedit or Loco; a text a person wrote is kept. The <a href=\"/icu-i18n/packages/mo\"><code>.mo</code></a> and <a href=\"/icu-i18n/packages/l10n-php\"><code>.l10n.php</code></a> files are written anew from each <code>.po</code>, with the machine translations in them, so the site shows them at once. WordPress loads them itself: on a page load the plugin does nothing."
+msgstr "<code>languages/{domain}.pot</code> から、<code>languages/{domain}-{locale}.po</code> が <code>msginit</code> と同様に書き出されます。翻訳者向けの注釈、参照、<code>make-pot</code> の <code>php-format</code> フラグは保持されます。プロバイダが翻訳したテキストは <code>fuzzy</code> とマークされ、Poedit や Loco で確認できます。人が書いたテキストは保持されます。<a href=\"/icu-i18n/packages/mo\"><code>.mo</code></a> と <a href=\"/icu-i18n/packages/l10n-php\"><code>.l10n.php</code></a> は各 <code>.po</code> から新たに書き出され、機械翻訳が含まれるため、サイトですぐに表示されます。WordPress がそれ自体で読み込みます。ページ読み込み時にプラグインは何もしません。"
+
+#. paragraph
+#, fuzzy
+msgid "Other layouts and formats: the <code>icu_i18n_translator_patterns</code> and <code>icu_i18n_translator_formatters</code> filters — see the <a href=\"/icu-i18n/packages/wordpress\">plugin's page</a>."
+msgstr "その他のレイアウトと形式: <code>icu_i18n_translator_patterns</code> と <code>icu_i18n_translator_formatters</code> フィルタ — <a href=\"/icu-i18n/packages/wordpress\">プラグインのページ</a> を参照。"

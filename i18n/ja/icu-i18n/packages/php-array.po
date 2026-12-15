@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "PHP array formatter"
+msgstr "PHP 配列フォーマッター"
+
+#. paragraph
+#, fuzzy
+msgid "PHP array translation files, as Laravel keeps them in <code>lang/en/*.php</code>, for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>."
+msgstr "PHP 配列形式の翻訳ファイル。Laravel が <code>lang/en/*.php</code> に保存する形式で、<a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> 用です。"
+
+#. heading
+#, fuzzy
+msgid "The file is never executed"
+msgstr "ファイルは決して実行されません"
+
+#. paragraph
+#, fuzzy
+msgid "A translation file can come from anyone: a translator, an agency, an upload. Including it would run its code. So it is <b>parsed</b> with <a href=\"https://github.com/nikic/PHP-Parser\">nikic/php-parser</a>, and only data is accepted:"
+msgstr "翻訳ファイルは誰からでも届く可能性があります：翻訳者、代理店、アップロードなど。インクルードするとコードが実行されるため、<a href=\"https://github.com/nikic/PHP-Parser\">nikic/php-parser</a> で <b>解析</b> し、データのみを受け入れます:"
+
+#. list item
+#, fuzzy
+msgid "<code>return [...]</code> or <code>return array(...)</code>, optionally after <code>declare(strict_types=1);</code> and comments"
+msgstr "<code>return [...]</code> または <code>return array(...)</code>。<code>declare(strict_types=1);</code> やコメントの後にも続けられます"
+
+#. list item
+#, fuzzy
+msgid "string and integer keys, items without keys (<code>['Mon', 'Tue']</code>)"
+msgstr "文字列キーと整数キー、キーなしの要素(<code>['Mon', 'Tue']</code>)"
+
+#. list item
+#, fuzzy
+msgid "string literals in single or double quotes, nowdoc, heredoc without variables, and <code>'a' . 'b'</code> concatenation"
+msgstr "シングル引用符または二重引用符の文字列リテラル、変数を含まない nowdoc / heredoc、および <code>'a' . 'b'</code> 形式の連結"
+
+#. list item
+#, fuzzy
+msgid "nested arrays"
+msgstr "ネストされた配列"
+
+#. paragraph
+#, fuzzy
+msgid "Anything else is refused with the key and line instead of being run or skipped: a function call, a constant, a variable inside a string, a statement before <code>return</code>, a computed key."
+msgstr "それ以外は実行もスキップもされず、キーと行番号とともに拒否されます：関数呼び出し、定数、文字列内の変数、<code>return</code> 前の文、計算されたキー。"
+
+#. heading
+#, fuzzy
+msgid "Writing"
+msgstr "書き出し"
+
+#. paragraph
+#, fuzzy
+msgid "The output is formatted like Laravel's own files: short arrays, 4 spaces, single quotes, trailing commas, keys in their order. PHP reads it back exactly (checked by a test). Pass <code>strictTypes: true</code> to add <code>declare(strict_types=1);</code>."
+msgstr "出力は Laravel 独自のファイル形式でフォーマットされます：短い配列、4 スペースインデント、シングル引用符、末尾カンマ、キーの順序。PHP はこれを正確に読み戻します（テストで確認済み）。<code>strictTypes: true</code> を渡すと <code>declare(strict_types=1);</code> が追加されます。"
+
+#. heading
+#, fuzzy
+msgid "Writing over a file"
+msgstr "ファイルの上書き"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> (and <code>php artisan i18n:sync</code> of the Laravel package) writes the texts into an existing file instead of writing it anew:"
+msgstr "<code>updateFile()</code>（および Laravel パッケージの <code>php artisan i18n:sync</code>）は、新規作成ではなく既存ファイルにテキストを書き込みます:"
+
+#. list item
+#, fuzzy
+msgid "only the values that changed are replaced (a changed concatenation or heredoc becomes one literal; comments inside it go after the new literal);"
+msgstr "変更された値のみが置き換えられます（変更された連結や heredoc は 1 つのリテラルになり、その中のコメントは新しいリテラルの後に移動されます);"
+
+#. list item
+#, fuzzy
+msgid "missing keys are added at the end of their array, with its indentation; in a list, without keys;"
+msgstr "不足しているキーは、そのインデントとともに配列の末尾に追加されます; リストの場合はキーなしで;"
+
+#. list item
+#, fuzzy
+msgid "keys the source no longer has are removed with their comma and line; comments above them stay;"
+msgstr "ソースになくなったキーは、カンマと行ごと削除されます; それらの上のコメントはそのまま残ります;"
+
+#. list item
+#, fuzzy
+msgid "everything else — comments, order, quotes, alignment, <code>declare</code>, <code>array()</code> — stays as it is."
+msgstr "それ以外（コメント、順序、引用符、配置、<code>declare</code>、<code>array()</code>）はそのまま維持されます。"
+
+#. paragraph
+#, fuzzy
+msgid "The result is read back and compared with what was meant before it is returned; if they differ, nothing is written and <code>PhpArrayFormatException</code> says so."
+msgstr "結果は返される前に読み戻され、意図された内容と比較されます; 異なる場合は何も書き込まれず、<code>PhpArrayFormatException</code> がその旨を通知します。"
+
+#. heading
+#, fuzzy
+msgid "Message syntax"
+msgstr "メッセージ構文"
+
+#. paragraph
+#, fuzzy
+msgid "Messages are ICU by default: <code>{name}</code>, <code>{count, plural, …}</code>. Laravel's own syntax — <code>:name</code> placeholders and <code>apple|apples</code> pluralization — needs <code>LaravelSyntax</code> (package <code>eugene-erg/laravel-syntax-icu-i18n-translator</code>):"
+msgstr "メッセージはデフォルトで ICU 形式です：<code>{name}</code>、<code>{count, plural, …}</code>。Laravel 独自の構文——<code>:name</code> プレースホルダーと <code>apple|apples</code> 形式の複数形——には <code>LaravelSyntax</code>（パッケージ <code>eugene-erg/laravel-syntax-icu-i18n-translator</code>）が必要です:"
+
+#. paragraph
+#, fuzzy
+msgid "It turns Laravel messages into ICU for the translator and back, so the files stay native Laravel."
+msgstr "翻訳者向けに Laravel メッセージを ICU に変換し、元に戻すことで、ファイルはネイティブな Laravel のままです。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "サポート対象バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "開始"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "バグ修正"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "セキュリティ修正"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "2.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "2028-12-01 まで"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行が約束する内容と脆弱性の報告方法: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">サポートポリシー</a> と <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">セキュリティポリシー</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

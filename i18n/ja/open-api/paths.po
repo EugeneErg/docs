@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Paths and operations"
+msgstr "パスと操作"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Paths</code> maps path templates to <code>Paths\\Path</code> objects; a path holds an operation per HTTP method, plus what its operations share."
+msgstr "<code>Paths</code> はパステンプレートを <code>Paths\\Path</code> オブジェクトにマップします。パスは HTTP メソッドごとに 1 つの操作を持ち、その操作が共有するものも保持します。"
+
+#. paragraph
+#, fuzzy
+msgid "A path has to start with a slash, may not name the same <code>{variable}</code> twice, and every <code>{variable}</code> needs a path parameter — on the path or on each of its operations — and every path parameter a <code>{variable}</code>. The constructor of <code>Openapi</code> checks that:"
+msgstr "パスはスラッシュで始まらなければならず、同じ <code>{variable}</code> を 2 回命名できません。また、すべての <code>{variable}</code> にはパスパラメータ（パス上または各操作上）が必要であり、すべてのパスパラメータには <code>{variable}</code> が必要です。<code>Openapi</code> のコンストラクタがこれをチェックします："
+
+#. paragraph
+#, fuzzy
+msgid "Path keys are not PHP identifiers, so they go in by unpacking an array; <code>Paths::fromArray()</code> does the same and also takes the <code>x-</code> extensions of the Paths Object. See <a href=\"./names\">Names, maps and extensions</a>."
+msgstr "パスキーは PHP 識別子ではないため、配列を展開して渡します。<code>Paths::fromArray()</code> も同様に行い、Paths オブジェクトの <code>x-</code> 拡張も受け取ります。<a href=\"./names\">Names, maps and extensions</a> を参照してください。"
+
+#. heading
+#, fuzzy
+msgid "Operations"
+msgstr "操作"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Paths\\Operation</code> takes <code>responses</code>, <code>summary</code>, <code>description</code>, <code>id</code> (printed as <code>operationId</code>), <code>deprecated</code>, <code>parameters</code>, <code>requestBody</code>, <code>tags</code>, <code>security</code>, <code>servers</code>, <code>callbacks</code>, <code>externalDocs</code> and <code>extensions</code>."
+msgstr "<code>Paths\\Operation</code> は <code>responses</code>, <code>summary</code>, <code>description</code>, <code>id</code>（<code>operationId</code> として出力）、<code>deprecated</code>, <code>parameters</code>, <code>requestBody</code>, <code>tags</code>, <code>security</code>, <code>servers</code>, <code>callbacks</code>, <code>externalDocs</code>, <code>extensions</code> を受け取ります。"
+
+#. paragraph
+#, fuzzy
+msgid "In 3.0 an operation needs at least one response; 3.1 allows none."
+msgstr "3.0 では操作に少なくとも 1 つのレスポンスが必要ですが、3.1 ではゼロでも構いません。"
+
+#. heading
+#, fuzzy
+msgid "Responses"
+msgstr "レスポンス"
+
+#. paragraph
+#, fuzzy
+msgid "A named argument cannot start with a digit, so status codes are written with an <code>x</code> that the build drops. Ranges and <code>default</code> work too:"
+msgstr "名前付き引数は数字で始められないため、ステータスコードはビルドで削除される <code>x</code> を付けて記述します。範囲や <code>default</code> も使用できます："
+
+#. paragraph
+#, fuzzy
+msgid "On an operation every key has to be a code, a range or <code>default</code> — <code>new Responses(ok: …)</code> does not build. The same class in <code>components.responses</code> takes ordinary names."
+msgstr "操作上では、すべてのキーはコード、範囲、または <code>default</code> でなければなりません。<code>new Responses(ok: …)</code> はビルドされません。<code>components.responses</code> の同じクラスは通常の名前を受け取ります。"
+
+#. paragraph
+#, fuzzy
+msgid "A response has a <code>description</code>, <code>content</code>, <code>headers</code> and <code>links</code>:"
+msgstr "レスポンスには <code>description</code>, <code>content</code>, <code>headers</code>, <code>links</code> があります："
+
+#. heading
+#, fuzzy
+msgid "Request bodies"
+msgstr "リクエストボディ"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RequestBody</code> takes the same <code>Contents</code> as a response. Media types are keys; <code>Content</code> holds the <code>schema</code>, an <code>example</code> or named <code>examples</code>, and, for forms and multipart, an <code>encoding</code> per property:"
+msgstr "<code>RequestBody</code> はレスポンスと同じ <code>Contents</code> を受け取ります。メディアタイプがキーとなります。<code>Content</code> は <code>schema</code>、<code>example</code> または名前付き <code>examples</code>、そしてフォームと multipart の場合はプロパティごとの <code>encoding</code> を保持します："
+
+#. paragraph
+#, fuzzy
+msgid "<code>encoding</code> means something only for <code>application/x-www-form-urlencoded</code> and <code>multipart/*</code>; <code>Contents</code> refuses it on any other media type."
+msgstr "<code>encoding</code> は <code>application/x-www-form-urlencoded</code> と <code>multipart/*</code> のみで意味を持ちます。<code>Contents</code> はその他のメディアタイプではこれを拒否します。"
+
+#. heading
+#, fuzzy
+msgid "Links"
+msgstr "リンク"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Link</code> names the operation it leads to by the object, not by a string, so it cannot lead to an operation that does not exist. An operation that links to itself — the next page — cannot be passed to its own constructor, so the reference is deferred:"
+msgstr "<code>Link</code> は、文字列ではなくオブジェクトによって遷移先の操作を指定するため、存在しない操作に遷移することはできません。自分自身（次のページ）にリンクする操作は、自身のコンストラクタに渡すことができないため、参照は遅延されます："
+
+#. paragraph
+#, fuzzy
+msgid "An operation with an <code>id</code> is printed as <code>operationId</code>; one without, as an <code>operationRef</code> pointer to its place. The target may be in <code>paths</code>, <code>webhooks</code>, <code>components.pathItems</code> or a callback, of this document or another one handed to the same <code>Builder</code>. <code>Link\\Parameter</code> has a constructor for every runtime expression — <code>requestPath()</code>, <code>requestQuery()</code>, <code>requestHeader()</code>, <code>requestBody()</code>, <code>responseHeader()</code>, <code>responseBody()</code>, <code>expression()</code> — and <code>constant()</code> / <code>json()</code> for literal values."
+msgstr "<code>id</code> を持つ操作は <code>operationId</code> として出力され、持たない操作はその場所を指す <code>operationRef</code> ポインタとして出力されます。ターゲットは、このドキュメントまたは同じ <code>Builder</code> に渡された別のドキュメントの <code>paths</code>, <code>webhooks</code>, <code>components.pathItems</code>、またはコールバックに存在できます。<code>Link\\Parameter</code> はすべてのランタイム式（<code>requestPath()</code>, <code>requestQuery()</code>, <code>requestHeader()</code>, <code>requestBody()</code>, <code>responseHeader()</code>, <code>responseBody()</code>, <code>expression()</code>）のコンストラクタと、リテラル値のための <code>constant()</code> / <code>json()</code> を持ちます。"
+
+#. heading
+#, fuzzy
+msgid "Callbacks and webhooks"
+msgstr "コールバックとウェブフック"
+
+#. paragraph
+#, fuzzy
+msgid "A callback is a map of runtime expressions to path items:"
+msgstr "コールバックはランタイム式からパスアイテムへのマップです："
+
+#. paragraph
+#, fuzzy
+msgid "Webhooks are 3.1 only; a 3.0 document refuses them in the constructor:"
+msgstr "ウェブフックは 3.1 のみです。3.0 ドキュメントはコンストラクタでこれらを拒否します："
+
+#. heading
+#, fuzzy
+msgid "Servers and tags"
+msgstr "サーバーとタグ"
+
+#. paragraph
+#, fuzzy
+msgid "<code>servers</code> exist on the document, on a path and on an operation. An operation's tags are printed by name; the document's <code>tags</code> are where they get a description and <code>externalDocs</code>."
+msgstr "<code>servers</code> はドキュメント、パス、操作に存在します。操作のタグは名前で出力され、ドキュメントの <code>tags</code> はタグに説明と <code>externalDocs</code> を与える場所です。"

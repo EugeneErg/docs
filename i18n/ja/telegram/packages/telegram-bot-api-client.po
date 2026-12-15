@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Telegram Bot API Client"
+msgstr "Telegram Bot API クライアント"
+
+#. paragraph
+#, fuzzy
+msgid "A typed PHP client for the Telegram Bot API with a domain model: the rules of the API live in the types, not in the docs."
+msgstr "ドメインモデルを持つ、Telegram Bot API 用の型付き PHP クライアントです。API のルールはドキュメントではなく型に定義されています。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/telegram-bot-api-client-docs/ covers messages, updates, chats, payments, inline mode, errors and the model."
+msgstr "<b>ドキュメント:</b> https://eugeneerg.github.io/telegram-bot-api-client-docs/ では、メッセージ、更新、チャット、決済、インラインモード、エラー、モデルについて解説しています。"
+
+#. list item
+#, fuzzy
+msgid "<b>Invariants in the types.</b> A button does exactly one thing; pay and game buttons can only come first; callback data is 1–64 bytes; a video note cannot be sent by URL (<code>FileId|LocalFile</code>); an album has 2–10 items and audio goes only with audio; text is either markup or entities, never both."
+msgstr "<b>型における不変条件。</b> ボタンは 1 つの動作しか行いません。支払いボタンとゲームボタンは最初にしか配置できません。コールバックデータは 1〜64 バイトです。ビデオメモは URL から送信できません (<code>FileId|LocalFile</code>)。アルバムは 2〜10 アイテムで、オーディオはオーディオとのみ組み合わせられます。テキストはマークアップかエンティティーのいずれかであり、両方は不可です。"
+
+#. list item
+#, fuzzy
+msgid "<b>A message is an envelope plus content.</b> <code>$message-&gt;content instanceof Text</code> guarantees text; every service event is a class of its own."
+msgstr "<b>メッセージはエンベロープとコンテンツからなります。</b> <code>$message-&gt;content instanceof Text</code> がテキストであることを保証します；すべてのサービスイベントは独自のクラスです。"
+
+#. list item
+#, fuzzy
+msgid "<b>The whole Bot API.</b> All 194 methods and every field of Bot API 10.5. A coverage registry lists every field with its status, a test fails the build when Telegram adds one, and a daily workflow opens a pull request for each new API version."
+msgstr "<b>Bot API 全体。</b> Bot API 10.5 の全 194 メソッドとすべてのフィールドをカバーします。カバレッジレジストリがすべてのフィールドとそのステータスを一覧表示し、Telegram が新しいフィールドを追加するとテストでビルドが失敗し、毎日ワークフローが新しい API バージョンごとにプルリクエストを開きます。"
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing is lost.</b> Whatever the model does not know yet arrives as <code>UnsupportedContent</code> or <code>UnsupportedUpdate</code> with its raw data."
+msgstr "<b>何も失われません。</b> モデルがまだ知らないものはすべて、生データとともに <code>UnsupportedContent</code> または <code>UnsupportedUpdate</code> として届きます。"
+
+#. list item
+#, fuzzy
+msgid "<b>Short, but never ambiguous.</b> A primitive is accepted only where it has one meaning: an <code>int</code> recipient is a chat id, a string in a text is plain text, a string in a button is a URL or callback data. A username, a file, markup or a duration needs its value object."
+msgstr "<b>簡潔で、決して曖昧ではありません。</b> プリミティブは、一つの意味しか持たない場所でのみ受け入れられます。<code>int</code> の受信者はチャット ID、テキスト内の文字列はプレーンテキスト、ボタン内の文字列は URL またはコールバックデータです。ユーザー名、ファイル、マークアップ、期間には値オブジェクトが必要です。"
+
+#. list item
+#, fuzzy
+msgid "<b>PSR:</b> HTTP on PSR-18/17/7 (any client; a built-in cURL one by default), PSR-3 logging, updates as PSR-14 events."
+msgstr "<b>PSR:</b> HTTP は PSR-18/17/7 (任意のクライアント; デフォルトは組み込み cURL)、PSR-3 ロギング、更新は PSR-14 イベントです。"
+
+#. list item
+#, fuzzy
+msgid "<b>No hidden waiting:</b> nothing is retried unless you ask. With <code>maxAttempts</code> the client repeats only what is safe (a 429 after <code>retry_after</code>, 5xx and network errors for reading methods), so nothing is sent twice; <code>RequestNotSentException</code> tells you when your own retry is safe. The token never reaches logs or exceptions."
+msgstr "<b>隠れた待機はありません。</b> 明示的に依頼しない限り、何も再試行されません。<code>maxAttempts</code> では、安全なものだけが繰り返されます (429 は <code>retry_after</code> 後、5xx と読み取りメソッドのネットワークエラー)。二重送信はありません。<code>RequestNotSentException</code> が、独自の再試行が安全な場合を通知します。トークンがログや例外に出ることは決してありません。"
+
+#. list item
+#, fuzzy
+msgid "PHP 8.2+, PHPStan at max with strict rules, PHP CS Fixer, about 500 tests including end-to-end ones with real cURL and live ones against Telegram."
+msgstr "PHP 8.2 以上、厳格なルールで PHPStan を最大レベルで実行、PHP CS Fixer、約 500 のテスト (実際の cURL を使用するエンドツーエンドテストと Telegram に対するライブテストを含む)。"
+
+#. heading
+#, fuzzy
+msgid "Install"
+msgstr "インストール"
+
+#. paragraph
+#, fuzzy
+msgid "Needs <code>ext-json</code> and <code>ext-mbstring</code>. The built-in HTTP client needs <code>ext-curl</code>; otherwise any PSR-18 client works (Guzzle, Symfony HttpClient), found by <code>php-http/discovery</code>."
+msgstr "<code>ext-json</code> と <code>ext-mbstring</code> が必要です。組み込み HTTP クライアントは <code>ext-curl</code> を必要とします。それ以外の場合は、任意の PSR-18 クライアント (Guzzle, Symfony HttpClient) が動作し、<code>php-http/discovery</code> で検出されます。"
+
+#. heading
+#, fuzzy
+msgid "A first bot"
+msgstr "最初のボット"
+
+#. paragraph
+#, fuzzy
+msgid "A complete example with commands, inline buttons, files and error handling is <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/examples/bot.php\"><code>examples/bot.php</code></a>."
+msgstr "コマンド、インラインボタン、ファイル、エラー処理を含む完全な例は <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/examples/bot.php\"><code>examples/bot.php</code></a> です。"
+
+#. heading
+#, fuzzy
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/guide/getting-started\">Guide</a>: messages, updates, chats and users, inline mode, payments, business accounts, bot settings, stickers"
+msgstr "<a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/guide/getting-started\">ガイド</a>: メッセージ、更新、チャットとユーザー、インラインモード、決済、ビジネスアカウント、ボット設定、スタンプ"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/guide/errors\">Errors and retries</a>"
+msgstr "<a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/guide/errors\">エラーと再試行</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/guide/model\">Model, architecture, public API</a>"
+msgstr "<a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/guide/model\">モデル、アーキテクチャ、公開 API</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\">Design decisions and rejected alternatives</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\">設計上の決定と却下された代替案</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">Changelog</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">変更履歴</a>"
+
+#. heading
+#, fuzzy
+msgid "Versioning and compatibility"
+msgstr "バージョン管理と互換性"
+
+#. paragraph
+#, fuzzy
+msgid "The project follows <a href=\"https://semver.org/\">semantic versioning</a>: a minor or patch release never breaks code that uses the public API."
+msgstr "このプロジェクトは <a href=\"https://semver.org/\">セマンティックバージョニング</a> に従います。マイナーリリースやパッチリリースが公開 API を使用するコードを壊すことは決してありません。"
+
+#. list item
+#, fuzzy
+msgid "<b>Public:</b> <code>Telegram</code>, everything in <code>Domain</code> and <code>Application</code> that is not marked <code>@internal</code>, the exceptions in <code>Exception</code>, <code>Infrastructure\\Event</code>, <code>CurlHttpClient</code>, <code>WebhookReplyEncoder</code>, <code>SystemSleeper</code> and the <code>Testing</code> kit."
+msgstr "<b>公開:</b> <code>Telegram</code>、<code>@internal</code> が付与されていない <code>Domain</code> と <code>Application</code> のすべて、<code>Exception</code> の例外、<code>Infrastructure\\Event</code>、<code>CurlHttpClient</code>、<code>WebhookReplyEncoder</code>、<code>SystemSleeper</code>、<code>Testing</code> キット。"
+
+#. list item
+#, fuzzy
+msgid "<b>Internal</b> (<code>@internal</code>, PHPStan and IDEs warn): the ports in <code>Application\\Port</code>, the constructors of the application classes (<code>Telegram</code> creates them), and Gateway, Mapping and Serialization. They may change in any release."
+msgstr "<b>内部</b> (<code>@internal</code>、PHPStan と IDE が警告): <code>Application\\Port</code> のポート、アプリケーションクラスのコンストラクタ (<code>Telegram</code> が作成)、Gateway、Mapping、Serialization。これらは任意のリリースで変更される可能性があります。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Infrastructure\\Raw</code></b> mirrors the Bot API one to one and changes when Telegram changes it, in minor releases."
+msgstr "<b><code>Infrastructure\\Raw</code></b> は Bot API と 1 対 1 で対応し、Telegram が変更するとマイナーリリースで変更されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>New Bot API versions</b> arrive in minor releases: new methods, new optional parameters at the end, new classes. Variants from a newer API than the library knows arrive as <code>Unknown*</code>, <code>UnsupportedContent</code> or <code>UnsupportedUpdate</code>, so an update from Telegram never breaks a running bot."
+msgstr "<b>新しい Bot API バージョン</b> はマイナーリリースで到着します: 新しいメソッド, 末尾の新しいオプションパラメーター, 新しいクラス. ライブラリが知っているよりも新しい API からのバリアントは <code>Unknown*</code>, <code>UnsupportedContent</code> または <code>UnsupportedUpdate</code> として到着するため, Telegram からのアップデートが実行中のボットを決して壊すことはありません。"
+
+#. paragraph
+#, fuzzy
+msgid "Every pull request is compared with the branch it goes into by <a href=\"https://github.com/Roave/BackwardCompatibilityCheck\">Roave BackwardCompatibilityCheck</a>; a break fails the build unless the pull request is labelled <code>breaking-change</code>, which means the next release is a major one, with an upgrade section in the <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">changelog</a>."
+msgstr "すべてのプルリクエストは、マージ先のブランチと <a href=\"https://github.com/Roave/BackwardCompatibilityCheck\">Roave BackwardCompatibilityCheck</a> で比較されます。互換性の破壊はビルドを失敗させます。ただし、プルリクエストに <code>breaking-change</code> ラベルが付いている場合は除きます。その場合、次のリリースはメジャーリリースとなり、<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">変更履歴</a> にアップグレードセクションが追加されます。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"
+
+#. paragraph
+#, fuzzy
+msgid "Every day the <code>Bot API updates</code> workflow downloads the latest specification. If it changed, the workflow opens a pull request with the regenerated Raw layer and a list of new methods and fields. CI does not start on such a pull request by itself: close and reopen it."
+msgstr "毎日、<code>Bot API updates</code> ワークフローが最新の仕様をダウンロードします。変更があった場合、ワークフローは再生成された Raw 層と新しいメソッドとフィールドのリストを伴うプルリクエストを開きます。CI はそのようなプルリクエストに対して自動的に開始されません。閉じて再オープンしてください。"
+
+#. paragraph
+#, fuzzy
+msgid "Tests against the real Telegram live in <code>tests/Live</code> and are not part of <code>composer check</code>. They need a test bot and a chat where it can write (for example, a private chat after <code>/start</code>):"
+msgstr "実際の Telegram に対するテストは <code>tests/Live</code> にあり、<code>composer check</code> の一部ではありません。テストボットと書き込み可能なチャット (例: <code>/start</code> 後のプライベートチャット) が必要です:"
+
+#. paragraph
+#, fuzzy
+msgid "Without the variables the tests are skipped. The optional <code>TELEGRAM_TEST_GROUP_ID</code>, the id or <code>@username</code> of a group where the bot is an administrator, enables the ephemeral message tests. On GitHub they come from the repository secrets and run in the <code>Live Telegram</code> workflow: by hand, after a merge to master and once a week. The tests delete the messages they send and restore the bot settings they change."
+msgstr "変数がない場合、テストはスキップされます。オプションの <code>TELEGRAM_TEST_GROUP_ID</code> (ボットが管理者であるグループの ID または <code>@username</code>) は、一時メッセージテストを有効にします。GitHub ではリポジトリシークレットから取得され、<code>Live Telegram</code> ワークフローで実行されます。手動で、master へのマージ後、週に 1 回です。テストは送信したメッセージを削除し、変更したボット設定を復元します。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/LICENSE\">MIT</a>."
+msgstr "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/LICENSE\">MIT</a>。"

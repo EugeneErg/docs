@@ -1,0 +1,417 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "regular-expression"
+msgstr "正規表現"
+
+#. paragraph
+#, fuzzy
+msgid "Random strings from PCRE patterns, for tests: strings a pattern matches, of the length you ask for, and strings it does not match — near misses that find the bugs in validation. It reads the whole PCRE2 syntax PHP uses (lookarounds, backreferences, recursion, conditionals, verbs) and finds a string for every pattern of the PCRE2 test suite that has one. Around it, patterns as objects: matching, replacing and splitting with exceptions instead of <code>preg_*</code>'s silent <code>false</code> and <code>null</code>, and the syntax tree of a pattern."
+msgstr "PCREパターンからランダムな文字列を生成し、テストに利用します。パターンにマッチする文字列、指定した長さの文字列、そしてパターンにマッチしない文字列（バリデーションのバグを見つけるニアミス）を生成します。PHPが使用するPCRE2構文全体（ルックアラウンド、バックリファレンス、再帰、条件分岐、動詞）を読み取り、PCRE2テストスイートのすべてのパターンに対して、マッチする文字列があればそれを見つけます。その周囲で、パターンをオブジェクトとして扱い、マッチング、置換、分割を例外で行い、<code>preg_*</code>の静かな<code>false</code>や<code>null</code>ではなく、パターンの構文木を提供します。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/regular-expression-docs/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
+msgstr "<b>ドキュメント:</b> https://eugeneerg.github.io/regular-expression-docs/ — ガイド、レシピ、composer/pcre、spatie/regex、T-Regx、PHPRegex、ReverseRegexとの比較。"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "文字列の生成"
+
+#. paragraph
+#, fuzzy
+msgid "A string the whole pattern matches: the tree is walked with random choices (a branch, a repeat count, a character of a class), backreferences repeat what their group made, subroutine calls and recursion make the group again, conditionals follow their condition. Characters come from printable ASCII first, then from the rest of Latin-1 or Unicode when a class (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) allows none of those."
+msgstr "パターン全体にマッチする文字列: 木をランダムな選択（分岐、繰り返し回数、クラスの文字）でたどり、バックリファレンスはグループが生成したものを繰り返し、サブルーチン呼び出しと再帰はグループを再び生成し、条件分岐は条件に従います。文字はまず出力可能なASCIIから、次にクラス（<code>\\p{Linear_B}</code>、<code>[^\\x00-\\x7f]</code>）がそれらを一切許可しない場合にLatin-1またはUnicodeの残りから取得されます。"
+
+#. paragraph
+#, fuzzy
+msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>RegularExpressionException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
+msgstr "ルックアラウンド、<code>\\b</code>、<code>^</code>と<code>$</code>はその位置でチェックされ、いずれかを破るシーケンスは再生成されます。肯定ルックビハインドはそれ以前のテキストの末尾を上書きすることもあるため、<code>(?&gt;.*)(?&lt;=abcd)</code>や<code>([ab])...(?&lt;=\\1)z</code>はすぐにマッチします。末尾アンカーの後にさらにテキストが続く分岐（<code>\\w+</code>の前の<code>(\\s|$)</code>など）は取られません。<code>(*ACCEPT)</code>はサブルーチン呼び出しまたはそれに含まれるマッチを終了します。すべての文字列は返される前にパターン全体に対してマッチングされます。全体としてマッチする文字列がないパターン（<code>a^b</code>、<code>(?&lt;=a)b</code>、無限再帰）は<code>attempts</code>回の試行後に<code>RegularExpressionException</code>をスローし、<code>maxLength</code>より長いものは即座にスローします。PCRE2テストスイートでは、スイートのいずれかのサブジェクトが全体としてマッチする1,378パターンすべてに対して文字列が見つかります。"
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "検索用パターン"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern made to search a text may match no string as a whole: <code>(And|Or)(?=[A-Z])</code> wants a letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in, as <code>preg_match()</code> searches — the lookaheads at its end and the lookbehinds at its start made into text around the match:"
+msgstr "テキストを検索するために作られたパターンは、全体としてマッチする文字列がない場合があります。<code>(And|Or)(?=[A-Z])</code>はマッチの後に文字を必要とします。<code>generateContaining()</code>は、<code>preg_match()</code>が検索するように、パターンがマッチを見つける文字列を作成します。末尾のルックアヘッドと先頭のルックビハインドをマッチの周囲のテキストに変換します:"
+
+#. heading
+#, fuzzy
+msgid "With Faker"
+msgstr "Fakerを使用"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$faker-&gt;seed()</code> makes the strings repeat. <code>fakerphp/faker</code> is not a dependency: install it yourself."
+msgstr "<code>$faker-&gt;seed()</code>は文字列を繰り返し生成します。<code>fakerphp/faker</code>は依存関係ではありません。ご自身でインストールしてください。"
+
+#. heading
+#, fuzzy
+msgid "Length, several strings, strings that do not match"
+msgstr "長さ、複数の文字列、マッチしない文字列"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points in UTF mode, bytes otherwise. With a length the walk aims at it: a length is picked between the bounds, and branches and repeat counts are picked so the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups, so <code>/(..)\\1/</code> is known to make only 4 characters and asking it for 3 throws at once. On the PCRE2 test suite, every length a pattern was seen to make was hit."
+msgstr "長さは文字単位です。UTFモードではコードポイント、それ以外ではバイトです。長さを指定すると、ウォークはそれを目指します。境界間で長さが選択され、分岐と繰り返し回数が選ばれて各部分の合計がそれに達します。サブルーチン呼び出しとバックリファレンスはグループの長さでカウントされるため、<code>/(..)\\1/</code>は4文字のみを生成することがわかっており、3文字を要求すると即座にエラーになります。PCRE2テストスイートでは、パターンが生成することが確認されたすべての長さが達成されます。"
+
+#. paragraph
+#, fuzzy
+msgid "A non-matching string is most often a matching one with a character taken out, put in, changed or moved — a near miss, the kind that finds bugs in validation — and sometimes a random one, made from characters of the pattern and printable ASCII. A pattern that matches every string (<code>/.*/s</code>) throws after <code>attempts</code> tries."
+msgstr "マッチしない文字列は、たいていマッチする文字列から文字を1つ取り除いたり、追加したり、変更したり、移動させたりしたものです。バリデーションのバグを見つけるニアミスであり、時にはパターンの文字と出力可能なASCIIから作られたランダムな文字列です。すべての文字列にマッチするパターン（<code>/.*/s</code>）は<code>attempts</code>回の試行後にエラーをスローします。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> returns different strings; when <code>attempts</code> strings in a row repeat ones already found (<code>/a|b/</code> has only two), it throws and says how many it found."
+msgstr "<code>generateMany()</code>は異なる文字列を返します。<code>attempts</code>個の文字列が連続して既に見つかったものを繰り返す場合（<code>/a|b/</code>は2つしかありません）、エラーをスローして見つかった数を伝えます。"
+
+#. heading
+#, fuzzy
+msgid "Checked against PCRE"
+msgstr "PCRE で検証済み"
+
+#. paragraph
+#, fuzzy
+msgid "<code>PcreConformanceTest</code> reads the 3 000+ patterns of the PCRE2 test suite (see <code>tests/Fixtures</code>) as normal and as extended patterns, and checks every one the installed PCRE compiles against PCRE itself: the groups are PCRE's; the pattern written back compiles, reads back to itself and matches each of the suite's 6 600 subjects exactly as the original; every match is within the computed lengths."
+msgstr "<code>PcreConformanceTest</code>はPCRE2テストスイートの3,000以上のパターン（<code>tests/Fixtures</code>を参照）を通常パターンおよび拡張パターンとして読み込み、インストールされたPCREがコンパイルするすべてのパターンについてPCRE自体と照合します。グループはPCREのものであり、書き戻されたパターンはコンパイルされ、それ自身に読み戻され、スイートの6,600のサブジェクトすべてに対して元のパターンとまったく同じようにマッチし、すべてのマッチは計算された長さの範囲内にあります。"
+
+#. paragraph
+#, fuzzy
+msgid "The grammar is a PEG grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>."
+msgstr "文法は<a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>のPEG文法です。"
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "マッチングと置換"
+
+#. list item
+#, fuzzy
+msgid "A match holds only the groups that took part in it: an optional group that did not is missing (<code>group()</code> gives null, <code>has()</code> false), not <code>''</code>. <code>capture()</code> gives a group's text with its offset in bytes."
+msgstr "マッチは参加したグループのみを保持します。参加しなかったオプショングループは欠落しており（<code>group()</code>はnull、<code>has()</code>はfalse）、<code>''</code>ではありません。<code>capture()</code>はグループのテキストとバイト単位のオフセットを返します。"
+
+#. list item
+#, fuzzy
+msgid "Every <code>preg_*</code> error — the backtrack limit, broken UTF-8 — throws <code>RegularExpressionException</code>; it is never taken for \"no match\"."
+msgstr "すべての<code>preg_*</code>エラー（バックトラック制限、壊れたUTF-8など）は<code>RegularExpressionException</code>をスローし、「マッチなし」の場合は決してスローされません。"
+
+#. list item
+#, fuzzy
+msgid "An invalid pattern or modifier throws when the object is created."
+msgstr "無効なパターンまたは修飾子はオブジェクト作成時にエラーをスローします。"
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::literal('a.b')</code> is a pattern that matches exactly that text; <code>quote()</code> gives the escaped text."
+msgstr "<code>RegularExpression::literal('a.b')</code>はそのテキストに正確にマッチするパターンであり、<code>quote()</code>はエスケープされたテキストを返します。"
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code> puts values from users into a pattern as plain text — escaped for every mode, the <code>x</code> modifier and character classes included; a list of values matches any one of them. A placeholder without a value, or a value without a placeholder, throws."
+msgstr "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code>はユーザーからの値をプレーンテキストとしてパターンに挿入します。すべてのモード、<code>x</code>修飾子、文字クラスを含めてエスケープされます。値のリストはそれらのいずれかにマッチします。値のないプレースホルダー、またはプレースホルダーのない値はエラーをスローします。"
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies several patterns one after another, with one replacement for all or one each (strings and callbacks mixed)."
+msgstr "<code>RegularExpressions</code>は複数のパターンを順次適用し、すべてに1つの置換、または各パターンに1つずつ置換を行います（文字列とコールバックを混在可能）。"
+
+#. paragraph
+#, fuzzy
+msgid "The pattern, modifiers and delimiter are kept apart: <code>new RegularExpression('a/b', 'i')</code> is written as <code>/a\\/b/i</code> — the delimiter is escaped where the pattern has it unescaped. <code>fromPattern()</code> reads one written with any delimiter, <code>{…}</code> and the other mirrored pairs too."
+msgstr "パターン、修飾子、区切り文字は分離されて保持されます。<code>new RegularExpression('a/b', 'i')</code>は<code>/a\\/b/i</code>として記述され、パターンにエスケープされていない区切り文字はエスケープされます。<code>fromPattern()</code>は任意の区切り文字で記述されたもの、<code>{…}</code>やその他の鏡像ペアも読み取ります。"
+
+#. heading
+#, fuzzy
+msgid "The syntax tree"
+msgstr "構文木"
+
+#. paragraph
+#, fuzzy
+msgid "A recursive pattern, with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code>, can be made a parser that gives the tree of a subject, which PCRE cannot: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>."
+msgstr "<code>(?(DEFINE)…)</code>、<code>(?&amp;name)</code>または<code>(?R)</code>を用いた再帰パターンは、PCREができないサブジェクトの構文木を返すパーサーにできます: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>。"
+
+#. heading
+#, fuzzy
+msgid "ReDoS"
+msgstr "ReDoS"
+
+#. paragraph
+#, fuzzy
+msgid "<code>findReDoS()</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
+msgstr "<code>findReDoS()</code>はPCREを無限にバックトラックさせる繰り返しを見つけ、入力でそれぞれを証明します:"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece it matches, many times, an ending that breaks the match — and PCRE itself runs them, with JIT off and the default backtrack limit. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>findReDoS(seconds: 5.0)</code>."
+msgstr "長時間実行される可能性のあるすべての繰り返しは容疑者です。それぞれに対して、ReDoS入力と同様に入力が構築されます。繰り返しに至るテキスト、繰り返しがマッチする部分、それを何度も繰り返す、マッチを破る終了部分。そしてPCRE自体がJITオフ、デフォルトのバックトラック制限でそれらを実行します。PCREが諦めた場合にのみ繰り返しが報告されるため、独自の最適化（必要な文字の欠如、自動所有化など）による誤検知はありません。空のリストは安全性の証明ではありません。検索は<code>findReDoS(seconds: 5.0)</code>で停止します。"
+
+#. heading
+#, fuzzy
+msgid "Linting and optimizing"
+msgstr "リンティングと最適化"
+
+#. paragraph
+#, fuzzy
+msgid "<code>lint()</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
+msgstr "<code>lint()</code>はパターンの中で最も誤りである可能性が高い部分と、より簡潔に記述できる部分を見つけます:"
+
+#. list item
+#, fuzzy
+msgid "<b>Errors</b>: a character of several bytes in a class or repeated, without <code>u</code> — <code>[é]</code>, <code>é+</code>."
+msgstr "<b>エラー</b>: <code>u</code>なしでクラス内または繰り返しにある複数バイト文字 — <code>[é]</code>、<code>é+</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS."
+msgstr "<b>誤りの可能性</b>: 1つの分岐に束縛されるアンカー（<code>^a|b|c$</code>）、句点をまたぐ範囲（<code>[A-z]</code>）、クラス内の単語（<code>[jpg|png]</code>）、クラス内の<code>\\1</code>（参照ではなく文字）、<code>u</code>なしの<code>\\p{L}</code>。決してマッチしない部分 — <code>a^b</code>、<code>a$b</code>、<code>a\\bb</code>、グループ1の前の<code>\\1</code>、<code>a*+a</code>、<code>(?=a)b</code>、末尾の<code>(?:dog|dogs)</code>。パターンを終了する貪欲でない繰り返し、マッチし得ないものの繰り返し、繰り返しアサーション、<code>(.|\\n)</code>、2回記述された分岐、<code>{0}</code>、ReDoS。"
+
+#. list item
+#, fuzzy
+msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+msgstr "<b>注記</b>（<code>info</code>）: <code>[0-9]</code> → <code>\\d</code>、<code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>、<code>(?:a|b)</code> → <code>[ab]</code>、<code>(?:ab)c</code> → <code>abc</code>、<code>(?:ab|)</code> → <code>(?:ab)?</code>、クラス内の重複メンバー、<code>[a-a]</code>、<code>{1}</code>、1メンバーのクラス、何も変更しないまたは既に有効な修飾子、最後の繰り返しのみを保持する繰り返しグループ、何もキャプチャしないグループ、そのまま記述された不可視文字、および最終行の改行を通す<code>^…$</code>（<code>\\z</code>は通さない）。"
+
+#. paragraph
+#, fuzzy
+msgid "35 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+msgstr "合計35ルール。ルールは確信がある場合のみ何かを述べます。PCRE2テストスイートと実際のコードからの671パターンでテスト済み。マッチしないと言われた各部分は<code>(*FAIL)</code>にしても何も変化せず、各簡略化は同じようにマッチします。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>optimize()</code> makes the simplifications:"
+msgstr "<code>optimize()</code>は簡略化を行います:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite keeps what the pattern matches, groups and offsets included; PCRE checks it on strings made from both patterns and their near misses, and rewrites it disagrees with are dropped. It is a check, not a proof. The PHPStan extension reports the errors and likely mistakes of constant patterns; the notes with <code>parameters: regularExpression: {lintSimplifications: true}</code>, none with <code>lint: false</code>."
+msgstr "すべての書き換えは、グループとオフセットを含むパターンのマッチ内容を保持します。PCREは両方のパターンとそのニアミスから作られた文字列でチェックし、同意しない書き換えは破棄されます。これはチェックであり証明ではありません。PHPStan拡張は定数パターンのエラーと誤りの可能性を報告します。注記は<code>parameters: regularExpression: {lintSimplifications: true}</code>で、<code>lint: false</code>ではなし。"
+
+#. heading
+#, fuzzy
+msgid "PCRE versions"
+msgstr "PCRE バージョン"
+
+#. paragraph
+#, fuzzy
+msgid "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>pcreRequirements()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimumPcreVersion()</code> gives the oldest that reads the pattern:"
+msgstr "PHPはビルドに使用したPCRE2を使用します。PHP 8.3では10.42、PHP 8.4ではそれより新しいバージョン、多くのディストリビューションではシステムのもの（<code>PCRE_VERSION</code>でどれかがわかります）。<code>pcreRequirements()</code>はパターンが使用する構文で、すべてのリリースにあるわけではないものと、それを導入したリリースをリストします。<code>minimumPcreVersion()</code>はパターンを読み取れる最も古いリリースを返します。"
+
+#. paragraph
+#, fuzzy
+msgid "The versions come from PCRE2's ChangeLog, from 10.23 on. They are checked against PCRE2 10.42 itself on the PCRE2 test suite: every pattern 10.42 compiles needs nothing newer, and every one it rejects that a newer PCRE compiles needs something newer. <code>syntaxTree('10.42')</code> reads a pattern as a given version does."
+msgstr "バージョンはPCRE2のChangeLog（10.23以降）から取得されます。PCRE2テストスイート上でPCRE2 10.42自体と照合されます。10.42がコンパイルするすべてのパターンはそれより新しいものを必要とせず、10.42が拒否するが新しいPCREがコンパイルするすべてのパターンはそれより新しいものを必要とします。<code>syntaxTree('10.42')</code>は指定されたバージョンが行うようにパターンを読み取ります。"
+
+#. heading
+#, fuzzy
+msgid "Command line"
+msgstr "コマンドライン"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex</code> does it for one pattern, with no analyser:"
+msgstr "<code>vendor/bin/regex</code>は解析器なしで1つのパターンに対してこれを行います:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>-</code> reads the pattern from the input. The exit code is 1 when <code>lint</code> finds an error or a likely mistake or <code>redos</code> a vulnerability, 2 for a pattern PCRE does not compile — for scripts and CI."
+msgstr "<code>-</code>は入力からパターンを読み取ります。終了コードは<code>lint</code>がエラーまたは誤りの可能性を見つけるか、<code>redos</code>が脆弱性を見つけた場合は1、PCREがコンパイルしないパターンの場合は2です。スクリプトやCI用です。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser: those of <code>preg_*</code> calls, of this library, of Laravel's routes and validation rules and of Symfony's <code>Regex</code> constraint and route requirements, written as string literals, their concatenations or class constants. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise."
+msgstr "<code>scan</code>は解析器なしでコードベース全体のパターンをチェックします。<code>preg_*</code>呼び出し、このライブラリ、Laravelのルートとバリデーションルール、Symfonyの<code>Regex</code>制約とルート要件のパターンです。文字列リテラル、それらの連結、またはクラス定数として記述されています。コードは<code>nikic/php-parser</code> 5で読み取られ、PHPStan、Psalm、Rectorがすでに提供しています。それ以外の場合は<code>composer require --dev nikic/php-parser</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 when it finds something and 2 when a file does not parse. A pattern only known at run time, or built from a variable, is not read: PHPStan and Psalm, which know the types, find more."
+msgstr "何かを見つけた場合は1で終了し、ファイルが解析できない場合は2で終了します。実行時にのみ知られるパターン、または変数から構築されたパターンは読み取られません。型を知るPHPStanとPsalmはより多くを見つけます。"
+
+#. heading
+#, fuzzy
+msgid "PHPStan"
+msgstr "PHPStan"
+
+#. paragraph
+#, fuzzy
+msgid "The package has a PHPStan extension; with <code>phpstan/extension-installer</code> it is on by itself, otherwise include <code>vendor/eugene-erg/regular-expression/extension.neon</code>. For patterns written as constant strings:"
+msgstr "このパッケージにはPHPStan拡張機能があります。<code>phpstan/extension-installer</code>があれば自動的に有効になり、そうでない場合は<code>vendor/eugene-erg/regular-expression/extension.neon</code>をインクルードしてください。定数文字列として記述されたパターンについては:"
+
+#. list item
+#, fuzzy
+msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one."
+msgstr "<code>match()</code>、<code>matchAll()</code>、<code>group()</code>、<code>capture()</code>、<code>has()</code>、および型なしの<code>replace()</code>コールバックパラメータは、グループを知る型を取得します。すべてのマッチにあるグループには<code>string</code>、オプションのグループには<code>string|null</code>。"
+
+#. list item
+#, fuzzy
+msgid "The ReDoS check runs the patterns through PCRE at analysis (1 s each at most). Switch it off or give it more time: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
+msgstr "ReDoSチェックは解析時にパターンをPCREで実行します（各1秒まで）。オフにするか、時間を増やしてください: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>。"
+
+#. heading
+#, fuzzy
+msgid "Patterns of Laravel and Symfony"
+msgstr "LaravelとSymfonyのパターン"
+
+#. paragraph
+#, fuzzy
+msgid "Frameworks keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
+msgstr "フレームワークはパターンをプレーン文字列で保持し、PHPStanにそれらがパターンであることを伝えるものは何もありません。拡張機能はどこを調べるべきかを知っており、独自のパターンと同様にチェックします。コンパイル、リンティング、ReDoS:"
+
+#. list item
+#, fuzzy
+msgid "Laravel: <code>where()</code> of a route, <code>Route::pattern()</code> and <code>patterns()</code>, <code>regex:</code> and <code>not_regex:</code> rules — split at <code>|</code> as Laravel splits a field's rules given as a string."
+msgstr "Laravel: ルートの<code>where()</code>、<code>Route::pattern()</code>と<code>patterns()</code>、<code>regex:</code>および<code>not_regex:</code>ルール。Laravelが文字列として与えられたフィールドルールを分割するように<code>|</code>で分割されます。"
+
+#. list item
+#, fuzzy
+msgid "Symfony: the <code>Regex</code> constraint (attribute or <code>new</code>), the <code>requirements</code> of a route attribute."
+msgstr "Symfony: <code>Regex</code>制約（属性または<code>new</code>）、ルート属性の<code>requirements</code>。"
+
+#. list item
+#, fuzzy
+msgid "A route's part is checked as the router compiles it: anchored, with <code>sDu</code>."
+msgstr "ルートの部分はルーターがコンパイルするようにチェックされます。アンカー付き、<code>sDu</code>で。"
+
+#. list item
+#, fuzzy
+msgid "The frameworks need not be installed with this package, nor this package know their versions: their classes are known by name. Off with <code>parameters: regularExpression: {frameworks: false}</code>."
+msgstr "フレームワークはこのパッケージと一緒にインストールする必要はなく、このパッケージがそのバージョンを知る必要もありません。クラスは名前で知られています。<code>parameters: regularExpression: {frameworks: false}</code>でオフにできます。"
+
+#. heading
+#, fuzzy
+msgid "Psalm"
+msgstr "Psalm"
+
+#. paragraph
+#, fuzzy
+msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, and the patterns of Laravel and Symfony."
+msgstr "Psalmでも同じチェックが実行されます: コンパイルできないパターン、ReDoS、リンターが見つけるもの、LaravelとSymfonyのパターン。"
+
+#. paragraph
+#, fuzzy
+msgid "or in <code>psalm.xml</code>, with the settings of the PHPStan extension, all optional:"
+msgstr "または <code>psalm.xml</code> に、PHPStan拡張機能の設定で、すべてオプションです:"
+
+#. paragraph
+#, fuzzy
+msgid "The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>, to suppress or set to <code>info</code> as any other."
+msgstr "問題は <code>InvalidRegularExpression</code>、<code>RegularExpressionReDoS</code>、<code>RegularExpressionLint</code>、<code>UnknownRegularExpressionGroup</code> で、他のものと同様に抑制するか <code>info</code> に設定します。"
+
+#. paragraph
+#, fuzzy
+msgid "The groups are typed as in PHPStan: for Psalm, <code>RegularExpression</code> and <code>MatchResult</code> take the pattern as a template, <code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>, which <code>match()</code> and <code>matchAll()</code> carry on, so <code>group('user')</code> is <code>string</code> and an optional group <code>string|null</code>. <code>RegularExpression</code> alone still means any pattern. The callback of <code>replace()</code> gets the same <code>MatchResult&lt;…&gt;</code>, whether its parameter is untyped or typed <code>MatchResult</code>."
+msgstr "グループはPHPStanと同じように型付けされます: Psalmでは、<code>RegularExpression</code>と<code>MatchResult</code>がパターンをテンプレートとして受け取り、<code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>は<code>match()</code>と<code>matchAll()</code>が引き継ぐため、<code>group('user')</code>は<code>string</code>、オプショングループは<code>string|null</code>です。<code>RegularExpression</code>単体は依然として任意のパターンを意味します。<code>replace()</code>のコールバックは、パラメータが型なしか型付き<code>MatchResult</code>かに関わらず、同じ<code>MatchResult&lt;…&gt;</code>を受け取ります。"
+
+#. heading
+#, fuzzy
+msgid "Rector"
+msgstr "Rector"
+
+#. paragraph
+#, fuzzy
+msgid "Two Rector rules rewrite the patterns written in the code:"
+msgstr "2つのRectorルールがコード内のパターンを書き換えます:"
+
+#. list item
+#, fuzzy
+msgid "<code>OptimizeRegularExpressionRector</code> writes literal patterns as <code>optimize()</code> does — in <code>preg_*</code> calls, <code>RegularExpression::fromPattern()</code> and <code>new RegularExpression()</code>:"
+msgstr "<code>OptimizeRegularExpressionRector</code>はリテラルパターンを<code>optimize()</code>と同じように書き換えます — <code>preg_*</code>呼び出し、<code>RegularExpression::fromPattern()</code>、<code>new RegularExpression()</code>の中で:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite is one PCRE matches the same on; patterns built from variables or constants are left alone."
+msgstr "すべての書き換えは同じPCREにマッチするものです; 変数や定数から構築されたパターンはそのままにされます。"
+
+#. list item
+#, fuzzy
+msgid "<code>LiteralPregToStringFunctionRector</code> takes the regular expression out of plain text: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>, <code>/…/i</code> on ASCII → <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>. Only where nothing can differ: no <code>u</code>, a replacement without <code>$</code> or <code>\\</code>, no limit, no flags."
+msgstr "<code>LiteralPregToStringFunctionRector</code>はプレーンテキストから正規表現を取り出します: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>、ASCII上の<code>/…/i</code> → <code>str_ireplace()</code>、<code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>。何も変わらない場合のみ: <code>u</code>フラグなし、置換文字列に<code>$</code>や<code>\\</code>なし、リミットなし、フラグなし。"
+
+#. heading
+#, fuzzy
+msgid "Explaining"
+msgstr "解説"
+
+#. paragraph
+#, fuzzy
+msgid "<code>explain()</code> reads the pattern out in plain English, one part per line:"
+msgstr "<code>explain()</code>はパターンを平易な英語で読み上げ、1行につき1つの部分を出力します:"
+
+#. paragraph
+#, fuzzy
+msgid "The tree is made of immutable nodes (<code>Syntax\\Nodes</code>): <code>Alternation</code> of <code>Sequence</code>s of <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (with <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (capturing with number and name, non-capturing with options, atomic, branch reset, lookarounds, script runs), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Each writes itself back with <code>__toString()</code> and knows its minimal and maximal length."
+msgstr "木は不変ノード(<code>Syntax\\Nodes</code>)で構成されています: <code>Literal</code>、<code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …)、<code>UnicodeProperty</code>、<code>CharacterClass</code> (<code>Range</code>, <code>PosixClass</code>を伴う)、<code>Quantified</code>、<code>Group</code> (番号と名前によるキャプチャ、オプション付き非キャプチャ、アトミック、ブランチリセット、ルックアラウンド、スクリプトラン)、<code>Conditional</code>、<code>Backreference</code>、<code>Subroutine</code>、<code>Assertion</code>、<code>OptionSetting</code>、<code>Verb</code>、<code>Callout</code>の<code>Sequence</code>sの<code>Alternation</code>です。各ノードは<code>__toString()</code>で自身を書き戻し、最小長と最大長を知っています。"
+
+#. paragraph
+#, fuzzy
+msgid "It covers the PCRE2 syntax PHP uses: escapes in every form (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal or backreference by the PCRE rules), <code>\\Q…\\E</code>, classes with POSIX names, all quantifier forms, named groups in the three syntaxes, branch reset, relative references, recursion and subroutine calls, conditionals, verbs, callouts, start-of-pattern options, comments, and the <code>x</code>/<code>xx</code> modes — also switched on inside a pattern with <code>(?x)</code>. Relative references are resolved to numbers, <code>n</code> (no auto capture) is honoured in numbering."
+msgstr "PHPが使用するPCRE2構文をカバーします: すべての形式のエスケープ (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, PCREルールによる8進数またはバックリファレンス), <code>\\Q…\\E</code>, POSIX名のクラス, すべての量指子形式, 3つの構文の名前付きグループ, ブランチリセット, 相対参照, 再帰とサブルーチン呼び出し, 条件分岐, 動詞, コールアウト, パターン先頭オプション, コメント, および<code>x</code>/<code>xx</code>モード — パターン内で<code>(?x)</code>でも有効にできます。相対参照は数値に解決され, <code>n</code> (自動キャプチャなし) は番号付けで尊重されます。"
+
+#. list item
+#, fuzzy
+msgid "The pattern written back is canonical: comments and extended-mode spaces are dropped, escapes are normalised (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), and it means the same in every mode. <code>normalize()</code> gives it back with the original delimiter and modifiers."
+msgstr "書き戻されるパターンは正規形です: コメントと拡張モードの空白は削除され, エスケープは正規化されます (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), そしてすべてのモードで同じ意味を持ちます。<code>normalize()</code>は元の区切り文字と修飾子でそれを返します。"
+
+#. list item
+#, fuzzy
+msgid "Lengths are in characters (bytes without <code>u</code>). Backreferences and recursion count as 0 to unlimited; <code>\\K</code> and <code>(*ACCEPT)</code> are not taken into account."
+msgstr "長さは文字数(<code>u</code>なしではバイト数)です。バックリファレンスと再帰は0から無制限としてカウントされます; <code>\\K</code>と<code>(*ACCEPT)</code>は考慮されません。"
+
+#. list item
+#, fuzzy
+msgid "<code>{,3}</code> and spaces inside braces are quantifiers since PCRE2 10.43 and text before: the installed version decides, or pass one: <code>syntaxTree('10.43')</code>."
+msgstr "<code>{,3}</code>と中かっこ内の空白はPCRE2 10.43以降で量指子であり, それ以前はテキストです: インストールされたバージョンが決定するか, バージョンを渡します: <code>syntaxTree('10.43')</code>。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 1.x"
+msgstr "1.xからのアップグレード"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+msgstr "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code> → <code>MatchResult</code> or null"
+msgstr "<code>match()</code> → <code>MatchResult</code> または null"
+
+#. table cell
+#, fuzzy
+msgid "<code>replace($subject, string\\|callable)</code> → string or array, <code>count:</code> by reference"
+msgstr "<code>replace($subject, string\\|callable)</code> → 文字列または配列, <code>count:</code> 参照渡し"
+
+#. table cell
+#, fuzzy
+msgid "plain arrays and strings"
+msgstr "プレーンな配列と文字列"
+
+#. table cell
+#, fuzzy
+msgid "a <code>preg_*</code> error: <code>[]</code>, <code>null</code> or an exception"
+msgstr "<code>preg_*</code>エラー: <code>[]</code>, <code>null</code> または例外"
+
+#. table cell
+#, fuzzy
+msgid "always <code>RegularExpressionException</code>"
+msgstr "常に <code>RegularExpressionException</code>"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"

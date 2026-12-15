@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "laravel-syntax-icu-i18n-translator"
+msgstr "laravel-syntax-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel message syntax for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: <code>:name</code> placeholders and <code>a|b</code> plurals with <code>{0}</code> and <code>[2,19]</code> conditions, turned into ICU MessageFormat for translation and written back as Laravel lines."
+msgstr "Laravelメッセージ構文（<a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>）: <code>:name</code> プレースホルダーと <code>a|b</code> 複数形、<code>{0}</code> および <code>[2,19]</code> 条件、ICU MessageFormat への変換と翻訳、Laravel 行への書き戻しに対応。"
+
+#. paragraph
+#, fuzzy
+msgid "It is a syntax, not a file format: give it to a file formatter."
+msgstr "これは構文であり、ファイル形式ではありません。ファイルフォーマッターに渡してください。"
+
+#. paragraph
+#, fuzzy
+msgid "Requires <code>ext-intl</code>."
+msgstr "<code>ext-intl</code> が必要です。"
+
+#. heading
+#, fuzzy
+msgid "Placeholders"
+msgstr "プレースホルダー"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "ICU"
+msgstr "ICU"
+
+#. table cell
+#, fuzzy
+msgid "<code>{Name}</code>, <code>{NAME}</code>: Laravel fills each with its own case, so they stay separate variables"
+msgstr "<code>{Name}</code>, <code>{NAME}</code>: Laravel がそれぞれ大文字・小文字を区別して埋め込むため、別々の変数のままです"
+
+#. table cell
+#, fuzzy
+msgid "<code>:count</code> in a plural form"
+msgstr "複数形における <code>:count</code>"
+
+#. table cell
+#, fuzzy
+msgid "text, quoted in ICU"
+msgstr "ICU で引用されたテキスト"
+
+#. paragraph
+#, fuzzy
+msgid "A placeholder is <code>:</code> followed by a letter or <code>_</code>, then letters, digits and <code>_</code>: <code>10:30</code> is text. Laravel itself replaces only the keys it is given, so <code>Note:important</code> is read as a placeholder here and stays <code>Note:important</code> at runtime unless an <code>important</code> key is passed."
+msgstr "プレースホルダーは <code>:</code> に文字または <code>_</code> が続き、その後に文字、数字、<code>_</code> が続きます。<code>10:30</code> はテキストです。Laravel 自体は渡されたキーのみを置換するため、<code>Note:important</code> はここでプレースホルダーとして読み取られ、<code>important</code> キーが渡されない限り実行時も <code>Note:important</code> のままです。"
+
+#. heading
+#, fuzzy
+msgid "Plurals"
+msgstr "複数形"
+
+#. paragraph
+#, fuzzy
+msgid "A line with <code>|</code> is a plural over <code>:count</code>, as <code>trans_choice()</code> reads it. The conversion asks Laravel rather than imitating it: Laravel's own <code>MessageSelector</code> says what each number shows, php-intl says which CLDR category each number is in. The ICU message then shows <b>the same text for every whole number</b>:"
+msgstr "<code>|</code> を含む行は <code>trans_choice()</code> が読み取るように <code>:count</code> に対する複数形です。変換は模倣ではなく Laravel に問い合わせます: Laravel 独自の <code>MessageSelector</code> が各数字に表示される内容を決定し、php-intl が各数字の CLDR カテゴリを決定します。ICU メッセージはその後、<b>すべての整数に対して同じテキスト</b> を表示します:"
+
+#. list item
+#, fuzzy
+msgid "the text most numbers of a category get becomes that category (<code>one</code>, <code>few</code>, <code>many</code>, …);"
+msgstr "カテゴリのほとんどの数字が取得するテキストがそのカテゴリ (<code>one</code>, <code>few</code>, <code>many</code>, …) になります;"
+
+#. list item
+#, fuzzy
+msgid "numbers that get something else become <code>=N</code>. <code>[2,19]</code> is listed number by number, as ICU has no ranges;"
+msgstr "その他のテキストを取得する数字は <code>=N</code> になります。<code>[2,19]</code> は ICU に範囲がないため、数字ごとにリストされます;"
+
+#. list item
+#, fuzzy
+msgid "<code>[20,*]</code> and the plain forms become the categories, as they cover numbers without end."
+msgstr "<code>[20,*]</code> とプレーンフォームはカテゴリになります。これらは終わりのない数字をカバーするためです。"
+
+#. paragraph
+#, fuzzy
+msgid "Back to Laravel, there is one form per Laravel plural index, followed by <code>{N}</code> and <code>[a,b]</code> conditions for the numbers that differ, consecutive numbers merged into ranges. When every form is the same text, the line is written as people write it: <code>{0} None|[1,*] :count items</code>. Every line is checked against <code>MessageSelector</code> before it is returned, and refused if any number would show something else."
+msgstr "Laravel に戻すと、Laravel の複数形インデックスごとに 1 つの形式があり、異なる数字に対して <code>{N}</code> と <code>[a,b]</code> 条件が続き、連続する数字は範囲にマージされます。すべての形式が同じテキストの場合、行は次のように書かれます: <code>{0} None|[1,*] :count items</code>。すべての行は返される前に <code>MessageSelector</code> でチェックされ、いずれかの数字が異なる表示になる場合は拒否されます。"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel's quirks are kept, not fixed. In <code>{0} No apples|:count apple|:count apples</code> (en) the number 1 shows <code> No apples</code>, because conditions keep their place in the form list; the ICU message says so too."
+msgstr "Laravel の癖は修正されずに保持されます。<code>{0} No apples|:count apple|:count apples</code> (en) では、数字 1 は <code> No apples</code> を表示します。条件は形式リスト内の位置を保持するためです。ICU メッセージも同様に記述します。"
+
+#. paragraph
+#, fuzzy
+msgid "Limits, to keep messages readable and the check fast:"
+msgstr "メッセージを読みやすくしチェックを高速にするための制限:"
+
+#. list item
+#, fuzzy
+msgid "at most 1000 exact numbers (<code>=N</code>) per message;"
+msgstr "メッセージあたり最大 1000 個の正確な数字 (<code>=N</code>);"
+
+#. list item
+#, fuzzy
+msgid "condition bounds up to 100 000."
+msgstr "条件の境界は最大 100,000。"
+
+#. paragraph
+#, fuzzy
+msgid "Notes:"
+msgstr "注意:"
+
+#. list item
+#, fuzzy
+msgid "Whole numbers are compared from 0 to 1099 (past the largest bound plus 200, if it is higher) and at a few large numbers. Laravel rules repeat every 10 or 100, so this covers them."
+msgstr "整数は 0 から 1099 まで（最大境界より 200 が大きい場合はそれ以降）およびいくつかの大きな数字で比較されます。Laravel のルールは 10 または 100 ごとに繰り返されるため、これでカバーされます。"
+
+#. list item
+#, fuzzy
+msgid "Fractions: where no whole number is <code>other</code> (ru, pl, uk…), ICU <code>other</code> gets the form of large numbers. Laravel has no fraction rules, so <code>other</code> is dropped on the way back."
+msgstr "分数: 整数が <code>other</code> にならない場合 (ru, pl, uk…)、ICU <code>other</code> は大きな数字の形式を取得します。Laravel には分数ルールがないため、<code>other</code> は戻す際に削除されます。"
+
+#. list item
+#, fuzzy
+msgid "<code>#</code> shows the number as the locale writes it (<code>10,000</code>), Laravel shows <code>10000</code>. This matters only while the message is in ICU: the line written back has <code>:count</code> again."
+msgstr "<code>#</code> はロケールの表記で数字を表示します (<code>10,000</code>)。Laravel は <code>10000</code> を表示します。これはメッセージが ICU にある間のみ重要です。書き戻された行には再び <code>:count</code> が含まれます。"
+
+#. list item
+#, fuzzy
+msgid "Spaces at the ends of a form are not part of it. Laravel trims a form chosen by a condition, but not one it falls back to: <code>{1} :count file|[2,*] :count files</code> shows \" 0 files\" for 0. Both ways the text is taken without them, so such a line comes back from a translation as <code>{1} :count file|[2,*] :count files</code>, not as an error."
+msgstr "形式の末尾のスペースはその一部ではありません。Laravel は条件で選択された形式をトリムしますが、フォールバックする形式はトリムしません: <code>{1} :count file|[2,*] :count files</code> は 0 に対して「 0 files」を表示します。どちらの場合もテキストはそれらなしで取得されるため、そのような行は翻訳から <code>{1} :count file|[2,*] :count files</code> として戻り、エラーにはなりません。"
+
+#. list item
+#, fuzzy
+msgid "The locale goes to Laravel as it is: <code>MessageSelector</code> knows <code>pt_BR</code> but not <code>pt-BR</code>. Use the locale strings your application uses."
+msgstr "ロケールはそのまま Laravel に渡されます: <code>MessageSelector</code> は <code>pt_BR</code> を知っていますが <code>pt-BR</code> は知りません。アプリケーションが使用するロケール文字列を使用してください。"
+
+#. heading
+#, fuzzy
+msgid "What has no Laravel form"
+msgstr "Laravel 形式を持たないもの"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fromIcu()</code> throws <code>LaravelSyntaxException</code> (a <code>TranslatorExceptionInterface</code>) for:"
+msgstr "<code>fromIcu()</code> は次の場合に <code>LaravelSyntaxException</code> (<code>TranslatorExceptionInterface</code>) をスローします:"
+
+#. list item
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, several plurals in one message, a plural inside a plural;"
+msgstr "<code>select</code>, <code>selectordinal</code>, 1 つのメッセージ内の複数の複数形、複数形の中の複数形;"
+
+#. list item
+#, fuzzy
+msgid "a plural over a variable other than <code>count</code> (trans_choice fills <code>:count</code>), or with <code>offset</code>;"
+msgstr "<code>count</code> 以外の変数に対する複数形 (trans_choice は <code>:count</code> を埋め込む)、または <code>offset</code> を伴う場合;"
+
+#. list item
+#, fuzzy
+msgid "dates, times and formatted numbers (<code>{n, number, percent}</code>); a plain <code>{n, number}</code> becomes <code>:n</code>;"
+msgstr "日付、時刻、書式付き数字 (<code>{n, number, percent}</code>); プレーンな <code>{n, number}</code> は <code>:n</code> になります;"
+
+#. list item
+#, fuzzy
+msgid "<code>|</code> in text: Laravel would split the line on it;"
+msgstr "テキスト内の <code>|</code>: Laravel はそれによって行を分割します;"
+
+#. list item
+#, fuzzy
+msgid "a plural form that starts like a condition (<code>[1] …</code>)."
+msgstr "条件のように始まる複数形 (<code>[1] …</code>)。"
+
+#. paragraph
+#, fuzzy
+msgid "Text around a plural is moved into each form: <code>You have {count, plural, one {# apple} other {# apples}}</code> becomes <code>You have :count apple|You have :count apples</code>."
+msgstr "複数形の周囲のテキストは各形式に移動されます: <code>You have {count, plural, one {# apple} other {# apples}}</code> は <code>You have :count apple|You have :count apples</code> になります。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"
+
+#. paragraph
+#, fuzzy
+msgid "The tests compare both directions with Laravel's <code>MessageSelector</code> and php-intl's <code>MessageFormatter</code> for every number from 0 to 999."
+msgstr "テストは Laravel の <code>MessageSelector</code> と php-intl の <code>MessageFormatter</code> を使用して、0 から 999 までのすべての数字について両方向を比較します。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "サポート対象バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "開始"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "バグ修正"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "セキュリティ修正"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "2.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "2028-12-01 まで"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行が約束する内容と脆弱性の報告方法: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">サポートポリシー</a> と <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">セキュリティポリシー</a>。"

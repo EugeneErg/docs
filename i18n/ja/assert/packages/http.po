@@ -131,11 +131,6 @@ msgstr "<code>#[Header]</code>（シンプル）"
 msgid "<code>3,4,5</code> (or the header three times)"
 msgstr "<code>3,4,5</code>（またはヘッダーを3回）"
 
-#. paragraph
-#, fuzzy
-msgid "A field is an object when its type is a class of yours, or an array in the deepObject style; a list when it is an array; one value otherwise. The query is read as it was sent, so a name repeated keeps every value."
-msgstr "フィールドは、その型が自分のクラスであるか、deepObject スタイルの配列の場合はオブジェクト、配列の場合はリスト、それ以外は単一の値です。クエリは送信された通りに読み取られるため、名前が繰り返されるとすべての値が保持されます。"
-
 #. heading
 #, fuzzy
 msgid "Writing a request or a response"
@@ -200,3 +195,37 @@ msgstr "要件"
 #, fuzzy
 msgid "PHP 8.3+, eugene-erg/assert 0.18.1+. psr/http-message for the readers of PSR-7, psr/http-factory for its writers."
 msgstr "PHP 8.3+、eugene-erg/assert 0.18.1+。PSR-7 のリーダーには psr/http-message、そのライターには psr/http-factory が必要です。"
+
+#. paragraph
+#, fuzzy
+msgid "A field is an object when its type is a class of yours, or an array in the deepObject style; a list when it is an array; one value otherwise. Each part takes the styles OpenAPI gives it — a path simple, label or matrix; a query form, spaceDelimited, pipeDelimited or deepObject; a header simple; a cookie form or cookie, a list or an object in one value (<code>explode</code> is false for a cookie, and a cookie list exploded is refused) — and a style that cannot write its field is a <code>LogicException</code> when the class is first read or written: deepObject of one value, spaceDelimited or pipeDelimited of one value or exploded, a list of objects in a query (send it in the body). The query is read as it was sent, so a name repeated keeps every value."
+msgstr "フィールドは、その型が自分のクラスであるか deepObject スタイルの配列の場合はオブジェクト、配列の場合はリスト、それ以外は単一の値となります。各部分は OpenAPI が与えるスタイルを取ります — パスは simple、label または matrix；クエリは form、spaceDelimited、pipeDelimited または deepObject；ヘッダーは simple；クッキーは form または cookie、単一値でのリストまたはオブジェクト（<code>explode</code> はクッキーでは false で、クッキーのリストの explode は拒否されます）— そして、フィールドを書き出せないスタイルは、クラスが最初に読み書きされたときに <code>LogicException</code> となります：単一値の deepObject、単一値または exploded の spaceDelimited または pipeDelimited、クエリ内のオブジェクトのリスト（ボディで送信してください）。クエリは送信された通りに読み込まれるため、同じ名前が繰り返されてもすべての値が保持されます。"
+
+#. heading
+#, fuzzy
+msgid "Problems"
+msgstr "問題"
+
+#. paragraph
+#, fuzzy
+msgid "An answer to a request that breaks the rules or cannot be read is a <code>Problems\\Problem</code> (RFC 9457, <code>application/problem+json</code>): <code>title</code>, <code>status</code>, <code>type</code> (<code>about:blank</code>), <code>detail</code>, <code>instance</code>, and <code>errors</code> where fields broke rules — each a <code>Problems\\Error</code> of <code>in</code> (body, query, path, header, cookie), a JSON Pointer within it, the code of the rule and its message:"
+msgstr "ルールに違反する、または読み取れないリクエストへの回答は <code>Problems\\Problem</code> (RFC 9457, <code>application/problem+json</code>) です：<code>title</code>, <code>status</code>, <code>type</code> (<code>about:blank</code>), <code>detail</code>, <code>instance</code>, そしてフィールドがルールを破った場合の <code>errors</code> — 各々は <code>Problems\\Error</code> で、<code>in</code> (body, query, path, header, cookie)、その中の JSON Pointer、ルールのコードとそのメッセージを持ちます："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Problem::unreadable($why)</code> is the 400 of a body not in its format, without errors. Its empty members are left out, not written as null (<code>#[OmitNulls]</code>, which any class of yours can take too). The adapters write it; being a class with attributes, its schema comes from it as any other."
+msgstr "<code>Problem::unreadable($why)</code> は、フォーマットにないボディの 400 レスポンスで、エラーはありません。空のメンバーは省略され、null として書き出されません（<code>#[OmitNulls]</code>、これは自分のクラスでも利用できます）。アダプターが書き出します；属性を持つクラスであるため、そのスキーマは他のクラスと同様にそこから導かれます。"
+
+#. heading
+#, fuzzy
+msgid "Responses a controller chooses"
+msgstr "コントローラーが選択するレスポンス"
+
+#. paragraph
+#, fuzzy
+msgid "<code>#[Responds(OrderView::class, 201)]</code> on a method or a closure a route calls, as many as it gives (200 when only the class is named), <code>#[Responds(status: 204)]</code> for one without a body: what the document of the route says and what an adapter checks the controller returned against. The answers to a request that breaks the rules, cannot be read or is not let in are not declared."
+msgstr "ルートが呼び出すメソッドまたはクロージャに <code>#[Responds(OrderView::class, 201)]</code> を付与し、必要なだけ指定します（クラス名のみの場合は 200）、ボディのないものには <code>#[Responds(status: 204)]</code> を付与します：ルートのドキュメントが記述する内容と、アダプターがコントローラーの返り値をチェックする際の基準となります。ルールに違反する、読み取れない、または許可されていないリクエストへの回答は宣言されません。"
+
+#, fuzzy
+#~ msgid "A field is an object when its type is a class of yours, or an array in the deepObject style; a list when it is an array; one value otherwise. The query is read as it was sent, so a name repeated keeps every value."
+#~ msgstr "フィールドは、その型が自分のクラスであるか、deepObject スタイルの配列の場合はオブジェクト、配列の場合はリスト、それ以外は単一の値です。クエリは送信された通りに読み取られるため、名前が繰り返されるとすべての値が保持されます。"

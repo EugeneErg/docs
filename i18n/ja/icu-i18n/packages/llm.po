@@ -1,0 +1,217 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "LLM ICU i18n Translator"
+msgstr "LLM ICU i18n Translator"
+
+#. paragraph
+#, fuzzy
+msgid "A translation provider for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> that works with any language model: a hosted API, a local server, or a command-line tool."
+msgstr "任意の言語モデル（ホスト型 API、ローカルサーバー、コマンドライン ツール）で動作する、<a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> 用の翻訳プロバイダーです。"
+
+#. paragraph
+#, fuzzy
+msgid "The library keeps two concerns apart:"
+msgstr "このライブラリは 2 つの関心事を分離しています："
+
+#. list item
+#, fuzzy
+msgid "<b>the translation core</b> (<code>LlmTranslator</code>): prompts, batching, the answer format and its checks. Same for every model;"
+msgstr "<b>翻訳コア</b>（<code>LlmTranslator</code>）: プロンプト、バッチ処理、回答の形式とそのチェック。すべてのモデルで共通；"
+
+#. list item
+#, fuzzy
+msgid "<b>the transport</b>: how to reach a model. Adding a model means writing a transport, nothing else."
+msgstr "<b>トランスポート</b>: モデルに到達する方法。モデルを追加するには、トランスポートを記述するだけで、それ以外は不要です。"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "インストール"
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>ext-intl</code>, <code>eugene-erg/icu-i18n-translator</code> ^4.0 and any PSR-18 HTTP client for HTTP transports."
+msgstr "PHP 8.2 以上、<code>ext-intl</code>、<code>eugene-erg/icu-i18n-translator</code> ^4.0、HTTP トランスポート用の任意の PSR-18 HTTP クライアントが必要です。"
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "使用方法"
+
+#. heading
+#, fuzzy
+msgid "OpenAI and compatible servers"
+msgstr "OpenAI と互換サーバー"
+
+#. paragraph
+#, fuzzy
+msgid "The same transport covers OpenAI, OpenRouter, DeepSeek, Mistral and local servers (Ollama, LM Studio, vLLM, llama.cpp server):"
+msgstr "同じトランスポートで OpenAI、OpenRouter、DeepSeek、Mistral、ローカルサーバー（Ollama、LM Studio、vLLM、llama.cpp サーバー）をカバーします："
+
+#. paragraph
+#, fuzzy
+msgid "A server without structured output (older Ollama, some llama.cpp builds) is used as a text model:"
+msgstr "構造化出力に対応していないサーバー（旧バージョンの Ollama、一部の llama.cpp ビルド）はテキスト モデルとして使用されます："
+
+#. heading
+#, fuzzy
+msgid "Command-line tools"
+msgstr "コマンドライン ツール"
+
+#. paragraph
+#, fuzzy
+msgid "The tool reads the prompt from stdin and prints the answer. It is run without a shell, and it signs in on its own, so the library never sees credentials:"
+msgstr "ツールは stdin からプロンプトを読み取り、回答を出力します。シェルなしで実行され、自動的にサインインするため、ライブラリが認証情報を目にすることはありません："
+
+#. heading
+#, fuzzy
+msgid "Options"
+msgstr "オプション"
+
+#. paragraph
+#, fuzzy
+msgid "Put it into the translator alone or as one of the providers of a <code>ProviderChain</code>."
+msgstr "翻訳ツールに単体で、または <code>ProviderChain</code> のプロバイダーの 1 つとして組み込みます。"
+
+#. heading
+#, fuzzy
+msgid "How a translation is checked"
+msgstr "翻訳のチェック方法"
+
+#. list item
+#, fuzzy
+msgid "Variables become <code>{{0}}</code>, <code>{{1}}</code> and the model never sees ICU syntax, so it cannot break it."
+msgstr "変数は <code>{{0}}</code>、<code>{{1}}</code> になり、モデルは ICU 構文を目にしないため、それを壊すことはできません。"
+
+#. list item
+#, fuzzy
+msgid "Texts travel as JSON with ids, so quotes, new lines and markup in a text are not confused with the instructions."
+msgstr "テキストは ID 付きの JSON として転送されるため、テキスト内の引用符、改行、マークアップが指示と混同されることはありません。"
+
+#. list item
+#, fuzzy
+msgid "Every answer is checked: the same placeholders as many times as in the original, nothing empty, no unknown or duplicated ids. Spaces around the text are restored from the original."
+msgstr "すべての回答がチェックされます：元と同じ数のプレースホルダー、空でないこと、不明または重複した ID がないこと。テキスト周囲のスペースは元から復元されます。"
+
+#. list item
+#, fuzzy
+msgid "A text that fails the check is asked again on its own; if it fails again, the call throws and a <code>ProviderChain</code> moves on to the next provider. A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>."
+msgstr "チェックに失敗したテキストは自動的に再送信されます。再度失敗した場合、呼び出しは例外をスローし、<code>ProviderChain</code> は次のプロバイダーに移動します。ネットワーク エラーは翻訳ツールによって再試行されません：HTTP クライアントがすでにレート制限と過負荷（429、5xx、529、<code>Retry-After</code> を尊重）を再試行しています。<code>RetryPolicy</code> を参照してください。"
+
+#. list item
+#, fuzzy
+msgid "Texts without letters (<code>{{0}} %</code>, <code>42</code>) are not sent at all."
+msgstr "文字を含まないテキスト（<code>{{0}} %</code>、<code>42</code> など）はまったく送信されません。"
+
+#. list item
+#, fuzzy
+msgid "A text that already contains <code>{{N}}</code> cannot be told from a variable and is refused (<code>UntranslatableTextException</code>)."
+msgstr "すでに <code>{{N}}</code> を含むテキストは変数と区別できず、拒否されます（<code>UntranslatableTextException</code>）。"
+
+#. heading
+#, fuzzy
+msgid "Whole messages"
+msgstr "メッセージ全体"
+
+#. paragraph
+#, fuzzy
+msgid "<code>LlmTranslator</code> is also a <code>MessageTranslatorInterface</code> provider: for files and <code>translateMessage()</code> the translator sends whole ICU messages, and the model writes every plural form and select branch at once, agreed with the target language. Russian gets <code>one</code>, <code>few</code>, <code>many</code> and <code>other</code> for an English <code>one</code>/<code>other</code>; the prompt lists the categories of the target language with sample numbers (CLDR, from php-intl), and the ordinal ones when a message uses <code>selectordinal</code>."
+msgstr "<code>LlmTranslator</code> は <code>MessageTranslatorInterface</code> プロバイダーでもあります：ファイルと <code>translateMessage()</code> に対して、翻訳ツールは ICU メッセージ全体を送信し、モデルは対象言語に合わせてすべての複数形と select ブランチを一度に作成します。ロシア語は英語の <code>one</code>/<code>other</code> に対して <code>one</code>、<code>few</code>、<code>many</code>、<code>other</code> を取得します。プロンプトは対象言語のカテゴリをサンプル番号（CLDR、php-intl から）とともにリストし、メッセージが <code>selectordinal</code> を使用する場合は序数カテゴリもリストします。"
+
+#. list item
+#, fuzzy
+msgid "Messages travel as JSON with ids, their context and the note the file has for a translator (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, a String Catalog comment); the answer has a JSON Schema of its own."
+msgstr "メッセージは ID、コンテキスト、ファイルが翻訳者に残すメモ（PO <code>#.</code>、XLIFF <code>&lt;note&gt;</code>、String Catalog のコメント）を付けた JSON として転送されます。回答には独自の JSON Schema があります。"
+
+#. list item
+#, fuzzy
+msgid "An answer that is not a valid ICU message, is empty or comes twice is left out; the missing ones are asked once more in one request."
+msgstr "有効な ICU メッセージでない回答、空の回答、重複した回答は除外されます。不足分は 1 回のリクエストで再度尋ねられます。"
+
+#. list item
+#, fuzzy
+msgid "What is still missing is left to the translator: it checks every answer against the original (the same arguments and selectors, the plural forms of the language) and translates the rest variant by variant, as above."
+msgstr "まだ不足している分は翻訳者に委ねられます：翻訳者はすべての回答を元と照合（同じ引数とセレクタ、言語の複数形）し、残りを上記と同様にバリアントごとに翻訳します。"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing to configure: registering <code>LlmTranslator</code> as a provider enables both paths."
+msgstr "設定不要：<code>LlmTranslator</code> をプロバイダーとして登録すると、両方のパスが有効になります。"
+
+#. heading
+#, fuzzy
+msgid "Trying it with a local model"
+msgstr "ローカルモデルで試す"
+
+#. paragraph
+#, fuzzy
+msgid "Small models (under 3B parameters) translate poorly and lose placeholders more often; the checks catch that, but expect more retries. Placeholders survive in mid-size models too, but instructions such as the form of address are followed less reliably: in our run Claude Haiku mixed \"ты\" and the infinitive where Claude Sonnet did not. For production translations use a strong model."
+msgstr "小規模モデル（3B パラメータ未満）の翻訳品質は低く、プレースホルダーを失うことも多いです。チェックで検出されますが、再試行が増えると予想してください。中規模モデルでもプレースホルダーは維持されますが、敬称などの指示は確実に守られるとは限りません。当社の実行では Claude Haiku が「ты」と不定詞を混在させたのに対し、Claude Sonnet はそうしませんでした。本番環境での翻訳には、強力なモデルを使用してください。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "サポート対象バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "開始"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "バグ修正"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "セキュリティ修正"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "2.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-11-30"
+msgstr "2028-11-30 まで"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行が約束する内容と脆弱性の報告方法: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">サポートポリシー</a> と <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">セキュリティポリシー</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "string-parser"
+msgstr "string-parser"
+
+#. paragraph
+#, fuzzy
+msgid "Splits a string into a tree of named regions described by a small grammar: each region starts and ends at a regular expression and may contain other regions."
+msgstr "小さな文法で記述された名前付き領域の木に文字列を分割します。各領域は正規表現で開始と終了し、他の領域を含むことができます。"
+
+#. quote
+#, fuzzy
+msgid "<b>Superseded by <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>.</b> This package gets no new features. The ecosystem no longer uses it: since 3.0 <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> parses with peg-parser, and so does the PO formatter. A region becomes a <code>Peg::node()</code> between its start and end patterns; unlike this package, peg-parser also says where and why a string does not match."
+msgstr "<b>後継は <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a> です。</b> このパッケージに新機能は追加されません。エコシステムではもう使用されていません: 3.0 以降、<a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> は peg-parser で解析し、PO フォーマッタも同様です。領域は開始パターンと終了パターンの間の <code>Peg::node()</code> になります。このパッケージとは異なり、peg-parser は文字列が一致しない場所と理由も示します。"
+
+#. paragraph
+#, fuzzy
+msgid "The subject is read character by character (UTF-8). At every character the children of the current region are tried first, then its end pattern. Patterns are PCRE without delimiters, matched with the <code>u</code> and <code>s</code> flags."
+msgstr "対象は文字ごとに（UTF-8 で）読み込まれます。各文字で、現在の領域の子がまず試され、次にその終了パターンが試されます。パターンは区切り文字なしの PCRE で、<code>u</code> フラグと <code>s</code> フラグでマッチングされます。"
+
+#. heading
+#, fuzzy
+msgid "Grammar"
+msgstr "文法"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Root</code> is the outer region, <code>Item</code> a region inside another; their options:"
+msgstr "<code>Root</code> は外側の領域、<code>Item</code> は別の領域内の領域です。オプションは次のとおりです。"
+
+#. table cell
+#, fuzzy
+msgid "Option"
+msgstr "オプション"
+
+#. table cell
+#, fuzzy
+msgid "Default"
+msgstr "デフォルト"
+
+#. table cell
+#, fuzzy
+msgid "Meaning"
+msgstr "意味"
+
+#. table cell
+#, fuzzy
+msgid "(Root: <code>null</code>, from the start)"
+msgstr "(Root: <code>null</code>、開始から)"
+
+#. table cell
+#, fuzzy
+msgid "where the region begins"
+msgstr "領域が開始する場所"
+
+#. table cell
+#, fuzzy
+msgid "(Root: <code>null</code>, to the end)"
+msgstr "(Root: <code>null</code>、終了まで)"
+
+#. table cell
+#, fuzzy
+msgid "where it ends"
+msgstr "領域が終了する場所"
+
+#. table cell
+#, fuzzy
+msgid "the start is the beginning of the region's text instead of being skipped"
+msgstr "開始はスキップされるのではなく、領域のテキストの先頭になります"
+
+#. table cell
+#, fuzzy
+msgid "Item <code>true</code>, Root <code>false</code>"
+msgstr "Item: <code>true</code>、Root: <code>false</code>"
+
+#. table cell
+#, fuzzy
+msgid "the end is consumed and kept as the last value of the region"
+msgstr "終了は消費され、領域の最後の値として保持されます"
+
+#. table cell
+#, fuzzy
+msgid "<code>false</code> leaves the text of the region out; <code>null</code> (Item) puts its values into the parent"
+msgstr "<code>false</code> は領域のテキストを除外します。<code>null</code> (Item) はその値を親に入れます"
+
+#. table cell
+#, fuzzy
+msgid "removed from every value: <b>whitespace is left out by default</b>"
+msgstr "すべての値から削除されます: <b>空白はデフォルトで除外されます</b>"
+
+#. table cell
+#, fuzzy
+msgid "a value matching it throws <code>ParseException</code>"
+msgstr "それに一致する値は <code>ParseException</code> をスローします"
+
+#. table cell
+#, fuzzy
+msgid "regions that can start inside, by name"
+msgstr "内部で開始できる領域（名前で指定）"
+
+#. heading
+#, fuzzy
+msgid "Things to know"
+msgstr "知っておくべきこと"
+
+#. list item
+#, fuzzy
+msgid "<b>Whitespace is removed by default</b> (<code>exclude: '\\s'</code>). For text, pass <code>exclude: null</code>."
+msgstr "<b>空白はデフォルトで削除されます</b> (<code>exclude: '\\s'</code>)。テキストの場合は <code>exclude: null</code> を渡してください。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>includeEnd: false</code> does not consume the end</b>: the parent reads it again, as text or as the start of another region. <code>a(b)c</code> with a <code>(</code>…<code>)</code> region that excludes its end gives <code>a</code>, <code>group(b)</code>, <code>)c</code>."
+msgstr "<b><code>includeEnd: false</code> は終了を消費しません</b>。親はそれをテキストまたは別の領域の開始として再度読み込みます。終了を除外する <code>(</code>…<code>)</code> 領域を持つ <code>a(b)c</code> は、<code>a</code>、<code>group(b)</code>、<code>)c</code> を返します。"
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b>: a quoted string with <code>\\\"</code> ends at <code>(?&lt;!\\\\)(?:\\\\\\\\)*\"</code>, a quote after an even number of backslashes. <code>(?&lt;!\\\\)\"</code> alone does not end <code>\"C:\\\\\"</code>. The backslashes before the closing quote are in the end value, so join the values to get the text."
+msgstr "<b>エスケープ</b>: <code>\\\"</code> を含む引用符付き文字列は <code>(?&lt;!\\\\)(?:\\\\\\\\)*\"</code> で終了します。バックスラッシュが偶数個続く引用符です。<code>(?&lt;!\\\\)\"</code> だけでは <code>\"C:\\\\\"</code> は終了しません。閉じ引用符の前のバックスラッシュは終了値に含まれるため、値を結合してテキストを取得してください。"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "エラー"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ParseException</code> (a <code>LogicException</code>) says where: <code>lineNumber</code>, <code>column</code> (from 1, in characters) and <code>offset</code> (from 0). An unclosed region is reported where it was opened:"
+msgstr "<code>ParseException</code> (<code>LogicException</code>) は場所を示します: <code>lineNumber</code>、<code>column</code> (1 から、文字単位)、および <code>offset</code> (0 から)。閉じられていない領域は、開かれた場所で報告されます。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"

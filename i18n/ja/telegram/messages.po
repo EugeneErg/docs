@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "メッセージ"
+
+#. paragraph
+#, fuzzy
+msgid "A reply to a received message keeps its forum topic and business connection by itself:"
+msgstr "受信したメッセージへの返信は、フォーラムのトピックとビジネスコネクションをそのまま保持します："
+
+#. paragraph
+#, fuzzy
+msgid "Edit, delete and forward by the message itself or by its address, <code>ChatMessage</code>; <code>editText()</code> also takes a <code>RichMessage</code>. Inline messages are addressed by <code>InlineMessageId</code>; Telegram does not return the message then, and the return type says so:"
+msgstr "メッセージ自体、またはそのアドレス <code>ChatMessage</code> で編集、削除、転送します。<code>editText()</code> は <code>RichMessage</code> も受け取ります。インラインメッセージは <code>InlineMessageId</code> で指定します。Telegram はその時点でメッセージを返さず、戻り値の型がそれを示します："
+
+#. paragraph
+#, fuzzy
+msgid "Any file of a message can be downloaded — a document, a photo of the size you need, a voice note, a sticker — without digging down to its <code>FileId</code>:"
+msgstr "メッセージのファイル（ドキュメント、必要なサイズの写真、音声メッセージ、スタンプなど）は、<code>FileId</code> を掘り下げることなくダウンロードできます："
+
+#. heading
+#, fuzzy
+msgid "Streaming drafts"
+msgstr "ドラフトのストリーミング"
+
+#. paragraph
+#, fuzzy
+msgid "While an answer is being generated (by an LLM, say), a private chat can show it as an animated draft. A draft is a 30-second preview, so <code>finish()</code> sends the real message and closes the stream:"
+msgstr "回答が生成されている間（LLM など）、プライベートチャットはそれをアニメーション付きのドラフトとして表示できます。ドラフトは 30 秒のプレビューなので、<code>finish()</code> が実際のメッセージを送信してストリームを閉じます："
+
+#. paragraph
+#, fuzzy
+msgid "With <code>canStop: true</code> the user gets a stop button. Pressing it arrives as a <code>MessageGenerationStopped</code> event, and <code>$stream-&gt;isStoppedBy($event-&gt;stop)</code> tells which stream it belongs to. <code>keepOnStop</code> without <code>canStop</code> makes no sense and is rejected with an exception."
+msgstr "<code>canStop: true</code> では、ユーザーに停止ボタンが表示されます。それを押すと <code>MessageGenerationStopped</code> イベントとして到着し、<code>$stream-&gt;isStoppedBy($event-&gt;stop)</code> でどのストリームに属するかがわかります。<code>canStop</code> なしの <code>keepOnStop</code> は意味がなく、例外で拒否されます。"
+
+#. paragraph
+#, fuzzy
+msgid "The stop event is an ordinary update: with single-threaded long polling it is handled only after the current handler has finished generating. To really interrupt generation, handle updates apart from generation (webhooks, a queue, workers) and pass a cancellation signal to the generator by <code>draftId</code>."
+msgstr "停止イベントは通常の更新です。シングルスレッドのロングポーリングでは、現在のハンドラーが生成を終えた後にのみ処理されます。生成を本当に中断するには、生成とは別に更新（ウェブフック、キュー、ワーカー）を処理し、<code>draftId</code> でジェネレーターにキャンセルシグナルを渡します。"
+
+#. heading
+#, fuzzy
+msgid "Rich messages"
+msgstr "リッチメッセージ"
+
+#. paragraph
+#, fuzzy
+msgid "Headings, lists, tables and embedded media are described with Telegram's rich markup (HTML or Markdown; these are dialects of their own, not the <code>parse_mode</code> of ordinary messages). They are sent like any other content:"
+msgstr "見出し、リスト、テーブル、埋め込みメディアは Telegram のリッチマークアップ（HTML または Markdown。これらは独自の方言であり、通常のメッセージの <code>parse_mode</code> ではありません）で記述されます。他のコンテンツと同じように送信されます："
+
+#. paragraph
+#, fuzzy
+msgid "Media are referenced as <code>tg://photo?id=…</code>, <code>tg://video?id=…</code>, <code>tg://document?id=…</code> and <code>tg://audio?id=…</code>. A caption on the media itself is forbidden (Telegram would silently drop it): write the text in the markup. In a draft (<code>$stream-&gt;show(RichMessage …)</code>) only files already on Telegram servers (<code>FileId</code>) are allowed."
+msgstr "メディアは <code>tg://photo?id=…</code>、<code>tg://video?id=…</code>、<code>tg://document?id=…</code>、<code>tg://audio?id=…</code> として参照します。メディア自体へのキャプションは禁止されています（Telegram が黙って削除します）：マークアップ内にテキストを記述してください。ドラフト（<code>$stream-&gt;show(RichMessage …)</code>）では、Telegram サーバー上に既にあるファイル（<code>FileId</code>）のみが許可されます。"
+
+#. paragraph
+#, fuzzy
+msgid "A received rich message arrives as <code>RichContent</code>: a tree of blocks (<code>Paragraph</code>, <code>Heading</code>, <code>ListBlock</code>, <code>Table</code>, <code>Quotation</code>, <code>Gallery</code>, <code>Details</code>, <code>MapBlock</code>, <code>ButtonRow</code>, <code>MediaBlock</code>…) with formatted text (<code>Styled</code>, <code>Linked</code>, <code>UserMention</code>, <code>FormattedDate</code>…). Any text has <code>plainText()</code>:"
+msgstr "受信したリッチメッセージは <code>RichContent</code> として到着します。ブロックのツリー（<code>Paragraph</code>、<code>Heading</code>、<code>ListBlock</code>、<code>Table</code>、<code>Quotation</code>、<code>Gallery</code>、<code>Details</code>、<code>MapBlock</code>、<code>ButtonRow</code>、<code>MediaBlock</code>…）とフォーマット済みテキスト（<code>Styled</code>、<code>Linked</code>、<code>UserMention</code>、<code>FormattedDate</code>…）で構成されます。すべてのテキストは <code>plainText()</code> を持ちます："
+
+#. paragraph
+#, fuzzy
+msgid "Unknown new kinds of blocks and text arrive as <code>UnsupportedBlock</code> and <code>UnsupportedRichText</code> with their raw data, without breaking the whole message."
+msgstr "未知の新しい種類のブロックとテキストは、生データとともに <code>UnsupportedBlock</code> と <code>UnsupportedRichText</code> として到着し、メッセージ全体を壊すことはありません。"
+
+#. heading
+#, fuzzy
+msgid "From blocks"
+msgstr "ブロックから"
+
+#. paragraph
+#, fuzzy
+msgid "The same classes build a message without markup or escaping:"
+msgstr "同じクラスでマークアップやエスケープなしのメッセージを構築します："
+
+#. paragraph
+#, fuzzy
+msgid "A received <code>RichContent</code> can be sent back: <code>RichMessage::blocks($content-&gt;blocks)</code> sends its media by their <code>FileId</code>. What Telegram would reject or silently ignore is rejected before the request: unknown blocks, a caption on the media itself, a list item label from a received message, an icon, style or <code>disabled</code> on a button's action (the look is set by <code>RichButton</code>), game and pay buttons, and a <code>Thinking</code> block outside a draft. <code>Thinking</code> is the \"Thinking…\" placeholder for <code>$stream-&gt;show(RichMessage::blocks([...]))</code>."
+msgstr "受信した <code>RichContent</code> を送り返せます。<code>RichMessage::blocks($content-&gt;blocks)</code> はメディアを <code>FileId</code> で送信します。Telegram が拒否したり黙って無視したりするものは、リクエスト前に拒否されます：未知のブロック、メディア自体へのキャプション、受信メッセージのリスト項目ラベル、ボタンのアクション上のアイコン、スタイル、<code>disabled</code>（外観は <code>RichButton</code> で設定）、ゲームボタンと支払いボタン、ドラフト外の <code>Thinking</code> ブロック。<code>Thinking</code> は <code>$stream-&gt;show(RichMessage::blocks([...]))</code> の「Thinking…」プレースホルダーです。"
+
+#. heading
+#, fuzzy
+msgid "Ephemeral messages"
+msgstr "一時メッセージ"
+
+#. paragraph
+#, fuzzy
+msgid "A message that only one user sees. It works in groups where the bot is an administrator (in a private chat Telegram answers <code>BOT_NOT_ADMIN</code>); delivery is not guaranteed, especially to users who are offline."
+msgstr "特定のユーザーだけが見るメッセージです。ボットが管理者であるグループで動作します（プライベートチャットでは Telegram が <code>BOT_NOT_ADMIN</code> を返します）。配信は保証されません。特にオフラインのユーザーには届かない場合があります。"
+
+#. paragraph
+#, fuzzy
+msgid "Text, media (except albums), stickers, locations, venues, contacts and rich messages can be ephemeral; for a poll, dice, invoice, game, checklist, album, forward or copy the option is rejected with an exception. <code>$bot-&gt;reply()</code> to a received ephemeral message makes the answer ephemeral for its author by itself, because Telegram would not accept it otherwise."
+msgstr "テキスト、メディア（アルバムを除く）、スタンプ、場所、会場、連絡先、リッチメッセージは一時メッセージにできます。投票、ダイス、インボイス、ゲーム、チェックリスト、アルバム、転送、コピーの場合は例外で拒否されます。受信した一時メッセージへの <code>$bot-&gt;reply()</code> は、それ自体で作者に対して回答を一時メッセージにします。そうでなければ Telegram が受け付けないためです。"
+
+#. heading
+#, fuzzy
+msgid "Widgets"
+msgstr "ウィジェット"
+
+#. paragraph
+#, fuzzy
+msgid "An HTML widget inside a message: your own code, data and queries to the bot. For now Telegram allows widgets to some bots only (others get <code>INPUT_MEDIA_WIDGET_NOT_ALLOWED</code>), in production only in private chats, and such messages are always protected from forwarding."
+msgstr "メッセージ内の HTML ウィジェット：独自のコード、データ、ボットへのクエリ。現在、Telegram は一部のボットにのみウィジェットを許可しています（他のボットは <code>INPUT_MEDIA_WIDGET_NOT_ALLOWED</code>）。本番環境ではプライベートチャットのみで、そのようなメッセージは常に転送保護されます。"
+
+#. paragraph
+#, fuzzy
+msgid "Telegram's limits are checked at construction: HTML up to 32768 bytes and up to 4096 bytes after zlib compression, data up to 1024 bytes. A query carries a <code>DataQuery</code> (with a TON wallet card if the user attached one), a <code>SignedDataQuery</code> (data signed by a wallet: check the signature) or a <code>SentTransactionQuery</code>. Widgets and rich messages can also be inline results (without uploading new files)."
+msgstr "構築時に Telegram の制限がチェックされます：HTML は最大 32768 バイト、zlib 圧縮後は最大 4096 バイト、データは最大 1024 バイト。クエリは <code>DataQuery</code>（ユーザーが添付した場合は TON ウォレットカード付き）、<code>SignedDataQuery</code>（ウォレットで署名されたデータ：署名を確認）、または <code>SentTransactionQuery</code> を持ちます。ウィジェットとリッチメッセージはインライン結果にもなります（新しいファイルをアップロードせずに）。"
+
+#. heading
+#, fuzzy
+msgid "Live photos"
+msgstr "ライブフォト"
+
+#. paragraph
+#, fuzzy
+msgid "A short video (up to 10 seconds and 10 MB) together with a still frame:"
+msgstr "静止フレームを伴う短い動画（最大 10 秒、10 MB）："
+
+#. paragraph
+#, fuzzy
+msgid "<code>LivePhotoMessage</code> fits wherever photos and videos do: in albums, in <code>editMedia()</code>, in the media of a poll and of its options; in paid media use <code>PaidLivePhoto</code>. A received one arrives as <code>LivePhoto</code> (<code>$content-&gt;livePhoto</code>: the video, its size, duration and the <code>photo</code> frame)."
+msgstr "<code>LivePhotoMessage</code> は写真や動画が使える場所ならどこでも使えます：アルバム、<code>editMedia()</code>、投票とそのオプションのメディア。有料メディアでは <code>PaidLivePhoto</code> を使用します。受信したものは <code>LivePhoto</code> として到着します（<code>$content-&gt;livePhoto</code>：動画、そのサイズ、期間、<code>photo</code> フレーム）。"
+
+#. heading
+#, fuzzy
+msgid "Reactions, media edits, live location, batches"
+msgstr "リアクション、メディア編集、ライブロケーション、バッチ"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>ReactionChanged</code> (<code>$e-&gt;change-&gt;added()</code>, <code>removed()</code>) and <code>ReactionCountsChanged</code> events need administrator rights and <code>message_reaction</code> / <code>message_reaction_count</code> in allowed updates."
+msgstr "<code>ReactionChanged</code>（<code>$e-&gt;change-&gt;added()</code>、<code>removed()</code>）と <code>ReactionCountsChanged</code> イベントには管理者権限と、許可された更新における <code>message_reaction</code> / <code>message_reaction_count</code> が必要です。"
+
+#. heading
+#, fuzzy
+msgid "Text and commands"
+msgstr "テキストとコマンド"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$message-&gt;text()</code> returns the text of a message or the caption of its media (<code>FormattedText</code>, castable to string). <code>$message-&gt;isCommand('start')</code> checks for a command, and <code>$message-&gt;command()</code> returns it: for <code>/start@my_bot ref-42</code> that is <code>name: 'start'</code>, <code>arguments: 'ref-42'</code>, <code>addressee: @my_bot</code>. Entity offsets are counted in UTF-16, as Telegram does, so <code>$text-&gt;substring($entity)</code> is correct for emoji."
+msgstr "<code>$message-&gt;text()</code> はメッセージのテキストまたはそのメディアのキャプションを返します（<code>FormattedText</code>、文字列にキャスト可能）。<code>$message-&gt;isCommand('start')</code> はコマンドをチェックし、<code>$message-&gt;command()</code> はそれを返します。<code>/start@my_bot ref-42</code> の場合、<code>name: 'start'</code>、<code>arguments: 'ref-42'</code>、<code>addressee: @my_bot</code> です。エンティティオフセットは Telegram と同じく UTF-16 でカウントされるため、<code>$text-&gt;substring($entity)</code> は絵文字に対して正しいです。"
+
+#. heading
+#, fuzzy
+msgid "Polls"
+msgstr "投票"
+
+#. paragraph
+#, fuzzy
+msgid "The Bot API rules are checked at construction: 1–12 options; a quiz has correct answers and only a quiz has an explanation; options can be added only to a non-anonymous regular poll; a poll closes either after a period or at a date. The media of the description and of the options are different sets of types (<code>PollMedia</code>, <code>PollChoiceMedia</code>), so a sticker cannot go into a poll's description. Incoming votes are <code>PollAnswered</code> events (<code>PollAnswer</code> with the voter as <code>User|Chat</code>), changes of a poll are <code>PollUpdated</code>."
+msgstr "構築時に Bot API のルールがチェックされます：1〜12 のオプション。クイズは正解を持ち、説明があるのはクイズのみ。オプションは非匿名の通常投票にのみ追加できます。投票は期間後または日時に終了します。説明とオプションのメディアは異なる型のセット（<code>PollMedia</code>、<code>PollChoiceMedia</code>）なので、スタンプを投票の説明に入れることはできません。受信した投票は <code>PollAnswered</code> イベント（投票者を <code>User|Chat</code> とする <code>PollAnswer</code>）、投票の変更は <code>PollUpdated</code> です。"
+
+#. heading
+#, fuzzy
+msgid "Games"
+msgstr "ゲーム"
+
+#. paragraph
+#, fuzzy
+msgid "Pressing a game button is a <code>CallbackQuery</code> with a <code>GameRequest</code> in its <code>payload</code>; answer with <code>answerCallbackQuery($query, url: $gameUrl)</code>."
+msgstr "ゲームボタンを押すと、<code>payload</code> に <code>GameRequest</code> を持つ <code>CallbackQuery</code> になります。<code>answerCallbackQuery($query, url: $gameUrl)</code> で回答します。"
+
+#. heading
+#, fuzzy
+msgid "Checklists"
+msgstr "チェックリスト"
+
+#. paragraph
+#, fuzzy
+msgid "Checklists (on behalf of a business account only) are <code>new ChecklistMessage('Groceries', [new ChecklistItem(1, 'Bread')])</code> with <code>SendOptions::forBusinessConnection()</code>; edit them with <code>$bot-&gt;editChecklist($message, ...)</code>. Ticked and added tasks arrive as the <code>ChecklistTasksDone</code> and <code>ChecklistTasksAdded</code> service events."
+msgstr "チェックリスト（ビジネスアカウント代理のみ）は <code>new ChecklistMessage('Groceries', [new ChecklistItem(1, 'Bread')])</code> で、<code>SendOptions::forBusinessConnection()</code> を使用します。<code>$bot-&gt;editChecklist($message, ...)</code> で編集します。チェックされたタスクと追加されたタスクは、サービスイベント <code>ChecklistTasksDone</code> と <code>ChecklistTasksAdded</code> として到着します。"
+
+#. heading
+#, fuzzy
+msgid "Paid media"
+msgstr "有料メディア"
+
+#. paragraph
+#, fuzzy
+msgid "Paid media are <code>new PaidMediaMessage(50, [new PaidPhoto($file), new PaidVideo($video)], 'Caption', payload: 'post-1')</code>; received ones are <code>PaidMedia</code> content (<code>PaidMediaPreview</code> before purchase), and a purchase is the <code>PaidMediaPurchased</code> event."
+msgstr "有料メディアは <code>new PaidMediaMessage(50, [new PaidPhoto($file), new PaidVideo($video)], 'Caption', payload: 'post-1')</code> です。受信したものは <code>PaidMedia</code> コンテンツ（購入前は <code>PaidMediaPreview</code>）、購入は <code>PaidMediaPurchased</code> イベントです。"

@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Parameters"
+msgstr "パラメータ"
+
+#. paragraph
+#, fuzzy
+msgid "Every location has a namespace and a class of its own, because the locations allow different things: a path parameter is always required and has no <code>allowEmptyValue</code>; a header parameter has no <code>allowReserved</code>; each location has its own set of <code>style</code>s."
+msgstr "すべてのロケーションは、それぞれ独自の名前空間とクラスを持ちます。ロケーションによって許可される内容が異なるためです：パスパラメータは常に必須で <code>allowEmptyValue</code> を持ちません；ヘッダーパラメータは <code>allowReserved</code> を持ちません；各ロケーションは独自の <code>style</code> のセットを持ちます。"
+
+#. table cell
+#, fuzzy
+msgid "Location"
+msgstr "ロケーション"
+
+#. table cell
+#, fuzzy
+msgid "List"
+msgstr "リスト"
+
+#. table cell
+#, fuzzy
+msgid "Parameter"
+msgstr "パラメータ"
+
+#. table cell
+#, fuzzy
+msgid "path"
+msgstr "パス"
+
+#. table cell
+#, fuzzy
+msgid "query"
+msgstr "クエリ"
+
+#. table cell
+#, fuzzy
+msgid "header"
+msgstr "ヘッダー"
+
+#. table cell
+#, fuzzy
+msgid "always <code>simple</code>"
+msgstr "常に <code>simple</code>"
+
+#. table cell
+#, fuzzy
+msgid "cookie"
+msgstr "クッキー"
+
+#. table cell
+#, fuzzy
+msgid "querystring (3.2)"
+msgstr "クエリストリング (3.2)"
+
+#. table cell
+#, fuzzy
+msgid "<code>Parameters\\ContentParameter</code> only"
+msgstr "<code>Parameters\\ContentParameter</code> のみ"
+
+#. table cell
+#, fuzzy
+msgid "none: the whole query string is one value"
+msgstr "なし：クエリ文字列全体が 1 つの値です"
+
+#. paragraph
+#, fuzzy
+msgid "<code>allowReserved</code> is a query parameter's own until 3.1; 3.2 gives it to path parameters and form-style cookies too. The querystring location is described in <a href=\"./oas-32#the-query-string-as-a-whole\">OpenAPI 3.2</a>."
+msgstr "<code>allowReserved</code> は 3.1 まではクエリパラメータ固有のものでした；3.2 ではパスパラメータとフォームスタイルのクッキーにも適用されます。クエリストリング ロケーションについては、<a href=\"./oas-32#the-query-string-as-a-whole\">OpenAPI 3.2</a> で説明されています。"
+
+#. paragraph
+#, fuzzy
+msgid "The lists meet in <code>Parameters\\Parameters</code>, which an operation or a whole path takes:"
+msgstr "これらのリストは、操作またはパス全体が受け取る <code>Parameters\\Parameters</code> に集約されます："
+
+#. paragraph
+#, fuzzy
+msgid "The name of a parameter is its key, as everywhere in the package; <code>X-Request-Id</code> is not a PHP identifier, so it goes in by unpacking."
+msgstr "パラメータの名前は、パッケージ全体と同様にそのキーです；<code>X-Request-Id</code> は PHP の識別子ではないため、展開して渡します。"
+
+#. heading
+#, fuzzy
+msgid "A parameter with <code>content</code>"
+msgstr "<code>content</code> を持つパラメータ"
+
+#. paragraph
+#, fuzzy
+msgid "A parameter can carry a media type instead of a schema — a JSON object in a query string, say. That is <code>ContentParameter</code>, accepted by every location:"
+msgstr "パラメータはスキーマの代わりにメディアタイプを持つことができます—例えばクエリ文字列内の JSON オブジェクトです。それが <code>ContentParameter</code> で、すべてのロケーションで受け入れられます："
+
+#. heading
+#, fuzzy
+msgid "Shared parameters"
+msgstr "共有パラメータ"
+
+#. paragraph
+#, fuzzy
+msgid "A parameter used by many operations goes into <code>components.parameters</code>. The component has a name of its own, and the parameter keeps its name and location in a <code>Parameters\\Parameter</code>:"
+msgstr "多くの操作で使用されるパラメータは <code>components.parameters</code> に配置されます。コンポーネントは独自の名前を持ち、パラメータは <code>Parameters\\Parameter</code> 内でその名前とロケーションを保持します："
+
+#. paragraph
+#, fuzzy
+msgid "This is the one place where an item of a map may come without a name: the registration supplies it. An unregistered parameter without a name is refused at build time, and so is a nameless <i>path</i> parameter registered only in another file — the path template is checked against what the document itself declares."
+msgstr "これが、マップの項目が名前なしで来る唯一の場所です：登録が名前を提供します。名前のない未登録のパラメータはビルド時に拒否され、別のファイルにのみ登録された名前のない <i>path</i> パラメータも同様です—パス テンプレートはドキュメント自体が宣言する内容に対してチェックされます。"
+
+#. paragraph
+#, fuzzy
+msgid "A parameter in <code>components</code> with <code>content</code> is wrapped in <code>Parameters\\CustomParameter</code>, which says its location: <code>new Parameters\\CustomParameter(Parameters\\In::Query, $filter)</code>."
+msgstr "<code>components</code> 内の <code>content</code> を持つパラメータは、そのロケーションを示す <code>Parameters\\CustomParameter</code> でラップされます：<code>new Parameters\\CustomParameter(Parameters\\In::Query, $filter)</code>。"
+
+#. heading
+#, fuzzy
+msgid "Path-level and operation-level"
+msgstr "パスレベルと操作レベル"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Paths\\Path(parameters: …)</code> applies to every operation of the path, which is the usual place for the path parameters. An operation may add more. Within one list a parameter is unique by name and location: a second <code>page</code> in query is refused — also when one of the two is passed by name and the other as a registered reference."
+msgstr "<code>Paths\\Path(parameters: …)</code> はパスのすべての操作に適用され、パスパラメータの通常の場所です。操作はさらに追加できます。1 つのリスト内で、パラメータは名前とロケーションによって一意です：クエリ内の 2 つ目の <code>page</code> は拒否されます—一方が名前で、もう一方が登録済み参照として渡される場合も同様です。"
+
+#. heading
+#, fuzzy
+msgid "Headers of a response"
+msgstr "レスポンスのヘッダー"
+
+#. paragraph
+#, fuzzy
+msgid "Response headers use <code>Header\\SchemaParameter</code> (or <code>ContentParameter</code>) too, collected in <code>Components\\Headers</code>:"
+msgstr "レスポンス ヘッダーも <code>Header\\SchemaParameter</code>（または <code>ContentParameter</code>）を使用し、<code>Components\\Headers</code> に収集されます："
+
+#. heading
+#, fuzzy
+msgid "Examples"
+msgstr "例"
+
+#. paragraph
+#, fuzzy
+msgid "<code>example</code> takes a value of the parameter's type, <code>examples</code> a map of named <code>Example</code> objects; both exist on parameters and on <code>Content</code>:"
+msgstr "<code>example</code> はパラメータの型の値を取り、<code>examples</code> は名前付きの <code>Example</code> オブジェクトのマップを取ります；両方ともパラメータと <code>Content</code> に存在します："
+
+#. paragraph
+#, fuzzy
+msgid "<code>example</code> and <code>examples</code> together, or an <code>Example</code> with both <code>value</code> and <code>externalValue</code>, are refused."
+msgstr "<code>example</code> と <code>examples</code> の併用、または <code>value</code> と <code>externalValue</code> の両方を持つ <code>Example</code> は拒否されます。"

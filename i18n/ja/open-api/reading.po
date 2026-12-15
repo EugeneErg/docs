@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Reading documents"
+msgstr "ドキュメントの読み取り"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader</code> does the opposite of <code>Builder</code>: it takes a finished document and gives the objects back, so a document from another tool can be changed and written again."
+msgstr "<code>Reader</code> は <code>Builder</code> の逆を行います: 完成したドキュメントを取り込み、オブジェクトを返すので、別のツールからのドキュメントを変更して再書き込みできます。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>One reference, one object.</b> Every <code>$ref</code> to <code>Pet</code> gives the same instance, so writing the document back gives references again, not copies. A recursive schema comes back as a real cycle, through <code>DeferredSchema</code>. A component that only refers to another one (<code>PetBase: {$ref: Pet}</code>) stays a component of its own."
+msgstr "<b>参照は一つ、オブジェクトは一つ。</b> <code>Pet</code> へのすべての <code>$ref</code> は同じインスタンスを返すので、ドキュメントを再書き込みしてもコピーではなく参照が復元されます。再帰スキーマは <code>DeferredSchema</code> を通じて実際の循環として復元されます。別のコンポーネントだけを参照するコンポーネント (<code>PetBase: {$ref: Pet}</code>) は独自のコンポーネントのままです。"
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "複数のファイル"
+
+#. paragraph
+#, fuzzy
+msgid "<code>readAll()</code> takes the documents by file name, as <code>Builder</code> does — the names are what the references between them carry:"
+msgstr "<code>readAll()</code> は <code>Builder</code> と同様にファイル名でドキュメントを取り込みます — それら間の参照が運ぶのが名前です:"
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "オブジェクトごとにファイル"
+
+#. paragraph
+#, fuzzy
+msgid "A description split into files of one object each — as <code>redocly split</code> writes it — is read the same way. <code>readDescription()</code> gives every file: the documents as <code>Openapi</code>, the other files as the objects they hold, ready to go back into <code>Builder</code>:"
+msgstr "1 つのオブジェクトずつファイルに分割された記述 — <code>redocly split</code> が書き出す形式 — は同じ方法で読み込まれます。<code>readDescription()</code> はすべてのファイルを返します: ドキュメントは <code>Openapi</code> として、その他のファイルは保持するオブジェクトとして、<code>Builder</code> に戻す準備が整った状態で:"
+
+#. paragraph
+#, fuzzy
+msgid "A file without the <code>openapi</code> field is read as what the place that refers to it expects — a schema, a response, a path item — and in the version of the document that does. References are resolved relative to the file they stand in, as RFC 3986 resolves any. A file nothing refers to is read by its directory (<code>components/schemas/</code>, <code>components/responses/</code> and so on — <code>redocly split</code> leaves unused components so); elsewhere that is an error, and so is a file one place takes for a schema and another for a response."
+msgstr "<code>openapi</code> フィールドを持たないファイルは、それを参照する場所が期待するもの — スキーマ、レスポンス、パスアイテム — として、そのドキュメントのバージョンで読み込まれます。参照は RFC 3986 がどの参照も解決するのと同様に、存在するファイルを基準に解決されます。何も参照しないファイルはそのディレクトリ (<code>components/schemas/</code>、<code>components/responses/</code> など — <code>redocly split</code> は未使用のコンポーネントをそのまま残します) で読み込まれます; それ以外の場所ではエラーとなり、ある場所ではスキーマとして、別の場所ではレスポンスとして扱われるファイルもエラーとなります。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Builder(...$files)</code> writes the same layout back. <code>readAll()</code> keeps only the documents: the objects of the other files live on inside them, so writing those back bundles the description into self-contained documents:"
+msgstr "<code>new Builder(...$files)</code> は同じレイアウトを再書き込みします。<code>readAll()</code> はドキュメントのみを保持します: その他のファイルのオブジェクトはそれらの中に生き続けるので、それらを再書き込みすると記述が自己完結したドキュメントにまとめられます:"
+
+#. heading
+#, fuzzy
+msgid "YAML"
+msgstr "YAML"
+
+#. paragraph
+#, fuzzy
+msgid "JSON is parsed by <code>ext-json</code>. For YAML pass a <code>YamlDecoder</code>, which needs <code>ext-yaml</code>:"
+msgstr "JSON は <code>ext-json</code> でパースされます。YAML の場合は <code>YamlDecoder</code> を渡してください。これには <code>ext-yaml</code> が必要です:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>YamlDecoder</code> reads by the YAML 1.2 core schema, as OpenAPI requires; ext-yaml itself follows YAML 1.1, where <code>no</code> and <code>on</code> are booleans and <code>12:30</code> is a number. One limitation remains: ext-yaml hands <code>1e3</code> and <code>0o17</code> over as strings before the decoder sees them."
+msgstr "<code>YamlDecoder</code> は OpenAPI が要求する YAML 1.2 コアスキーマで読み込みます; ext-yaml 自体は YAML 1.1 に従い、そこでは <code>no</code> と <code>on</code> がブール値で <code>12:30</code> が数値です。一つの制限が残っています: ext-yaml はデコーダーが見る前に <code>1e3</code> と <code>0o17</code> を文字列として渡します。"
+
+#. paragraph
+#, fuzzy
+msgid "Without ext-yaml — or with <code>symfony/yaml</code> already in the project — a decoder is a few lines over <code>DecoderInterface</code>:"
+msgstr "ext-yaml なし、またはプロジェクトにすでに <code>symfony/yaml</code> がある場合、デコーダーは <code>DecoderInterface</code> をベースに数行で実装できます："
+
+#. paragraph
+#, fuzzy
+msgid "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+msgstr "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader::read($content, strict: false)</code> reads the document and drops such fields. Real documents have them: NestJS, for one, writes <code>in</code> and <code>name</code> on a security scheme of type <code>http</code>, where the specification defines them only for <code>apiKey</code>."
+msgstr "<code>Reader::read($content, strict: false)</code> はドキュメントを読み込み、そのようなフィールドを削除します。実際のドキュメントにはそれらが含まれています: 例えば NestJS は、セキュリティスキームのタイプが <code>http</code> の場合に <code>in</code> と <code>name</code> を書き込みますが、仕様ではそれらは <code>apiKey</code> のみで定義されています。"
+
+#. paragraph
+#, fuzzy
+msgid "A document that contradicts itself is refused in either mode, with the place — a path parameter that the template does not have, a requirement for a scope no flow declares, an enumeration value that its own <code>maxLength</code> excludes."
+msgstr "自己矛盾するドキュメントはどちらのモードでも拒否されます。場所は — テンプレートにないパスパラメータ、どのフローも宣言していないスコープの要件、それ自身の <code>maxLength</code> が除外する列挙値 — です。"
+
+#. heading
+#, fuzzy
+msgid "Changing and writing back"
+msgstr "変更と再書き込み"
+
+#. paragraph
+#, fuzzy
+msgid "Every object is readonly, so a change is a new object made of the old parts. The parts are public: <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, and each map's <code>items</code>."
+msgstr "すべてのオブジェクトは readonly なので、変更は古い部分から作られた新しいオブジェクトです。部分は public です: <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, そして各マップの <code>items</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The <a href=\"./recipes\">recipes</a> split a document into files, merge two, and upgrade 3.0 to 3.1 the same way."
+msgstr "<a href=\"./recipes\">レシピ</a> はドキュメントをファイルに分割し、2 つをマージし、3.0 から 3.1 へ同じ方法でアップグレードします。"
+
+#. paragraph
+#, fuzzy
+msgid "The package's round trip is tested on seventeen large public descriptions — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes and documents from FastAPI, NestJS, drf-spectacular, Spring Boot and other generators — comparing meaning before and after."
+msgstr "このパッケージのラウンドトリップは、17 の大規模な公開記述 — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes および FastAPI, NestJS, drf-spectacular, Spring Boot などのジェネレーターからのドキュメント — でテストされており、前後で意味を比較しています。"

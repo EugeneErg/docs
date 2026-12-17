@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "eugene-erg/assert-laravel"
+msgstr "eugene-erg/assert-laravel"
+
+#. paragraph
+#, fuzzy
+msgid "Rules of <a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a> in Laravel: among its validation rules, in form requests, and as its <code>ValidationException</code>. The errors go where Laravel puts its own: back to the form, or a 422 with them, under keys in dots (<code>lines.1.qty</code>)."
+msgstr "Правила <a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a> в Laravel: среди его правил валидации, в запросах форм и в виде его <code>ValidationException</code>. Ошибки попадают туда, куда Laravel кладёт свои: обратно на форму, или 422 с ними, под ключами с точками (<code>lines.1.qty</code>)."
+
+#. heading
+#, fuzzy
+msgid "A request that becomes an object"
+msgstr "Запрос, который становится объектом"
+
+#. paragraph
+#, fuzzy
+msgid "The attributes run after <code>rules()</code>, which may still hold rules of Laravel. Override <code>assertRule()</code> to check the request by a rule of your own instead."
+msgstr "Атрибуты срабатывают после <code>rules()</code>, который может по-прежнему содержать правила Laravel. Переопределите <code>assertRule()</code>, чтобы проверять запрос своим правилом вместо этого."
+
+#. heading
+#, fuzzy
+msgid "In a controller or a service"
+msgstr "В контроллере или сервисе"
+
+#. paragraph
+#, fuzzy
+msgid "A failure is Laravel's <code>ValidationException</code>: its handler turns it into a 422 or a redirect, as for any validation."
+msgstr "Ошибкой является <code>ValidationException</code> Laravel: его обработчик превращает её в 422 или редирект, как при любой валидации."
+
+#. heading
+#, fuzzy
+msgid "One field among the rules of Laravel"
+msgstr "Одно поле среди правил Laravel"
+
+#. paragraph
+#, fuzzy
+msgid "The messages name the field; a violation inside it lies at its own key."
+msgstr "Сообщения называют поле; нарушение внутри него находится по своему ключу."
+
+#. heading
+#, fuzzy
+msgid "Requests and responses"
+msgstr "Запросы и ответы"
+
+#. paragraph
+#, fuzzy
+msgid "With <a href=\"https://github.com/EugeneErg/assert-http\">eugene-erg/assert-http</a> (<code>composer require eugene-erg/assert-http</code>), a class reads a request of Laravel from its path, its query, its headers, its cookies and its body, and writes a response; the same for an API you call with the HTTP client of Laravel:"
+msgstr "С помощью <a href=\"https://github.com/EugeneErg/assert-http\">eugene-erg/assert-http</a> (<code>composer require eugene-erg/assert-http</code>) класс считывает запрос Laravel из его пути, запроса, заголовков, куки и тела, и пишет ответ; то же самое для API, которое вы вызываете через HTTP-клиент Laravel:"
+
+#. paragraph
+#, fuzzy
+msgid "The path is the parameters of the route as they were in the URL, not the models bound to them. The readers take <code>Decoders</code> of your own formats, the writers an <code>Encoder</code>; <code>UploadedFiles::multipart()</code> sends an uploaded file by the name it came with. Installed, the package tells Assert that name too, so <code>#[A\\Extension('jpg')]</code> checks it and not the temporary one."
+msgstr "Путь — это параметры маршрута такими, какими они были в URL, а не модели, привязанные к ним. Читатели принимают <code>Decoders</code> ваших форматов, писатели — <code>Encoder</code>; <code>UploadedFiles::multipart()</code> отправляет загруженный файл под тем именем, с которым он пришёл. Установленный пакет также сообщает Assert это имя, поэтому <code>#[A\\Extension('jpg')]</code> проверяет его, а не временное."
+
+#. heading
+#, fuzzy
+msgid "Controllers"
+msgstr "Контроллеры"
+
+#. paragraph
+#, fuzzy
+msgid "A controller takes a class marked <code>#[FromRequest]</code> of eugene-erg/assert-http as an argument, read from the request and checked, and answers with a <code>Reply</code>; the service provider is discovered by Laravel:"
+msgstr "Контроллер принимает в качестве аргумента класс, помеченный <code>#[FromRequest]</code> из eugene-erg/assert-http, считанный из запроса и проверенный, и отвечает с помощью <code>Reply</code>; сервис-провайдер обнаруживается Laravel:"
+
+#. paragraph
+#, fuzzy
+msgid "A violation is answered with a 422, a body not in its format with a 400, both a <code>ProblemException</code> that renders a <code>Problem</code> of eugene-erg/assert-http in <code>application/problem+json</code> (RFC 9457), with <code>errors</code> of <code>{in, pointer, code, detail}</code>: <code>{\"in\": \"path\", \"pointer\": \"/id\", \"code\": \"greaterThan\", \"detail\": \"path.id must be greater than 0\"}</code>. For the errors of Laravel (<code>{message, errors: {\"path.id\": [...]}}</code>, as Precognition and forms of JSON expect), set <code>assert.errors</code> to <code>laravel</code> in the configuration: a violation is then the <code>ValidationException</code> of Laravel, a body not in its format a <code>BadRequestHttpException</code>. Bind a <code>RequestReader</code> of your own to read your formats, a <code>ResponseWriter</code> to write another: a <code>Reply</code> is written by the <code>Responder</code> of the container, which the service provider builds with it."
+msgstr "На нарушение отвечают 422, на тело, не соответствующее формату, — 400, оба через <code>ProblemException</code>, который рендерит <code>Problem</code> из eugene-erg/assert-http в <code>application/problem+json</code> (RFC 9457), с <code>errors</code> из <code>{in, pointer, code, detail}</code>: <code>{\"in\": \"path\", \"pointer\": \"/id\", \"code\": \"greaterThan\", \"detail\": \"path.id must be greater than 0\"}</code>. Для ошибок Laravel (<code>{message, errors: {\"path.id\": [...]}}</code>, как ожидают Precognition и формы JSON), установите <code>assert.errors</code> в <code>laravel</code> в конфигурации: нарушение тогда — <code>ValidationException</code> Laravel, тело, не соответствующее формату, — <code>BadRequestHttpException</code>. Привяжите свой <code>RequestReader</code> для чтения ваших форматов, <code>ResponseWriter</code> для записи другого: <code>Reply</code> пишет <code>Responder</code> контейнера, который сервис-провайдер создаёт с ним."
+
+#. paragraph
+#, fuzzy
+msgid "<code>#[Responds]</code> declares what the method answers, as many as it has. In debug (<code>app.debug</code>: dev and the tests) a <code>Reply</code> none of them declares is a <code>LogicException</code> naming the attribute to add, so the document of the route says what it answers. A closure a route calls declares the same way, and is checked as well, cached by <code>route:cache</code> or not:"
+msgstr "<code>#[Responds]</code> объявляет, чем отвечает метод, столько, сколько их есть. В режиме отладки (<code>app.debug</code>: dev и тесты) <code>Reply</code>, который ни один из них не объявляет, является <code>LogicException</code>, называющим атрибут для добавления, чтобы документ маршрута указывал, чем он отвечает. Маршрут вызывает замыкание, объявляя его тем же способом, и оно также проверяется, кэшировано ли оно <code>route:cache</code> или нет:"
+
+#. paragraph
+#, fuzzy
+msgid "A controller may also return the data itself: its return type is what it answers, and <code>#[Status]</code> of eugene-erg/assert-http (on the class of the data, or on the method) is the code, 200 by default, 204 for <code>void</code>:"
+msgstr "Контроллер также может вернуть сами данные: его тип возврата — это то, чем он отвечает, а <code>#[Status]</code> из eugene-erg/assert-http (на классе данных или на методе) — это код, по умолчанию 200, 204 для <code>void</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Failure</code> thrown (a <code>FailureException</code>, or any exception of the interface) is rendered as its <code>Problem</code> in <code>application/problem+json</code>, whatever <code>assert.errors</code> is, and not reported; the <code>@throws</code> of the controller put it in the document. What Laravel answers with itself (a <code>Response</code>, a <code>Responsable</code>, a model or a collection, a view, <code>mixed</code>) is Laravel's as before; a nullable class of its data (<code>?OrderView</code>) is a <code>LogicException</code>: null answers nothing, return <code>void</code> or declare <code>#[Responds]</code>. The service provider wraps the dispatchers of controllers and closures of Laravel for it, a dispatcher the application binds inside."
+msgstr "Выброшенный <code>Failure</code> (<code>FailureException</code> или любое исключение интерфейса) отрисовывается как его <code>Problem</code> в <code>application/problem+json</code>, независимо от <code>assert.errors</code>, и не сообщается; <code>@throws</code> контроллера помещает его в документ. То, чем отвечает сам Laravel (<code>Response</code>, <code>Responsable</code>, модель или коллекция, представление, <code>mixed</code>), остаётся как раньше; nullable-класс его данных (<code>?OrderView</code>) — это <code>LogicException</code>: null ничего не отвечает, возвращайте <code>void</code> или объявляйте <code>#[Responds]</code>. Сервис-провайдер оборачивает диспетчеры контроллеров и замыканий Laravel для этого, диспетчер, который приложение привязывает внутри."
+
+#. heading
+#, fuzzy
+msgid "The routes for the document of OpenAPI"
+msgstr "Маршруты для документа OpenAPI"
+
+#. paragraph
+#, fuzzy
+msgid "With eugene-erg/assert-open-api, <code>OpenApi\\RouteDescriber</code> describes the routes whose controllers or closures declare <code>#[Responds]</code> or return a class of their data (or <code>void</code>), for the bridge to make the operations of the document of:"
+msgstr "С помощью eugene-erg/assert-open-api, <code>OpenApi\\RouteDescriber</code> описывает маршруты, чьи контроллеры или замыкания объявляют <code>#[Responds]</code> или возвращают класс своих данных (или <code>void</code>), чтобы мост составил операции документа:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>blog/{page?}</code> is two paths, <code>/blog/{page}</code> and <code>/blog</code>, of one name; the patterns of <code>where()</code> go to the requirements, HEAD beside GET is left out, the tag is the controller without <code>Controller</code>. The request class is the argument of <code>#[FromRequest]</code>; its body is read in what the <code>RequestReader</code> consumes, or in multipart/form-data when it takes files. The middleware of the route gives the access: <code>auth</code> (or <code>auth:sanctum,api</code>) in the schemes of its guards, <code>can</code> may deny. A guard no scheme is given for is an error, not a route described as open: the document would lie. Each status of the failures in the <code>@throws</code> of an action is a response of a <code>Problem</code> in <code>application/problem+json</code>. The summary and the description of an operation are the first paragraph of the PHPDoc of its controller or closure and the paragraphs after it."
+msgstr "<code>blog/{page?}</code> — это два пути, <code>/blog/{page}</code> и <code>/blog</code>, с одним именем; шаблоны <code>where()</code> попадают в требования, HEAD рядом с GET исключается, тег — это контроллер без <code>Controller</code>. Класс запроса — аргумент <code>#[FromRequest]</code>; его тело считывается из того, что потребляет <code>RequestReader</code>, или в multipart/form-data, когда он принимает файлы. Промежуточное ПО маршрута даёт доступ: <code>auth</code> (или <code>auth:sanctum,api</code>) в схемах его стражей, <code>can</code> может запретить. Стражу, для которой не задана схема, считают ошибкой, а не маршрутом, описанным как открытый: документ бы врал. Каждый статус ошибок в <code>@throws</code> действия — это ответ <code>Problem</code> в <code>application/problem+json</code>. Краткое описание и описание операции — первый абзац PHPDoc его контроллера или замыкания и абзацы после него."
+
+#. heading
+#, fuzzy
+msgid "The document in the repository"
+msgstr "Документ в репозитории"
+
+#. paragraph
+#, fuzzy
+msgid "With illuminate/console (every application has it), <code>php artisan assert:openapi</code> writes the document, as <code>config/assert.php</code> says:"
+msgstr "С помощью illuminate/console (есть в каждом приложении), <code>php artisan assert:openapi</code> пишет документ, как говорит <code>config/assert.php</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "A bare <code>auth</code> is the guard of <code>auth.defaults.guard</code>; with <code>assert.errors</code> of <code>laravel</code> the document says the errors of Laravel. It prints the warnings of the routes and the rules the document is looser than. Commit the file, so a change of the API shows in the review; in CI, <code>php artisan assert:openapi --check</code> fails while the file is behind the code."
+msgstr "Голый <code>auth</code> — это страж <code>auth.defaults.guard</code>; с <code>assert.errors</code> в значении <code>laravel</code> документ говорит об ошибках Laravel. Он выводит предупреждения маршрутов и правила, которые документ ослабляет. Закоммитьте файл, чтобы изменение API отображалось в ревью; в CI <code>php artisan assert:openapi --check</code> завершается неудачей, пока файл отстаёт от кода."
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "Сообщения"
+
+#. paragraph
+#, fuzzy
+msgid "The messages are those of Assert, in English. For other languages, translate the violations with <a href=\"https://github.com/EugeneErg/assert-icu-i18n-translator\">eugene-erg/assert-icu-i18n-translator</a> before <code>Errors::messages()</code>."
+msgstr "Сообщения — это сообщения Assert, на английском. Для других языков переведите нарушения с помощью <a href=\"https://github.com/EugeneErg/assert-icu-i18n-translator\">eugene-erg/assert-icu-i18n-translator</a> перед <code>Errors::messages()</code>."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Разработка"

@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Ошибки"
+
+#. paragraph
+#, fuzzy
+msgid "Every exception implements <code>Exception\\TelegramExceptionInterface</code>; temporary ones also implement <code>RetryableExceptionInterface</code>."
+msgstr "Каждое исключение реализует <code>Exception\\TelegramExceptionInterface</code>; временные также реализуют <code>RetryableExceptionInterface</code>."
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "Исключение"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Когда"
+
+#. table cell
+#, fuzzy
+msgid "the API answered with the matching error code"
+msgstr "API вернула соответствующий код ошибки"
+
+#. table cell
+#, fuzzy
+msgid "flood control; <code>getRetryAfter(): Duration</code> (<code>-&gt;seconds</code>, <code>-&gt;toInterval()</code>)"
+msgstr "контроль частоты; <code>getRetryAfter(): Duration</code> (<code>-&gt;seconds</code>, <code>-&gt;toInterval()</code>)"
+
+#. table cell
+#, fuzzy
+msgid "a group became a supergroup; <code>getMigrateToChatId(): ChatId</code>"
+msgstr "группа стала супергруппой; <code>getMigrateToChatId(): ChatId</code>"
+
+#. table cell
+#, fuzzy
+msgid "5xx"
+msgstr "5xx"
+
+#. table cell
+#, fuzzy
+msgid "the request never left (DNS, connection, TLS): repeating it is safe"
+msgstr "запрос не ушёл (DNS, соединение, TLS): повторять его безопасно"
+
+#. table cell
+#, fuzzy
+msgid "the request was or may have been sent, but no answer came (a reset, a timeout): Telegram may have processed it, so repeating a send may duplicate the message"
+msgstr "запрос был или мог быть отправлен, но ответа не поступило (сброс, тайм-аут): Telegram мог его обработать, поэтому повторная отправка может продублировать сообщение"
+
+#. table cell
+#, fuzzy
+msgid "a file could not be downloaded: the local file is missing or the server answered with an error"
+msgstr "не удалось скачать файл: локальный файл отсутствует или сервер вернул ошибку"
+
+#. table cell
+#, fuzzy
+msgid "the answer does not match the model"
+msgstr "ответ не соответствует модели"
+
+#. table cell
+#, fuzzy
+msgid "a value breaks a rule of the Bot API; thrown when the object is created, before any request"
+msgstr "значение нарушает правило Bot API; выбрасывается при создании объекта, до любого запроса"
+
+#. paragraph
+#, fuzzy
+msgid "Only the built-in cURL client can tell \"never left\" from \"may have arrived\". With another PSR-18 client a network error is always a <code>DeliveryUnknownException</code>."
+msgstr "Только встроенный клиент cURL может отличить «не ушёл» от «мог быть доставлен». С другим клиентом PSR-18 сетевая ошибка всегда является <code>DeliveryUnknownException</code>."
+
+#. heading
+#, fuzzy
+msgid "Retries"
+msgstr "Повторные попытки"
+
+#. paragraph
+#, fuzzy
+msgid "By default the client retries nothing and never sleeps: an error is thrown at once, and the exception tells you what you need to decide. Whether to wait, queue the message for later or give up is your application's call. In a webhook handler, for instance, sleeping out a <code>retry_after</code> of tens of seconds would hold the HTTP request until Telegram times out and sends the update again."
+msgstr "По умолчанию клиент ничего не повторяет и никогда не засыпает: ошибка выбрасывается сразу, а исключение говорит, что нужно решить. Ждать, ставить сообщение в очередь на потом или сдаваться — решает ваше приложение. Например, в обработчике вебхуков ожидание <code>retry_after</code> в десятки секунд удержит HTTP-запрос до тех пор, пока Telegram не превысит время ожидания и не отправит обновление снова."
+
+#. paragraph
+#, fuzzy
+msgid "For scripts where waiting is fine, retries can be turned on with <code>maxAttempts</code> (see <a href=\"/telegram/configuration\">Configuration</a>). The client then repeats only what is safe:"
+msgstr "Для скриптов, где ожидание допустимо, повторные попытки можно включить с помощью <code>maxAttempts</code> (см. <a href=\"/telegram/configuration\">Конфигурация</a>). Клиент тогда повторяет только безопасное:"
+
+#. table cell
+#, fuzzy
+msgid "reading methods (<code>get*</code>)"
+msgstr "методы чтения (<code>get*</code>)"
+
+#. table cell
+#, fuzzy
+msgid "everything else"
+msgstr "всё остальное"
+
+#. table cell
+#, fuzzy
+msgid "429 Too Many Requests"
+msgstr "429 Too Many Requests"
+
+#. table cell
+#, fuzzy
+msgid "retried after <code>retry_after</code>"
+msgstr "повторяется после <code>retry_after</code>"
+
+#. table cell
+#, fuzzy
+msgid "5xx, network errors"
+msgstr "5xx, сетевые ошибки"
+
+#. table cell
+#, fuzzy
+msgid "retried after a short pause"
+msgstr "повторяется после короткой паузы"
+
+#. table cell
+#, fuzzy
+msgid "thrown: a send must not happen twice"
+msgstr "выбрасывается: отправка не должна произойти дважды"
+
+#. paragraph
+#, fuzzy
+msgid "It stops after <code>maxAttempts</code> tries in all and then throws. An HTTP client cannot make this choice for you: every Bot API method is a POST, so <code>getMe</code> and <code>sendMessage</code> look the same to it, and <code>retry_after</code> comes in the body of the response."
+msgstr "Оно останавливается после <code>maxAttempts</code> попыток всего и затем выбрасывает исключение. HTTP-клиент не может сделать этот выбор за вас: каждый метод Bot API — это POST, поэтому <code>getMe</code> и <code>sendMessage</code> выглядят для него одинаково, а <code>retry_after</code> приходит в теле ответа."
+
+#. paragraph
+#, fuzzy
+msgid "<code>LongPolling::listen()</code> waits out flood control and temporary errors on its own whatever <code>maxAttempts</code> is: it is a loop you run precisely to wait for updates."
+msgstr "<code>LongPolling::listen()</code> самостоятельно выжидает контроль частоты и временные ошибки независимо от <code>maxAttempts</code>: это цикл, который вы запускаете специально для ожидания обновлений."
+
+#. heading
+#, fuzzy
+msgid "Errors in update listeners"
+msgstr "Ошибки в прослушивателях обновлений"
+
+#. paragraph
+#, fuzzy
+msgid "An exception in a listener stops <code>UpdateDispatcher::dispatchAll()</code> unless you give it an error handler; see <a href=\"/telegram/updates\">Receiving updates</a>."
+msgstr "Исключение в прослушивателе останавливает <code>UpdateDispatcher::dispatchAll()</code>, если вы не передали ему обработчик ошибок; см. <a href=\"/telegram/updates\">Получение обновлений</a>."

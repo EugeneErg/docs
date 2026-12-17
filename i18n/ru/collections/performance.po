@@ -1,0 +1,332 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Performance"
+msgstr "Производительность"
+
+#. paragraph
+#, fuzzy
+msgid "A collection is an object around an array, with a type check when elements enter and an invariant check for every new instance. This page shows what that costs, measured with <a href=\"https://github.com/phpbench/phpbench\">phpbench</a>; the benchmarks are in the repository, in <a href=\"https://github.com/EugeneErg/Collections/tree/main/benchmarks\"><code>benchmarks/</code></a>. How this compares with other libraries: <a href=\"./comparison#speed\">Comparison</a>."
+msgstr "Коллекция — это объект вокруг массива, с проверкой типа при добавлении элементов и проверкой инварианта для каждого нового экземпляра. На этой странице показано, во что это обходится, измерено с помощью <a href=\"https://github.com/phpbench/phpbench\">phpbench</a>; тесты находятся в репозитории, в <a href=\"https://github.com/EugeneErg/Collections/tree/main/benchmarks\"><code>benchmarks/</code></a>. Как это соотносится с другими библиотеками: <a href=\"./comparison#speed\">Сравнение</a>."
+
+#. paragraph
+#, fuzzy
+msgid "Setup: PHP 8.3.6, no OPcache JIT, a two-core cloud VM, December 2026. The numbers are the mode of 3 iterations × 20 revolutions after a warm-up. Compare them with each other, not with your hardware."
+msgstr "Настройка: PHP 8.3.6, без OPcache JIT, облачная ВМ с двумя ядрами, декабрь 2026 г. Числа — мода 3 итераций × 20 прогонов после прогрева. Сравнивайте их друг с другом, а не с вашим оборудованием."
+
+#. heading
+#, fuzzy
+msgid "Building"
+msgstr "Построение"
+
+#. paragraph
+#, fuzzy
+msgid "A list of <code>Item</code> objects:"
+msgstr "Список объектов <code>Item</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Array, <code>$copy[] = $item</code>"
+msgstr "Массив, <code>$copy[] = $item</code>"
+
+#. table cell
+#, fuzzy
+msgid "&lt; 1 µs"
+msgstr "&lt; 1 мкс"
+
+#. table cell
+#, fuzzy
+msgid "12 µs"
+msgstr "12 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.1 ms"
+msgstr "2.1 мс"
+
+#. table cell
+#, fuzzy
+msgid "1 µs"
+msgstr "1 мкс"
+
+#. table cell
+#, fuzzy
+msgid "37 µs"
+msgstr "37 мкс"
+
+#. table cell
+#, fuzzy
+msgid "4.7 ms"
+msgstr "4.7 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>Items::builder()</code>, <code>add()</code> per item"
+msgstr "<code>Items::builder()</code>, <code>add()</code> для каждого элемента"
+
+#. table cell
+#, fuzzy
+msgid "4 µs"
+msgstr "4 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.36 ms"
+msgstr "0.36 мс"
+
+#. table cell
+#, fuzzy
+msgid "34 ms"
+msgstr "34 мс"
+
+#. table cell
+#, fuzzy
+msgid "ramsey/collection, <code>new RamseyItems($array)</code>"
+msgstr "ramsey/collection, <code>new RamseyItems($array)</code>"
+
+#. table cell
+#, fuzzy
+msgid "80 µs"
+msgstr "80 мкс"
+
+#. table cell
+#, fuzzy
+msgid "10 ms"
+msgstr "10 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>append()</code> in a loop"
+msgstr "<code>append()</code> в цикле"
+
+#. table cell
+#, fuzzy
+msgid "8 µs"
+msgstr "8 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.2 ms"
+msgstr "2.2 мс"
+
+#. table cell
+#, fuzzy
+msgid "— (O(n²))"
+msgstr "— (O(n²))"
+
+#. list item
+#, fuzzy
+msgid "<b>From an array, use <code>fromIterable()</code></b>: about twice the cost of copying an array, the type check included."
+msgstr "<b>Из массива используйте <code>fromIterable()</code></b>: примерно в два раза дороже копирования массива, с учётом проверки типа."
+
+#. list item
+#, fuzzy
+msgid "<b>The builder is for collecting one element at a time</b> (a loop with conditions, two results at once). It is linear, but each <code>add()</code> is a method call; if you already have an array, <code>fromIterable()</code> is about ten times faster."
+msgstr "<b>Построитель предназначен для сбора по одному элементу за раз</b> (цикл с условиями, два результата сразу). Он линейный, но каждый <code>add()</code> — это вызов метода; если массив уже есть, <code>fromIterable()</code> примерно в десять раз быстрее."
+
+#. list item
+#, fuzzy
+msgid "<b>Never <code>append()</code> in a loop</b>: every call copies the collection."
+msgstr "<b>Никогда не используйте <code>append()</code> в цикле</b>: каждый вызов копирует коллекцию."
+
+#. heading
+#, fuzzy
+msgid "A chain"
+msgstr "Цепочка"
+
+#. table cell
+#, fuzzy
+msgid "Arrays: <code>array_filter</code>, <code>usort</code>, <code>array_slice</code>, <code>array_map</code>"
+msgstr "Массивы: <code>array_filter</code>, <code>usort</code>, <code>array_slice</code>, <code>array_map</code>"
+
+#. table cell
+#, fuzzy
+msgid "2 µs"
+msgstr "2 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.25 ms"
+msgstr "0,25 мс"
+
+#. table cell
+#, fuzzy
+msgid "54 ms"
+msgstr "54 мс"
+
+#. table cell
+#, fuzzy
+msgid "5 µs"
+msgstr "5 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.11 ms"
+msgstr "0,11 мс"
+
+#. table cell
+#, fuzzy
+msgid "22 ms"
+msgstr "22 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>Cart</code>: the same with an O(n) invariant (one line per SKU)"
+msgstr "<code>Cart</code>: то же самое с инвариантом O(n) (одна строка на SKU)"
+
+#. table cell
+#, fuzzy
+msgid "9 µs"
+msgstr "9 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.40 ms"
+msgstr "0,40 мс"
+
+#. table cell
+#, fuzzy
+msgid "70 ms"
+msgstr "70 мс"
+
+#. table cell
+#, fuzzy
+msgid "ramsey/collection: <code>filter</code>, <code>sort('price')</code>"
+msgstr "ramsey/collection: <code>filter</code>, <code>sort('price')</code>"
+
+#. table cell
+#, fuzzy
+msgid "1.4 ms"
+msgstr "1,4 мс"
+
+#. table cell
+#, fuzzy
+msgid "270 ms"
+msgstr "270 мс"
+
+#. list item
+#, fuzzy
+msgid "<b>The chain is not slower than typical array code</b>, here even faster: <code>sortBy()</code> computes each key once and sorts with <code>array_multisort()</code>, where the usual <code>usort()</code> calls a comparator about n log n times. Hand-written arrays with <code>array_multisort()</code> would win back the difference."
+msgstr "<b>Цепочка не медленнее типичного кода с массивами</b>, здесь даже быстрее: <code>sortBy()</code> вычисляет каждый ключ один раз и сортирует с помощью <code>array_multisort()</code>, тогда как обычный <code>usort()</code> вызывает компаратор примерно n log n раз. Ручные массивы с <code>array_multisort()</code> компенсировали бы разницу."
+
+#. list item
+#, fuzzy
+msgid "<b>An invariant runs for every intermediate result.</b> The <code>Cart</code> invariant is O(n), so the chain of three operations costs about three times more. For a domain collection of tens or hundreds of elements this is microseconds; for 100 000 elements keep invariants cheap, or check the expensive ones once, at the boundary."
+msgstr "<b>Инвариант выполняется для каждого промежуточного результата.</b> Инвариант <code>Cart</code> — O(n), поэтому цепочка из трёх операций обходится примерно в три раза дороже. Для доменной коллекции из десятков или сотен элементов это микросекунды; для 100 000 элементов делайте инварианты недорогими или проверяйте дорогостоящие один раз, на границе."
+
+#. heading
+#, fuzzy
+msgid "A map by value object"
+msgstr "Карта по объекту значения"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ItemsById</code>, keyed by <code>Sku implements Hashable</code>, against an array keyed by the SKU string:"
+msgstr "<code>ItemsById</code>, ключи — <code>Sku implements Hashable</code>, против массива с ключами в виде строки SKU:"
+
+#. table cell
+#, fuzzy
+msgid "Array index"
+msgstr "Индекс массива"
+
+#. table cell
+#, fuzzy
+msgid "23 µs"
+msgstr "23 мкс"
+
+#. table cell
+#, fuzzy
+msgid "5.9 ms"
+msgstr "5.9 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>ItemsById::builder()</code>, <code>put()</code> per item"
+msgstr "<code>ItemsById::builder()</code>, <code>put()</code> для каждого элемента"
+
+#. table cell
+#, fuzzy
+msgid "0.90 ms"
+msgstr "0.90 мс"
+
+#. table cell
+#, fuzzy
+msgid "101 ms"
+msgstr "101 мс"
+
+#. table cell
+#, fuzzy
+msgid "n lookups in the array"
+msgstr "n поисков в массиве"
+
+#. table cell
+#, fuzzy
+msgid "17 µs"
+msgstr "17 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.0 ms"
+msgstr "2.0 мс"
+
+#. table cell
+#, fuzzy
+msgid "n lookups with <code>$map-&gt;get(new Sku(...))</code>"
+msgstr "n поисков с помощью <code>$map-&gt;get(new Sku(...))</code>"
+
+#. table cell
+#, fuzzy
+msgid "3 µs"
+msgstr "3 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.27 ms"
+msgstr "0.27 мс"
+
+#. table cell
+#, fuzzy
+msgid "25 ms"
+msgstr "25 мс"
+
+#. paragraph
+#, fuzzy
+msgid "A lookup by an object key is about 12 times slower than by a string: <code>identity()</code> is called and hashed for every key. The price buys exact keys: <code>\"1\"</code>, <code>1</code> and <code>1.0</code> stay different keys, and two equal <code>Sku</code> instances are one key. For hot paths over plain strings, a plain array is the right tool."
+msgstr "Поиск по ключу объекта примерно в 12 раз медленнее, чем по строке: <code>identity()</code> вызывается и хешируется для каждого ключа. Цена — точные ключи: <code>\"1\"</code>, <code>1</code> и <code>1.0</code> остаются разными ключами, а два равных экземпляра <code>Sku</code> — одним ключом. Для горячих путей по обычным строкам подойдёт обычный массив."
+
+#. heading
+#, fuzzy
+msgid "Summary"
+msgstr "Итоги"
+
+#. list item
+#, fuzzy
+msgid "Building and chains cost a small constant factor over arrays, and are linear."
+msgstr "Построение и цепочки обходятся в небольшой постоянный коэффициент по сравнению с массивами и являются линейными."
+
+#. list item
+#, fuzzy
+msgid "Domain collections of up to a few thousand elements: the overhead is microseconds, below anything a request does with a database."
+msgstr "Доменные коллекции до нескольких тысяч элементов: накладные расходы — микросекунды, меньше чего-либо, что запрос делает с базой данных."
+
+#. list item
+#, fuzzy
+msgid "Large data: build with <code>fromIterable()</code>, keep invariants O(1) or check them once, prefer string keys for big lookup tables."
+msgstr "Большие данные: стройте с помощью <code>fromIterable()</code>, держите инварианты O(1) или проверяйте их один раз, для больших таблиц поиска предпочитайте строковые ключи."
+
+#. title of a box
+#, fuzzy
+msgid "Found by these benchmarks"
+msgstr "Выявлено этими тестами"
+
+#. paragraph
+#, fuzzy
+msgid "Until 1.4.1, <code>MapBuilder</code> and <code>SetBuilder</code> copied every entry collected so far on each <code>put()</code>/<code>add()</code>: building a map of 100 000 entries took about two minutes. Update if you build large maps or sets."
+msgstr "До версии 1.4.1 <code>MapBuilder</code> и <code>SetBuilder</code> копировали каждую собранную на данный момент запись при каждом <code>put()</code>/<code>add()</code>: построение карты из 100 000 записей занимало около двух минут. Обновитесь, если вы строите большие карты или множества."

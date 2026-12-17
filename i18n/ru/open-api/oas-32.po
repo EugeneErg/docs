@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "OpenAPI 3.2"
+msgstr "OpenAPI 3.2"
+
+#. paragraph
+#, fuzzy
+msgid "3.2 keeps the schemas of 3.1 — the same JSON Schema 2020-12 — and adds what lies around them. A document becomes 3.2 by its version:"
+msgstr "3.2 сохраняет схемы 3.1 — ту же JSON Schema 2020-12 — и добавляет всё, что вокруг них. Документ становится 3.2 по своей версии:"
+
+#. paragraph
+#, fuzzy
+msgid "Everything on this page is refused, with its place, in a document of an earlier version. <code>Version::V321</code> is 3.2 as well, and documents of 3.2.0 and 3.2.1 refer to each other freely: the patch version \"SHOULD NOT be considered by tooling\"."
+msgstr "Всё на этой странице не допускается, с указанием места, в документе более ранней версии. <code>Version::V321</code> тоже является 3.2, и документы 3.2.0 и 3.2.1 свободно ссылаются друг на друга: патч-версия \"SHOULD NOT be considered by tooling\"."
+
+#. heading
+#, fuzzy
+msgid "QUERY and other methods"
+msgstr "QUERY и другие методы"
+
+#. paragraph
+#, fuzzy
+msgid "<code>query</code> is a field of its own, like <code>get</code>; any other method goes into <code>additionalOperations</code>, under the name it is sent with:"
+msgstr "<code>query</code> — отдельное поле, как и <code>get</code>; любой другой метод попадает в <code>additionalOperations</code> под именем, с которым он отправляется:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Operations</code> refuses the methods that have a field of their own, in any capitalization — <code>new Paths\\Operations(Post: …)</code> points at <code>post</code> — and anything that is not an HTTP token. A <code>Link</code> reaches these operations as it reaches the others, and the path template is checked against them too."
+msgstr "<code>Operations</code> не допускает методы, у которых есть собственное поле, в любом регистре — <code>new Paths\\Operations(Post: …)</code> указывает на <code>post</code> — и всё, что не является HTTP-токеном. <code>Link</code> ссылается на эти операции так же, как и на остальные, и шаблон пути проверяется и в отношении них."
+
+#. paragraph
+#, fuzzy
+msgid "A response may have a <code>summary</code>, and its <code>description</code> is no longer required."
+msgstr "Ответ может иметь <code>summary</code>, а его <code>description</code> больше не обязателен."
+
+#. heading
+#, fuzzy
+msgid "The query string as a whole"
+msgstr "Строка запроса целиком"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>querystring</code> parameter is the entire query string as one value, described by <code>content</code>:"
+msgstr "Параметр <code>querystring</code> — это вся строка запроса как одно значение, описанное через <code>content</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "There is at most one, it takes only a <code>ContentParameter</code>, and query parameters beside it — on the same operation or on its path — are refused: the query string is described either whole or by its parts."
+msgstr "Такого не более одного, он принимает только <code>ContentParameter</code>, а параметры запроса рядом с ним — в той же операции или на её пути — не допускаются: строка запроса описывается либо целиком, либо по частям."
+
+#. paragraph
+#, fuzzy
+msgid "Cookies have the <code>cookie</code> style of RFC 6265 (<code>n1=v1; n2=v2</code>, no percent-encoding), and <code>allowReserved</code> now applies to path parameters and form-style cookies as well:"
+msgstr "Куки используют стиль <code>cookie</code> из RFC 6265 (<code>n1=v1; n2=v2</code>, без процентного кодирования), и <code>allowReserved</code> теперь также применяется к параметрам пути и куки в стиле формы:"
+
+#. heading
+#, fuzzy
+msgid "A tree of tags"
+msgstr "Дерево тегов"
+
+#. paragraph
+#, fuzzy
+msgid "Tags nest, which is what <code>x-tagGroups</code> and <code>x-displayName</code> used to do:"
+msgstr "Теги вкладываются друг в друга, что раньше делали <code>x-tagGroups</code> и <code>x-displayName</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "The parent is passed as the object and written by name. The build requires a tag of that name in the tags of some document of the description; a cycle cannot be built from objects, and the reader refuses one in a document. <code>kind</code> is any string — the registry of the OpenAPI Initiative lists <code>nav</code>, <code>badge</code> and <code>audience</code>."
+msgstr "Родитель передаётся как объект и записывается по имени. Сборка требует тега с таким именем среди тегов какого-то документа описания; цикл нельзя собрать из объектов, и читатель отклоняет его в документе. <code>kind</code> — любая строка — реестр OpenAPI Initiative перечисляет <code>nav</code>, <code>badge</code> и <code>audience</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A server has a <code>name</code>, unique within its list: <code>new Servers\\Server('https://api.example.com', name: 'production')</code>."
+msgstr "У сервера есть <code>name</code>, уникальный в рамках его списка: <code>new Servers\\Server('https://api.example.com', name: 'production')</code>."
+
+#. heading
+#, fuzzy
+msgid "Streams and multipart parts"
+msgstr "Потоки и части multipart"
+
+#. paragraph
+#, fuzzy
+msgid "<code>itemSchema</code> describes each item of a sequential media type — <code>application/jsonl</code>, <code>text/event-stream</code>, <code>multipart/mixed</code> — as the items stream in, while <code>schema</code> describes the content as a whole:"
+msgstr "<code>itemSchema</code> описывает каждый элемент последовательного медиатипа — <code>application/jsonl</code>, <code>text/event-stream</code>, <code>multipart/mixed</code> — по мере поступления элементов, в то время как <code>schema</code> описывает содержимое целиком:"
+
+#. paragraph
+#, fuzzy
+msgid "Multipart parts can be matched by position, the way <code>prefixItems</code> and <code>items</code> match array items, and encodings nest:"
+msgstr "Части multipart можно сопоставлять по позиции, как <code>prefixItems</code> и <code>items</code> сопоставляют элементы массива, и кодировки вкладываются друг в друга:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>encoding</code> (by name) and <code>prefixEncoding</code>/<code>itemEncoding</code> (by position) exclude each other, and positional encoding is refused on content that is not multipart."
+msgstr "<code>encoding</code> (по имени) и <code>prefixEncoding</code>/<code>itemEncoding</code> (по позиции) исключают друг друга, и позиционное кодирование не допускается для содержимого, не являющегося multipart."
+
+#. paragraph
+#, fuzzy
+msgid "A Media Type Object can be reused: register the <code>Content</code> in <code>components.mediaTypes</code>, and every other use of the same object is written as a <code>$ref</code>:"
+msgstr "Объект Media Type можно использовать повторно: зарегистрируйте <code>Content</code> в <code>components.mediaTypes</code>, и каждое другое использование того же объекта записывается как <code>$ref</code>:"
+
+#. heading
+#, fuzzy
+msgid "Security"
+msgstr "Безопасность"
+
+#. paragraph
+#, fuzzy
+msgid "The OAuth 2.0 device authorization grant (RFC 8628) — a TV shows a code, a phone confirms it — is the fifth flow. Every <code>Flows::create…()</code> takes it as its last argument, and <code>createDeviceAuthorization()</code> makes a scheme of it alone:"
+msgstr "OAuth 2.0 device authorization grant (RFC 8628) — телевизор показывает код, телефон подтверждает его — это пятый поток. Каждый <code>Flows::create…()</code> принимает его в качестве последнего аргумента, а <code>createDeviceAuthorization()</code> создаёт схему только для него:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>oauth2MetadataUrl</code> points at the authorization server metadata (RFC 8414); <code>deprecated</code> exists on every scheme."
+msgstr "<code>oauth2MetadataUrl</code> указывает на метаданные сервера авторизации (RFC 8414); <code>deprecated</code> присутствует в каждой схеме."
+
+#. heading
+#, fuzzy
+msgid "Examples, discriminators, XML"
+msgstr "Примеры, дискриминаторы, XML"
+
+#. paragraph
+#, fuzzy
+msgid "An example can be given as data and as it is sent; <code>value</code> is deprecated for anything that is not JSON:"
+msgstr "Пример можно задать как данные и как он отправляется; <code>value</code> устарел для всего, что не является JSON:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>value</code> beside <code>dataValue</code> or <code>serializedValue</code>, and <code>serializedValue</code> beside <code>externalValue</code>, are refused."
+msgstr "<code>value</code> рядом с <code>dataValue</code> или <code>serializedValue</code>, а также <code>serializedValue</code> рядом с <code>externalValue</code>, не допускаются."
+
+#. paragraph
+#, fuzzy
+msgid "A discriminator gets a fallback for payloads without the property, or with a value nothing maps:"
+msgstr "Дискриминатор получает резервный вариант для полезных нагрузок без свойства или со значением, на которое ничего не отображается:"
+
+#. paragraph
+#, fuzzy
+msgid "Like the mapping, <code>defaultMapping</code> has to be registered in <code>components.schemas</code>. When reading, both also accept schema names (<code>defaultMapping: OtherPet</code>), not only references."
+msgstr "Как и отображение, <code>defaultMapping</code> должен быть зарегистрирован в <code>components.schemas</code>. При чтении оба также принимают имена схем (<code>defaultMapping: OtherPet</code>), а не только ссылки."
+
+#. paragraph
+#, fuzzy
+msgid "The XML Object has <code>nodeType</code> — <code>element</code>, <code>attribute</code>, <code>text</code>, <code>cdata</code> or <code>none</code> — instead of the deprecated <code>attribute</code> and <code>wrapped</code>, and refuses them beside it:"
+msgstr "Объект XML имеет <code>nodeType</code> — <code>element</code>, <code>attribute</code>, <code>text</code>, <code>cdata</code> или <code>none</code> — вместо устаревших <code>attribute</code> и <code>wrapped</code>, и не допускает их рядом с ним:"
+
+#. paragraph
+#, fuzzy
+msgid "A document may name its own URI:"
+msgstr "Документ может задать свой URI:"
+
+#. paragraph
+#, fuzzy
+msgid "A reference into a document with <code>$self</code> is written with that URI, since a file name would be resolved against the <code>$self</code> of the referring document. The reader resolves every reference against the <code>$self</code> of the document it stands in and finds the target by its <code>$self</code> — <code>../common/types.json#/components/schemas/Id</code> reaches the document that calls itself <code>https://example.com/specs/common/types.json</code>, whatever its file is named."
+msgstr "Ссылка на документ с <code>$self</code> записывается через этот URI, так как имя файла было бы разрешено относительно <code>$self</code> ссылающегося документа. Читатель разрешает каждую ссылку относительно <code>$self</code> документа, в котором она находится, и находит цель по её <code>$self</code> — <code>../common/types.json#/components/schemas/Id</code> достигает документа, который называет себя <code>https://example.com/specs/common/types.json</code>, независимо от имени его файла."

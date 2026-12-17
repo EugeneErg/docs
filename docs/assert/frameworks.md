@@ -143,6 +143,24 @@ What each description takes from the route:
 
 `$described->warnings` lists what could not be described.
 
+### The document in the repository
+
+One command writes the document. Its settings, the security schemes among them, come from the configuration: `assert.openapi` in `config/packages/assert.yaml` for Symfony, in `config/assert.php` for Laravel.
+
+```bash
+bin/console assert:openapi            # Symfony
+php artisan assert:openapi            # Laravel
+php artisan assert:openapi docs/openapi.yaml   # YAML by its name
+```
+
+Commit the file, so every change of the API shows in review as a diff of the document. In CI, `--check` writes nothing and fails while the file lags behind the code:
+
+```yaml
+- run: php artisan assert:openapi --check
+```
+
+The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
+
 ## Messages
 
 The messages are English. For other languages, translate the violations with [eugene-erg/assert-icu-i18n-translator](/assert/packages/icu-i18n-translator) before they reach the framework.

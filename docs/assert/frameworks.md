@@ -119,6 +119,48 @@ Route::get('/orders/{id}', #[Responds(OrderView::class)] fn(ShowOrder $query) =>
 
 Give such a route a name: the document takes the name of the operation from it.
 
+## Routes for the OpenAPI document
+
+With eugene-erg/assert-open-api installed, each adapter's `OpenApi\RouteDescriber` describes the routes whose controller or closure declares `#[Responds]`. The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out.
+
+```php
+// Symfony: the security scheme of each firewall, by its pattern
+$described = (new RouteDescriber(firewalls: ['^/api' => 'bearer']))->describe($router->getRouteCollection());
+
+// Laravel: the security scheme of each guard
+$described = (new RouteDescriber(guards: ['sanctum' => 'bearer']))->describe(Route::getRoutes()->getRoutes());
+```
+
+What each description takes from the route:
+
+- Optional variables at the end of a route become one path each, all with the same name: `/blog/{page}` and `/blog`.
+- The variable patterns become the requirements.
+- A route answering GET does not get a separate HEAD.
+- A route answering any method is left out, with a warning.
+- The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
+- The responses are the `#[Responds]` of the controller.
+- Access in Symfony comes from `#[IsGranted]`. In Laravel it comes from the `auth` and `can` middleware.
+
+`$described->warnings` lists what could not be described.
+
+### The document in the repository
+
+One command writes the document. Its settings, the security schemes among them, come from the configuration: `assert.openapi` in `config/packages/assert.yaml` for Symfony, in `config/assert.php` for Laravel.
+
+```bash
+bin/console assert:openapi            # Symfony
+php artisan assert:openapi            # Laravel
+php artisan assert:openapi docs/openapi.yaml   # YAML by its name
+```
+
+Commit the file, so every change of the API shows in review as a diff of the document. In CI, `--check` writes nothing and fails while the file lags behind the code:
+
+```yaml
+- run: php artisan assert:openapi --check
+```
+
+The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
+
 ## Messages
 
 The messages are English. For other languages, translate the violations with [eugene-erg/assert-icu-i18n-translator](/assert/packages/icu-i18n-translator) before they reach the framework.

@@ -119,6 +119,30 @@ Route::get('/orders/{id}', #[Responds(OrderView::class)] fn(ShowOrder $query) =>
 
 Give such a route a name: the document takes the name of the operation from it.
 
+## Routes for the OpenAPI document
+
+With eugene-erg/assert-open-api installed, each adapter's `OpenApi\RouteDescriber` describes the routes whose controller or closure declares `#[Responds]`. The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out.
+
+```php
+// Symfony: the security scheme of each firewall, by its pattern
+$described = (new RouteDescriber(firewalls: ['^/api' => 'bearer']))->describe($router->getRouteCollection());
+
+// Laravel: the security scheme of each guard
+$described = (new RouteDescriber(guards: ['sanctum' => 'bearer']))->describe(Route::getRoutes()->getRoutes());
+```
+
+What each description takes from the route:
+
+- Optional variables at the end of a route become one path each, all with the same name: `/blog/{page}` and `/blog`.
+- The variable patterns become the requirements.
+- A route answering GET does not get a separate HEAD.
+- A route answering any method is left out, with a warning.
+- The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
+- The responses are the `#[Responds]` of the controller.
+- Access in Symfony comes from `#[IsGranted]`. In Laravel it comes from the `auth` and `can` middleware.
+
+`$described->warnings` lists what could not be described.
+
 ## Messages
 
 The messages are English. For other languages, translate the violations with [eugene-erg/assert-icu-i18n-translator](/assert/packages/icu-i18n-translator) before they reach the framework.

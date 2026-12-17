@@ -140,6 +140,8 @@ What each description takes from the route:
 - The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
 - The responses are the `#[Responds]` of the controller.
 - Access in Symfony comes from `#[IsGranted]`. In Laravel it comes from the `auth` and `can` middleware.
+- If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open.
+- The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description.
 
 `$described->warnings` lists what could not be described.
 
@@ -158,6 +160,8 @@ Commit the file, so every change of the API shows in review as a diff of the doc
 ```yaml
 - run: php artisan assert:openapi --check
 ```
+
+The servers of the API go in `servers`, as a list of URLs, or of a URL with a description each.
 
 The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
 

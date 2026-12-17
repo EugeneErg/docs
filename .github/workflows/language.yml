@@ -91,7 +91,8 @@ jobs:
       group: update-translations
     env:
       GH_TOKEN: ${{ github.token }}
-      BRANCH: translations/update
+      # not under translations/: a branch named translations would make it impossible to create
+      BRANCH: translations-update
       RUN: ${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
@@ -175,7 +176,8 @@ jobs:
   add:
     # after the update of the night (skipped on a request): the free requests of a day are shared
     needs: [ask, update]
-    if: ${{ !cancelled() && needs.ask.result == 'success' && needs.ask.outputs.languages != '[]' }}
+    # not after an update that failed: it spent the free requests of the day, a new language would fail at once
+    if: ${{ !cancelled() && needs.ask.result == 'success' && needs.ask.outputs.languages != '[]' && needs.update.result != 'failure' }}
     runs-on: ubuntu-latest
     strategy:
       # one language at a time: the free requests of a day are shared

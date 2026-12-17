@@ -106,6 +106,46 @@ msgstr "違反は422で、形式にないボディは400で回答され、どち
 msgid "A controller declares what it answers with <code>#[Responds(OrderView::class, 201)]</code> of eugene-erg/assert-http, as many as it has; in debug (<code>kernel.debug</code>: dev and the tests) a <code>Reply</code> none of them declares is a <code>LogicException</code>, so the document of the route says what it answers. A closure controller declares the same way: <code>#[Responds(OrderView::class)] fn(ShowOrder $query) =&gt; new Reply(...)</code>. The bundle registers a <code>RequestReader</code> and a <code>ResponseWriter</code> as services: replace them to read your own formats or write another."
 msgstr "コントローラは、eugene-erg/assert-http の <code>#[Responds(OrderView::class, 201)]</code> を、持っている分だけ、返す内容で宣言します。デバッグ時（<code>kernel.debug</code>: dev とテスト時）に、<code>Reply</code> をどれも宣言していない場合は <code>LogicException</code> となり、ルートのドキュメントが返す内容を示します。クロージャコントローラも同じ方法で宣言します：<code>#[Responds(OrderView::class)] fn(ShowOrder $query) =&gt; new Reply(...)</code>。バンドルは <code>RequestReader</code> と <code>ResponseWriter</code> をサービスとして登録します。独自のフォーマットを読み込むか、別のものを作成するには、これらを置き換えてください。"
 
+#. paragraph
+#, fuzzy
+msgid "A controller may also return the data itself: its return type is what it answers, and <code>#[Status]</code> of eugene-erg/assert-http (on the class of the data, or on the method) is the code, 200 by default, 204 for <code>void</code>:"
+msgstr "コントローラはデータそのものを返すこともできます。戻り値の型が回答する内容であり、eugene-erg/assert-http の <code>#[Status]</code> (データのクラスまたはメソッドに) がコードで、デフォルトは 200、<code>void</code> なら 204 です。"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Failure</code> thrown (a <code>FailureException</code>, or any exception of the interface) is answered with its <code>Problem</code> in <code>application/problem+json</code>, the status by its <code>#[Status]</code>; the <code>@throws</code> of the controller put it in the document. A controller of a nullable class of its data (<code>?OrderView</code>) is a <code>LogicException</code>: null answers nothing, return <code>void</code> or declare <code>#[Responds]</code>. A <code>Response</code>, a <code>Reply</code> or <code>mixed</code> returned are Symfony's as before."
+msgstr "A <code>Failure</code> がスローされた場合（<code>FailureException</code>、またはインターフェースの任意の例外）、その <code>Problem</code> を <code>application/problem+json</code> で応答として返し、ステータスは <code>#[Status]</code> に従います。コントローラーの <code>@throws</code> がドキュメントに記載されます。データの nullable クラス（<code>?OrderView</code>）のコントローラーは <code>LogicException</code> です：null は何も返しません。<code>void</code> を返すか <code>#[Responds]</code> を宣言してください。<code>Response</code>、<code>Reply</code>、または <code>mixed</code> の戻り値は、これまでどおり Symfony のものとして扱われます。"
+
+#. heading
+#, fuzzy
+msgid "The routes for the document of OpenAPI"
+msgstr "OpenAPI ドキュメントのルート"
+
+#. paragraph
+#, fuzzy
+msgid "With eugene-erg/assert-open-api, <code>OpenApi\\RouteDescriber</code> describes the routes whose controllers declare <code>#[Responds]</code> or return a class of their data (or <code>void</code>), for the bridge to make the operations of the document of:"
+msgstr "eugene-erg/assert-open-api を使用すると、<code>OpenApi\\RouteDescriber</code> は、コントローラーが <code>#[Responds]</code> を宣言するか、データのクラス（または <code>void</code>）を返すルートを記述し、ブリッジがドキュメントの操作を以下のように作成します："
+
+#. paragraph
+#, fuzzy
+msgid "A route of optional variables at its end (<code>/blog/{page}</code> with a default) is one path each, <code>/blog/{page}</code> and <code>/blog</code>, of one name; an important variable (<code>{!page}</code>) is not optional. The patterns of the variables go to the requirements, HEAD beside GET is left out, the tag is the controller without <code>Controller</code>. The request class is the argument of <code>#[FromRequest]</code>; its body is read in what the <code>RequestReader</code> consumes, or in multipart/form-data when it takes files. <code>#[IsGranted]</code> of the method and its class gives the access in the scheme of the first firewall whose pattern takes the path: <code>ROLE_*</code> are its roles, a permission of a voter or an expression may deny, <code>PUBLIC_ACCESS</code> leaves it open. A route granted where no firewall given takes its path is an error, not a route described as open: the document would lie. Each status of the failures in the <code>@throws</code> of a controller is a response of a <code>Problem</code> in <code>application/problem+json</code>. The summary and the description of an operation are the first paragraph of the PHPDoc of its controller and the paragraphs after it."
+msgstr "ルートの末尾にあるオプション変数（デフォルト付きの <code>/blog/{page}</code>）は、それぞれ <code>/blog/{page}</code> と <code>/blog</code> という 1 つのパスで、同じ名前です。重要な変数（<code>{!page}</code>）はオプションではありません。変数のパターンは要件に設定され、GET に加えて HEAD は除外され、タグは <code>Controller</code> を除いたコントローラー名です。リクエストクラスは <code>#[FromRequest]</code> の引数です。そのボディは <code>RequestReader</code> が消費する内容で読み取られるか、ファイルを受け取る場合は multipart/form-data で読み取られます。メソッドとそのクラスの <code>#[IsGranted]</code> は、パスに一致する最初のファイアウォールのスキームでアクセスを許可します：<code>ROLE_*</code> がそのロールであり、有権者や式の権限が拒否する場合があり、<code>PUBLIC_ACCESS</code> は公開のままにします。パスに一致するファイアウォールが指定されていないルートにアクセス権が与えられた場合は、オープンなルートとして記述されるのではなくエラーです。そうしないとドキュメントが虚偽の情報を含むことになります。コントローラーの <code>@throws</code> にある各障害のステータスは、<code>application/problem+json</code> の <code>Problem</code> 応答です。操作の概要と説明は、コントローラーの PHPDoc の最初の段落とその後の段落です。"
+
+#. heading
+#, fuzzy
+msgid "The document in the repository"
+msgstr "リポジトリ内のドキュメント"
+
+#. paragraph
+#, fuzzy
+msgid "With symfony/console too, <code>bin/console assert:openapi</code> writes the document, as <code>config/packages/assert.yaml</code> says:"
+msgstr "symfony/console を使用する場合も、<code>bin/console assert:openapi</code> は <code>config/packages/assert.yaml</code> に従ってドキュメントを出力します："
+
+#. paragraph
+#, fuzzy
+msgid "It prints the warnings of the routes and the rules the document is looser than. Commit the file, so a change of the API shows in the review; in CI, <code>bin/console assert:openapi --check</code> fails while the file is behind the code."
+msgstr "ルートの警告と、ドキュメントが緩すぎるルールを出力します。ファイルをコミットしておけば、API の変更がレビューに反映されます。CI では、<code>bin/console assert:openapi --check</code> はファイルがコードより遅れている場合に失敗します。"
+
 #, fuzzy
 #~ msgid "A violation is a 422 whose previous is the <code>ValidationFailedException</code> of the validator, as <code>#[MapRequestPayload]</code> throws (<code>path.id must be greater than 0</code>); a body not in its format is a 400. The bundle registers a <code>RequestReader</code> and a <code>ResponseWriter</code> as services: replace them to read your own formats or write another."
 #~ msgstr "違反は 422 で、その前身はバリデーターの <code>ValidationFailedException</code> です。<code>#[MapRequestPayload]</code> がスローするのと同様です (<code>path.id must be greater than 0</code>)。形式に合っていないボディは 400 です。バンドルは <code>RequestReader</code> と <code>ResponseWriter</code> をサービスとして登録します。独自の形式を読み取るか、別のものを書き込むには、それらを置き換えてください。"

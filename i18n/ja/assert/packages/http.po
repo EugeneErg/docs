@@ -146,11 +146,6 @@ msgstr "同じ属性がオブジェクトを書き出します：各フィール
 msgid "The body is JSON by default; give the writer another encoder: <code>new Form()</code>, <code>new Multipart()</code> (with the files), <code>new Text()</code>, or your own <code>Encoder</code>. The answer of the API is read and checked as a request is, whatever its status:"
 msgstr "ボディはデフォルトで JSON です。ライターに別のエンコーダーを指定します：<code>new Form()</code>、<code>new Multipart()</code>（ファイル付き）、<code>new Text()</code>、または独自の <code>Encoder</code>。API の回答は、ステータスに関わらず、リクエストと同様に読み取られチェックされます："
 
-#. paragraph
-#, fuzzy
-msgid "A framework of your own is four small classes: a <code>ReadsRequests</code> of its request, a <code>WritesResponses</code> of its response, and for its client a <code>WritesRequests</code> and a <code>ReadsResponses</code>. <code>Decoders::read()</code> decodes a body by its Content-Type and <code>Decoders::parsed()</code> tells a form the server parsed itself; <code>Output</code> gives the headers and the content."
-msgstr "独自のフレームワークは4つの小さなクラスです：リクエスト用の <code>ReadsRequests</code>、レスポンス用の <code>WritesResponses</code>、そしてクライアント用の <code>WritesRequests</code> と <code>ReadsResponses</code>。<code>Decoders::read()</code> は Content-Type によってボディをデコードし、<code>Decoders::parsed()</code> はサーバーが自力で解析したフォームを示します。<code>Output</code> はヘッダーとコンテンツを返します。"
-
 #. heading
 #, fuzzy
 msgid "Bodies and formats of your own"
@@ -223,8 +218,51 @@ msgstr "コントローラーが選択するレスポンス"
 
 #. paragraph
 #, fuzzy
-msgid "<code>#[Responds(OrderView::class, 201)]</code> on a method or a closure a route calls, as many as it gives (200 when only the class is named), <code>#[Responds(status: 204)]</code> for one without a body: what the document of the route says and what an adapter checks the controller returned against. The answers to a request that breaks the rules, cannot be read or is not let in are not declared."
-msgstr "ルートが呼び出すメソッドまたはクロージャに <code>#[Responds(OrderView::class, 201)]</code> を付与し、必要なだけ指定します（クラス名のみの場合は 200）、ボディのないものには <code>#[Responds(status: 204)]</code> を付与します：ルートのドキュメントが記述する内容と、アダプターがコントローラーの返り値をチェックする際の基準となります。ルールに違反する、読み取れない、または許可されていないリクエストへの回答は宣言されません。"
+msgid "<code>#[Responds(OrderView::class, 201)]</code> on a method or a closure a route calls, as many as it gives (200 when only the class is named), <code>#[Responds(status: 204)]</code> for one without a body: what the document of the route says and what an adapter checks the controller returned against. The answers to a request that breaks the rules, cannot be read or is not let in are not declared. <code>Responds::of($reflection)</code> reads them off a controller, <code>Responds::check($declared, $data, $status, $name)</code> is the check the adapters run in debug."
+msgstr "ルートが呼び出すメソッドやクロージャに <code>#[Responds(OrderView::class, 201)]</code> を付与します（クラス名のみの場合は 200）。ボディなしの場合は <code>#[Responds(status: 204)]</code> です。これはルートのドキュメントが述べる内容であり、アダプターがコントローラの返却値を検証する際の基準となります。ルールに違反するリクエスト、読み取れないリクエスト、許可されていないリクエストへの回答は宣言されません。<code>Responds::of($reflection)</code> はコントローラからそれらを読み取り、<code>Responds::check($declared, $data, $status, $name)</code> はデバッグ時にアダプターが実行する検証です。"
+
+#. heading
+#, fuzzy
+msgid "Answers in the type of an action"
+msgstr "アクションの戻り値の型による回答"
+
+#. paragraph
+#, fuzzy
+msgid "An action may answer with what it returns, with no <code>#[Responds]</code>: its return type is the class of the body, 200, and PHP keeps it so."
+msgstr "アクションは <code>#[Responds]</code> なしで、返す値で回答できます。戻り値の型がボディのクラス、ステータスは 200 で、PHP はそれをそのまま保持します。"
+
+#. paragraph
+#, fuzzy
+msgid "The status of a class wins over that of the action; a return type that may be null is refused. <code>Answers::of($reflection, $replies)</code> reads them, with the classes the framework answers by itself (<code>Response</code>, <code>Reply</code>) left to <code>#[Responds]</code>."
+msgstr "クラスのステータスがアクションのステータスより優先され、null となり得る戻り値の型は拒否されます。<code>Answers::of($reflection, $replies)</code> がそれらを読み取り、フレームワークがそれ自体で回答するクラス (<code>Response</code>, <code>Reply</code>) は <code>#[Responds]</code> に委ねられます。"
+
+#. heading
+#, fuzzy
+msgid "Failures"
+msgstr "障害"
+
+#. paragraph
+#, fuzzy
+msgid "An error of the client is an exception of a status of its class, answered as a Problem; the <code>@throws</code> of an action tells which, and the document says them. Under the checked exceptions of PHPStan the <code>@throws</code> is complete."
+msgstr "クライアントのエラーは、そのクラスのステータスを持つ例外であり、Problem として回答されます。アクションの <code>@throws</code> がどれかを示し、ドキュメントがそれらを記載します。PHPStan のチェック例外の下では、<code>@throws</code> は完全です。"
+
+#. paragraph
+#, fuzzy
+msgid "The message is the detail, the title the reason phrase of the status. An exception that extends another already implements <code>Failure</code> and its <code>problem()</code>. <code>Failures::of($reflection)</code> reads them by the names the file imports; <code>Failures::status($class)</code> refuses a class of no status or of one below 400."
+msgstr "メッセージは詳細、タイトルはステータスの理由フレーズです。別の例外を拡張する例外は既に <code>Failure</code> とその <code>problem()</code> を実装しています。<code>Failures::of($reflection)</code> はファイルがインポートする名前によってそれらを読み取り、<code>Failures::status($class)</code> はステータスを持たないクラスや 400 未満のステータスを持つクラスを拒否します。"
+
+#. paragraph
+#, fuzzy
+msgid "A framework of your own is four small classes: a <code>ReadsRequests</code> of its request, a <code>WritesResponses</code> of its response, and for its client a <code>WritesRequests</code> and a <code>ReadsResponses</code>. <code>Decoders::read()</code> decodes a body by its Content-Type and <code>Decoders::parsed()</code> tells a form the server parsed itself; <code>Output</code> gives the headers and the content. For the document of its routes a <code>ReadsRequests</code> says the media types it <code>consumes()</code> (<code>Decoders::consumed()</code>), a <code>WritesResponses</code> the one it <code>produces()</code>; <code>Files::taken($class)</code> tells a request class whose body is multipart/form-data."
+msgstr "独自のフレームワークは 4 つの小さなクラスで構成されます。リクエスト用の <code>ReadsRequests</code>、レスポンス用の <code>WritesResponses</code>、そしてクライアント用の <code>WritesRequests</code> と <code>ReadsResponses</code> です。<code>Decoders::read()</code> は Content-Type によってボディをデコードし、<code>Decoders::parsed()</code> はサーバーがそれ自体で解析したフォームを示します。<code>Output</code> はヘッダーとコンテンツを提供します。ルートのドキュメントのために、<code>ReadsRequests</code> はそれが <code>consumes()</code> (<code>Decoders::consumed()</code>) するメディアタイプを、<code>WritesResponses</code> はそれが <code>produces()</code> するメディアタイプを示します。<code>Files::taken($class)</code> はボディが multipart/form-data であるリクエストクラスを示します。"
+
+#, fuzzy
+#~ msgid "A framework of your own is four small classes: a <code>ReadsRequests</code> of its request, a <code>WritesResponses</code> of its response, and for its client a <code>WritesRequests</code> and a <code>ReadsResponses</code>. <code>Decoders::read()</code> decodes a body by its Content-Type and <code>Decoders::parsed()</code> tells a form the server parsed itself; <code>Output</code> gives the headers and the content."
+#~ msgstr "独自のフレームワークは4つの小さなクラスです：リクエスト用の <code>ReadsRequests</code>、レスポンス用の <code>WritesResponses</code>、そしてクライアント用の <code>WritesRequests</code> と <code>ReadsResponses</code>。<code>Decoders::read()</code> は Content-Type によってボディをデコードし、<code>Decoders::parsed()</code> はサーバーが自力で解析したフォームを示します。<code>Output</code> はヘッダーとコンテンツを返します。"
+
+#, fuzzy
+#~ msgid "<code>#[Responds(OrderView::class, 201)]</code> on a method or a closure a route calls, as many as it gives (200 when only the class is named), <code>#[Responds(status: 204)]</code> for one without a body: what the document of the route says and what an adapter checks the controller returned against. The answers to a request that breaks the rules, cannot be read or is not let in are not declared."
+#~ msgstr "ルートが呼び出すメソッドまたはクロージャに <code>#[Responds(OrderView::class, 201)]</code> を付与し、必要なだけ指定します（クラス名のみの場合は 200）、ボディのないものには <code>#[Responds(status: 204)]</code> を付与します：ルートのドキュメントが記述する内容と、アダプターがコントローラーの返り値をチェックする際の基準となります。ルールに違反する、読み取れない、または許可されていないリクエストへの回答は宣言されません。"
 
 #, fuzzy
 #~ msgid "A field is an object when its type is a class of yours, or an array in the deepObject style; a list when it is an array; one value otherwise. The query is read as it was sent, so a name repeated keeps every value."

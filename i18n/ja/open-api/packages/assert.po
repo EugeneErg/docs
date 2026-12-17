@@ -211,12 +211,66 @@ msgstr "フレームワークのルート"
 msgid "An adapter of a framework (eugene-erg/assert-symfony, eugene-erg/assert-laravel) describes each of its routes as a <code>Http\\RouteDescription</code> — what the document needs of the route, and nothing of the router:"
 msgstr "フレームワークのアダプター (eugene-erg/assert-symfony, eugene-erg/assert-laravel) は、各ルートを <code>Http\\RouteDescription</code> として記述します。つまり、ドキュメントがルートに必要とするものであり、ルーターに関するものは何も含みません。"
 
-#. paragraph
-#, fuzzy
-msgid "The bridge turns the descriptions into the operations of a document. A description checks what it is given and refuses a template of the router, a method it does not know (<code>query</code> is of OpenAPI 3.2), a request class without <code>#[FromRequest]</code>, a field of the path the template has no variable for, a body with no media type to come in, and the same response twice. Responses of one status with bodies of different classes — a union of replies — are one response whose body is one of them (<code>oneOf</code>)."
-msgstr "ブリッジは、記述をドキュメントの操作に変換します。記述は与えられたものをチェックし、ルーターのテンプレート、知らないメソッド (<code>query</code> は OpenAPI 3.2 のもの)、<code>#[FromRequest]</code> を持たないリクエストクラス、テンプレートに変数がないパスのフィールド、メディアタイプがないボディ、同じレスポンスを2回拒否します。同じステータスで異なるクラスのボディを持つレスポンス（返信のユニオン）は、ボディがそれらの1つである1つのレスポンス (<code>oneOf</code>) となります。"
-
 #. heading
 #, fuzzy
 msgid "Development"
 msgstr "開発"
+
+#. paragraph
+#, fuzzy
+msgid "The bridge turns the descriptions into the operations of a document. A description checks what it is given and refuses a template of the router, a method it does not know (<code>query</code> is of OpenAPI 3.2), a request class without <code>#[FromRequest]</code>, a field of the path the template has no variable for, a body with no media type to come in, and the same response twice. Responses of one status with bodies of different classes — a union of replies — are one response whose body is any of them (<code>anyOf</code>)."
+msgstr "ブリッジは説明をドキュメントの操作に変換します。説明は与えられたものをチェックし、ルーターのテンプレート、知らないメソッド（<code>query</code> は OpenAPI 3.2 のもの）、<code>#[FromRequest]</code> を持たないリクエストクラス、テンプレートに変数がないパスのフィールド、メディアタイプが指定されていないボディ、そして同じレスポンスを2回拒否します。同じステータスで異なるクラスのボディを持つレスポンス（返答の合併）は、ボディがそれらのいずれかである1つのレスポンス（<code>anyOf</code>）です。"
+
+#. heading
+#, fuzzy
+msgid "The document of the routes"
+msgstr "ルートのドキュメント"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\DocumentBuilder</code> makes the document of the descriptions:"
+msgstr "<code>Http\\DocumentBuilder</code> は説明のドキュメントを作成します："
+
+#. list item
+#, fuzzy
+msgid "<b>Parameters</b> are the fields of the request class with <code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> or <code>#[Cookie]</code>, with their names, styles and <code>explode</code> as the attributes say; <code>Accept</code>, <code>Content-Type</code> and <code>Authorization</code> are left to the content and the security, as the specification asks. A variable of the path the request class does not describe — a route without one, a model bound by the framework — is a required string, of the pattern the route requires (<code>^(?:\\d+)$</code>). The <b>body</b> is the other fields, in each media type the route consumes; a field with <code>#[Body]</code> is the whole body. A request class all of whose fields are the body is a schema of its own and the body refers to it; any other request class is no schema at all — its body is the schema of its fields of the body alone, and <code>id</code> and <code>page</code> stay parameters."
+msgstr "<b>パラメータ</b>は、リクエストクラスの <code>#[Path]</code>、<code>#[Query]</code>、<code>#[Header]</code> または <code>#[Cookie]</code> を持つフィールドで、その名前、スタイル、<code>explode</code> は属性の指定に従います。<code>Accept</code>、<code>Content-Type</code>、<code>Authorization</code> は仕様が求める通り、コンテンツとセキュリティに委ねられます。リクエストクラスが記述していないパスの変数（ルートにないもの、フレームワークがバインドするモデル）は、ルートが要求するパターン（<code>^(?:\\d+)$</code>）の必須文字列です。<b>ボディ</b>は、ルートが消費する各メディアタイプのその他のフィールドです。<code>#[Body]</code> を持つフィールドはボディ全体です。すべてのフィールドがボディであるリクエストクラスは独自のスキーマであり、ボディはそれを参照します。それ以外のリクエストクラスはスキーマをまったく持たず、そのボディはボディフィールドのみのスキーマであり、<code>id</code> と <code>page</code> はパラメータのままです。"
+
+#. list item
+#, fuzzy
+msgid "<b>Responses</b> are the declared ones, a status with bodies of several classes being <code>anyOf</code> them — not <code>oneOf</code>: two classes may share their fields, and a body of both would then be valid by neither. A route that declares none has a <code>default</code> response that says so. Besides them, from <code>components.responses</code>: <code>400</code> (<code>BadRequest</code>) for a route with a body, <code>422</code> (<code>ValidationFailed</code>, the <code>Problem</code> of assert-http with its <code>errors</code>, or <code>LaravelValidationFailed</code> for <code>ErrorFormat::Laravel</code>, whose 400 is <code>LaravelBadRequest</code>, <code>{message}</code>) for a route with a request, <code>401</code> (<code>Unauthorized</code>) for a route with access and <code>403</code> (<code>Forbidden</code>) where it can refuse. The bodies of 401 and 403 are written by the framework, so they have none here."
+msgstr "<b>レスポンス</b>は宣言されたもので、複数のクラスのボディを持つステータスはそれらの <code>anyOf</code> です — <code>oneOf</code> ではありません。2つのクラスがフィールドを共有する可能性があり、両方のボディはどちらにも有効ではないためです。何も宣言しないルートは、そう述べる <code>default</code> レスポンスを持ちます。それらに加えて、<code>components.responses</code> から：ボディを持つルートの <code>400</code> (<code>BadRequest</code>)、リクエストを持つルートの <code>422</code> (<code>ValidationFailed</code>、assert-http の <code>Problem</code> とその <code>errors</code>、または <code>ErrorFormat::Laravel</code> の <code>LaravelValidationFailed</code>、その 400 は <code>LaravelBadRequest</code>、<code>{message}</code>)、アクセスを持つルートの <code>401</code> (<code>Unauthorized</code>)、拒否できる場所の <code>403</code> (<code>Forbidden</code>) です。401 と 403 のボディはフレームワークが記述するため、ここにはありません。"
+
+#. list item
+#, fuzzy
+msgid "<b>Files</b> — <code>SplFileInfo</code> (the uploaded files of Symfony and Laravel) and PSR-7's <code>UploadedFileInterface</code> — are strings of bytes: <code>format: binary</code> before 3.1, <code>contentMediaType: application/octet-stream</code> from it. A class of <code>#[OmitNulls]</code> (the <code>Problem</code> of assert-http) has no null in its schema: such a field is left out, not null."
+msgstr "<b>ファイル</b> — <code>SplFileInfo</code>（Symfony と Laravel のアップロードファイル）および PSR-7 の <code>UploadedFileInterface</code> — はバイト列です：3.1 以前は <code>format: binary</code>、それ以降は <code>contentMediaType: application/octet-stream</code> です。<code>#[OmitNulls]</code> クラス（assert-http の <code>Problem</code>）のスキーマに null はありません。そのようなフィールドは null ではなく、省略されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>Security</b> is the alternatives of the access; an open route of a document that has schemes says <code>security: []</code>, or it would not differ from one whose security is not told. A role is written for a scheme of OAuth 2 or OpenID Connect as a scope, for another scheme from OpenAPI 3.1 on; before 3.1 the 403 alone says it."
+msgstr "<b>セキュリティ</b>はアクセスの代替手段です。スキームを持つドキュメントのオープンルートは <code>security: []</code> と述べます。そうでなければ、セキュリティが指定されていないルートと区別できません。OAuth 2 または OpenID Connect のスキームに対するロールはスコープとして記述され、OpenAPI 3.1 以降の他のスキームにも適用されます。3.1 以前は 403 のみがそれを示します。"
+
+#. list item
+#, fuzzy
+msgid "<b>summary</b> and <b>description</b> are the route's, which an adapter takes from the PHPDoc of the action: its first line and the rest."
+msgstr "<b>概要</b> と <b>説明</b> はルートのもので、アダプターがアクションの PHPDoc から取得します。最初の行とそれ以降です。"
+
+#. list item
+#, fuzzy
+msgid "<b>The operationId</b> is the name of the route; when one name makes several operations, the method is added to it, and a number when that is not enough (<code>twice.get.1</code>, <code>twice.get.2</code>)."
+msgstr "<b>operationId</b> はルートの名前です。1つの名前で複数の操作が生じる場合、メソッドがそれに追加され、それでも不十分な場合は番号が追加されます（<code>twice.get.1</code>、<code>twice.get.2</code>）。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\Docblock::of($action)</code> gives the summary and the description of an operation from the PHPDoc of its action: the first paragraph and the paragraphs after it, up to the first tag; the adapters put them in <code>RouteDescription</code>."
+msgstr "<code>Http\\Docblock::of($action)</code> は、アクションの PHPDoc から操作の概要と説明を取得します。最初の段落と、最初のタグまでのその後の段落です。アダプターはそれらを <code>RouteDescription</code> に設定します。"
+
+#. paragraph
+#, fuzzy
+msgid "The commands of the adapters keep the document in a file of the repository: <code>Http\\DocumentFile</code> writes it, JSON or YAML by its name, and tells whether it is current, for a CI that refuses a document left behind the code; <code>Http\\SecuritySchemes::of()</code> makes the security schemes of a configuration (<code>['bearer' =&gt; ['type' =&gt; 'bearer', 'format' =&gt; 'JWT']]</code>, also <code>basic</code>, <code>apiKey</code> with <code>name</code> and <code>in</code>, <code>openIdConnect</code> with <code>url</code>; another kind as an object)."
+msgstr "アダプターのコマンドはドキュメントをリポジトリのファイルに保存します。<code>Http\\DocumentFile</code> がそれを書き出し、名前によって JSON または YAML で、コードに取り残されたドキュメントを拒否する CI に向けて最新かどうかを伝えます。<code>Http\\SecuritySchemes::of()</code> は設定のセキュリティスキームを作成します（<code>['bearer' =&gt; ['type' =&gt; 'bearer', 'format' =&gt; 'JWT']]</code>、また <code>basic</code>、<code>name</code> と <code>in</code> を持つ <code>apiKey</code>、<code>url</code> を持つ <code>openIdConnect</code>；別の種類はオブジェクトとして）。"
+
+#, fuzzy
+#~ msgid "The bridge turns the descriptions into the operations of a document. A description checks what it is given and refuses a template of the router, a method it does not know (<code>query</code> is of OpenAPI 3.2), a request class without <code>#[FromRequest]</code>, a field of the path the template has no variable for, a body with no media type to come in, and the same response twice. Responses of one status with bodies of different classes — a union of replies — are one response whose body is one of them (<code>oneOf</code>)."
+#~ msgstr "ブリッジは、記述をドキュメントの操作に変換します。記述は与えられたものをチェックし、ルーターのテンプレート、知らないメソッド (<code>query</code> は OpenAPI 3.2 のもの)、<code>#[FromRequest]</code> を持たないリクエストクラス、テンプレートに変数がないパスのフィールド、メディアタイプがないボディ、同じレスポンスを2回拒否します。同じステータスで異なるクラスのボディを持つレスポンス（返信のユニオン）は、ボディがそれらの1つである1つのレスポンス (<code>oneOf</code>) となります。"

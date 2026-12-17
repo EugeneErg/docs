@@ -186,6 +186,26 @@ The servers of the API go in `servers`, as a list of URLs, or of a URL with a de
 
 The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
 
+### Moving an application over gradually
+
+An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:
+
+```bash
+bin/console assert:openapi --base legacy.json     # or base: in config/packages/assert.yaml
+php artisan assert:openapi --base=legacy.json     # or 'base' in config/assert.php
+```
+
+The routes of Assert are laid into the base:
+
+- An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named.
+- Everything else in the base stays as it is.
+- Schemas that only the replaced operations needed are removed.
+- The command prints how many it replaced; `-v` lists them.
+
+Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option.
+
+Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml.
+
 ## Messages
 
 The messages are English. For other languages, translate the violations with [eugene-erg/assert-icu-i18n-translator](/assert/packages/icu-i18n-translator) before they reach the framework.

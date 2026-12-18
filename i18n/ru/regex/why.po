@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Why this library"
+msgstr "Зачем эта библиотека"
+
+#. paragraph
+#, fuzzy
+msgid "Validation code is full of regular expressions: usernames, SKUs, phone numbers, postcodes, slugs, IBANs. Testing it means inventing inputs by hand — a few that should pass, a few that should not — and the hand-picked ones are the easy ones. Nobody writes the 16-character username at the very limit, or the SKU with one digit too many."
+msgstr "Код валидации полон регулярных выражений: имена пользователей, SKU, номера телефонов, почтовые индексы, слаги, IBAN. Тестирование означает придумывать входные данные вручную — несколько, которые должны пройти, несколько, которые не должны — и отобранные вручную — это простые случаи. Никто не пишет имя пользователя из 16 символов в самом пределе, или SKU с одной лишней цифрой."
+
+#. paragraph
+#, fuzzy
+msgid "This library turns the pattern into the inputs:"
+msgstr "Эта библиотека превращает шаблон во входные данные:"
+
+#. paragraph
+#, fuzzy
+msgid "What sets it apart:"
+msgstr "Чем оно отличается:"
+
+#. list item
+#, fuzzy
+msgid "<b>Lengths.</b> <code>generate(minLength: 16, maxLength: 16)</code> aims at the length while it builds the string, so edge cases at a limit come out directly instead of by luck."
+msgstr "<b>Длины.</b> <code>generate(minLength: 16, maxLength: 16)</code> ориентируется на длину во время построения строки, поэтому крайние случаи на пределе получаются напрямую, а не случайно."
+
+#. list item
+#, fuzzy
+msgid "<b>Near misses.</b> A non-matching string is most often a matching one with one character taken out, put in, changed or moved. Those are the inputs a validator gets wrong."
+msgstr "<b>Почти совпадения.</b> Неподходящая строка чаще всего — это подходящая строка с одним выброшенным, добавленным, изменённым или перемещённым символом. Именно на таких входных данных валидатор ошибается."
+
+#. list item
+#, fuzzy
+msgid "<b>The whole syntax.</b> Lookarounds, backreferences, recursion, conditionals and verbs are handled where other generators stop. On the PCRE2 test suite it finds a string for every pattern that has one — see the <a href=\"/regex/comparison\">comparison</a>."
+msgstr "<b>Весь синтаксис.</b> Lookarounds, обратные ссылки, рекурсия, условия и глаголы обрабатываются там, где остальные генераторы останавливаются. На наборе тестов PCRE2 он находит строку для каждого шаблона, у которой она есть — см. <a href=\"/regex/comparison\">сравнение</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>Checked, not hoped.</b> Every string is matched against the whole pattern by PCRE before it is returned."
+msgstr "<b>Проверено, а не на авось.</b> Каждая строка сверяется с целым шаблоном через PCRE перед возвратом."
+
+#. paragraph
+#, fuzzy
+msgid "The same <code>RegularExpression</code> object also matches, replaces and splits — with an exception for every <code>preg_*</code> error — and gives the syntax tree of the pattern: its groups, the lengths it can match, the pattern in a canonical form."
+msgstr "Тот же объект <code>RegularExpression</code> также находит совпадения, заменяет и разбивает строки — с исключением для каждой ошибки <code>preg_*</code> — и даёт синтаксическое дерево шаблона: его группы, возможные длины совпадений, шаблон в канонической форме."
+
+#. heading
+#, fuzzy
+msgid "Who it is for"
+msgstr "Кому это подходит"
+
+#. list item
+#, fuzzy
+msgid "<b>Tests of validation</b>: form requests, DTOs, value objects, <code>Assert</code> or Symfony <code>Regex</code> constraints. Feed a data provider with matching strings and near misses."
+msgstr "<b>Тесты валидации</b>: запросы форм, DTO, value objects, ограничения <code>Assert</code> или Symfony <code>Regex</code>. Подавайте на вход поставщику данных подходящие строки и почти совпадения."
+
+#. list item
+#, fuzzy
+msgid "<b>Fixtures and fake data</b> that must follow a format your code checks, where Faker has no formatter for it."
+msgstr "<b>Фикстуры и фейковые данные</b>, которые должны соответствовать формату, проверяемому вашим кодом, где у Faker нет форматтера для этого."
+
+#. list item
+#, fuzzy
+msgid "<b>Fuzzing and property-based tests</b>: many different inputs of controlled length, reproducible with a seed."
+msgstr "<b>Фаззинг и тестирование на основе свойств</b>: множество разных входных данных контролируемой длины, воспроизводимых с помощью сида."
+
+#. list item
+#, fuzzy
+msgid "<b>Tools that read patterns</b>: the syntax tree, the groups and the lengths of a pattern, checked against PCRE."
+msgstr "<b>Инструменты, читающие шаблоны</b>: синтаксическое дерево, группы и длины шаблона, проверенные на PCRE."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Когда не использовать"
+
+#. list item
+#, fuzzy
+msgid "<b>Only a safer <code>preg_*</code>.</b> If you never generate strings, composer/pcre is the smaller, de-facto standard wrapper."
+msgstr "<b>Только более безопасный <code>preg_*</code>.</b> Если вы никогда не генерируете строки, composer/pcre — это более облегчённая обёртка де-факто стандарта."
+
+#. list item
+#, fuzzy
+msgid "<b>Static analysis of patterns.</b> For ReDoS detection, explaining patterns, or PHPStan, Psalm and Rector rules, PHPRegex is the richer toolkit."
+msgstr "<b>Статический анализ шаблонов.</b> Для обнаружения ReDoS, объяснения шаблонов или правил PHPStan, Psalm и Rector, PHPRegex — более богатый набор инструментов."
+
+#. list item
+#, fuzzy
+msgid "<b>Strings from other regex dialects.</b> Patterns are read as PCRE2 reads them; JavaScript or POSIX patterns may mean something else."
+msgstr "<b>Строки из других диалектов регулярных выражений.</b> Шаблоны читаются так, как их читает PCRE2; шаблоны JavaScript или POSIX могут означать что-то другое."

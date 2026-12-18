@@ -160,7 +160,8 @@ What each description takes from the route:
 - The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
 - The responses are the `#[Responds]` of the controller, or its return type with `#[Status]`.
 - Each status of the failures in its `@throws` is a `Problem` response.
-- Access in Symfony comes from `#[IsGranted]`. In Laravel it comes from the `auth` and `can` middleware.
+- Access in Symfony comes from `access_control` in `security.yaml` and from `#[IsGranted]`. Any role of the rule lets a caller in, and every role of `#[IsGranted]` is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of `servers`. A rule only for your internal network is left out. A rule that differs by host, scheme, method or path for one route is an error.
+- Access in Laravel comes from `auth`, `auth.basic` and `can`, wherever the route gets them: on the route, from its controller (`HasMiddleware`, or `middleware()` in the constructor), from a middleware group, or through an alias, including your own `Authenticate` class.
 - If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open.
 - The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description.
 
@@ -185,6 +186,26 @@ Commit the file, so every change of the API shows in review as a diff of the doc
 The servers of the API go in `servers`, as a list of URLs, or of a URL with a description each.
 
 The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
+
+### Moving an application over gradually
+
+An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:
+
+```bash
+bin/console assert:openapi --base legacy.json     # or base: in config/packages/assert.yaml
+php artisan assert:openapi --base=legacy.json     # or 'base' in config/assert.php
+```
+
+The routes of Assert are laid into the base:
+
+- An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named.
+- Everything else in the base stays as it is.
+- Schemas that only the replaced operations needed are removed.
+- The command prints how many it replaced; `-v` lists them.
+
+Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option.
+
+Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml.
 
 ## Messages
 

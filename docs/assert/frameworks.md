@@ -160,7 +160,8 @@ What each description takes from the route:
 - The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
 - The responses are the `#[Responds]` of the controller, or its return type with `#[Status]`.
 - Each status of the failures in its `@throws` is a `Problem` response.
-- Access in Symfony comes from `#[IsGranted]`. In Laravel it comes from the `auth` and `can` middleware.
+- Access in Symfony comes from `access_control` in `security.yaml` and from `#[IsGranted]`. Any role of the rule lets a caller in, and every role of `#[IsGranted]` is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of `servers`. A rule only for your internal network is left out. A rule that differs by host, scheme, method or path for one route is an error.
+- Access in Laravel comes from `auth`, `auth.basic` and `can`, wherever the route gets them: on the route, from its controller (`HasMiddleware`, or `middleware()` in the constructor), from a middleware group, or through an alias, including your own `Authenticate` class.
 - If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open.
 - The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description.
 

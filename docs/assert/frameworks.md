@@ -160,7 +160,7 @@ What each description takes from the route:
 - The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
 - The responses are the `#[Responds]` of the controller, or its return type with `#[Status]`.
 - Each status of the failures in its `@throws` is a `Problem` response.
-- Access in Symfony comes from `access_control` in `security.yaml` and from `#[IsGranted]`. Any role of the rule lets a caller in, and every role of `#[IsGranted]` is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of `servers`. A rule only for your internal network is left out. A rule that differs by host, scheme, method or path for one route is an error.
+- Access in Symfony comes from `access_control` in `security.yaml` and from `#[IsGranted]`. Any role of the rule lets a caller in, and every role of `#[IsGranted]` is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of `servers`. OpenAPI cannot say who calls from where, so a rule only for your internal network is written in words into the description of the operation, and the command warns. A rule that differs by host, scheme, method or path for one route is an error.
 - Access in Laravel comes from `auth`, `auth.basic` and `can`, wherever the route gets them: on the route, from its controller (`HasMiddleware`, or `middleware()` in the constructor), from a middleware group, or through an alias, including your own `Authenticate` class.
 - If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open.
 - The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description.
@@ -184,6 +184,10 @@ Commit the file, so every change of the API shows in review as a diff of the doc
 ```
 
 The servers of the API go in `servers`, as a list of URLs, or of a URL with a description each.
+
+With `examples: true` (`'examples' => true` in Laravel) the document gets an example for each string with a pattern: the simplest string the pattern matches, by [eugene-erg/regular-expression](/regex/). It is off by default, because readers take an example as a promise: "AAA-0000" passes a pattern of currency codes and is not one. A string with a format, an enumeration or a second pattern gets no example, and neither does one whose example would break its length.
+
+The command also warns about patterns worth a second look, such as a pattern open to ReDoS or a `$` without `D`; `--check` does not fail on them.
 
 The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
 

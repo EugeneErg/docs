@@ -178,11 +178,6 @@ msgstr "Каждый статус сбоев в его <code>@throws</code> — 
 
 #. list item
 #, fuzzy
-msgid "Access in Symfony comes from <code>#[IsGranted]</code>. In Laravel it comes from the <code>auth</code> and <code>can</code> middleware."
-msgstr "Доступ в Symfony берётся из <code>#[IsGranted]</code>. В Laravel — из middleware <code>auth</code> и <code>can</code>."
-
-#. list item
-#, fuzzy
 msgid "If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open."
 msgstr "Краткое описание и описание операции берутся из PHPDoc её контроллера или замыкания. Первый абзац — краткое описание; абзацы после него, до первого тега, — описание."
 
@@ -230,3 +225,62 @@ msgstr "Сообщения"
 #, fuzzy
 msgid "The messages are English. For other languages, translate the violations with <a href=\"/assert/packages/icu-i18n-translator\">eugene-erg/assert-icu-i18n-translator</a> before they reach the framework."
 msgstr "Сообщения на английском языке. Для других языков переведите нарушения с помощью <a href=\"/assert/packages/icu-i18n-translator\">eugene-erg/assert-icu-i18n-translator</a> до того, как они попадут в фреймворк."
+
+#. list item
+#, fuzzy
+msgid "Access in Symfony comes from <code>access_control</code> in <code>security.yaml</code> and from <code>#[IsGranted]</code>. Any role of the rule lets a caller in, and every role of <code>#[IsGranted]</code> is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of <code>servers</code>. A rule only for your internal network is left out. A rule that differs by host, scheme, method or path for one route is an error."
+msgstr "Доступ в Symfony определяется через <code>access_control</code> в <code>security.yaml</code> и через <code>#[IsGranted]</code>. Любая роль из правила допускает вызывающего, а каждая роль из <code>#[IsGranted]</code> требуется дополнительно. Правило — это то, которому соответствует вызывающий вашего API: например, для запроса с публичного адреса на хосты <code>servers</code>. Правило, предназначенное только для вашей внутренней сети, игнорируется. Правило, которое отличается по хосту, схеме, методу или пути для одного маршрута, считается ошибкой."
+
+#. list item
+#, fuzzy
+msgid "Access in Laravel comes from <code>auth</code>, <code>auth.basic</code> and <code>can</code>, wherever the route gets them: on the route, from its controller (<code>HasMiddleware</code>, or <code>middleware()</code> in the constructor), from a middleware group, or through an alias, including your own <code>Authenticate</code> class."
+msgstr "Доступ в Laravel определяется через <code>auth</code>, <code>auth.basic</code> и <code>can</code>, в зависимости от того, где маршрут их получает: в самом маршруте, в его контроллере (<code>HasMiddleware</code> или <code>middleware()</code> в конструкторе), в группе middleware или через алиас, включая ваш собственный класс <code>Authenticate</code>."
+
+#. heading
+#, fuzzy
+msgid "Moving an application over gradually"
+msgstr "Постепенный перенос приложения"
+
+#. paragraph
+#, fuzzy
+msgid "An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:"
+msgstr "Приложение редко переходит на Assert за один раз. Его старые контроллеры часто уже описаны другим инструментом (NelmioApiDocBundle, Scramble, L5-Swagger) или вручную, и API по-прежнему нуждается в едином документе. Используйте этот документ в качестве базы:"
+
+#. paragraph
+#, fuzzy
+msgid "The routes of Assert are laid into the base:"
+msgstr "Маршруты Assert накладываются на базу следующим образом:"
+
+#. list item
+#, fuzzy
+msgid "An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named."
+msgstr "Операция, описанная в маршрутах, заменяет операцию с тем же методом и путем в базе, независимо от имен её переменных."
+
+#. list item
+#, fuzzy
+msgid "Everything else in the base stays as it is."
+msgstr "Все остальное в базе остается без изменений."
+
+#. list item
+#, fuzzy
+msgid "Schemas that only the replaced operations needed are removed."
+msgstr "Схемы, которые требовались только замененным операциям, удаляются."
+
+#. list item
+#, fuzzy
+msgid "The command prints how many it replaced; <code>-v</code> lists them."
+msgstr "Команда выводит количество замененных элементов; <code>-v</code> выводит их список."
+
+#. paragraph
+#, fuzzy
+msgid "Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option."
+msgstr "Каждый переносимый контроллер переходит от старого описания к описанию, проверенному по коду. Когда в базе ничего не останется, уберите эту опцию."
+
+#. paragraph
+#, fuzzy
+msgid "Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml."
+msgstr "Конфликты останавливают выполнение команды, указывая место ошибки и способ её решения. Например, если база всё еще использует другую схему с именем одной из ваших или имеет другую версию OpenAPI. База должна быть отдельным файлом, а не тем документом, который записывается: иначе удаленные маршруты останутся в нем. Для базы в формате YAML требуются ext-yaml или symfony/yaml."
+
+#, fuzzy
+#~ msgid "Access in Symfony comes from <code>#[IsGranted]</code>. In Laravel it comes from the <code>auth</code> and <code>can</code> middleware."
+#~ msgstr "Доступ в Symfony берётся из <code>#[IsGranted]</code>. В Laravel — из middleware <code>auth</code> и <code>can</code>."

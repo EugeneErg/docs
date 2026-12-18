@@ -129,4 +129,17 @@ $formatter = $formatter->withNames([
 // "количество должно быть не больше максимум"
 ```
 
-The first pattern that matches the whole path wins. Each violation keeps in `paths` where its subject and any referenced operand lie, so the limit `Assert::ref('max')` gets its name too.
+The first pattern that matches the whole path wins. The subject lies at the `path` of the violation, and `paths` keeps where any other referenced operand lies, so the limit `Assert::ref('max')` gets its name too.
+
+### An example of a pattern
+
+A pattern means little to the person who typed the value. With [eugene-erg/regular-expression](/regex/) installed (Assert suggests it but does not require it), a template of `regex()` may use `{example}`, the simplest string the pattern matches:
+
+```php
+$formatter = new DictionaryFormatter([
+    'en' => ['{subject} must match {pattern}' => '{subject} must look like {example}'],
+]);
+// Assert::key('sku')->regex('/^[A-Z]{3}-\d{4}$/'): "sku must look like AAA-0000"
+```
+
+`{example}` is empty when there is no example: the library is not installed, the rule is negated, or nothing matches the pattern. The English template stays `match {pattern}`. Whether to show an example is your choice, since "AAA-0000" passes a pattern of currency codes and is not one.

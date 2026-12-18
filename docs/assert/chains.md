@@ -3,7 +3,7 @@
 Most rules are about one field. A chain says them without repeating the field:
 
 ```php
-Assert::key('email')->isString()->matchesRegularExpression('/@/');
+Assert::key('email')->isString()->regex('/@/');
 Assert::key('name')->isString()->length()->between(1, 100);
 Assert::key('note')->optional()->nullable()->isString();
 ```
@@ -15,7 +15,7 @@ Assert::key('note')->optional()->nullable()->isString();
 The rules of a chain run in order, and the chain stops at the first one that fails:
 
 ```php
-Assert::key('email')->isString()->matchesRegularExpression('/@/')->violations(['email' => 5]);
+Assert::key('email')->isString()->regex('/@/')->violations(['email' => 5]);
 // email must be of type string, int given
 ```
 

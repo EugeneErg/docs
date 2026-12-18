@@ -70,7 +70,7 @@ An [Assert](/assert/) rule with a pattern can be tested with strings from the sa
 ```php
 use EugeneErg\Assert\Assert;
 
-$rule = Assert::key('sku')->isString()->matchesRegularExpression(Sku::PATTERN);
+$rule = Assert::key('sku')->isString()->regex(Sku::PATTERN);
 $pattern = RegularExpression::fromPattern(Sku::PATTERN);
 
 foreach ($pattern->generateMany(20) as $sku) {

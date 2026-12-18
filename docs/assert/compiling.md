@@ -6,7 +6,7 @@ A rule that runs many times can be compiled: its check is written once as plain 
 $rules = Assert::all(
     Assert::key('id')->isString()->length()->between(1, 36),
     Assert::key('lines')->isArray()->each(Assert::all(
-        Assert::key('sku')->isString()->matchesRegularExpression('/^[A-Z0-9-]+$/'),
+        Assert::key('sku')->isString()->regex('/^[A-Z0-9-]+$/'),
         Assert::key('qty')->isInteger()->between(1, Assert::parent(2, 'maxQty')),
     )),
 );

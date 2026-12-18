@@ -92,7 +92,7 @@ Assert::eachKey(Assert::ref('roles'), Assert::isString(Assert::value()))->violat
 
 | Rule | Message |
 |---|---|
-| `matchesRegularExpression($x, '/^a/')` | `value must match "/^a/"` |
+| `regex($x, '/^a/')` | `value must match "/^a/"` |
 | `isRegularExpression($x)` | `value must be a valid regular expression` |
 
 | `startsWith($x, 'ab')`, `endsWith`, `contains` | `value must start with "ab"` |
@@ -105,7 +105,7 @@ Assert::eachKey(Assert::ref('roles'), Assert::isString(Assert::value()))->violat
 | `hexColor($x)` | `value must be a hexadecimal color` |
 | `semver($x)` | `value must be a semantic version` |
 
-A broken pattern in `matchesRegularExpression` is reported, not thrown: `"/^a" must be a valid regular expression (No ending delimiter '/' found)`.
+A broken pattern in `regex` is reported, not thrown: `"/^a" must be a valid regular expression (No ending delimiter '/' found)`.
 
 - The other string of `startsWith`, `endsWith` and `contains` may come from the data: `startsWith(Assert::ref('code'), Assert::ref('prefix'))`.
 - `alpha` and `alphanumeric` take ASCII; with `unicode: true`, letters of any alphabet with their marks, and digits of any script. `digits` is always 0-9: it checks a string of digits, not a number.

@@ -56,7 +56,7 @@ In a PATCH, every field is optional, but a field that is sent must be valid:
 ```php
 $patch = Assert::all(
     Assert::key('name')->optional()->isString()->length()->between(1, 100),
-    Assert::key('email')->optional()->isString()->matchesRegularExpression('/^[^@\s]+@[^@\s]+$/'),
+    Assert::key('email')->optional()->isString()->regex('/^[^@\s]+@[^@\s]+$/'),
 );
 ```
 

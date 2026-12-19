@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "Why this client"
+msgstr "Warum dieser Client"
+
+#. paragraph
+#, fuzzy
+msgid "Most Telegram libraries for PHP are thin wrappers: a method per API call and an array of parameters. The Bot API documentation then becomes your type system. You find out that callback data may not exceed 64 bytes, that a pay button must come first, or that <code>parse_mode</code> and <code>entities</code> exclude each other only when Telegram answers <code>400 Bad Request</code> in production."
+msgstr "Die meisten Telegram-Bibliotheken für PHP sind dünne Wrapper: eine Methode pro API-Aufruf und ein Array von Parametern. Die Bot-API-Dokumentation wird dann zu Ihrem Typensystem. Sie erfahren erst, dass Callback-Daten nicht mehr als 64 Bytes umfassen dürfen, dass eine Zahlungsschaltfläche zuerst kommen muss, oder dass <code>parse_mode</code> und <code>entities</code> sich gegenseitig ausschließen, wenn Telegram in der Produktion mit <code>400 Bad Request</code> antwortet."
+
+#. paragraph
+#, fuzzy
+msgid "This client moves those rules into the types:"
+msgstr "Dieser Client überführt diese Regeln in die Typen:"
+
+#. list item
+#, fuzzy
+msgid "<b>Invariants in the types.</b> A button does exactly one thing; pay and game buttons can only come first; callback data is 1–64 bytes; a video note cannot be sent by URL (<code>FileId|LocalFile</code>); an album has 2–10 items and audio goes only with audio; text is either markup or entities, never both."
+msgstr "<b>Invarianten in den Typen.</b> Eine Schaltfläche macht genau eines; Zahlungs- und Spielschaltflächen dürfen nur zuerst kommen; Callback-Daten sind 1–64 Bytes; eine Videonotiz kann nicht per URL gesendet werden (<code>FileId|LocalFile</code>); ein Album hat 2–10 Elemente und Audio geht nur mit Audio; Text ist entweder Markup oder Entitäten, niemals beides."
+
+#. list item
+#, fuzzy
+msgid "<b>A message is an envelope plus content.</b> <code>$message-&gt;content instanceof Text</code> guarantees text; every service event is a class of its own."
+msgstr "<b>Eine Nachricht ist ein Umschlag plus Inhalt.</b> <code>$message-&gt;content instanceof Text</code> garantiert Text; jedes Service-Event ist eine eigene Klasse."
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing is lost.</b> What the model does not cover yet arrives as <code>UnsupportedContent</code> or <code>UnsupportedUpdate</code> with the raw data; variants from newer API versions come as <code>Unknown*</code>."
+msgstr "<b>Nichts geht verloren.</b> Was das Modell noch nicht abdeckt, kommt als <code>UnsupportedContent</code> oder <code>UnsupportedUpdate</code> mit den Rohdaten; Varianten neuerer API-Versionen kommen als <code>Unknown*</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Completeness under control.</b> A coverage registry lists every field of every type and method of the Bot API with its status. A new field in the API fails the build until it gets one, and a daily workflow opens a pull request when Telegram publishes a new version."
+msgstr "<b>Vollständigkeit unter Kontrolle.</b> Ein Abdeckungsregister listet jedes Feld jedes Typs und jeder Methode der Bot API mit seinem Status auf. Ein neues Feld in der API lässt den Build fehlschlagen, bis es einen Status hat, und ein täglicher Workflow öffnet einen Pull Request, wenn Telegram eine neue Version veröffentlicht."
+
+#. list item
+#, fuzzy
+msgid "<b>Short, but never ambiguous.</b> A primitive is accepted only where it has one meaning: an <code>int</code> recipient is a chat id, a string in a text is plain text, a string in a button is a URL or callback data. A username, a file, markup or a duration needs its value object."
+msgstr "<b>Kurz, aber nie mehrdeutig.</b> Ein Primitiv wird nur dort akzeptiert, wo es eine Bedeutung hat: ein <code>int</code>-Empfänger ist eine Chat-ID, ein String in einem Text ist Klartext, ein String in einer Schaltfläche ist eine URL oder Callback-Daten. Ein Benutzername, eine Datei, Markup oder eine Dauer benötigt sein Wertobjekt."
+
+#. list item
+#, fuzzy
+msgid "<b>No hidden waiting.</b> Nothing is retried unless you ask: errors are thrown at once with what you need to decide, and <code>RequestNotSentException</code> tells you a retry is safe. Opt-in retries repeat only what cannot send a message twice. The token never reaches logs or exceptions."
+msgstr "<b>Kein verborgenes Warten.</b> Nichts wird wiederholt, es sei denn, Sie fordern es: Fehler werden sofort mit den Informationen geworfen, die Sie zur Entscheidung benötigen, und <code>RequestNotSentException</code> teilt Ihnen mit, dass ein Wiederholungsversuch sicher ist. Opt-in-Wiederholungen wiederholen nur das, was keine Nachricht zweimal senden kann. Der Token gelangt nie in Logs oder Ausnahmen."
+
+#. paragraph
+#, fuzzy
+msgid "How it compares with phptg/bot-api, Nutgram, php-telegram-bot/core and irazasyed/telegram-bot-sdk, row by row: <a href=\"/telegram/comparison\">Comparison</a>."
+msgstr "Wie es sich im Vergleich zu phptg/bot-api, Nutgram, php-telegram-bot/core und irazasyed/telegram-bot-sdk schlägt, Zeile für Zeile: <a href=\"/telegram/comparison\">Vergleich</a>."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Wann man es nicht verwenden sollte"
+
+#. list item
+#, fuzzy
+msgid "<b>You only need one or two calls.</b> A <code>curl</code> to <code>sendMessage</code> is shorter than any library."
+msgstr "<b>Sie benötigen nur ein oder zwei Aufrufe.</b> Ein <code>curl</code> an <code>sendMessage</code> ist kürzer als jede Bibliothek."
+
+#. list item
+#, fuzzy
+msgid "<b>You want a bot framework.</b> This is a client: it sends, receives and models. Conversations, state machines, middleware and storage are up to your application or framework; updates arrive as PSR-14 events, so they plug into whatever dispatcher you already use."
+msgstr "<b>Sie wollen ein Bot-Framework.</b> Dies ist ein Client: Er sendet, empfängt und modelliert. Konversationen, Zustandsmaschinen, Middleware und Speicher überlassen wir Ihrer Anwendung oder Ihrem Framework; Updates kommen als PSR-14-Ereignisse, sodass sie sich in jeden Dispatcher einbinden lassen, den Sie bereits verwenden."
+
+#. paragraph
+#, fuzzy
+msgid "The decisions behind the design, with the alternatives that were rejected, are in <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\"><code>docs/decisions.md</code></a> of the repository."
+msgstr "Die Entscheidungen hinter dem Design, zusammen mit den abgelehnten Alternativen, befinden sich in <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\"><code>docs/decisions.md</code></a> des Repositorys."

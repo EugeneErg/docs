@@ -6,11 +6,11 @@ After a rule about a value has passed, PHPStan knows what the value is.
 Assert::that($id)->isString()->notEmpty()->assert();
 // $id is non-falsy-string from here on
 
-if (Assert::isInteger($qty)->validate()) {
+if (Assert::isInt($qty)->validate()) {
     // $qty is int here
 }
 
-Assert::that($page)->nullable()->isInteger()->greaterThan(0)->assert();
+Assert::that($page)->nullable()->isInt()->greaterThan(0)->assert();
 // $page is int<1, max>|null
 ```
 
@@ -29,7 +29,7 @@ The extension needs nothing at runtime: PHPStan loads it, your code does not.
 
 | Rule | Type after |
 |---|---|
-| `isString()`, `isInteger()`, `isFloat()`, `isBool()`, `isNull()`, `isArray()`, `isObject()`, `isIterable()`, `isCallable()`, `isNumeric()` | the type |
+| `isString()`, `isInt()`, `isFloat()`, `isBool()`, `isNull()`, `isArray()`, `isObject()`, `isIterable()`, `isCallable()`, `isNumeric()` | the type |
 | `type('int\|string')`, `instanceOf(Order::class)` | the types, the class |
 | `equal(5)`, `in(['a', 'b'])` | `5`, `'a'\|'b'` (strict comparisons with literals) |
 | `notEmpty()` | the type without `null`, `false`, `0`, `''`, `'0'`, `[]` |

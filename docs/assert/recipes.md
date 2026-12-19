@@ -87,7 +87,7 @@ final class Rules
 {
     public static function money(Ref $field): Rule
     {
-        return Assert::all(Assert::isInteger($field), Assert::greaterThanOrEqual($field, 0));
+        return Assert::all(Assert::isInt($field), Assert::greaterThanOrEqual($field, 0));
     }
 }
 

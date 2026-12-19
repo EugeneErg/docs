@@ -45,7 +45,7 @@ These apply to the whole chain, wherever they stand in it:
 | `nullable()` | the value is `null` (a missing key reads as `null` too) |
 
 ```php
-$age = Assert::key('age')->optional()->isInteger();
+$age = Assert::key('age')->optional()->isInt();
 
 $age->validate([]);              // true
 $age->validate(['age' => null]); // false: age must be of type int, null given

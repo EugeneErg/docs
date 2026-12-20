@@ -63,6 +63,7 @@ The first string of a pattern costs more, reading it: 25 ms at the median in a f
 | Pattern as an object | yes | no, static calls | no, static calls | yes |
 | Types of matches for PHPStan | yes, from the pattern's groups | yes | no | no |
 | Values from users in a pattern | `template()` | no | no | prepared patterns |
+| Patterns in a pattern, groups renumbered | `template()` | no | no | `template()`, `builder()`: deprecated in 0.41.5 |
 | Syntax tree, groups, lengths | yes | no | no | no |
 | String generation | yes | no | no | no |
 

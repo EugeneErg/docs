@@ -191,6 +191,7 @@ export const products = [
         { link: 'matching', text: 'Matching and replacing' },
         { link: 'syntax-tree', text: 'The syntax tree' },
         { link: 'analysing', text: 'Analysing patterns' },
+        { link: 'ecmascript', text: 'JavaScript and JSON Schema' },
       ] },
     ],
     extras: [{ link: 'playground', text: 'Playground' }],

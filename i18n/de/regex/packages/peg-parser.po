@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "peg-parser"
+msgstr "peg-parser"
+
+#. paragraph
+#, fuzzy
+msgid "Parsing expression grammars (<a href=\"https://en.wikipedia.org/wiki/Parsing_expression_grammar\">PEG</a>) for PHP. A grammar is a set of named rules built from a few expressions; the parser turns a string into a tree of named nodes and tokens, or says where and why it does not match. It is the parser of <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a>."
+msgstr "Parsing-Ausdrucksgrammatiken (<a href=\"https://en.wikipedia.org/wiki/Parsing_expression_grammar\">PEG</a>) für PHP. Eine Grammatik ist eine Reihe benannter Regeln, die aus einigen Ausdrücken aufgebaut sind; der Parser verwandelt einen String in einen Baum aus benannten Knoten und Token oder sagt, wo und warum er nicht übereinstimmt. Er ist der Parser von <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a>."
+
+#. heading
+#, fuzzy
+msgid "Expressions"
+msgstr "Ausdrücke"
+
+#. table cell
+#, fuzzy
+msgid "PEG"
+msgstr "PEG"
+
+#. table cell
+#, fuzzy
+msgid "Matches"
+msgstr "Übereinstimmungen"
+
+#. table cell
+#, fuzzy
+msgid "<code>literal('ab')</code>, or just <code>'ab'</code>"
+msgstr "<code>literal('ab')</code>, oder einfach <code>'ab'</code>"
+
+#. table cell
+#, fuzzy
+msgid "exactly this text"
+msgstr "genau dieser Text"
+
+#. table cell
+#, fuzzy
+msgid "a PCRE pattern at the current place (anchored with <code>\\G</code>, flag <code>u</code> always on)"
+msgstr "ein PCRE-Muster an der aktuellen Stelle (verankert mit <code>\\G</code>, Flag <code>u</code> immer aktiv)"
+
+#. table cell
+#, fuzzy
+msgid "one character"
+msgstr "ein Zeichen"
+
+#. table cell
+#, fuzzy
+msgid "a, then b"
+msgstr "a, dann b"
+
+#. table cell
+#, fuzzy
+msgid "the first that matches: <b>ordered</b>, no ambiguity"
+msgstr "der erste, der übereinstimmt: <b>geordnet</b>, keine Mehrdeutigkeit"
+
+#. table cell
+#, fuzzy
+msgid "as many as possible (greedy, no backtracking into it)"
+msgstr "so viele wie möglich (gierig, kein Backtracking hinein)"
+
+#. table cell
+#, fuzzy
+msgid "from 2 to 5 times"
+msgstr "von 2 bis 5 Mal"
+
+#. table cell
+#, fuzzy
+msgid "checks what follows without consuming it"
+msgstr "prüft, was folgt, ohne es zu verbrauchen"
+
+#. table cell
+#, fuzzy
+msgid "the end of the subject"
+msgstr "das Ende des Subjekts"
+
+#. table cell
+#, fuzzy
+msgid "nothing, always matches"
+msgstr "nichts, passt immer"
+
+#. table cell
+#, fuzzy
+msgid "a rule of the grammar, so rules can be recursive"
+msgstr "eine Regel der Grammatik, sodass Regeln rekursiv sein können"
+
+#. paragraph
+#, fuzzy
+msgid "Wherever an expression is expected, a string is a literal; several expressions in <code>many()</code>, <code>optional()</code>, <code>node()</code> and the like are a sequence."
+msgstr "Wo immer ein Ausdruck erwartet wird, ist ein String ein Literal; mehrere Ausdrücke in <code>many()</code>, <code>optional()</code>, <code>node()</code> und dergleichen sind eine Sequenz."
+
+#. heading
+#, fuzzy
+msgid "The tree"
+msgstr "Der Baum"
+
+#. paragraph
+#, fuzzy
+msgid "Only two expressions produce output, everything else is syntax:"
+msgstr "Nur zwei Ausdrücke erzeugen Ausgabe, alles andere ist Syntax:"
+
+#. list item
+#, fuzzy
+msgid "<code>Peg::node('name', …)</code> — a <code>Node</code> with the nodes and tokens found inside, the matched <code>text</code> and <code>offset</code>; <code>get('name')</code> and <code>all('name')</code> find children."
+msgstr "<code>Peg::node('name', …)</code> — ein <code>Node</code> mit den darin gefundenen Knoten und Token, dem passenden <code>text</code> und <code>offset</code>; <code>get('name')</code> und <code>all('name')</code> finden Kinder."
+
+#. list item
+#, fuzzy
+msgid "<code>Peg::token('name', expression, value: null)</code> — a <code>Token</code> with the matched text, or <code>value</code> if given (<code>Peg::token('quote', \"''\", \"'\")</code>). For a pattern, its named groups are in <code>$token-&gt;groups</code>: <code>Peg::token('range', Peg::pattern('\\{(?&lt;from&gt;\\d+),(?&lt;to&gt;\\d+)\\}'))</code>."
+msgstr "<code>Peg::token('name', expression, value: null)</code> — ein <code>Token</code> mit dem passenden Text oder <code>value</code>, falls angegeben (<code>Peg::token('quote', \"''\", \"'\")</code>). Bei einem Muster sind seine benannten Gruppen in <code>$token-&gt;groups</code>: <code>Peg::token('range', Peg::pattern('\\{(?&lt;from&gt;\\d+),(?&lt;to&gt;\\d+)\\}'))</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>parse()</code> returns a <code>Node</code> named after the start rule. The whole subject must match. <code>matches()</code> only says whether it does."
+msgstr "<code>parse()</code> gibt einen <code>Node</code> zurück, der nach der Startregel benannt ist. Das gesamte Subjekt muss übereinstimmen. <code>matches()</code> sagt nur, ob dies der Fall ist."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Fehler"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ParseException</code> (a <code>LogicException</code>) points at the furthest place the parser reached and lists what it expected there:"
+msgstr "<code>ParseException</code> (ein <code>LogicException</code>) zeigt auf die entfernteste Stelle, die der Parser erreicht hat, und listet auf, was er dort erwartet hat:"
+
+#. paragraph
+#, fuzzy
+msgid "It has <code>lineNumber</code>, <code>column</code> (from 1, in characters), <code>offset</code> (from 0, in characters), <code>byteOffset</code> and <code>expected</code>. Name an expression for errors with <code>Peg::expected('an option key', …)</code>: then the description is reported instead of the patterns inside it."
+msgstr "Es verfügt über <code>lineNumber</code>, <code>column</code> (ab 1, in Zeichen), <code>offset</code> (ab 0, in Zeichen), <code>byteOffset</code> und <code>expected</code>. Benenne einen Ausdruck für Fehler mit <code>Peg::expected('an option key', …)</code>: dann wird die Beschreibung anstelle der Muster darin gemeldet."
+
+#. paragraph
+#, fuzzy
+msgid "Mistakes in the grammar are <code>GrammarException</code>, thrown at once: a pattern that does not compile, an unknown rule, an empty literal, left recursion (<code>e = e \"+\" a</code>), and a pattern that hits a PCRE limit while matching — it is never taken for \"does not match\"."
+msgstr "Fehler in der Grammatik sind <code>GrammarException</code>, sofort ausgelöst: ein Muster, das nicht kompiliert wird, eine unbekannte Regel, ein leeres Literal, linkes Rekursionsmuster (<code>e = e \"+\" a</code>) und ein Muster, das beim Abgleich ein PCRE-Limit erreicht — es wird niemals als \"passt nicht\" gewertet."
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "Geschwindigkeit"
+
+#. paragraph
+#, fuzzy
+msgid "Every pattern is one <code>preg_match()</code> at an offset, so a long run of text is read in one step: the parse is linear in the length of the subject. A million characters of text and arguments take a few hundred milliseconds, plain text alone a few milliseconds."
+msgstr "Jedes Muster ist ein <code>preg_match()</code> bei einem Offset, sodass ein langer Textabschnitt in einem Schritt gelesen wird: Der Parse ist linear in der Länge des Subjekts. Eine Million Zeichen Text und Argumente dauern ein paar hundert Millisekunden, reiner Text allein ein paar Millisekunden."
+
+#. list item
+#, fuzzy
+msgid "<b>Write long runs with possessive quantifiers</b>: <code>[^'{]*+(?:'(?!\\{)[^'{]*+)*+</code> rather than <code>(?:[^'{]|'(?!\\{))+</code>. The second repeats a group per character and runs out of the PCRE JIT stack on long input (you get a <code>GrammarException</code>, not a wrong result)."
+msgstr "<b>Schreibe lange Abschnitte mit possessiven Quantoren</b>: <code>[^'{]*+(?:'(?!\\{)[^'{]*+)*+</code> anstelle von <code>(?:[^'{]|'(?!\\{))+</code>. Das zweite wiederholt eine Gruppe pro Zeichen und läuft bei langer Eingabe aus dem PCRE-JIT-Stack (du erhältst eine <code>GrammarException</code>, kein falsches Ergebnis)."
+
+#. list item
+#, fuzzy
+msgid "<code>choice()</code> backtracks: an alternative that fails late is matched again by the next one. When a grammar backtracks a lot, <code>new Grammar(…, memoize: true)</code> remembers every rule result by offset (packrat parsing): linear time on any grammar, at the cost of memory."
+msgstr "<code>choice()</code> führt Backtracking durch: Eine Alternative, die spät fehlschlägt, wird von der nächsten erneut abgeglichen. Wenn eine Grammatik viel zurückverfolgt, merkt sich <code>new Grammar(…, memoize: true)</code> jedes Regelresultat nach Offset (Packrat-Parsing): lineare Zeit bei jeder Grammatik, auf Kosten des Speichers."
+
+#. heading
+#, fuzzy
+msgid "A grammar from a recursive pattern"
+msgstr "Eine Grammatik aus einem rekursiven Muster"
+
+#. paragraph
+#, fuzzy
+msgid "A grammar already written as a PCRE pattern, with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code>, need not be written again: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a> turns it into a <code>Grammar</code> whose named groups are the nodes of the tree, and finds where it and PCRE read a subject differently."
+msgstr "Eine bereits als PCRE-Muster geschriebene Grammatik mit <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> oder <code>(?R)</code> muss nicht neu geschrieben werden: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a> wandelt sie in eine <code>Grammar</code> um, deren benannte Gruppen die Knoten des Baums sind, und findet heraus, wo es und PCRE einen Betreff unterschiedlich auslesen."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Entwicklung"

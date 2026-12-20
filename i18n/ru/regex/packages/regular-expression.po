@@ -31,11 +31,6 @@ msgstr "Генерация строк"
 msgid "A string the whole pattern matches: the tree is walked with random choices (a branch, a repeat count, a character of a class), backreferences repeat what their group made, subroutine calls and recursion make the group again, conditionals follow their condition. Characters come from printable ASCII first, then from the rest of Latin-1 or Unicode when a class (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) allows none of those."
 msgstr "Строка, на которую подходит весь шаблон: дерево обходит со случайным выбором (ветви, количества повторений, символа из класса), обратные ссылки повторяют то, что создала их группа, вызовы подпрограмм и рекурсия создают группу снова, условия следуют своему условию. Символы берутся сначала из печатных ASCII, а затем из остальной части Latin-1 или Unicode, когда класс (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) не допускает ни одного из них."
 
-#. paragraph
-#, fuzzy
-msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>RegularExpressionException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
-msgstr "Опережающие и отстающие проверки, <code>\\b</code>, <code>^</code> и <code>$</code> проверяются там, где они стоят, и последовательность, которая ломает одну из них, создаётся заново; положительная отстающая проверка также может записать свой текст поверх конца того, что шло до неё, поэтому <code>(?&gt;.*)(?&lt;=abcd)</code> или <code>([ab])...(?&lt;=\\1)z</code> встречается сразу. Ветвь с якорем конца, за которым должен следовать ещё текст (<code>(\\s|$)</code> перед <code>\\w+</code>), не берётся. <code>(*ACCEPT)</code> завершает вызов подпрограммы или совпадение, в котором она находится. Каждая строка проверяется на соответствие всему шаблону перед возвратом. Шаблон, на который не подходит ни одна строка целиком (<code>a^b</code>, <code>(?&lt;=a)b</code>, бесконечная рекурсия), выбрасывает <code>RegularExpressionException</code> после <code>attempts</code> попыток, а шаблон длиннее <code>maxLength</code> — сразу. В наборе тестов PCRE2 строка находится для каждого из 1 378 шаблонов, на которые подходит какой-либо субъект набора целиком."
-
 #. heading
 #, fuzzy
 msgid "Patterns for searching"
@@ -108,11 +103,6 @@ msgstr "Любая ошибка <code>preg_*</code> — предел возвр�
 
 #. list item
 #, fuzzy
-msgid "An invalid pattern or modifier throws when the object is created."
-msgstr "Недопустимый шаблон или модификатор выбрасывает исключение при создании объекта."
-
-#. list item
-#, fuzzy
 msgid "<code>RegularExpression::literal('a.b')</code> is a pattern that matches exactly that text; <code>quote()</code> gives the escaped text."
 msgstr "<code>RegularExpression::literal('a.b')</code> — это шаблон, который подходит ровно этому тексту; <code>quote()</code> возвращает экранированный текст."
 
@@ -146,25 +136,10 @@ msgstr "Рекурсивный шаблон с <code>(?(DEFINE)…)</code>, <cod
 msgid "ReDoS"
 msgstr "ReDoS"
 
-#. paragraph
-#, fuzzy
-msgid "<code>findReDoS()</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
-msgstr "<code>findReDoS()</code> находит повторения, из-за которых PCRE возвращается без конца, и доказывает каждое из них входными данными:"
-
-#. paragraph
-#, fuzzy
-msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece it matches, many times, an ending that breaks the match — and PCRE itself runs them, with JIT off and the default backtrack limit. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>findReDoS(seconds: 5.0)</code>."
-msgstr "Любое повторение, которое может работать долго, — подозреваемое. Для каждого входные данные строятся так, как для ReDoS — текст, ведущий к повторению, фрагмент, на который оно подходит, много раз, окончание, ломающее совпадение — и сам PCRE запускает их, с выключенным JIT и пределом возврата по умолчанию. Повторение сообщается только тогда, когда PCRE сдаётся, поэтому его собственные оптимизации (отсутствующий обязательный символ, автовладевающие квантификаторы) никогда не вызывают ложную тревогу. Пустой список не является доказательством безопасности; поиск останавливается после <code>findReDoS(seconds: 5.0)</code>."
-
 #. heading
 #, fuzzy
 msgid "Linting and optimizing"
 msgstr "Проверка и оптимизация"
-
-#. paragraph
-#, fuzzy
-msgid "<code>lint()</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
-msgstr "<code>lint()</code> находит части шаблона, которые, скорее всего, являются ошибками, и те, которые можно записать проще:"
 
 #. list item
 #, fuzzy
@@ -185,26 +160,6 @@ msgstr "<b>Замечания</b> (<code>info</code>): <code>[0-9]</code> → <c
 #, fuzzy
 msgid "35 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
 msgstr "Всего 35 правил. Правило говорит что-то только тогда, когда уверено. Протестировано на наборе тестов PCRE2 и на 671 шаблонах из реального кода: каждая часть, которая никогда не подходит, ничего не меняет, если сделать её <code>(*FAIL)</code>, и каждая упрощённая версия подходит так же."
-
-#. paragraph
-#, fuzzy
-msgid "<code>optimize()</code> makes the simplifications:"
-msgstr "<code>optimize()</code> выполняет упрощения:"
-
-#. paragraph
-#, fuzzy
-msgid "Every rewrite keeps what the pattern matches, groups and offsets included; PCRE checks it on strings made from both patterns and their near misses, and rewrites it disagrees with are dropped. It is a check, not a proof. The PHPStan extension reports the errors and likely mistakes of constant patterns; the notes with <code>parameters: regularExpression: {lintSimplifications: true}</code>, none with <code>lint: false</code>."
-msgstr "Каждая перезапись сохраняет то, что подходит шаблону, включая группы и смещения; PCRE проверяет это на строках, созданных из обоих шаблонов и их почти совпадений, и перезаписи, с которыми он не согласен, отбрасываются. Это проверка, а не доказательство. Расширение PHPStan сообщает об ошибках и вероятных ошибках константных шаблонов; замечания с <code>parameters: regularExpression: {lintSimplifications: true}</code>, никаких с <code>lint: false</code>."
-
-#. heading
-#, fuzzy
-msgid "PCRE versions"
-msgstr "Версии PCRE"
-
-#. paragraph
-#, fuzzy
-msgid "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>pcreRequirements()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimumPcreVersion()</code> gives the oldest that reads the pattern:"
-msgstr "PHP использует PCRE2, с которым был собран: 10.42 в PHP 8.3, более новую в PHP 8.4, системную во многих дистрибутивах (<code>PCRE_VERSION</code> указывает, какую). <code>pcreRequirements()</code> перечисляет синтаксис, который использует шаблон и которого нет в каждом выпуске, с выпуском, который его ввёл; <code>minimumPcreVersion()</code> даёт самый старый, который читает шаблон:"
 
 #. paragraph
 #, fuzzy
@@ -255,16 +210,6 @@ msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <co
 #, fuzzy
 msgid "The ReDoS check runs the patterns through PCRE at analysis (1 s each at most). Switch it off or give it more time: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
 msgstr "Проверка ReDoS пропускает шаблоны через PCRE при анализе (не более 1 секунды на каждый). Отключите её или дайте больше времени: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
-
-#. heading
-#, fuzzy
-msgid "Patterns of Laravel and Symfony"
-msgstr "Шаблоны Laravel и Symfony"
-
-#. paragraph
-#, fuzzy
-msgid "Frameworks keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
-msgstr "Фреймворки хранят шаблоны в обычных строках, где ничего не говорит PHPStan, что это шаблоны. Расширение знает, где искать, и проверяет их, как свои собственные — компиляцию, проверку, ReDoS:"
 
 #. list item
 #, fuzzy
@@ -343,11 +288,6 @@ msgstr "Объяснение"
 
 #. paragraph
 #, fuzzy
-msgid "<code>explain()</code> reads the pattern out in plain English, one part per line:"
-msgstr "<code>explain()</code> читает шаблон простым языком, по одной части на строку:"
-
-#. paragraph
-#, fuzzy
 msgid "The tree is made of immutable nodes (<code>Syntax\\Nodes</code>): <code>Alternation</code> of <code>Sequence</code>s of <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (with <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (capturing with number and name, non-capturing with options, atomic, branch reset, lookarounds, script runs), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Each writes itself back with <code>__toString()</code> and knows its minimal and maximal length."
 msgstr "Дерево состоит из неизменяемых узлов (<code>Syntax\\Nodes</code>): <code>Alternation</code> из <code>Sequence</code> <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (с <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (захватывающие с номером и именем, незахватывающие с опциями, атомарные, сброс ветви, опережающие и отстающие проверки, выполнение скриптов), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Каждый восстанавливает себя через <code>__toString()</code> и знает свою минимальную и максимальную длину."
 
@@ -415,3 +355,226 @@ msgstr "всегда <code>RegularExpressionException</code>"
 #, fuzzy
 msgid "Development"
 msgstr "Развитие"
+
+#. paragraph
+#, fuzzy
+msgid "The pattern is the object, the tools take it: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Each is a class of its own, with what it can be given — rules, passes, a random source — and none is a method of the pattern."
+msgstr "Шаблон — это объект, инструменты принимают его: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Каждый — свой класс, с тем, что ему можно передать — правила, проходы, источник случайности — и ни один не является методом шаблона."
+
+#. paragraph
+#, fuzzy
+msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>Generation\\NoStringFoundException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
+msgstr "Lookarounds, <code>\\b</code>, <code>^</code> и <code>$</code> проверяются там, где они стоят, и последовательность, которая ломает один из них, создаётся заново; положительный lookbehind также может записать свой текст поверх конца того, что шло до него, поэтому <code>(?&gt;.*)(?&lt;=abcd)</code> или <code>([ab])...(?&lt;=\\1)z</code> встречается сразу. Ветвь с якорем конца, за которым должен следовать ещё текст (<code>(\\s|$)</code> перед <code>\\w+</code>), не берётся. <code>(*ACCEPT)</code> завершает вызов подпрограммы или совпадение, в котором она находится. Каждая строка проверяется на соответствие всему шаблону перед возвратом. Шаблон, с которым не совпадает ни одна строка целиком (<code>a^b</code>, <code>(?&lt;=a)b</code>, бесконечная рекурсия), вызывает <code>Generation\\NoStringFoundException</code> после <code>attempts</code> попыток, а тот, что длиннее <code>maxLength</code> — сразу. В наборе тестов PCRE2 для каждого из 1 378 шаблонов, которые какой-либо предмет набора совпадает целиком, находится строка."
+
+#. heading
+#, fuzzy
+msgid "The simplest string, for people to read"
+msgstr "Простейшая строка для чтения"
+
+#. paragraph
+#, fuzzy
+msgid "The first branch, the fewest repeats, the plainest character of each class — a small letter, a capital, a digit, other printable ASCII — and the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed and any character. No randomness: a pattern gives the same string every time and in every 3.x release, held by a test over 671 real patterns. For examples in documentation and in messages. A pattern that cannot match throws <code>Generation\\NoStringFoundException</code>."
+msgstr "Первая ветвь, наименьшее число повторов, самый простой символ из каждого класса — строчная буква, заглавная, цифра, другой печатный символ ASCII — и регистр, как написан. Если lookaround или обратная ссылка отказывают этой строке, поиск продолжается с фиксированным зерном и любым символом. Без случайности: шаблон даёт одну и ту же строку всегда и в каждом выпуске 3.x, что проверяется тестом над 671 реальным шаблоном. Для примеров в документации и в сообщениях. Шаблон, который не может совпасть, вызывает <code>Generation\\NoStringFoundException</code>."
+
+#. list item
+#, fuzzy
+msgid "An invalid pattern or modifier throws <code>InvalidPatternException</code> (a <code>RegularExpressionException</code>) when the object is created."
+msgstr "Недопустимый шаблон или модификатор вызывает <code>InvalidPatternException</code> (наследник <code>RegularExpressionException</code>) при создании объекта."
+
+#. paragraph
+#, fuzzy
+msgid "To read or rewrite the tree, <code>Syntax\\Walker</code> visits its nodes and <code>Syntax\\Transformer</code> rebuilds it, each node with its <code>Syntax\\Context</code>: the nodes around it and its neighbours, the options in effect (<code>(?i)</code> and <code>(?i:…)</code> counted, as PCRE2 does), whether it is inside a lookaround or a repeat, and whether it ends the match."
+msgstr "Для обхода или перестроения дерева <code>Syntax\\Walker</code> посещает его узлы, а <code>Syntax\\Transformer</code> перестраивает его, каждый узел со своим <code>Syntax\\Context</code>: узлы вокруг него и его соседи, действующие опции (<code>(?i)</code> и <code>(?i:…)</code> учитываются, как в PCRE2), находится ли он внутри lookaround или повтора, и завершает ли он совпадение."
+
+#. paragraph
+#, fuzzy
+msgid "The linter and the optimizer are built on them."
+msgstr "Линтер и оптимизатор построены на них."
+
+#. paragraph
+#, fuzzy
+msgid "The tree knows where the parser found each node: an offset and a length in characters of the pattern without its delimiters (code points when the pattern is UTF-8), the same in bytes, and the text written there. A node built later, by a <code>Transformer</code> callable or by hand, has no position; the nodes the callable keeps keep theirs."
+msgstr "Дерево знает, где парсер нашёл каждый узел: смещение и длина в символах шаблона без разделителей (кодовые точки, если шаблон в UTF-8), то же в байтах, и текст, написанный там. Узел, построенный позже, вызовом <code>Transformer</code> или вручную, не имеет позиции; узлы, которые сохраняет вызываемый объект, сохраняют свои."
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReDoS\\Detector</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
+msgstr "<code>ReDoS\\Detector</code> находит повторения, из-за которых PCRE зацикливается при откате, и доказывает каждое из них входными данными:"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece it matches, many times, an ending that breaks the match — and PCRE itself runs them, with JIT off and the default backtrack limit. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "Каждое повторение, которое может работать долго, — подозреваемое. Для каждого входные данные строятся так, как строятся входные данные ReDoS — текст, ведущий к повторению, фрагмент, который оно совпадает, много раз, окончание, ломающее совпадение — и сам PCRE запускает их, с выключенным JIT и лимитом отката по умолчанию. Повторение сообщается только тогда, когда PCRE сдаётся, поэтому его собственные оптимизации (отсутствующий обязательный символ, автовладедение) никогда не вызывают ложную тревогу. Пустой список не является доказательством безопасности; поиск останавливается после <code>find($regex, seconds: 5.0)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Lint\\Linter</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
+msgstr "<code>Lint\\Linter</code> находит части шаблона, которые, скорее всего, являются ошибками, и те, которые можно записать проще:"
+
+#. paragraph
+#, fuzzy
+msgid "The rules are classes of <code>Lint\\Rules</code>, each reporting the codes its <code>codes()</code> lists. Leave codes out, or add a rule of your own — a <code>NodeRule</code> judges each node of the tree with its <code>Syntax\\Context</code>, a <code>PatternRule</code> the pattern as a whole:"
+msgstr "Правила — классы из <code>Lint\\Rules</code>, каждое сообщает о кодах, перечисленных его <code>codes()</code>. Оставьте коды, или добавьте своё правило — <code>NodeRule</code> судит каждый узел дерева с его <code>Syntax\\Context</code>, <code>PatternRule</code> — шаблон целиком:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lint</code> and <code>scan</code> take <code>--without=class.single,redos</code>; the PHPStan extension and the Psalm plugin <code>lintWithout</code>."
+msgstr "<code>vendor/bin/regex lint</code> и <code>scan</code> принимают <code>--without=class.single,redos</code>; расширение PHPStan и плагин Psalm — <code>lintWithout</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Optimize\\Optimizer</code> makes the simplifications:"
+msgstr "<code>Optimize\\Optimizer</code> выполняет упрощения:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite keeps what the pattern matches, groups and offsets included; PCRE checks it on strings made from both patterns and their near misses, and rewrites it disagrees with are dropped. It is a check, not a proof."
+msgstr "Каждая перезапись сохраняет то, что совпадает с шаблоном, включая группы и смещения; PCRE проверяет это на строках, сделанных из обоих шаблонов и их почти совпадений, и перезаписи, с которыми он не согласен, отбрасываются. Это проверка, а не доказательство."
+
+#. paragraph
+#, fuzzy
+msgid "The rewrites are passes of <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Leave some out, or add your own — a <code>NodePass</code> rewrites nodes from the leaves up with their <code>Syntax\\Context</code>, a <code>ModifierPass</code> the modifiers; a pass that changes what the pattern matches is dropped by the same check:"
+msgstr "Перезаписи — проходы из <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Оставьте некоторые, или добавьте свои — <code>NodePass</code> перезаписывает узлы от листьев вверх с их <code>Syntax\\Context</code>, <code>ModifierPass</code> — модификаторы; проход, который меняет то, что совпадает с шаблоном, отбрасывается той же проверкой:"
+
+#. heading
+#, fuzzy
+msgid "ECMAScript: JavaScript and JSON Schema"
+msgstr "ECMAScript: JavaScript и JSON Schema"
+
+#. paragraph
+#, fuzzy
+msgid "A PCRE pattern written in ECMA-262, matching the same strings — for a JSON Schema <code>pattern</code>, an OpenAPI document, a form checked in the browser:"
+msgstr "Шаблон PCRE, написанный в ECMA-262, совпадает с теми же строками — для <code>pattern</code> JSON Schema, документа OpenAPI, формы, проверяемой в браузере:"
+
+#. paragraph
+#, fuzzy
+msgid "What PCRE and ECMA-262 read differently is written out, so the translation needs no flag but <code>u</code>:"
+msgstr "То, по-разному читаемое PCRE и ECMA-262, записывается, поэтому переводу не нужен флаг, кроме <code>u</code>:"
+
+#. list item
+#, fuzzy
+msgid "What a class, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> or a letter under <code>i</code> takes is asked of PCRE itself, character by character: PHP's <code>u</code> makes <code>\\d</code> and <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, where ECMA-262 has ASCII), <code>\\s</code> is the space PCRE counts, <code>i</code> gives the cases PCRE matches (<code>k</code> → <code>[Kk]</code> and the Kelvin sign U+212A)."
+msgstr "То, что берут класс, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> или буква под <code>i</code>, спрашивается у самого PCRE, посимвольно: флаг <code>u</code> в PHP делает <code>\\d</code> и <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, где ECMA-262 имеет ASCII), <code>\\s</code> — это пробел, который считает PCRE, <code>i</code> даёт случаи, которые совпадает PCRE (<code>k</code> → <code>[Kk]</code> и знак Кельвина U+212A)."
+
+#. list item
+#, fuzzy
+msgid "<code>$</code> without <code>D</code> lets a final line break through: <code>(?=\\n?$)</code>; <code>m</code> makes <code>^</code> and <code>$</code> PCRE's, which end lines at <code>\\n</code> only. <code>\\b</code> with <code>u</code> is PCRE's Unicode word boundary."
+msgstr "<code>$</code> без <code>D</code> пропускает конечный перенос строки: <code>(?=\\n?$)</code>; <code>m</code> делает <code>^</code> и <code>$</code> такими, какими они есть в PCRE, которые заканчивают строки только на <code>\\n</code>. <code>\\b</code> с <code>u</code> — это Unicode-граница слова PCRE."
+
+#. list item
+#, fuzzy
+msgid "Possessive repeats and atomic groups become a lookahead and a backreference, <code>(?=(a+))\\1</code>, the groups after them renumbered; <code>\\R</code> stays atomic; <code>U</code> swaps greedy and lazy; <code>A</code> anchors; <code>(*FAIL)</code> is <code>(?!)</code>."
+msgstr "Владеющие повторами и атомарные группы становятся опережающей проверкой и обратной ссылкой, <code>(?=(a+))\\1</code>, группы после них перенумерованы; <code>\\R</code> остаётся атомарным; <code>U</code> меняет местами жадный и ленивый; <code>A</code> привязывает; <code>(*FAIL)</code> — это <code>(?!)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What has no equivalent is refused, all of it at once, in the order of the pattern, with offsets in characters:"
+msgstr "То, что не имеет эквивалента, отказывается целиком, сразу, в порядке шаблона, со смещениями в символах:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+msgstr "<code>IssueKind</code> стабилен, чтобы решать; <code>reason</code> — для людей. Рекурсия, условия, глаголы отката, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, колбэки, сброс ветвей, дубликаты имён, обратная ссылка под <code>i</code> или на группу, которая может быть не установлена, и атомарные группы, владеющие повторами или обратные ссылки внутри lookbehind (ECMA-262 читает его назад) отказываются. Без <code>u</code> PCRE читает байты, поэтому всё, что может взять один байт символа (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, байт выше 0x7F), отказывается тоже: добавьте <code>u</code>, или передайте <code>assumeUtf8: true</code>, чтобы читать шаблон, как если бы он имел его. <code>modifiers: true</code> пишет буквы под <code>i</code> как группы ES2025 <code>(?i:…)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The other way, a pattern from JavaScript or a JSON Schema, as <code>RegExp</code> takes it with its flags:"
+msgstr "В обратную сторону, шаблон из JavaScript или JSON Schema, как <code>RegExp</code> принимает его с флагами:"
+
+#. paragraph
+#, fuzzy
+msgid "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> and <code>$</code> are written as ECMA-262 has them, <code>i</code> as the cases ECMA-262 matches (simple case folding with <code>u</code>, upper case without), and a backreference to a group not set matches nothing, as in JavaScript. A pattern <code>RegExp</code> refuses throws <code>InvalidPatternException</code>; what PCRE cannot do throws <code>UntranslatableException</code>, with the same <code>Issue</code>s: a backreference to a group in a repeat (ECMA-262 clears it at each round, PCRE keeps it), a lookbehind PCRE cannot take, <code>\\p{…}</code> PCRE does not know, a group name beyond ASCII, the set operations of <code>v</code>, Annex B syntax and, without <code>u</code>, what takes half a character beyond U+FFFF."
+msgstr "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> и <code>$</code> записаны так, как их имеет ECMA-262, <code>i</code> как случаи, которые совпадает ECMA-262 (простое приведение регистра с <code>u</code>, верхний регистр без), и обратная ссылка на группу, которая не установлена, не совпадает ни с чем, как в JavaScript. Шаблон, который отказывает <code>RegExp</code>, вызывает <code>InvalidPatternException</code>; то, что PCRE не может сделать, вызывает <code>UntranslatableException</code>, с теми же <code>Issue</code>s: обратная ссылка на группу в повторе (ECMA-262 очищает её на каждом раунде, PCRE сохраняет), lookbehind, который PCRE не может взять, <code>\\p{…}</code>, который PCRE не знает, имя группы вне ASCII, операции множеств <code>v</code>, синтаксис Annex B и, без <code>u</code>, то, что берет половину символа за U+FFFF."
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running both engines: <code>Ecma262\\DifferentialTest</code> translates the patterns of both corpora and has Node run each on the subjects of the PCRE2 test suite and on generated strings, each also with a line break, a letter beyond ASCII and a character beyond U+FFFF around it — 2 490 patterns and 200 000 subjects, with no difference. The other way, the same patterns read as ECMA-262 with and without <code>u</code>: 6 500 translated, 400 000 subjects, and every pattern <code>RegExp</code> refuses refused too; the only differences are characters of a newer Unicode version. Unicode properties written as <code>\\p{…}</code> use the engine's Unicode version, which may be newer than PCRE's."
+msgstr "Проверяется запуском обоих движков: <code>Ecma262\\DifferentialTest</code> переводит шаблоны обоих корпусов и заставляет Node запускать каждый на субъектах набора тестов PCRE2 и на сгенерированных строках, каждая также с переносом строки, буквой вне ASCII и символом за U+FFFF вокруг неё — 2 490 шаблонов и 200 000 субъектов, без разницы. В обратную сторону, те же шаблоны читаются как ECMA-262 с <code>u</code> и без: 6 500 переведено, 400 000 субъектов, и каждый шаблон, который отказывает <code>RegExp</code>, отказывает тоже; единственные различия — символы более новой версии Unicode. Unicode-свойства, записанные как <code>\\p{…}</code>, используют версию Unicode движка, которая может быть новее, чем у PCRE."
+
+#. heading
+#, fuzzy
+msgid "Patterns of Laravel, Symfony and Assert"
+msgstr "Шаблоны Laravel, Symfony и Assert"
+
+#. paragraph
+#, fuzzy
+msgid "Frameworks and validation libraries keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
+msgstr "Фреймворки и библиотеки валидации хранят шаблоны в обычных строках, где ничего не говорит PHPStan, что это шаблоны. Расширение знает, где искать, и проверяет их, как проверяет свои — компиляция, линт, ReDoS:"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, <code>regex()</code> in a rule chain, the <code>#[Regex]</code> attribute. A pattern that is not a constant string, such as <code>Assert::ref(…)</code>, is left alone."
+msgstr "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, <code>regex()</code> в цепочке правил, атрибут <code>#[Regex]</code>. Шаблон, который не является константной строкой, такой как <code>Assert::ref(…)</code>, оставляется в покое."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Explain\\Explainer</code> reads the pattern out in plain English, one part per line:"
+msgstr "<code>Explain\\Explainer</code> читает шаблон простым языком, по одной части на строку:"
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 2.x"
+msgstr "Переход с 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 takes the tools out of the pattern: each is a class that takes it. See <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a> for every method; in short:"
+msgstr "3.0 выносит инструменты из шаблона: каждый — это класс, который принимает его. См. <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a> для каждого метода; кратко:"
+
+#. table cell
+#, fuzzy
+msgid "2.x"
+msgstr "2.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>(new StringGenerator())-&gt;generate($re)</code> and the same names"
+msgstr "<code>(new StringGenerator())-&gt;generate($re)</code> и те же имена"
+
+#, fuzzy
+#~ msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>RegularExpressionException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
+#~ msgstr "Опережающие и отстающие проверки, <code>\\b</code>, <code>^</code> и <code>$</code> проверяются там, где они стоят, и последовательность, которая ломает одну из них, создаётся заново; положительная отстающая проверка также может записать свой текст поверх конца того, что шло до неё, поэтому <code>(?&gt;.*)(?&lt;=abcd)</code> или <code>([ab])...(?&lt;=\\1)z</code> встречается сразу. Ветвь с якорем конца, за которым должен следовать ещё текст (<code>(\\s|$)</code> перед <code>\\w+</code>), не берётся. <code>(*ACCEPT)</code> завершает вызов подпрограммы или совпадение, в котором она находится. Каждая строка проверяется на соответствие всему шаблону перед возвратом. Шаблон, на который не подходит ни одна строка целиком (<code>a^b</code>, <code>(?&lt;=a)b</code>, бесконечная рекурсия), выбрасывает <code>RegularExpressionException</code> после <code>attempts</code> попыток, а шаблон длиннее <code>maxLength</code> — сразу. В наборе тестов PCRE2 строка находится для каждого из 1 378 шаблонов, на которые подходит какой-либо субъект набора целиком."
+
+#, fuzzy
+#~ msgid "An invalid pattern or modifier throws when the object is created."
+#~ msgstr "Недопустимый шаблон или модификатор выбрасывает исключение при создании объекта."
+
+#, fuzzy
+#~ msgid "<code>findReDoS()</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
+#~ msgstr "<code>findReDoS()</code> находит повторения, из-за которых PCRE возвращается без конца, и доказывает каждое из них входными данными:"
+
+#, fuzzy
+#~ msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece it matches, many times, an ending that breaks the match — and PCRE itself runs them, with JIT off and the default backtrack limit. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>findReDoS(seconds: 5.0)</code>."
+#~ msgstr "Любое повторение, которое может работать долго, — подозреваемое. Для каждого входные данные строятся так, как для ReDoS — текст, ведущий к повторению, фрагмент, на который оно подходит, много раз, окончание, ломающее совпадение — и сам PCRE запускает их, с выключенным JIT и пределом возврата по умолчанию. Повторение сообщается только тогда, когда PCRE сдаётся, поэтому его собственные оптимизации (отсутствующий обязательный символ, автовладевающие квантификаторы) никогда не вызывают ложную тревогу. Пустой список не является доказательством безопасности; поиск останавливается после <code>findReDoS(seconds: 5.0)</code>."
+
+#, fuzzy
+#~ msgid "<code>lint()</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
+#~ msgstr "<code>lint()</code> находит части шаблона, которые, скорее всего, являются ошибками, и те, которые можно записать проще:"
+
+#, fuzzy
+#~ msgid "<code>optimize()</code> makes the simplifications:"
+#~ msgstr "<code>optimize()</code> выполняет упрощения:"
+
+#, fuzzy
+#~ msgid "Every rewrite keeps what the pattern matches, groups and offsets included; PCRE checks it on strings made from both patterns and their near misses, and rewrites it disagrees with are dropped. It is a check, not a proof. The PHPStan extension reports the errors and likely mistakes of constant patterns; the notes with <code>parameters: regularExpression: {lintSimplifications: true}</code>, none with <code>lint: false</code>."
+#~ msgstr "Каждая перезапись сохраняет то, что подходит шаблону, включая группы и смещения; PCRE проверяет это на строках, созданных из обоих шаблонов и их почти совпадений, и перезаписи, с которыми он не согласен, отбрасываются. Это проверка, а не доказательство. Расширение PHPStan сообщает об ошибках и вероятных ошибках константных шаблонов; замечания с <code>parameters: regularExpression: {lintSimplifications: true}</code>, никаких с <code>lint: false</code>."
+
+#, fuzzy
+#~ msgid "PCRE versions"
+#~ msgstr "Версии PCRE"
+
+#, fuzzy
+#~ msgid "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>pcreRequirements()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimumPcreVersion()</code> gives the oldest that reads the pattern:"
+#~ msgstr "PHP использует PCRE2, с которым был собран: 10.42 в PHP 8.3, более новую в PHP 8.4, системную во многих дистрибутивах (<code>PCRE_VERSION</code> указывает, какую). <code>pcreRequirements()</code> перечисляет синтаксис, который использует шаблон и которого нет в каждом выпуске, с выпуском, который его ввёл; <code>minimumPcreVersion()</code> даёт самый старый, который читает шаблон:"
+
+#, fuzzy
+#~ msgid "Patterns of Laravel and Symfony"
+#~ msgstr "Шаблоны Laravel и Symfony"
+
+#, fuzzy
+#~ msgid "Frameworks keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
+#~ msgstr "Фреймворки хранят шаблоны в обычных строках, где ничего не говорит PHPStan, что это шаблоны. Расширение знает, где искать, и проверяет их, как свои собственные — компиляцию, проверку, ReDoS:"
+
+#, fuzzy
+#~ msgid "<code>explain()</code> reads the pattern out in plain English, one part per line:"
+#~ msgstr "<code>explain()</code> читает шаблон простым языком, по одной части на строку:"

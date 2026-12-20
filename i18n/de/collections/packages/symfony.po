@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/collections-symfony"
+msgstr "eugeneerg/collections-symfony"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://symfony.com\">Symfony</a> integration for <a href=\"https://github.com/EugeneErg/Collections\">eugeneerg/collections</a>: immutable typed collections in Serializer and in <code>dump()</code>."
+msgstr "<a href=\"https://symfony.com\">Symfony</a>-Integration für <a href=\"https://github.com/EugeneErg/Collections\">eugeneerg/collections</a>: unveränderliche, typisierte Sammlungen im Serializer und in <code>dump()</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/README.ru.md\">Русская версия</a> · <a href=\"https://eugeneerg.github.io/docs/collections/\">Documentation</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/README.ru.md\">Russische Version</a> · <a href=\"https://eugeneerg.github.io/docs/collections/\">Dokumentation</a>"
+
+#. heading
+#, fuzzy
+msgid "Why"
+msgstr "Warum"
+
+#. paragraph
+#, fuzzy
+msgid "Symfony Serializer turns a collection into JSON without help, but cannot turn JSON back into one: <code>ObjectNormalizer</code> reads a JSON list as object properties and silently returns an empty collection, and with a generic PHPDoc it passes a plain array to the constructor. There is no attribute or tag for this. <code>CollectionDenormalizer</code> fixes that."
+msgstr "Der Symfony-Serializer wandelt eine Sammlung ohne Hilfe in JSON um, kann aber kein JSON zurück in eine Sammlung verwandeln: <code>ObjectNormalizer</code> liest eine JSON-Liste als Objekteigenschaften und gibt stillschweigend eine leere Sammlung zurück, und mit einem generischen PHPDoc übergibt er ein einfaches Array an den Konstruktor. Es gibt kein Attribut oder Tag dafür. <code>CollectionDenormalizer</code> behebt das."
+
+#. paragraph
+#, fuzzy
+msgid "<code>dump()</code> shows a collection's internal hashes next to its elements. <code>CollectionCaster</code> shows only the elements."
+msgstr "<code>dump()</code> zeigt die internen Hashes einer Sammlung neben ihren Elementen an. <code>CollectionCaster</code> zeigt nur die Elemente."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Installation"
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, Symfony 6.4, 7 or 8."
+msgstr "PHP 8.2+, Symfony 6.4, 7 oder 8."
+
+#. heading
+#, fuzzy
+msgid "Serializer"
+msgstr "Serializer"
+
+#. paragraph
+#, fuzzy
+msgid "In a Symfony application with autoconfiguration, register the service; it gets the <code>serializer.normalizer</code> tag and runs before <code>ObjectNormalizer</code>:"
+msgstr "In einer Symfony-Anwendung mit Autokonfiguration registrieren Sie den Dienst; er erhält das Tag <code>serializer.normalizer</code> und läuft vor <code>ObjectNormalizer</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "Standalone, put it before <code>ObjectNormalizer</code>:"
+msgstr "Standalone, stellen Sie ihn vor <code>ObjectNormalizer</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "Collections work anywhere the serializer goes: as the root type, as a typed property of a DTO, in <code>#[MapRequestPayload]</code>."
+msgstr "Sammlungen funktionieren überall dort, wo der Serializer eingesetzt wird: als Root-Typ, als typisierte Eigenschaft eines DTO, in <code>#[MapRequestPayload]</code>."
+
+#. list item
+#, fuzzy
+msgid "Each element is denormalized by the serializer into the type the collection declares, so enums, dates and your objects use their usual normalizers. Nested collections (<code>ImmutableMap&lt;string, Users&gt;</code>) are built too."
+msgstr "Jedes Element wird vom Serializer in den Typ denormalisiert, den die Sammlung deklariert, sodass Enums, Datumsangaben und Ihre Objekte ihre üblichen Normalizer verwenden. Verschachtelte Sammlungen (<code>ImmutableMap&lt;string, Users&gt;</code>) werden ebenfalls erstellt."
+
+#. list item
+#, fuzzy
+msgid "For a union of classes (<code>Cat|Dog</code>) each class is tried in order; the first that can be built wins. <code>Users|null</code> accepts <code>null</code> as is."
+msgstr "Bei einer Klassenunion (<code>Cat|Dog</code>) wird jede Klasse in der angegebenen Reihenfolge versucht; die erste, die erstellt werden kann, gewinnt. <code>Users|null</code> akzeptiert <code>null</code> so wie es ist."
+
+#. list item
+#, fuzzy
+msgid "The collection is built through its factory: element types and invariants are checked."
+msgstr "Die Sammlung wird über ihre Fabrik erstellt: Elementtypen und Invarianten werden geprüft."
+
+#. list item
+#, fuzzy
+msgid "Wrong data becomes <code>NotNormalizableValueException</code> with the path (<code>order.lines[2]</code>). With <code>COLLECT_DENORMALIZATION_ERRORS</code>, as in <code>#[MapRequestPayload]</code>, it is reported like any other invalid field. Exceptions from your invariants are not wrapped: they are your domain's to translate."
+msgstr "Falsche Daten führen zu <code>NotNormalizableValueException</code> mit dem Pfad (<code>order.lines[2]</code>). Mit <code>COLLECT_DENORMALIZATION_ERRORS</code>, wie in <code>#[MapRequestPayload]</code>, wird sie wie jedes andere ungültige Feld gemeldet. Ausnahmen aus Ihren Invarianten werden nicht umschlossen: sie sind von Ihrer Domäne zu übersetzen."
+
+#. paragraph
+#, fuzzy
+msgid "Serialization needs nothing extra: collections are <code>JsonSerializable</code> and iterable."
+msgstr "Serialisierung erfordert nichts Zusätzliches: Sammlungen sind <code>JsonSerializable</code> und iterierbar."
+
+#. heading
+#, fuzzy
+msgid "dump()"
+msgstr "dump()"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing to configure: when <code>symfony/var-dumper</code> is installed, the caster is registered by Composer's autoloader, so <code>dump()</code>, the profiler and the debug toolbar show"
+msgstr "Keine Konfiguration erforderlich: Wenn <code>symfony/var-dumper</code> installiert ist, wird der Caster durch Composer's Autoloader registriert, sodass <code>dump()</code>, der Profiler und die Debug-Symbolleiste anzeigen"
+
+#. paragraph
+#, fuzzy
+msgid "If you create cloners before the autoloader runs, call <code>CollectionCaster::register()</code> or pass <code>CollectionCaster::CASTERS</code> to <code>VarCloner::addCasters()</code>."
+msgstr "Wenn Sie den VarCloner vor dem Ausführen des Autoloaders erstellen, rufen Sie <code>CollectionCaster::register()</code> auf oder übergeben Sie <code>CollectionCaster::CASTERS</code> an <code>VarCloner::addCasters()</code>."
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "Versionierung"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://semver.org/\">Semantic Versioning</a>. The public API is the two classes above and <code>CollectionCaster::CASTERS</code>."
+msgstr "<a href=\"https://semver.org/\">Semantische Versionierung</a>. Die öffentliche API sind die beiden oben genannten Klassen und <code>CollectionCaster::CASTERS</code>."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Entwicklung"
+
+#. paragraph
+#, fuzzy
+msgid "CI also runs the tests on PHP 8.2–8.5 with the lowest and the highest dependencies, and mutation testing with Infection at 100% MSI."
+msgstr "CI führt die Tests auch auf PHP 8.2–8.5 mit den niedrigsten und höchsten Abhängigkeiten aus, sowie Mutationstests mit Infection bei 100 % MSI."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Lizenz"
+
+#. paragraph
+#, fuzzy
+msgid "MIT, see <a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/LICENSE\">LICENSE</a>."
+msgstr "MIT, siehe <a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/LICENSE\">LICENSE</a>."

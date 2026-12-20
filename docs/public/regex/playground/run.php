@@ -23,7 +23,15 @@ spl_autoload_register(static function (string $class): void {
     }
 });
 
+use EugeneErg\RegularExpression\ReDoS\Detector;
+use EugeneErg\RegularExpression\Pcre\Requirements;
+use EugeneErg\RegularExpression\Optimize\Optimizer;
+use EugeneErg\RegularExpression\Lint\Linter;
+use EugeneErg\RegularExpression\Generation\StringGenerator;
+use EugeneErg\RegularExpression\Explain\Explainer;
 use EugeneErg\RegularExpression\RegularExpression;
+use EugeneErg\RegularExpression\Ecma262\Translator;
+use EugeneErg\RegularExpression\Ecma262\UntranslatableException;
 
 $pattern = (string) file_get_contents('/input/pattern');
 $subject = (string) file_get_contents('/input/subject');
@@ -46,10 +54,10 @@ try {
     return;
 }
 
-$section('explain', static fn () => $regex->explain());
-$section('lint', static fn () => array_map(static fn ($finding) => (array) $finding, $regex->lint(0.5)));
+$section('explain', static fn () => (new Explainer())->explain($regex));
+$section('lint', static fn () => array_map(static fn ($finding) => (array) $finding, Linter::default()->lint($regex, 0.5)));
 $section('optimize', static function () use ($regex): array {
-    $optimization = $regex->optimize();
+    $optimization = Optimizer::default()->optimize($regex);
 
     return ['pattern' => (string) $optimization->optimized, 'changes' => $optimization->changes];
 });
@@ -58,16 +66,43 @@ $section('generate', static function () use ($regex): array {
 
     for ($i = 0; $i < 5; ++$i) {
         try {
-            $near[] = $regex->generateNonMatching();
+            $near[] = (new StringGenerator())->generateNonMatching($regex);
         } catch (Throwable) {
             break;
         }
     }
 
-    return ['matching' => $regex->generateMany(5), 'near' => $near];
+    try {
+        $simplest = (new StringGenerator())->simplest($regex);
+    } catch (Throwable) {
+        $simplest = null;
+    }
+
+    return ['simplest' => $simplest, 'matching' => (new StringGenerator())->generateMany($regex, 5), 'near' => $near];
 });
-$section('redos', static fn () => array_map(static fn ($v) => (array) $v, $regex->findReDoS(1.0)));
-$section('pcre', static fn () => ['needs' => $regex->pcreRequirements(), 'minimum' => $regex->minimumPcreVersion()]);
+$section('ecma', static function () use ($regex, $subject): array {
+    try {
+        $translation = (new Translator())->fromPcre($regex);
+    } catch (UntranslatableException $exception) {
+        return ['issues' => array_map(static fn ($issue) => [
+            'offset' => $issue->offset,
+            'length' => $issue->length,
+            'construct' => $issue->construct,
+            'kind' => $issue->kind->value,
+            'reason' => $issue->reason,
+        ], $exception->issues), 'source' => $regex->pattern];
+    }
+
+    return [
+        'pattern' => $translation->pattern,
+        'unicodeOnly' => $translation->unicodeOnly,
+        'needsLookbehind' => $translation->needsLookbehind,
+        // what preg_match says of the subject, for the page to set beside what the browser's RegExp says
+        'pcre' => $subject === '' ? null : $regex->matches($subject),
+    ];
+});
+$section('redos', static fn () => array_map(static fn ($v) => (array) $v, (new Detector())->find($regex, 1.0)));
+$section('pcre', static fn () => ['needs' => (new Requirements())->of($regex), 'minimum' => (new Requirements())->minimum($regex)]);
 $section('tree', static fn () => [
     'normalized' => (string) $regex->normalize(),
     'groups' => $regex->groups(),

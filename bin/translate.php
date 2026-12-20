@@ -113,7 +113,12 @@ $llm = static fn (array $models, float $temperature): LlmTranslator => new LlmTr
         $llmUrl === '' ? 'https://openrouter.ai/api/v1' : $llmUrl,
         $models[0],
         $llmKey,
-        ['temperature' => $temperature] + ($openRouter && count($models) > 1 ? ['models' => $models] : []),
+        ['temperature' => $temperature]
+            + ($openRouter && count($models) > 1 ? ['models' => $models] : [])
+            // no reasoning: a translation needs none, and a model that reasons by default (Nemotron) spent the
+            // token limit on it and answered nothing — "cut off by the token limit" for "a seeded {{0}}, or {{1}}".
+            // None of the models above makes reasoning mandatory, so OpenRouter takes "none" for each.
+            + ($openRouter ? ['reasoning' => ['effort' => 'none']] : []),
     )),
     instructions: 'The texts are the documentation of a PHP library. Keep code, class, function, package and '
         . 'file names, commands and the names ICU, PHP, Composer, GitHub as they are.',

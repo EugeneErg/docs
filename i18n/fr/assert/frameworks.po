@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Laravel and Symfony"
+msgstr "Laravel et Symfony"
+
+#. paragraph
+#, fuzzy
+msgid "The rules work in any PHP code. Two packages put them where a framework expects its own validation, so the errors go back to the form or into a 422 as the framework's would."
+msgstr "Les règles fonctionnent dans n'importe quel code PHP. Deux packages les placent là où un framework attend sa propre validation, de sorte que les erreurs retournent au formulaire ou aboutissent à une 422 comme le ferait le framework."
+
+#. heading
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. paragraph
+#, fuzzy
+msgid "A form request checked by the attributes of a class, which it then becomes:"
+msgstr "Une requête de formulaire vérifiée par les attributs d'une classe, qu'elle devient alors :"
+
+#. paragraph
+#, fuzzy
+msgid "In a controller or a service, the exception of Laravel instead of Assert's:"
+msgstr "Dans un contrôleur ou un service, l'exception de Laravel au lieu de celle d'Assert :"
+
+#. paragraph
+#, fuzzy
+msgid "One field among the rules of Laravel: <code>new Matches($rule)</code>; a violation inside the field gets its own key, <code>order.lines.0.qty</code>."
+msgstr "Un champ parmi les règles de Laravel : <code>new Matches($rule)</code> ; une violation à l'intérieur du champ obtient sa propre clé, <code>order.lines.0.qty</code>."
+
+#. heading
+#, fuzzy
+msgid "Symfony"
+msgstr "Symfony"
+
+#. paragraph
+#, fuzzy
+msgid "A class by its attributes, wherever the validator runs (<code>#[MapRequestPayload]</code>, Messenger, API Platform):"
+msgstr "Une classe par ses attributs, où que le validateur s'exécute (<code>#[MapRequestPayload]</code>, Messenger, API Platform) :"
+
+#. paragraph
+#, fuzzy
+msgid "A property by a rule: an attribute names the static method that makes it, <code>#[Matches([OrderRules::class, 'email'])]</code>. A field of a form: <code>'constraints' =&gt; [new Matches($rule)]</code>. In code, <code>Violations::exception($data)</code> throws <code>ValidationFailedException</code>, as Symfony does."
+msgstr "Une propriété par une règle : un attribut nomme la méthode statique qui la crée, <code>#[Matches([OrderRules::class, 'email'])]</code>. Un champ de formulaire : <code>'constraints' =&gt; [new Matches($rule)]</code>. Dans le code, <code>Violations::exception($data)</code> lève <code>ValidationFailedException</code>, comme Symfony le fait."
+
+#. paragraph
+#, fuzzy
+msgid "The violations keep the code of Assert and lie at property paths (<code>lines[1].qty</code>), so forms show each at its field."
+msgstr "Les violations conservent le code d'Assert et se situent sur des chemins de propriétés (<code>lines[1].qty</code>), de sorte que les formulaires affichent chacune à son champ."
+
+#. heading
+#, fuzzy
+msgid "Any request"
+msgstr "Toute requête"
+
+#. paragraph
+#, fuzzy
+msgid "A field of a class can come from anywhere in a request, not only its body: <a href=\"/assert/packages/http\">eugene-erg/assert-http</a> reads the path, the query, the headers and the cookies, in the styles of OpenAPI, makes their strings the types of the fields, and says where a value was."
+msgstr "Un champ d'une classe peut provenir de n'importe où dans une requête, pas seulement de son corps : <a href=\"/assert/packages/http\">eugene-erg/assert-http</a> lit le chemin, la requête, les en-têtes et les cookies, dans le style d'OpenAPI, transforme leurs chaînes en types des champs, et indique d'où provient une valeur."
+
+#. paragraph
+#, fuzzy
+msgid "The package knows no framework: it reads and writes PSR-7, and its interfaces are implemented by the adapters. <code>RequestReader</code> and <code>ResponseWriter</code> above are those of <code>EugeneErg\\AssertLaravel\\Http</code> or <code>EugeneErg\\AssertSymfony\\Http</code>; for Laravel the path is the parameters of the route as they were in the URL, for Symfony its <code>_route_params</code>. The same class goes the other way too: <code>ClientRequestWriter</code> sends <code>Output::of($query)</code> to an API you call with the client of the framework, and <code>ClientResponseReader</code> checks what the API answered, whatever its status."
+msgstr "Le package ne connaît aucun framework : il lit et écrit du PSR-7, et ses interfaces sont implémentées par les adaptateurs. <code>RequestReader</code> et <code>ResponseWriter</code> ci-dessus sont ceux de <code>EugeneErg\\AssertLaravel\\Http</code> ou de <code>EugeneErg\\AssertSymfony\\Http</code> ; pour Laravel, le chemin est les paramètres de la route tels qu'ils étaient dans l'URL, pour Symfony ce sont ses <code>_route_params</code>. La même classe fonctionne aussi dans l'autre sens : <code>ClientRequestWriter</code> envoie <code>Output::of($query)</code> à une API que vous appelez avec le client du framework, et <code>ClientResponseReader</code> vérifie ce que l'API a répondu, quel que soit son statut."
+
+#. heading
+#, fuzzy
+msgid "Controllers"
+msgstr "Contrôleurs"
+
+#. paragraph
+#, fuzzy
+msgid "A class marked <code>#[FromRequest]</code> (eugene-erg/assert-http) is what a controller takes as it is, and a <code>Reply</code> is what it returns:"
+msgstr "Une classe marquée <code>#[FromRequest]</code> (eugene-erg/assert-http) est ce qu'un contrôleur prend tel quel, et un <code>Reply</code> est ce qu'il retourne :"
+
+#. paragraph
+#, fuzzy
+msgid "In Laravel the service provider is discovered; in Symfony add <code>AssertBundle</code> to <code>config/bundles.php</code>. The class itself knows no framework."
+msgstr "Dans Laravel, le fournisseur de services est découvert ; dans Symfony, ajoutez <code>AssertBundle</code> à <code>config/bundles.php</code>. La classe elle-même ne connaît aucun framework."
+
+#. paragraph
+#, fuzzy
+msgid "A request it refuses is answered as a <code>Problem</code> (RFC 9457) in <code>application/problem+json</code>: a violation a 422 with its errors, a body not in its format a 400."
+msgstr "Une requête qu'il refuse reçoit une réponse sous forme de <code>Problem</code> (RFC 9457) en <code>application/problem+json</code> : une violation reçoit un 422 avec ses erreurs, un corps non conforme à son format un 400."
+
+#. paragraph
+#, fuzzy
+msgid "Only these are written so: any other exception the framework writes as it does. In Laravel, <code>assert.errors</code> set to <code>laravel</code> keeps its own errors instead (<code>{message, errors: {\"path.id\": [...]}}</code>, as Precognition and forms of JSON expect)."
+msgstr "Seuls ceux-ci sont écrits ainsi : toute autre exception est écrite par le framework comme il le fait. Dans Laravel, <code>assert.errors</code> défini sur <code>laravel</code> conserve ses propres erreurs (<code>{message, errors: {\"path.id\": [...]}}</code>, comme l'attendent Precognition et les formulaires JSON)."
+
+#. paragraph
+#, fuzzy
+msgid "<code>#[Responds]</code> says what the method answers, as many as it has; the OpenAPI document of the route is made of them. In debug (dev and the tests) a <code>Reply</code> none of them declares is an error naming the attribute to add, so the document cannot drift from the code. A closure a route calls declares the same way, and is checked as well (in Laravel cached by <code>route:cache</code> or not):"
+msgstr "<code>#[Responds]</code> indique ce que la méthode répond, autant qu'elle en a ; le document OpenAPI de la route est constitué d'elles. En mode débogage (dev et tests), un <code>Reply</code> qu'aucune d'elles ne déclare est une erreur nommant l'attribut à ajouter, afin que le document ne puisse pas dériver du code. Une fermeture qu'une route appelle déclare de la même manière, et est vérifiée également (en Laravel, mise en cache par <code>route:cache</code> ou non) :"
+
+#. paragraph
+#, fuzzy
+msgid "Give such a route a name: the document takes the name of the operation from it."
+msgstr "Donnez un nom à une telle route : le document prend le nom de l'opération à partir de celui-ci."
+
+#. heading
+#, fuzzy
+msgid "Data as the return type"
+msgstr "Données comme type de retour"
+
+#. paragraph
+#, fuzzy
+msgid "A controller can also return its data directly. The return type says what it answers, and <code>#[Status]</code> gives the code: on the data class (<code>#[Status(202)] final class Queued</code>) or on the method. Without it the code is 200, and 204 for <code>void</code>."
+msgstr "Un contrôleur peut également retourner ses données directement. Le type de retour indique ce qu'il répond, et <code>#[Status]</code> donne le code : sur la classe de données (<code>#[Status(202)] final class Queued</code>) ou sur la méthode. Sans cela, le code est 200, et 204 pour <code>void</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Failure</code> the controller throws (a <code>FailureException</code>, or any exception implementing the interface) is answered with its <code>Problem</code> in <code>application/problem+json</code>; in Laravel it is not reported, and it stays a Problem whatever <code>assert.errors</code> is. The <code>@throws</code> of the controller put each status of its failures into the document."
+msgstr "Un <code>Failure</code> que le contrôleur lance (un <code>FailureException</code>, ou toute exception implémentant l'interface) reçoit une réponse avec son <code>Problem</code> en <code>application/problem+json</code> ; dans Laravel, il n'est pas signalé, et il reste un Problem quelle que soit la valeur de <code>assert.errors</code>. Le <code>@throws</code> du contrôleur place chaque statut de ses échecs dans le document."
+
+#. paragraph
+#, fuzzy
+msgid "What the framework writes itself is left to it: a <code>Response</code>, a <code>Reply</code>, <code>mixed</code>, and in Laravel models, collections, views and other <code>Responsable</code> objects. A nullable data class (<code>?OrderView</code>) is an error, since null answers nothing: return <code>void</code> or declare <code>#[Responds]</code>."
+msgstr "Ce que le framework écrit lui-même lui est laissé : un <code>Response</code>, un <code>Reply</code>, <code>mixed</code>, et dans Laravel les modèles, collections, vues et autres objets <code>Responsable</code>. Une classe de données nullable (<code>?OrderView</code>) est une erreur, car null ne répond rien : retournez <code>void</code> ou déclarez <code>#[Responds]</code>."
+
+#. heading
+#, fuzzy
+msgid "Routes for the OpenAPI document"
+msgstr "Routes pour le document OpenAPI"
+
+#. paragraph
+#, fuzzy
+msgid "With eugene-erg/assert-open-api installed, each adapter's <code>OpenApi\\RouteDescriber</code> describes the routes whose controller or closure declares <code>#[Responds]</code> or returns a data class (or <code>void</code>). The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out."
+msgstr "Avec eugene-erg/assert-open-api installé, le <code>OpenApi\\RouteDescriber</code> de chaque adaptateur décrit les routes dont le contrôleur ou la fermeture déclare <code>#[Responds]</code> ou retourne une classe de données (ou <code>void</code>). Le pont construit les opérations du document à partir de ces descriptions. Les routes d'autres bundles et packages sont exclues."
+
+#. paragraph
+#, fuzzy
+msgid "What each description takes from the route:"
+msgstr "Ce que chaque description prend de la route :"
+
+#. list item
+#, fuzzy
+msgid "Optional variables at the end of a route become one path each, all with the same name: <code>/blog/{page}</code> and <code>/blog</code>."
+msgstr "Les variables optionnelles à la fin d'une route deviennent chacune un chemin, toutes du même nom : <code>/blog/{page}</code> et <code>/blog</code>."
+
+#. list item
+#, fuzzy
+msgid "The variable patterns become the requirements."
+msgstr "Les motifs des variables deviennent les exigences."
+
+#. list item
+#, fuzzy
+msgid "A route answering GET does not get a separate HEAD."
+msgstr "Une route répondant à GET n'obtient pas de HEAD séparé."
+
+#. list item
+#, fuzzy
+msgid "A route answering any method is left out, with a warning."
+msgstr "Une route répondant à n'importe quelle méthode est exclue, avec un avertissement."
+
+#. list item
+#, fuzzy
+msgid "The request class is the controller argument marked <code>#[FromRequest]</code>. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files."
+msgstr "La classe de requête est l'argument du contrôleur marqué <code>#[FromRequest]</code>. Son corps est lu dans les formats consommés par le lecteur, ou en multipart/form-data lorsqu'il prend des fichiers."
+
+#. list item
+#, fuzzy
+msgid "The responses are the <code>#[Responds]</code> of the controller, or its return type with <code>#[Status]</code>."
+msgstr "Les réponses sont les <code>#[Responds]</code> du contrôleur, ou son type de retour avec <code>#[Status]</code>."
+
+#. list item
+#, fuzzy
+msgid "Each status of the failures in its <code>@throws</code> is a <code>Problem</code> response."
+msgstr "Chaque statut des échecs dans son <code>@throws</code> est une réponse <code>Problem</code>."
+
+#. list item
+#, fuzzy
+msgid "Access in Symfony comes from <code>access_control</code> in <code>security.yaml</code> and from <code>#[IsGranted]</code>. Any role of the rule lets a caller in, and every role of <code>#[IsGranted]</code> is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of <code>servers</code>. OpenAPI cannot say who calls from where, so a rule only for your internal network is written in words into the description of the operation, and the command warns. A rule that differs by host, scheme, method or path for one route is an error."
+msgstr "L'accès dans Symfony provient de <code>access_control</code> dans <code>security.yaml</code> et de <code>#[IsGranted]</code>. Tout rôle de la règle laisse entrer un appelant, et chaque rôle de <code>#[IsGranted]</code> est nécessaire en plus. La règle est celle que l'appelant de votre API rencontre : celle pour une requête provenant d'une adresse publique vers les hôtes de <code>servers</code>. OpenAPI ne peut pas dire qui appelle d'où, donc une règle uniquement pour votre réseau interne est écrite en mots dans la description de l'opération, et la commande avertit. Une règle qui diffère par hôte, schéma, méthode ou chemin pour une seule route est une erreur."
+
+#. list item
+#, fuzzy
+msgid "Access in Laravel comes from <code>auth</code>, <code>auth.basic</code> and <code>can</code>, wherever the route gets them: on the route, from its controller (<code>HasMiddleware</code>, or <code>middleware()</code> in the constructor), from a middleware group, or through an alias, including your own <code>Authenticate</code> class."
+msgstr "L'accès dans Laravel provient de <code>auth</code>, <code>auth.basic</code> et <code>can</code>, où que la route les obtienne : sur la route, depuis son contrôleur (<code>HasMiddleware</code>, ou <code>middleware()</code> dans le constructeur), depuis un groupe de middleware, ou via un alias, y compris votre propre classe <code>Authenticate</code>."
+
+#. list item
+#, fuzzy
+msgid "If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open."
+msgstr "Si une route est fermée mais qu'aucun schéma de sécurité n'est donné pour son pare-feu ou son garde, la décrire est une erreur, pas un avertissement. La route n'est jamais décrite comme ouverte."
+
+#. list item
+#, fuzzy
+msgid "The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description."
+msgstr "Le résumé et la description d'une opération proviennent de la PHPDoc de son contrôleur ou de sa fermeture. Le premier paragraphe est le résumé ; les paragraphes qui suivent, jusqu'à la première balise, sont la description."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$described-&gt;warnings</code> lists what could not be described."
+msgstr "<code>$described-&gt;warnings</code> répertorie ce qui n'a pas pu être décrit."
+
+#. heading
+#, fuzzy
+msgid "The document in the repository"
+msgstr "Le document dans le dépôt"
+
+#. paragraph
+#, fuzzy
+msgid "One command writes the document. Its settings, the security schemes among them, come from the configuration: <code>assert.openapi</code> in <code>config/packages/assert.yaml</code> for Symfony, in <code>config/assert.php</code> for Laravel."
+msgstr "Une commande écrit le document. Ses paramètres, les schémas de sécurité entre eux, proviennent de la configuration : <code>assert.openapi</code> dans <code>config/packages/assert.yaml</code> pour Symfony, dans <code>config/assert.php</code> pour Laravel."
+
+#. paragraph
+#, fuzzy
+msgid "Commit the file, so every change of the API shows in review as a diff of the document. In CI, <code>--check</code> writes nothing and fails while the file lags behind the code:"
+msgstr "Validez le fichier, afin que chaque changement de l'API apparaisse en révision comme un diff du document. En CI, <code>--check</code> n'écrit rien et échoue tant que le fichier est en retard sur le code :"
+
+#. paragraph
+#, fuzzy
+msgid "The servers of the API go in <code>servers</code>, as a list of URLs, or of a URL with a description each."
+msgstr "Les serveurs de l'API vont dans <code>servers</code>, sous forme de liste d'URL, ou d'une URL avec une description chacune."
+
+#. paragraph
+#, fuzzy
+msgid "With <code>examples: true</code> (<code>'examples' =&gt; true</code> in Laravel) the document gets an example for each string with a pattern: the simplest string the pattern matches, by <a href=\"/regex/\">eugene-erg/regular-expression</a>. It is off by default, because readers take an example as a promise: \"AAA-0000\" passes a pattern of currency codes and is not one. A string with a format, an enumeration or a second pattern gets no example, and neither does one whose example would break its length."
+msgstr "Avec <code>examples: true</code> (<code>'examples' =&gt; true</code> dans Laravel), le document reçoit un exemple pour chaque chaîne avec un motif : la chaîne la plus simple que le motif correspond, par <a href=\"/regex/\">eugene-erg/regular-expression</a>. Il est désactivé par défaut, car les lecteurs considèrent un exemple comme une promesse : \"AAA-0000\" passe un motif de codes de devises sans en être un. Une chaîne avec un format, une énumération ou un second motif n'a pas d'exemple, et pas non plus celle dont l'exemple briserait sa longueur."
+
+#. paragraph
+#, fuzzy
+msgid "The command also warns about patterns worth a second look, such as a pattern open to ReDoS or a <code>$</code> without <code>D</code>; <code>--check</code> does not fail on them."
+msgstr "La commande avertit également des motifs qui méritent un second regard, comme un motif ouvert au ReDoS ou un <code>$</code> sans <code>D</code> ; <code>--check</code> n'échoue pas sur eux."
+
+#. paragraph
+#, fuzzy
+msgid "The command also prints the warnings of the routes and the rules the document cannot express, such as <code>iban</code>."
+msgstr "La commande affiche également les avertissements des routes et des règles que le document ne peut pas exprimer, comme <code>iban</code>."
+
+#. heading
+#, fuzzy
+msgid "Moving an application over gradually"
+msgstr "Déplacer une application progressivement"
+
+#. paragraph
+#, fuzzy
+msgid "An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:"
+msgstr "Une application passe rarement à Assert d'un seul coup. Ses anciens contrôleurs sont souvent déjà décrits par un autre outil (NelmioApiDocBundle, Scramble, L5-Swagger) ou à la main, et l'API a toujours besoin d'un seul document. Donnez ce document comme base :"
+
+#. paragraph
+#, fuzzy
+msgid "The routes of Assert are laid into the base:"
+msgstr "Les routes d'Assert sont intégrées dans la base :"
+
+#. list item
+#, fuzzy
+msgid "An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named."
+msgstr "Une opération décrite par les routes remplace l'opération de la même méthode et du même chemin dans la base, quel que soit le nom de ses variables."
+
+#. list item
+#, fuzzy
+msgid "Everything else in the base stays as it is."
+msgstr "Tout le reste dans la base reste tel quel."
+
+#. list item
+#, fuzzy
+msgid "Schemas that only the replaced operations needed are removed."
+msgstr "Les schémas dont seules les opérations remplacées avaient besoin sont supprimés."
+
+#. list item
+#, fuzzy
+msgid "The command prints how many it replaced; <code>-v</code> lists them."
+msgstr "La commande affiche combien elle en a remplacé ; <code>-v</code> les liste."
+
+#. paragraph
+#, fuzzy
+msgid "Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option."
+msgstr "Chaque contrôleur que vous déplacez passe de l'ancienne description à une description vérifiée par rapport au code. Lorsqu'il ne reste plus rien dans la base, supprimez l'option."
+
+#. paragraph
+#, fuzzy
+msgid "Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml."
+msgstr "Les conflits arrêtent la commande avec l'emplacement et la solution. Par exemple, la base utilise encore un autre schéma portant le nom de l'un des vôtres, ou elle est d'une autre version d'OpenAPI. La base doit être un fichier séparé, jamais le document écrit : sinon, les routes que vous supprimez y resteraient. Une base en YAML nécessite ext-yaml ou symfony/yaml."
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "Messages"
+
+#. paragraph
+#, fuzzy
+msgid "The messages are English. For other languages, translate the violations with <a href=\"/assert/packages/icu-i18n-translator\">eugene-erg/assert-icu-i18n-translator</a> before they reach the framework."
+msgstr "Les messages sont en anglais. Pour d'autres langues, traduisez les violations avec <a href=\"/assert/packages/icu-i18n-translator\">eugene-erg/assert-icu-i18n-translator</a> avant qu'elles n'atteignent le framework."

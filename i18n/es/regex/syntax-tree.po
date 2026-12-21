@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "The syntax tree"
+msgstr "El árbol de sintaxis"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read into a tree once, on first use, by a PEG grammar of the PCRE2 syntax."
+msgstr "Un patrón se lee en un árbol una sola vez, en el primer uso, mediante una gramática PEG de la sintaxis PCRE2."
+
+#. heading
+#, fuzzy
+msgid "Nodes"
+msgstr "Nodos"
+
+#. paragraph
+#, fuzzy
+msgid "The tree is made of immutable nodes in <code>EugeneErg\\RegularExpression\\Syntax\\Nodes</code>:"
+msgstr "El árbol está compuesto por nodos inmutables en <code>EugeneErg\\RegularExpression\\Syntax\\Nodes</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Node"
+msgstr "Nodo"
+
+#. table cell
+#, fuzzy
+msgid "Stands for"
+msgstr "Representa"
+
+#. table cell
+#, fuzzy
+msgid "the whole pattern: start options such as <code>(*UTF)</code>, the body, the groups"
+msgstr "el patrón completo: opciones de inicio como <code>(*UTF)</code>, el cuerpo, los grupos"
+
+#. table cell
+#, fuzzy
+msgid "<code>Alternation</code> of <code>Sequence</code>s"
+msgstr "<code>Alternation</code> de <code>Sequence</code>s"
+
+#. table cell
+#, fuzzy
+msgid "one character, by code point"
+msgstr "un carácter, por punto de código"
+
+#. table cell
+#, fuzzy
+msgid "<code>[…]</code>, with <code>Range</code> and <code>PosixClass</code> items; <code>ExtendedCharacterClass</code> for <code>(?[…])</code>"
+msgstr "<code>[…]</code>, con elementos <code>Range</code> y <code>PosixClass</code>; <code>ExtendedCharacterClass</code> para <code>(?[…])</code>"
+
+#. table cell
+#, fuzzy
+msgid "a node with <code>min</code>, <code>max</code> (null for no limit) and greedy, lazy or possessive"
+msgstr "un nodo con <code>min</code>, <code>max</code> (null para sin límite) y codicioso, perezoso o posesivo"
+
+#. table cell
+#, fuzzy
+msgid "capturing (number, name), non-capturing with options, atomic, branch reset, lookarounds, script runs, scan substrings"
+msgstr "capturante (número, nombre), no capturante con opciones, atómico, reinicio de rama, miradas, ejecuciones de script, escaneo de subcadenas"
+
+#. table cell
+#, fuzzy
+msgid "<code>(?(1)…|…)</code>, <code>(?(&lt;name&gt;)…)</code>, <code>(?(R)…)</code>, <code>(?(DEFINE)…)</code>, <code>(?(VERSION&gt;=10.4)…)</code>, assertion conditions"
+msgstr "<code>(?(1)…|…)</code>, <code>(?(&lt;name&gt;)…)</code>, <code>(?(R)…)</code>, <code>(?(DEFINE)…)</code>, <code>(?(VERSION&gt;=10.4)…)</code>, condiciones de aserción"
+
+#. paragraph
+#, fuzzy
+msgid "Each node writes itself back with <code>__toString()</code> and knows the fewest and the most characters it can match."
+msgstr "Cada nodo se escribe de nuevo con <code>__toString()</code> y conoce los caracteres mínimos y máximos que puede coincidir."
+
+#. heading
+#, fuzzy
+msgid "What is covered"
+msgstr "Qué se cubre"
+
+#. paragraph
+#, fuzzy
+msgid "The PCRE2 syntax PHP uses: escapes in every form (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal or backreference by PCRE's rules), <code>\\Q…\\E</code>, classes with POSIX names, all quantifier forms, named groups in the three syntaxes, branch reset, relative references (resolved to numbers), recursion and subroutine calls, conditionals, verbs, callouts, start-of-pattern options, comments, and the <code>x</code> and <code>xx</code> modes — also switched on inside a pattern with <code>(?x)</code>. The <code>n</code> modifier (no auto capture) is honoured in numbering, and the PCRE2 10.43–10.47 additions are read too."
+msgstr "La sintaxis PCRE2 que usa PHP: escapes en todas sus formas (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal o retroreferencia según las reglas de PCRE), <code>\\Q…\\E</code>, clases con nombres POSIX, todas las formas de cuantificador, grupos con nombre en las tres sintaxis, reinicio de rama, referencias relativas (resueltas a números), recursión y llamadas a subrutinas, condicionales, verbos, devoluciones de llamada, opciones de inicio de patrón, comentarios, y los modos <code>x</code> y <code>xx</code> — también activados dentro de un patrón con <code>(?x)</code>. El modificador <code>n</code> (sin captura automática) se respeta en la numeración, y también se leen las adiciones de PCRE2 10.43–10.47."
+
+#. paragraph
+#, fuzzy
+msgid "Some syntax depends on the PCRE version: <code>{,3}</code> and spaces inside braces are quantifiers since 10.43 and text before. The installed version decides, or ask for one:"
+msgstr "Algunas sintaxis dependen de la versión de PCRE: <code>{,3}</code> y los espacios dentro de llaves son cuantificadores desde la 10.43 y versiones anteriores. La versión instalada decide, o solicite una:"
+
+#. heading
+#, fuzzy
+msgid "The canonical pattern"
+msgstr "El patrón canónico"
+
+#. paragraph
+#, fuzzy
+msgid "<code>normalize()</code> writes the pattern back from the tree: comments and extended-mode spaces dropped, escapes normalised (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), and a form that means the same in every mode:"
+msgstr "<code>normalize()</code> escribe el patrón de nuevo desde el árbol: comentarios y espacios del modo extendido eliminados, escapes normalizados (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), y una forma que significa lo mismo en cualquier modo:"
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "Longitudes"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters (bytes without <code>u</code>). A node alone knows little about a backreference or a recursion — 0 to unlimited — and <code>\\K</code> or <code>(*ACCEPT)</code> are not taken into account. The generator works the lengths out further, with groups' lengths for calls and backreferences."
+msgstr "Las longitudes están en caracteres (bytes sin <code>u</code>). Un nodo solo sabe poco sobre una retroreferencia o una recursión — de 0 a ilimitado — y <code>\\K</code> o <code>(*ACCEPT)</code> no se tienen en cuenta. El generador calcula las longitudes más adelante, con las longitudes de los grupos para llamadas y retroreferencias."
+
+#. heading
+#, fuzzy
+msgid "Checked against PCRE"
+msgstr "Verificado contra PCRE"
+
+#. paragraph
+#, fuzzy
+msgid "The tests read the 3 000+ patterns of the PCRE2 test suite as normal and as extended patterns and check each one the installed PCRE compiles against PCRE itself:"
+msgstr "Las pruebas leen los más de 3 000 patrones del conjunto de pruebas de PCRE2 como patrones normales y extendidos y comprueban cada uno contra el que compila el PCRE instalado con el propio PCRE:"
+
+#. list item
+#, fuzzy
+msgid "the groups are PCRE's groups;"
+msgstr "los grupos son los grupos de PCRE;"
+
+#. list item
+#, fuzzy
+msgid "the pattern written back compiles, reads back to itself, and matches each of the suite's 6 600 subjects exactly as the original;"
+msgstr "el patrón escrito de nuevo compila, se lee de nuevo a sí mismo, y coincide con cada uno de los 6 600 sujetos del conjunto exactamente como el original;"
+
+#. list item
+#, fuzzy
+msgid "every match is within the computed lengths."
+msgstr "cada coincidencia está dentro de las longitudes calculadas."
+
+#. paragraph
+#, fuzzy
+msgid "They run on PCRE2 10.42 locally and on 10.47 in CI."
+msgstr "Se ejecutan en PCRE2 10.42 localmente y en 10.47 en CI."

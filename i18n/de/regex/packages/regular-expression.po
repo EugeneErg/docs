@@ -18,11 +18,6 @@ msgstr "Zufällige Zeichenfolgen aus PCRE-Mustern, für Tests: Zeichenfolgen, di
 
 #. paragraph
 #, fuzzy
-msgid "<b>Documentation:</b> https://eugeneerg.github.io/regular-expression-docs/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
-msgstr "<b>Dokumentation:</b> https://eugeneerg.github.io/regular-expression-docs/ — Anleitungen, Rezepte und ein Vergleich mit composer/pcre, spatie/regex, T-Regx, PHPRegex und ReverseRegex."
-
-#. paragraph
-#, fuzzy
 msgid "The pattern is the object, the tools take it: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Each is a class of its own, with what it can be given — rules, passes, a random source — and none is a method of the pattern."
 msgstr "Das Muster ist das Objekt, die Werkzeuge nehmen es: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Jede ist eine eigene Klasse, mit dem, was ihr gegeben werden kann — Regeln, Pässe, eine Zufallsquelle — und keine ist eine Methode des Musters."
 
@@ -338,11 +333,6 @@ msgstr "Das Paket hat eine PHPStan-Erweiterung; mit <code>phpstan/extension-inst
 
 #. list item
 #, fuzzy
-msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one."
-msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> und ein untypisierter <code>replace()</code>-Callback-Parameter erhalten Typen, die die Gruppen kennen: <code>string</code> für eine Gruppe in jedem Treffer, <code>string|null</code> für eine optionale."
-
-#. list item
-#, fuzzy
 msgid "The ReDoS check runs the patterns through PCRE at analysis (1 s each at most). Switch it off or give it more time: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
 msgstr "Der ReDoS-Check führt die Muster bei der Analyse durch PCRE (höchstens 1 Sekunde pro Muster). Schalten Sie ihn aus oder geben Sie ihm mehr Zeit: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
 
@@ -530,3 +520,66 @@ msgstr "immer <code>RegularExpressionException</code>"
 #, fuzzy
 msgid "Development"
 msgstr "Entwicklung"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/regex/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
+msgstr "<b>Dokumentation:</b> https://eugeneerg.github.io/docs/regex/ — Anleitungen, Rezepte und ein Vergleich mit composer/pcre, spatie/regex, T-Regx, PHPRegex und ReverseRegex."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "Ein Muster aus Mustern"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Gluing patterns as strings breaks them without a word — <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over or is lost, two <code>(?&lt;h&gt;…)</code> do not compile; here each part keeps its meaning:"
+msgstr "Ein <code>RegularExpression</code>, der an <code>template()</code> übergeben wird, wird als Teil des Musters eingefügt, nicht als Text. Muster als Strings zusammenzukleben, zerstört sie ohne Vorwarnung — <code>\\1</code> des zweiten verweist auf eine Gruppe des ersten, ein <code>i</code> schwappt über oder geht verloren, zwei <code>(?&lt;h&gt;…)</code> kompilieren nicht; hier behält jeder Teil seine Bedeutung:"
+
+#. list item
+#, fuzzy
+msgid "A part is grouped where it needs to be, so <code>{{part}}+</code> repeats it whole and <code>a|b</code> stays apart. Its options (<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>) hold inside it only, and the template's do not reach in."
+msgstr "Ein Teil wird dort gruppiert, wo es nötig ist, sodass <code>{{part}}+</code> ihn als Ganzes wiederholt und <code>a|b</code> getrennt bleibt. Seine Optionen (<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>) gelten nur für ihn selbst, und die des Templates dringen nicht hinein."
+
+#. list item
+#, fuzzy
+msgid "Group numbers move to where the groups now stand — in the parts, and in the template after them: the date's groups are 2–4 now, and a number in the template is a group of the template. Names stay; refer to a group of a part by its name."
+msgstr "Gruppennummern verschieben sich dorthin, wo die Gruppen nun stehen — in den Teilen und im Template danach: die Gruppen des Datums sind nun 2–4, und eine Nummer im Template ist eine Gruppe des Templates. Namen bleiben erhalten; beziehen Sie sich auf eine Gruppe eines Teils anhand ihres Namens."
+
+#. list item
+#, fuzzy
+msgid "It throws, rather than build something else: a part in a character class or <code>(?|…)</code>, a part that calls the whole pattern with <code>(?R)</code> or has start options such as <code>(*UTF)</code>, a part that disagrees with the template on <code>u</code>, <code>D</code> or <code>A</code>, a group name given twice (unless the template has <code>J</code>)."
+msgstr "Es wirft eine Exception, anstatt etwas anderes zu bauen: ein Teil in einer Zeichenklasse oder <code>(?|…)</code>, ein Teil, der das gesamte Muster mit <code>(?R)</code> aufruft oder Startoptionen wie <code>(*UTF)</code> hat, ein Teil, der mit dem Template bei <code>u</code>, <code>D</code> oder <code>A</code> nicht übereinstimmt, ein Gruppenname, der zweimal vergeben wird (es sei denn, das Template hat <code>J</code>)."
+
+#. list item
+#, fuzzy
+msgid "Anchors stay as written: a validator <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code> inside the template. The linter points out an anchor that can no longer match where it stands."
+msgstr "Anker bleiben so geschrieben: ein Validator <code>/^\\d{4}$/</code> behält sein <code>^</code> und <code>$</code> innerhalb des Templates bei. Der Linter weist auf einen Anker hin, der an seiner Stelle nicht mehr übereinstimmen kann."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text: <code>['x' =&gt; [$date, 'today']]</code> is one of them."
+msgstr "Eine Liste kann Teile und Text mischen: <code>['x' =&gt; [$date, 'today']]</code> ist eines davon."
+
+#. list item
+#, fuzzy
+msgid "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> and <code>(*THEN)</code> hang on PCRE's start-of-match optimizations, which what stands before a part changes: <code>/a?(?=b(*COMMIT)c|)d/</code> finds <code>d</code> in <code>bd</code>, and with <code>(*NO_START_OPT)</code> nothing."
+msgstr "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> und <code>(*THEN)</code> hängen von PCREs Start-of-Match-Optimierungen ab, die sich ändern, was vor einem Teil steht: <code>/a?(?=b(*COMMIT)c|)d/</code> findet <code>d</code> in <code>bd</code>, und mit <code>(*NO_START_OPT)</code> nichts."
+
+#. list item
+#, fuzzy
+msgid "PHPStan and Psalm know the groups of a template made of constants, parts given as variables included."
+msgstr "PHPStan und Psalm kennen die Gruppen eines Templates aus Konstanten, einschließlich Teile, die als Variablen übergeben werden."
+
+#. list item
+#, fuzzy
+msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one. A pattern built by <code>template()</code> of constants, its parts included, and <code>prefixed()</code> are known too."
+msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> und ein untypisierter <code>replace()</code> Callback-Parameter erhalten Typen, die die Gruppen kennen: <code>string</code> für eine Gruppe in jedem Treffer, <code>string|null</code> für eine optionale. Ein Muster, das von <code>template()</code> aus Konstanten, einschließlich seiner Teile, erstellt wurde, und <code>prefixed()</code> sind ebenfalls bekannt."
+
+#, fuzzy
+#~ msgid "<b>Documentation:</b> https://eugeneerg.github.io/regular-expression-docs/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
+#~ msgstr "<b>Dokumentation:</b> https://eugeneerg.github.io/regular-expression-docs/ — Anleitungen, Rezepte und ein Vergleich mit composer/pcre, spatie/regex, T-Regx, PHPRegex und ReverseRegex."
+
+#, fuzzy
+#~ msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one."
+#~ msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> und ein untypisierter <code>replace()</code>-Callback-Parameter erhalten Typen, die die Gruppen kennen: <code>string</code> für eine Gruppe in jedem Treffer, <code>string|null</code> für eine optionale."

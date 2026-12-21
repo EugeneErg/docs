@@ -90,3 +90,38 @@ msgstr "<code>RegularExpressions</code> применяет шаблоны оди
 #, fuzzy
 msgid "Replacements may be strings and callbacks mixed, one for each pattern."
 msgstr "Замены могут быть строками и обратными вызовами вперемешку, по одной на каждый шаблон."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "Шаблон из шаблонов"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over the rest or is lost, two <code>(?&lt;h&gt;…)</code> do not compile. Here each part keeps its meaning:"
+msgstr "Регулярное выражение <code>RegularExpression</code>, переданное в <code>template()</code>, вставляется как часть шаблона, а не как текст. Если соединить шаблоны как строки, они ломаются без предупреждения: <code>\\1</code> второго указывает на группу первого, флаг <code>i</code> распространяется на остальное или теряется, два <code>(?&lt;h&gt;…)</code> не скомпилируются. Здесь каждая часть сохраняет свой смысл:"
+
+#. list item
+#, fuzzy
+msgid "<b>Groups.</b> Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. A number in the template is a group of the template; a group of a part is referred to by its name."
+msgstr "<b>Группы.</b> Номера перемещаются туда, где теперь находятся группы, в частях и в шаблоне после них, и это делает дерево синтаксиса, а не регулярное выражение по тексту: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. Номер в шаблоне — это группа шаблона; на группу части ссылаются по её имени."
+
+#. list item
+#, fuzzy
+msgid "<b>Options.</b> A part's <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (<code>{{part}}+</code> repeats it whole), branches — and goes in bare otherwise."
+msgstr "<b>Опции.</b> Флаги части <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> действуют только внутри неё, а флаги шаблона не проникают внутрь. Часть группируется там, где это необходимо — для опций, квантификатора (<code>{{part}}+</code> повторяет её целиком), ветвей — и вставляется без скобок в остальных случаях."
+
+#. list item
+#, fuzzy
+msgid "<b>What throws</b> rather than builds something else: a part in a character class, <code>\\Q…\\E</code> or <code>(?|…)</code>; a part calling the whole pattern with <code>(?R)</code> or with start options such as <code>(*UTF)</code>; a part and a template that disagree on <code>u</code>, <code>D</code> or <code>A</code>; a group name given twice, unless the template has <code>J</code>."
+msgstr "<b>Что вызывает ошибку</b> вместо создания чего-то другого: часть в символьном классе, <code>\\Q…\\E</code> или <code>(?|…)</code>; часть, вызывающая весь шаблон через <code>(?R)</code> или с начальными опциями, такими как <code>(*UTF)</code>; часть и шаблон, не согласованные по <code>u</code>, <code>D</code> или <code>A</code>; имя группы, данное дважды, если только в шаблоне нет <code>J</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Anchors</b> stay as written: <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code>, and the linter points out one that can no longer match where it stands."
+msgstr "<b>Якоря</b> остаются как написано: <code>/^\\d{4}$/</code> сохраняет свои <code>^</code> и <code>$</code>, а линтер указывает на тот, который больше не может совпадать на своём месте."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants."
+msgstr "Список может смешивать части и текст, а PHPStan и Psalm знают группы шаблона, составленного из констант."

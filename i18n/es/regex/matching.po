@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "Coincidencia y reemplazo"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpression</code> wraps <code>preg_*</code> with two differences: results are objects, and every error is an exception."
+msgstr "<code>RegularExpression</code> envuelve <code>preg_*</code> con dos diferencias: los resultados son objetos y cada error es una excepción."
+
+#. heading
+#, fuzzy
+msgid "Making a pattern"
+msgstr "Crear un patrón"
+
+#. paragraph
+#, fuzzy
+msgid "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> and <code>closeDelimiter</code> are public read-only properties, <code>(string) $pattern</code> is the pattern as <code>preg_*</code> take it. The delimiter is escaped where the pattern has it unescaped, so <code>'a/b'</code> and <code>'a\\/b'</code> both work."
+msgstr "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> y <code>closeDelimiter</code> son propiedades públicas de solo lectura, <code>(string) $pattern</code> es el patrón tal como lo reciben <code>preg_*</code>. El delimitador se escapa donde el patrón lo tiene sin escapar, por lo que <code>'a/b'</code> y <code>'a\\/b'</code> funcionan ambos."
+
+#. heading
+#, fuzzy
+msgid "Values in a pattern"
+msgstr "Valores en un patrón"
+
+#. paragraph
+#, fuzzy
+msgid "Text from users or settings goes into a pattern through <code>template()</code>, never by joining strings:"
+msgstr "El texto de usuarios o configuraciones se inserta en un patrón mediante <code>template()</code>, nunca concatenando cadenas:"
+
+#. paragraph
+#, fuzzy
+msgid "An empty list matches nothing (<code>(*FAIL)</code>). A placeholder with no value, or a value with no placeholder, throws. <code>\\{{</code> is a literal <code>{{</code>. Whitespace is escaped as well, so the values stay literal under the <code>x</code> modifier — <code>RegularExpression::quote()</code> does the same for one text, and <code>literal()</code> uses it."
+msgstr "Una lista vacía no coincide con nada (<code>(*FAIL)</code>). Un marcador sin valor, o un valor sin marcador, lanza una excepción. <code>\\{{</code> es un <code>{{</code> literal. Los espacios en blanco también se escapan, por lo que los valores permanecen literales bajo el modificador <code>x</code> — <code>RegularExpression::quote()</code> hace lo mismo para un texto, y <code>literal()</code> lo utiliza."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "Un patrón compuesto de patrones"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over the rest or is lost, two <code>(?&lt;h&gt;…)</code> do not compile. Here each part keeps its meaning:"
+msgstr "Un <code>RegularExpression</code> pasado a <code>template()</code> se inserta como parte del patrón, no como texto. Unidos como cadenas, los patrones se rompen sin avisar: <code>\\1</code> del segundo apunta a un grupo del primero, un <code>i</code> se derrama sobre el resto o se pierde, dos <code>(?&lt;h&gt;…)</code> no compilan. Aquí cada parte conserva su significado:"
+
+#. list item
+#, fuzzy
+msgid "<b>Groups.</b> Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. A number in the template is a group of the template; a group of a part is referred to by its name."
+msgstr "<b>Grupos.</b> Los números se desplazan a donde están ahora los grupos, en las partes y en la plantilla después de ellas, y el árbol de sintaxis lo hace, no una expresión regular sobre el texto: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. Un número en la plantilla es un grupo de la plantilla; un grupo de una parte se referencia por su nombre."
+
+#. list item
+#, fuzzy
+msgid "<b>Options.</b> A part's <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (<code>{{part}}+</code> repeats it whole), branches — and goes in bare otherwise."
+msgstr "<b>Opciones.</b> Las opciones <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> de una parte solo afectan a ella, y las de la plantilla no llegan a ella. Una parte se agrupa donde sea necesario — para opciones, un cuantificador (<code>{{part}}+</code> la repite completa), ramas — y se inserta sin envolver en caso contrario."
+
+#. list item
+#, fuzzy
+msgid "<b>What throws</b> rather than builds something else: a part in a character class, <code>\\Q…\\E</code> or <code>(?|…)</code>; a part calling the whole pattern with <code>(?R)</code> or with start options such as <code>(*UTF)</code>; a part and a template that disagree on <code>u</code>, <code>D</code> or <code>A</code>; a group name given twice, unless the template has <code>J</code>."
+msgstr "<b>Qué lanza excepciones</b> en lugar de construir otra cosa: una parte en una clase de caracteres, <code>\\Q…\\E</code> o <code>(?|…)</code>; una parte que llama al patrón completo con <code>(?R)</code> o con opciones de inicio como <code>(*UTF)</code>; una parte y una plantilla que no coinciden en <code>u</code>, <code>D</code> o <code>A</code>; un nombre de grupo dado dos veces, a menos que la plantilla tenga <code>J</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Anchors</b> stay as written: <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code>, and the linter points out one that can no longer match where it stands."
+msgstr "<b>Anclas</b> se mantienen como están escritas: <code>/^\\d{4}$/</code> conserva su <code>^</code> y <code>$</code>, y el linter señala una que ya no puede coincidir donde está."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants."
+msgstr "Una lista puede mezclar partes y texto, y PHPStan y Psalm conocen los grupos de una plantilla hecha de constantes."
+
+#. heading
+#, fuzzy
+msgid "Matching"
+msgstr "Coincidencia"
+
+#. paragraph
+#, fuzzy
+msgid "A group that took no part in the match is missing, not <code>''</code>: <code>(a)?b</code> on <code>\"b\"</code> has no group 1, while <code>(a*)b</code> has group 1 equal to <code>''</code>."
+msgstr "Un grupo que no participó en la coincidencia falta, no es <code>''</code>: <code>(a)?b</code> sobre <code>\"b\"</code> no tiene grupo 1, mientras que <code>(a*)b</code> tiene el grupo 1 igual a <code>''</code>."
+
+#. heading
+#, fuzzy
+msgid "Replacing"
+msgstr "Reemplazo"
+
+#. paragraph
+#, fuzzy
+msgid "One method for strings and arrays (keys kept), with a replacement string — <code>$1</code>, <code>${name}</code> — or a callback that gets a <code>MatchResult</code> with offsets. The return type follows the subject."
+msgstr "Un método para cadenas y arrays (se mantienen las claves), con una cadena de reemplazo — <code>$1</code>, <code>${name}</code> — o una devolución de llamada que recibe un <code>MatchResult</code> con desplazamientos. El tipo de retorno sigue al sujeto."
+
+#. heading
+#, fuzzy
+msgid "Filtering and splitting"
+msgstr "Filtrado y división"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Errores"
+
+#. paragraph
+#, fuzzy
+msgid "<code>preg_*</code> reports a failure — the backtrack or recursion limit, broken UTF-8 in a <code>u</code> pattern — by returning <code>false</code> or <code>null</code>, which code easily reads as \"no match\". Here every method throws <code>RegularExpressionException</code> with PCRE's message and error code:"
+msgstr "<code>preg_*</code> informa de un fallo — el límite de retroceso o recursión, UTF-8 incorrecto en un patrón <code>u</code> — devolviendo <code>false</code> o <code>null</code>, que el código lee fácilmente como \"sin coincidencia\". Aquí cada método lanza <code>RegularExpressionException</code> con el mensaje y el código de error de PCRE:"
+
+#. heading
+#, fuzzy
+msgid "Several patterns"
+msgstr "Varios patrones"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies patterns one after another, each to what the ones before it made, as <code>preg_replace()</code> does with an array of patterns:"
+msgstr "<code>RegularExpressions</code> aplica los patrones uno tras otro, cada uno a lo que los anteriores produjeron, como <code>preg_replace()</code> hace con un array de patrones:"
+
+#. paragraph
+#, fuzzy
+msgid "Replacements may be strings and callbacks mixed, one for each pattern."
+msgstr "Los reemplazos pueden ser cadenas y devoluciones de llamada mezcladas, uno para cada patrón."

@@ -162,17 +162,18 @@ parameters:
         lintSimplifications: true   # off by default
 ```
 
-### preg_*() calls
+### preg_*() and other libraries
 
-The constant patterns of `preg_match()`, `preg_replace()` and the others are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:
+The constant patterns given to `preg_match()`, `preg_replace()` and the others, and to [other libraries](#a-whole-codebase), are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:
 
 ```php
 preg_match('/^[A-z]+$/', $name);              // the range A-z takes the punctuation between letters and digits too
 preg_replace('/(\w+)/', '$10', $text);        // no group 10, it is replaced by nothing: write ${1}0
 preg_replace('/(?<y>\d+)/', '${y}', $text);   // put in as it is written: a replacement takes groups by number only
+preg_match('/^' . preg_quote($path) . '/', $x);   // a $path with a / breaks the pattern: write preg_quote($path, '/')
 ```
 
-A pattern that does not compile is reported by PHPStan itself. `preg: false` switches this off.
+In `preg_*()` a pattern that does not compile is reported by PHPStan itself. Calls of your own are named: `calls: ['App\Str::matches#1']`, `#1` when the pattern is the second argument. `preg: false` switches this off.
 
 ### Laravel and Symfony
 
@@ -198,7 +199,7 @@ A route's part is checked as the router compiles it: anchored, with `sDu`. `fram
 
 ## Psalm
 
-The same checks — patterns that do not compile, ReDoS, the linter, `preg_*()` calls, the patterns of Laravel and Symfony — run in Psalm:
+The same checks — patterns that do not compile, ReDoS, the linter, the patterns given to `preg_*()` and other libraries, those of Laravel and Symfony — run in Psalm:
 
 ```bash
 vendor/bin/psalm-plugin enable eugene-erg/regular-expression
@@ -270,6 +271,28 @@ vendor/bin/regex mcp                         # the server for coding agents, see
 
 `-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, `redos` an input PCRE gives up on or `compare` a difference, and 2 for a pattern that does not compile or a comparison that cannot be decided.
 
+### A whole codebase
+
+```bash
+vendor/bin/regex scan src config         # file:line: message [code]; vendor/ and dot directories are skipped
+vendor/bin/regex scan src --github       # annotations on the lines of a pull request; or --json
+vendor/bin/regex scan src --call='App\Str::matches#1'   # a call of your own: the pattern is its second argument
+```
+
+reads the PHP files without running them and without an analyser; it needs `composer require --dev nikic/php-parser`. It finds the patterns given to
+
+| | |
+|---|---|
+| PHP | `preg_*()`, `filter_var()` with `FILTER_VALIDATE_REGEXP`, `RegexIterator` |
+| Wrappers | this library, composer/pcre, nette/utils, spatie/regex, thecodingmachine/safe |
+| Laravel | `Str`, `Str::of()`, routes, validation rules |
+| Symfony | strings, Finder, the `Regex` constraint, route requirements |
+| Assertions | PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\Validation, eugene-erg/assert |
+
+A pattern is read where it is kept: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by `foreach`, and what is put together of these with `.`, `sprintf()` or `implode()`. The calls whose pattern is known only at run time are counted, and `--unread` lists them.
+
+`// @regex-ignore` on the line, or the one above, leaves its findings out; `// @regex-ignore class.single, redos` leaves out these.
+
 ## In the editor
 
 `vendor/bin/regex lsp` is a language server. An editor that speaks the Language Server Protocol shows, as you write PHP:
@@ -279,7 +302,7 @@ vendor/bin/regex mcp                         # the server for coding agents, see
 - quick fixes: those of the linter, and "Simplify" where the shorter pattern is proven to match the same;
 - as you type, what may follow: escapes, Unicode properties, groups, the names of the pattern's own groups, modifiers, each with what it means.
 
-It reads the patterns of `preg_*()` calls, of this library, and of the rules of Laravel, Symfony and Assert. It needs `composer require --dev nikic/php-parser`.
+It reads the patterns [`regex scan`](#a-whole-codebase) does. It needs `composer require --dev nikic/php-parser`.
 
 In **PhpStorm** install the free plugin [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) and add a language server in its settings: the command `php $PROJECT_DIR$/vendor/bin/regex lsp`, and in *Mappings*, *File name patterns*, `*.php` with the language id `php`.
 

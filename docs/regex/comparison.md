@@ -80,6 +80,7 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Syntax tree of PCRE2 | yes, immutable nodes | yes, immutable nodes |
 | Checked against PCRE | the whole PCRE2 test suite: groups, every subject matched by the pattern written back | compile verdicts on the PCRE2 test suite, matches on 212 patterns |
 | Pattern in words | `Explainer` | yes |
+| Laid out over lines | `Formatter`: with the `x` modifier, each line in words if asked; read again and compared | yes, read again and compared; and back to one line |
 | Pattern as a picture | `Diagram`: a railroad diagram in SVG | yes |
 | ReDoS | `ReDoS\Detector`: reported only when PCRE itself gives up on the input built, which is returned | yes |
 | PCRE versions | the release each piece of syntax needs, checked against PCRE2 10.42 on the suite; for the PHP versions of a project, what some of them refuse, of a pattern the running PHP takes | validation as any chosen release or range would |
@@ -94,7 +95,7 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Rector | optimizing patterns, plain text to `str_replace()` and `explode()` | yes |
 | Other languages | JavaScript, Python, Go and Rust, checked in each engine; what is not the same is refused | JavaScript, HTML, Python, Go and Rust, checked in each engine, with the losses reported |
 | Language server | findings in place, a pattern in words with examples, fixes proven to match the same, completion | findings, hover, fixes, completion |
-| MCP server for coding agents | checking, running, comparing with proof, examples, explaining, simplifying, writing for JavaScript, Python, Go and Rust, and from JavaScript | validating, explaining, formatting, transpiling, ReDoS; a release candidate |
+| MCP server for coding agents | checking, running, comparing with proof, examples, explaining, formatting, simplifying, writing for JavaScript, Python, Go and Rust, and from JavaScript | validating, explaining, formatting, transpiling, ReDoS; a release candidate |
 
 ### The same patterns in other languages
 

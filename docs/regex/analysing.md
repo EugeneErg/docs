@@ -22,6 +22,37 @@ method of `RegularExpression`.
 
 One part per line, nested as the pattern is. The `m` and `s` modes, including those switched inside the pattern, change what `^`, `$` and `.` are said to be; Unicode properties get their names, bytes that are not printable are escaped.
 
+## Laid out over lines
+
+A long pattern with the `x` modifier, groups and branches one under another, in words beside them:
+
+```php
+use EugeneErg\RegularExpression\Format\Formatter;
+
+echo (new Formatter(comments: true))->format(RegularExpression::fromPattern('/^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?!$)|$)){4}$/D'));
+```
+
+```
+/
+    ^                   # the start of the string
+    (?:                 # group — 4 times
+        (?:             # group
+              25[0-5]   # "25", a character from "0"–"5"
+            | 2[0-4]\d  # "2", a character from "0"–"4", a digit
+            | 1?\d?\d   # "1" — optional, a digit — optional, a digit
+        )
+        (?:             # group
+                \.
+                (?!$)   # not followed by: the end of the string, or before a line break at its end
+            | $         # the end of the string, or before a line break at its end
+        )
+    ){4}
+    $                   # the end of the string, or before a line break at its end
+/Dx
+```
+
+What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them. `vendor/bin/regex format '/…/' --comments` does the same, and an action in the editor.
+
 ## As a diagram
 
 ```php
@@ -263,6 +294,7 @@ vendor/bin/regex lint '/^[A-z]+$/'           # --all adds the notes, --json
 vendor/bin/regex explain '/^(?<y>\d{4})$/'
 vendor/bin/regex diagram '/a|b+/' > pattern.svg
 vendor/bin/regex optimize '/[0-9][0-9]+/'
+vendor/bin/regex format '/^(?:a+|b+)$/' --comments   # over lines, in words beside; --width=60
 vendor/bin/regex compare '/^\d+$/' '/^\d+$/D'   # not the same: "0\n"; --no-groups
 vendor/bin/regex generate '/[A-Z]{2}\d{3}/' --count=5 --seed=1   # --not, --containing, --min, --max
 vendor/bin/regex redos '/^(a+)+$/'
@@ -339,7 +371,7 @@ The exit code is 1 for an error or a likely mistake, 2 when a file does not pars
 
 - the findings of the linter and ReDoS under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;
 - on hover, the pattern in plain words, with strings it matches and strings it does not;
-- quick fixes: those of the linter, and "Simplify" where the shorter pattern is proven to match the same;
+- quick fixes: those of the linter, "Simplify" where the shorter pattern is proven to match the same, and a long pattern laid out over lines;
 - as you type, what may follow: escapes, Unicode properties, groups, the names of the pattern's own groups, modifiers, each with what it means.
 
 It reads the patterns [`regex scan`](#a-whole-codebase) does. It needs `composer require --dev nikic/php-parser`.

@@ -80,17 +80,18 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | PCRE versions | `Pcre\Requirements`: the release each piece of syntax needs, 10.23–10.47, checked against PCRE2 10.42 on the suite | validation as a chosen release would |
 | PHPStan | invalid patterns, unknown groups, ReDoS, types of matches | yes |
 | Lint rules | `Linter`: 35 rules, your own added, any left out, each tested on the PCRE2 suite and real patterns; in PHPStan and Psalm; `vendor/bin/regex lint` for one pattern, `vendor/bin/regex scan` for a codebase, as text, JSON or GitHub annotations | 57 rules on patterns; a CLI that scans code, with five report formats; PHPStan |
-| Optimising | `Optimizer`: each rewrite checked by PCRE on strings made from both patterns | each rewrite proven equal by automata |
+| Optimising | `Optimizer`: each rewrite proven to give the same `$matches`; checked by PCRE on strings where it is beyond proof | each rewrite proven equal by automata |
+| Two patterns | `Comparer`: the same `$matches`, one including the other, nothing in common, or the shortest string that refutes it; lookarounds and atomic groups too | equivalence, intersection and subset, by automata |
 | Laravel, Symfony | their patterns in routes, validation rules and constraints, checked through PHPStan and Psalm | packages of their own |
 | Psalm | a plugin: invalid patterns, ReDoS, lint, Laravel and Symfony, types of groups | yes |
 | Rector | optimizing patterns, plain text to `str_replace()` and `explode()` | yes |
 
-PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, more report formats, rewrites proven rather than checked and a language server. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
+PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, more report formats and a language server. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
 
 ## When to pick something else
 
 - **You only want `preg_*` that cannot fail silently**: composer/pcre.
 - **You build many patterns from user input in different ways**: T-Regx.
-- **You want rewrites proven equal or a language server**: PHPRegex.
+- **You want a language server**: PHPRegex.
 - **Your formats are simple and Faker is already there**: `regexify()` covers classes and quantifiers — and 170 of the 671 patterns above as a whole.
 - **You need a library with years of use**: every one above has more users than this one.

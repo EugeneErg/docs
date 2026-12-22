@@ -82,7 +82,32 @@ $o->optimized;   // /\d{4}-[ab]/i
 $o->changes;     // ['[0-9] becomes \d', '\d\d\d\d becomes \d{4}', '(?:\d{4}) becomes \d{4}', 'a|b becomes [ab]', …]
 ```
 
-It makes the simplifications the linter reports, and drops a lazy repeat that ends the pattern, a branch written twice and modifiers that change nothing. Every set of rewrites is kept only when PCRE matches the same with both patterns — every match, its groups and offsets — on strings made from each of them, their near misses and strings containing a match. That is a check, not a proof; on the PCRE2 test suite no optimized pattern matches a subject differently.
+It makes the simplifications the linter reports, and drops a lazy repeat that ends the pattern, a branch written twice and modifiers that change nothing. Every set of rewrites is [proven](#compare) to give the same `$matches` for every string, and `$o->proven` says so. Where a pattern is beyond proof (a backreference, recursion), PCRE must match the same with both patterns on strings made from each of them, their near misses and strings containing a match.
+
+## Compare
+
+What holds of two patterns for every string there is, not for a sample, with the shortest string that refutes it:
+
+```php
+use EugeneErg\RegularExpression\Automata\Comparer;
+
+$comparer = new Comparer();
+$digits = RegularExpression::fromPattern('/^\d+$/');
+
+$comparer->same($digits, RegularExpression::fromPattern('/^[0-9]+$/'))->holds;     // true: proven
+$comparer->same($digits, RegularExpression::fromPattern('/^\d+$/D'))->subject;     // "0\n": not the same, and why
+```
+
+| | True when |
+|---|---|
+| `same($a, $b)` | both give the same `$matches`, groups included, in `preg_match()`, `preg_match_all()`, `preg_replace()` and `preg_split()`; `groups: false` compares the whole match only |
+| `matchSame($a, $b)` | both find a match in the same strings, wherever it is |
+| `includes($wide, $narrow)` | `$wide` finds a match in every string `$narrow` does |
+| `disjoint($a, $b)` | no string has a match of both: two routes that never clash |
+
+`holds` is `true`, `false`, or `null` when it cannot be told, with the `reason`: backreferences, recursion, conditions on groups, `\X`, `\K`, verbs such as `(*SKIP)`, groups captured in a lookaround, `u` on one side only, or too many states. Lookarounds, atomic groups, possessive and lazy repeats and the order of branches are covered. A `false` is confirmed by PCRE before it is given.
+
+The engine is checked against PCRE itself on its own test suite and on 671 patterns from real code. Of those, 645 can be proven the same as their normalized form, in 3 ms at the median.
 
 ## PHPStan
 
@@ -194,12 +219,13 @@ One pattern at a time, with no analyser:
 vendor/bin/regex lint '/^[A-z]+$/'           # --all adds the notes, --json
 vendor/bin/regex explain '/^(?<y>\d{4})$/'
 vendor/bin/regex optimize '/[0-9][0-9]+/'
+vendor/bin/regex compare '/^\d+$/' '/^\d+$/D'   # not the same: "0\n"; --no-groups
 vendor/bin/regex generate '/[A-Z]{2}\d{3}/' --count=5 --seed=1   # --not, --containing, --min, --max
 vendor/bin/regex redos '/^(a+)+$/'
 vendor/bin/regex pcre '/(*pla:a)b/'
 ```
 
-`-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, or `redos` an input PCRE gives up on, and 2 for a pattern that does not compile.
+`-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, `redos` an input PCRE gives up on or `compare` a difference, and 2 for a pattern that does not compile or a comparison that cannot be decided.
 
 ## In real code
 

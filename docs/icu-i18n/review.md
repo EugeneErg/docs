@@ -44,6 +44,9 @@ $translator->approveMachineTranslations($groupId, 'ru');      // one message
 
 // drop machine translations to have them made again (a better provider, say); a person's stay
 $translator->deleteMachineTranslations(null, 'ru');
+
+// of the messages of a file that have a word, after a change of the glossary
+$translator->deleteMachineTranslationsOfFile('messages', 'ru', ['checkout']);
 ```
 
 `getTranslates()` shows each translation of a message with `machine: true` or `false`.

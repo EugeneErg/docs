@@ -50,6 +50,7 @@ php artisan vendor:publish --tag=icu-i18n-config   # config/icu-i18n.php: source
 php artisan i18n:sync                              # every language of icu-i18n.locales
 php artisan i18n:sync --locale=de --dry-run        # what would be written
 php artisan i18n:sync --show-machine               # which keys a provider translated
+php artisan i18n:sync --retranslate=checkout       # translate the messages with a word again
 ```
 
 - The source is `lang/{source}/**/*.php` and `lang/{source}.json`; `lang/vendor/` is left alone.
@@ -60,7 +61,7 @@ php artisan i18n:sync --show-machine               # which keys a provider trans
   file becomes a person's on the next run.
 - A translation that cannot be a Laravel line — a provider put `|` into it, say — does not stop the command: it is
   left out of its file (Laravel shows the source language for it), the rest is written, and the command lists it as
-  `not written: key — reason` and exits with 1, so CI sees it. Write it into the file by hand: the next run keeps it.
+  `Not written: key of file — reason` and exits with 1, so CI sees it. Write it into the file by hand: the next run keeps it.
 
 One text may need two translations: "Open" of a menu and "Open" of an order. Say what a message is about by its Laravel
 key, `*` for any part of it, in `config/icu-i18n.php`:
@@ -73,6 +74,15 @@ key, `*` for any part of it, in `config/icu-i18n.php`:
 ```
 
 The messages that got a new context are translated again on the next run. The command names the patterns no message has.
+
+Names that stay as they are, and terms with a translation of their own, are the [glossary](/icu-i18n/glossary):
+
+```php
+'glossary' => [
+    'keep' => ['Acme Pay', 'GitHub'],
+    'terms' => ['checkout' => ['ru' => 'оформление заказа', 'de' => 'Kasse']],
+],
+```
 
 The command is a wrapper of `LangSync`, which your code can call too:
 

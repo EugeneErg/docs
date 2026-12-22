@@ -22,6 +22,18 @@ method of `RegularExpression`.
 
 One part per line, nested as the pattern is. The `m` and `s` modes, including those switched inside the pattern, change what `^`, `$` and `.` are said to be; Unicode properties get their names, bytes that are not printable are escaped.
 
+## As a diagram
+
+```php
+use EugeneErg\RegularExpression\Diagram\Diagram;
+
+file_put_contents('date.svg', (new Diagram())->svg(RegularExpression::fromPattern('/^(?<year>\d{4})-(\d\d)?$/D')));
+```
+
+![start, group 1 "year" of four digits, a hyphen, group 2 of two digits that may be left out, end](/regex/diagram.svg)
+
+A string matches when it goes from the left end to the right; a way over a box leaves it out, a way back under it takes it again. It is one SVG file with no scripts, for a page, a README or a review, dark where the reader's system is. `vendor/bin/regex diagram '/…/' > pattern.svg` draws it from the command line, and the [playground](/regex/playground) as you write.
+
 ## ReDoS
 
 ```php
@@ -231,6 +243,7 @@ One pattern at a time, with no analyser:
 ```bash
 vendor/bin/regex lint '/^[A-z]+$/'           # --all adds the notes, --json
 vendor/bin/regex explain '/^(?<y>\d{4})$/'
+vendor/bin/regex diagram '/a|b+/' > pattern.svg
 vendor/bin/regex optimize '/[0-9][0-9]+/'
 vendor/bin/regex compare '/^\d+$/' '/^\d+$/D'   # not the same: "0\n"; --no-groups
 vendor/bin/regex generate '/[A-Z]{2}\d{3}/' --count=5 --seed=1   # --not, --containing, --min, --max

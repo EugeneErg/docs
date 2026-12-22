@@ -76,6 +76,7 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Syntax tree of PCRE2 | yes, immutable nodes | yes, immutable nodes |
 | Checked against PCRE | the whole PCRE2 test suite: groups, every subject matched by the pattern written back | compile verdicts on the PCRE2 test suite, matches on 212 patterns |
 | Pattern in words | `Explainer` | yes |
+| Pattern as a picture | `Diagram`: a railroad diagram in SVG | yes |
 | ReDoS | `ReDoS\Detector`: reported only when PCRE itself gives up on the input built, which is returned | yes |
 | PCRE versions | `Pcre\Requirements`: the release each piece of syntax needs, 10.23–10.47, checked against PCRE2 10.42 on the suite | validation as a chosen release would |
 | PHPStan | invalid patterns, unknown groups, in replacements too, ReDoS, types of matches; `preg_*()` calls included | yes |

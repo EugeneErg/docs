@@ -29,6 +29,9 @@ use EugeneErg\RegularExpression\Optimize\Optimizer;
 use EugeneErg\RegularExpression\Lint\Linter;
 use EugeneErg\RegularExpression\Generation\StringGenerator;
 use EugeneErg\RegularExpression\Explain\Explainer;
+use EugeneErg\RegularExpression\Diagram\Diagram;
+use EugeneErg\RegularExpression\Transpile\Dialect;
+use EugeneErg\RegularExpression\Transpile\Transpiler;
 use EugeneErg\RegularExpression\RegularExpression;
 use EugeneErg\RegularExpression\Ecma262\Translator;
 use EugeneErg\RegularExpression\Ecma262\UntranslatableException;
@@ -55,6 +58,16 @@ try {
 }
 
 $section('explain', static fn () => (new Explainer())->explain($regex));
+$section('diagram', static fn () => (new Diagram(width: 640))->svg($regex));
+$section('transpile', static fn () => array_map(static function (Dialect $dialect) use ($regex): array {
+    try {
+        $transpilation = (new Transpiler())->transpile($regex, $dialect);
+    } catch (UntranslatableException $exception) {
+        return ['language' => $dialect->name, 'issues' => array_map(static fn ($issue) => $issue->construct . ': ' . $issue->reason, $exception->issues)];
+    }
+
+    return ['language' => $dialect->name, 'code' => $transpilation->code, 'notes' => $transpilation->notes];
+}, [Dialect::Python, Dialect::Go, Dialect::Rust]));
 $section('lint', static fn () => array_map(static fn ($finding) => (array) $finding, Linter::default()->lint($regex, 0.5)));
 $section('optimize', static function () use ($regex): array {
     $optimization = Optimizer::default()->optimize($regex);

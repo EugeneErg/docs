@@ -82,7 +82,8 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Pattern in words | `Explainer` | yes |
 | Pattern as a picture | `Diagram`: a railroad diagram in SVG | yes |
 | ReDoS | `ReDoS\Detector`: reported only when PCRE itself gives up on the input built, which is returned | yes |
-| PCRE versions | `Pcre\Requirements`: the release each piece of syntax needs, 10.23–10.47, checked against PCRE2 10.42 on the suite | validation as a chosen release would |
+| PCRE versions | the release each piece of syntax needs, checked against PCRE2 10.42 on the suite; for the PHP versions of a project, what some of them refuse, of a pattern the running PHP takes | validation as any chosen release or range would |
+| Patterns from users | `PatternGuard`, a constraint for Symfony, a rule for Laravel | a constraint for Symfony, a rule for Laravel |
 | PHPStan | invalid patterns, unknown groups, in replacements too, ReDoS, types of matches; `preg_*()` calls included | yes |
 | Lint rules | `Linter`: 41 rules, four of them by proof over the whole pattern, your own added, any left out, each tested on the PCRE2 suite and real patterns; in PHPStan and Psalm; `vendor/bin/regex lint` for one pattern, `vendor/bin/regex scan` for a codebase, as text, JSON or GitHub annotations | 57 rules on patterns; a CLI that scans code, with five report formats; PHPStan |
 | Optimising | `Optimizer`: each rewrite proven to give the same `$matches`; checked by PCRE on strings where it is beyond proof | each rewrite proven equal by automata |
@@ -113,6 +114,5 @@ PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, mor
 
 - **You only want `preg_*` that cannot fail silently**: composer/pcre.
 - **You build many patterns from user input in different ways**: T-Regx.
-- **You check patterns against several PHP versions, or let users submit patterns**: PHPRegex judges a pattern for a range of PHP and PCRE2 releases, and has validators for submitted patterns in Symfony and Laravel.
 - **Your formats are simple and Faker is already there**: `regexify()` covers classes and quantifiers — and 170 of the 671 patterns above as a whole.
 - **You need a library with years of use**: every one above has more users than this one.

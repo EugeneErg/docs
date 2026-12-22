@@ -62,6 +62,20 @@ $pattern = RegularExpression::fromPattern('/(*pla:a)(?<n>a){2,}+\g<n>/');
 
 The syntax a release brought, from 10.23 to 10.47, the newest first; `minimum()` is `"10.30"` for a pattern that needs nothing newer. It is checked against a real PCRE2 10.42 on the PCRE2 test suite, both ways: each pattern it says needs a release after 10.42 is one 10.42 refuses to compile, and each pattern 10.42 refuses is one it says needs a later release.
 
+### The versions a project runs on
+
+```bash
+vendor/bin/regex scan src --php='>=8.1'   # --php alone: the versions composer.json here requires
+```
+
+tells what of a pattern some of these versions refuse, and what they read otherwise, by the PCRE2 each brings:
+
+| PHP | 7.3 | 7.4, 8.0 | 8.1 | 8.2 | 8.3 | 8.4, 8.5 |
+|---|---|---|---|---|---|---|
+| PCRE2 | 10.32 | 10.35 | 10.39 | 10.40 | 10.42 | 10.44 |
+
+`php: '>=8.1'` in the parameters of the PHPStan extension, `<php>` in the Psalm plugin and `php` in the options of the language server do the same. The PHP that runs the check must take the pattern itself, so run it on the newest; a PHP built with the system's library has that PCRE2.
+
 ## Lint
 
 ```php

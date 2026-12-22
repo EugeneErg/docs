@@ -78,12 +78,12 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Pattern in words | `Explainer` | yes |
 | ReDoS | `ReDoS\Detector`: reported only when PCRE itself gives up on the input built, which is returned | yes |
 | PCRE versions | `Pcre\Requirements`: the release each piece of syntax needs, 10.23–10.47, checked against PCRE2 10.42 on the suite | validation as a chosen release would |
-| PHPStan | invalid patterns, unknown groups, ReDoS, types of matches | yes |
-| Lint rules | `Linter`: 35 rules, your own added, any left out, each tested on the PCRE2 suite and real patterns; in PHPStan and Psalm; `vendor/bin/regex lint` for one pattern, `vendor/bin/regex scan` for a codebase, as text, JSON or GitHub annotations | 57 rules on patterns; a CLI that scans code, with five report formats; PHPStan |
+| PHPStan | invalid patterns, unknown groups, in replacements too, ReDoS, types of matches; `preg_*()` calls included | yes |
+| Lint rules | `Linter`: 41 rules, four of them by proof over the whole pattern, your own added, any left out, each tested on the PCRE2 suite and real patterns; in PHPStan and Psalm; `vendor/bin/regex lint` for one pattern, `vendor/bin/regex scan` for a codebase, as text, JSON or GitHub annotations | 57 rules on patterns; a CLI that scans code, with five report formats; PHPStan |
 | Optimising | `Optimizer`: each rewrite proven to give the same `$matches`; checked by PCRE on strings where it is beyond proof | each rewrite proven equal by automata |
 | Two patterns | `Comparer`: the same `$matches`, one including the other, nothing in common, or the shortest string that refutes it; lookarounds and atomic groups too | equivalence, intersection and subset, by automata |
 | Laravel, Symfony | their patterns in routes, validation rules and constraints, checked through PHPStan and Psalm | packages of their own |
-| Psalm | a plugin: invalid patterns, ReDoS, lint, Laravel and Symfony, types of groups | yes |
+| Psalm | a plugin: invalid patterns, ReDoS, lint, `preg_*()` calls, Laravel and Symfony, types of groups | yes |
 | Rector | optimizing patterns, plain text to `str_replace()` and `explode()` | yes |
 
 PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, more report formats and a language server. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.

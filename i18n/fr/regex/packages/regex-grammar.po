@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "regex-grammar"
+msgstr "regex-grammar"
+
+#. paragraph
+#, fuzzy
+msgid "Recursive PCRE patterns as parsers. PCRE tells whether a pattern with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code> matches, but keeps nothing of what its recursions matched. This package turns such a pattern into a grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>, whose named groups are the nodes of a tree, and checks the grammar against PCRE. Patterns are read by <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a>."
+msgstr "Modèles PCRE récursifs comme analyseurs. PCRE indique si un modèle avec <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> ou <code>(?R)</code> correspond, mais ne conserve rien de ce que ses récursions ont correspondu. Ce paquet transforme un tel modèle en une grammaire de <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>, dont les groupes nommés sont les nœuds d'un arbre, et vérifie la grammaire par rapport à PCRE. Les modèles sont lus par <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegexGrammar::from()</code> takes the pattern with its delimiters and modifiers, or a <code>RegularExpression</code>."
+msgstr "<code>RegexGrammar::from()</code> prend le modèle avec ses délimiteurs et modificateurs, ou un <code>RegularExpression</code>."
+
+#. heading
+#, fuzzy
+msgid "How a pattern becomes a grammar"
+msgstr "Comment un modèle devient une grammaire"
+
+#. table cell
+#, fuzzy
+msgid "In the pattern"
+msgstr "Dans le modèle"
+
+#. table cell
+#, fuzzy
+msgid "In the grammar"
+msgstr "Dans la grammaire"
+
+#. table cell
+#, fuzzy
+msgid "the whole pattern"
+msgstr "le modèle entier"
+
+#. table cell
+#, fuzzy
+msgid "the start rule <code>pattern</code>, the root of the tree (<code>(?R)</code> if a group is named <code>pattern</code>)"
+msgstr "la règle de départ <code>pattern</code>, la racine de l'arbre (<code>(?R)</code> si un groupe est nommé <code>pattern</code>)"
+
+#. table cell
+#, fuzzy
+msgid "a named group <code>(?&lt;sum&gt;…)</code>"
+msgstr "un groupe nommé <code>(?&lt;sum&gt;…)</code>"
+
+#. table cell
+#, fuzzy
+msgid "a rule <code>sum</code> that makes a node <code>sum</code>"
+msgstr "une règle <code>sum</code> qui crée un nœud <code>sum</code>"
+
+#. table cell
+#, fuzzy
+msgid "a numbered group that is called, <code>(…)</code> with <code>(?1)</code>"
+msgstr "un groupe numéroté appelé, <code>(…)</code> avec <code>(?1)</code>"
+
+#. table cell
+#, fuzzy
+msgid "a rule <code>(?1)</code>, which makes no node"
+msgstr "une règle <code>(?1)</code>, qui ne crée aucun nœud"
+
+#. table cell
+#, fuzzy
+msgid "references to these rules"
+msgstr "références à ces règles"
+
+#. table cell
+#, fuzzy
+msgid "its groups are rules; it matches nothing"
+msgstr "ses groupes sont des règles ; il ne correspond à rien"
+
+#. table cell
+#, fuzzy
+msgid "everything between the calls"
+msgstr "tout ce qui se trouve entre les appels"
+
+#. table cell
+#, fuzzy
+msgid "PCRE patterns, matched by PCRE with its own backtracking"
+msgstr "modèles PCRE, correspondants par PCRE avec son propre retour arrière"
+
+#. paragraph
+#, fuzzy
+msgid "The grammar reads the whole subject, from its start to its end. The modifiers <code>i</code>, <code>m</code>, <code>s</code>, <code>D</code>, <code>U</code> and <code>n</code> reach every part; <code>x</code> is read before."
+msgstr "La grammaire lit le sujet entier, de son début à sa fin. Les modificateurs <code>i</code>, <code>m</code>, <code>s</code>, <code>D</code>, <code>U</code> et <code>n</code> s'appliquent à chaque partie ; <code>x</code> est lu avant."
+
+#. heading
+#, fuzzy
+msgid "Where a grammar and the pattern part ways"
+msgstr "Où une grammaire et le modèle divergent"
+
+#. paragraph
+#, fuzzy
+msgid "Where calls meet a choice or a repeat, the grammar does not backtrack, as no PEG does: a branch that matches is taken for good, and a repeat repeats as often as it can. <code>(?&amp;a)|(?&amp;a)y</code> never matches <code>xy</code> as a grammar, where PCRE tries the second branch."
+msgstr "Où les appels rencontrent un choix ou une répétition, la grammaire ne fait pas de retour arrière, comme aucun PEG : une branche qui correspond est prise définitivement, et une répétition se répète autant qu'elle le peut. <code>(?&amp;a)|(?&amp;a)y</code> ne correspond jamais à <code>xy</code> en tant que grammaire, là où PCRE essaie la deuxième branche."
+
+#. paragraph
+#, fuzzy
+msgid "<code>mismatches()</code> reads strings the pattern matches, and near misses, with the grammar and with the pattern matched whole, and returns the subjects they read differently, shortest first. Put the longer branch first when it finds some. An empty list is a good sign, not a proof; <code>$samples</code> and <code>$seed</code> say how many strings are tried and which."
+msgstr "<code>mismatches()</code> lit les chaînes que le modèle correspond, et les quasi-correspondances, avec la grammaire et avec le modèle correspond en entier, et retourne les sujets qu'ils lisent différemment, du plus court au plus long. Mettez la branche la plus longue en premier quand elle en trouve quelques-unes. Une liste vide est un bon signe, pas une preuve ; <code>$samples</code> et <code>$seed</code> indiquent combien de chaînes sont essayées et lesquelles."
+
+#. heading
+#, fuzzy
+msgid "What a grammar cannot say"
+msgstr "Ce qu'une grammaire ne peut pas dire"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ConversionException</code> is thrown for:"
+msgstr "<code>ConversionException</code> est levée pour :"
+
+#. list item
+#, fuzzy
+msgid "a backreference, <code>\\1</code> or <code>\\k&lt;name&gt;</code>: it matches text found before;"
+msgstr "une référence arrière, <code>\\1</code> ou <code>\\k&lt;name&gt;</code> : elle correspond au texte trouvé avant ;"
+
+#. list item
+#, fuzzy
+msgid "a condition other than <code>DEFINE</code>, <code>(?(1)…|…)</code>;"
+msgstr "une condition autre que <code>DEFINE</code>, <code>(?(1)…|…)</code> ;"
+
+#. list item
+#, fuzzy
+msgid "a call that gives back groups, <code>(?1(2))</code>;"
+msgstr "un appel qui rend des groupes, <code>(?1(2))</code> ;"
+
+#. list item
+#, fuzzy
+msgid "a lazy repeat or a lookbehind around calls;"
+msgstr "une répétition paresseuse ou un lookbehind autour des appels ;"
+
+#. list item
+#, fuzzy
+msgid "modifiers that change between calls, <code>(?i)</code> or <code>(?i:…)</code>, and start options such as <code>(*UCP)</code>."
+msgstr "modificateurs qui changent entre les appels, <code>(?i)</code> ou <code>(?i:…)</code>, et options de démarrage telles que <code>(*UCP)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Backreferences and conditions are refused anywhere in the pattern. A lazy repeat, a lookbehind or a modifier inside a part between calls is PCRE's and works as usual."
+msgstr "Les références arrière et les conditions sont refusées n'importe où dans le modèle. Une répétition paresseuse, un lookbehind ou un modificateur à l'intérieur d'une partie entre les appels est de PCRE et fonctionne comme d'habitude."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licence"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

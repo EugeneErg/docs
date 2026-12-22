@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "Génération de chaînes"
+
+#. paragraph
+#, fuzzy
+msgid "The methods of <code>Generation\\StringGenerator</code>, each given the <code>RegularExpression</code>:"
+msgstr "Les méthodes de <code>Generation\\StringGenerator</code>, chacune recevant le <code>RegularExpression</code> :"
+
+#. table cell
+#, fuzzy
+msgid "Method"
+msgstr "Méthode"
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "Donne"
+
+#. table cell
+#, fuzzy
+msgid "one string the whole pattern matches"
+msgstr "une chaîne correspondant à tout le motif"
+
+#. table cell
+#, fuzzy
+msgid "one string it does not match"
+msgstr "une chaîne qui ne correspond pas"
+
+#. table cell
+#, fuzzy
+msgid "one string the pattern finds a match in, as <code>preg_match()</code> searches"
+msgstr "une chaîne dans laquelle le motif trouve une correspondance, comme <code>preg_match()</code> le recherche"
+
+#. table cell
+#, fuzzy
+msgid "<code>$count</code> different strings, matching or not"
+msgstr "<code>$count</code> chaînes différentes, correspondantes ou non"
+
+#. table cell
+#, fuzzy
+msgid "the simplest matching string, the same every time: for people to read"
+msgstr "la chaîne la plus simple correspondant, toujours la même : pour être lue par des personnes"
+
+#. paragraph
+#, fuzzy
+msgid "The generator's own settings are in its constructor (see <a href=\"#settings\">settings</a>). Every string is matched against the whole pattern by PCRE before it is returned; when none is found, <code>Generation\\NoStringFoundException</code> says why."
+msgstr "Les propres paramètres du générateur sont dans son constructeur (voir <a href=\"#settings\">settings</a>). Chaque chaîne est comparée à l'ensemble du motif par PCRE avant d'être retournée ; si aucune n'est trouvée, <code>Generation\\NoStringFoundException</code> explique pourquoi."
+
+#. heading
+#, fuzzy
+msgid "The simplest string"
+msgstr "La chaîne la plus simple"
+
+#. paragraph
+#, fuzzy
+msgid "For an example in documentation or in an error message, where a random string would change every run and read worse: the first branch, the fewest repeats, the plainest character of each class (a small letter, a capital, a digit, other printable ASCII, then a small letter beyond ASCII, the lowest), the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed. A test holds the string of each of 671 real patterns, so it does not change within 3.x. A pattern that cannot match (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>) throws <code>NoStringFoundException</code>."
+msgstr "Pour un exemple dans la documentation ou un message d'erreur, là où une chaîne aléatoire changerait à chaque exécution et serait moins lisible : la première branche, le moins de répétitions, le caractère le plus simple de chaque classe (une minuscule, une majuscule, un chiffre, un autre caractère ASCII imprimable, puis une minuscule hors ASCII, la plus basse), la casse telle qu'écrite. Là où un lookaround ou une référence arrière refuse cette chaîne, la recherche se poursuit avec une graine fixe. Un test conserve la chaîne de chacun des 671 motifs réels, de sorte qu'elle ne change pas au sein de la branche 3.x. Un motif qui ne peut pas correspondre (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>) lève <code>NoStringFoundException</code>."
+
+#. heading
+#, fuzzy
+msgid "How a string is made"
+msgstr "Comment une chaîne est créée"
+
+#. paragraph
+#, fuzzy
+msgid "The syntax tree of the pattern is walked with random choices: a branch of an alternation, a repeat count, a character from those a class allows. On the way:"
+msgstr "L'arbre syntaxique du motif est parcouru avec des choix aléatoires : une branche d'une alternation, un nombre de répétitions, un caractère parmi ceux qu'une classe autorise. En chemin :"
+
+#. list item
+#, fuzzy
+msgid "<b>backreferences</b> repeat what their group made, <b>subroutine calls</b> and <b>recursion</b> make the group again, and a call like <code>(?1(2))</code> keeps the groups it returns;"
+msgstr "<b>références arrière</b> répètent ce que leur groupe a produit, <b>appels de sous-routine</b> et <b>récursion</b> recréent le groupe, et un appel comme <code>(?1(2))</code> conserve les groupes qu'il retourne ;"
+
+#. list item
+#, fuzzy
+msgid "<b>conditionals</b> follow their condition — a group set or not, recursion, the PCRE version;"
+msgstr "<b>conditionnels</b> suivent leur condition — un groupe défini ou non, la récursion, la version de PCRE ;"
+
+#. list item
+#, fuzzy
+msgid "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a part that breaks one is made again; a positive lookbehind may write its text over what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> is met at once;"
+msgstr "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> et <code>$</code> sont vérifiés à leur emplacement, et une partie qui en viole un est regénérée ; un lookbehind positif peut écrire son texte sur ce qui le précède, donc <code>(?&gt;.*)(?&lt;=abcd)</code> est rencontré immédiatement ;"
+
+#. list item
+#, fuzzy
+msgid "a branch with an end anchor that more text must follow is not taken: <code>(?:\\d+(?:\\s|$)){30}\\w+</code> never picks <code>$</code> too early;"
+msgstr "une branche avec une ancre de fin que du texte doit suivre n'est pas prise : <code>(?:\\d+(?:\\s|$)){30}\\w+</code> ne choisit jamais <code>$</code> trop tôt ;"
+
+#. list item
+#, fuzzy
+msgid "<b><code>(*ACCEPT)</code></b> ends the call or the match, <b><code>(*FAIL)</code></b> abandons the attempt; <b>scan substrings</b> <code>(*scs:…)</code> make their group fit."
+msgstr "<b><code>(*ACCEPT)</code></b> met fin à l'appel ou à la correspondance, <b><code>(*FAIL)</code></b> abandonne la tentative ; <b>scan substrings</b> <code>(*scs:…)</code> font en sorte que leur groupe s'adapte."
+
+#. paragraph
+#, fuzzy
+msgid "Characters come from printable ASCII first, then from the rest of Latin-1 or, with the <code>u</code> modifier, Unicode, when a class (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) allows nothing simpler:"
+msgstr "Les caractères proviennent d'abord de l'ASCII imprimable, puis du reste du Latin-1 ou, avec le modificateur <code>u</code>, de l'Unicode, lorsqu'une classe (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) n'autorise rien de plus simple :"
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "Longueurs"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points with the <code>u</code> modifier, bytes without. The generator does not make strings and throw away the wrong ones: it picks a length between the bounds, then branches and repeat counts so that the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups."
+msgstr "Les longueurs sont en caractères : points de code avec le modificateur <code>u</code>, octets sans. Le générateur ne crée pas de chaînes et ne jette pas les mauvaises : il choisit une longueur entre les bornes, puis des branches et des nombres de répétitions de sorte que les parties s'additionnent à celle-ci. Les appels de sous-routine et les références arrière comptent avec les longueurs de leurs groupes."
+
+#. paragraph
+#, fuzzy
+msgid "A length the pattern cannot have is refused before any attempt:"
+msgstr "Une longueur que le motif ne peut pas avoir est refusée avant toute tentative :"
+
+#. paragraph
+#, fuzzy
+msgid "When the lengths are only known roughly — <code>(?:ab)+</code> cannot have 3 characters, but its bounds are 2 to unlimited — the generator tries <code>attempts</code> times and then says it found nothing."
+msgstr "Lorsque les longueurs ne sont connues qu'approximativement — <code>(?:ab)+</code> ne peut pas avoir 3 caractères, mais ses bornes sont de 2 à illimité — le générateur essaie <code>attempts</code> fois puis dit n'avoir rien trouvé."
+
+#. heading
+#, fuzzy
+msgid "Near misses"
+msgstr "Presque correspondances"
+
+#. paragraph
+#, fuzzy
+msgid "Three times in four, a non-matching string is a matching one with one change — sometimes two or three: a character taken out, put in, replaced, or two swapped. The characters put in come from the pattern itself and from printable ASCII, so <code>\\d</code> gets a letter and <code>-</code> goes missing. The rest are random strings. Without the <code>u</code> modifier no byte beyond ASCII is made up, so the strings stay valid UTF-8."
+msgstr "Trois fois sur quatre, une chaîne non correspondante est une chaîne correspondante avec un changement — parfois deux ou trois : un caractère retiré, ajouté, remplacé, ou deux échangés. Les caractères ajoutés proviennent du motif lui-même et de l'ASCII imprimable, de sorte que <code>\\d</code> obtient une lettre et que <code>-</code> disparaît. Le reste sont des chaînes aléatoires. Sans le modificateur <code>u</code>, aucun octet au-delà de l'ASCII n'est généré, de sorte que les chaînes restent des UTF-8 valides."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern that matches every string, such as <code>/.*/s</code>, has no non-matching string: the generator throws after <code>attempts</code> tries."
+msgstr "Un motif qui correspond à toutes les chaînes, comme <code>/.*/s</code>, n'a pas de chaîne non correspondante : le générateur lève une exception après <code>attempts</code> essais."
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "Motifs pour la recherche"
+
+#. paragraph
+#, fuzzy
+msgid "Some patterns are written for <code>preg_match()</code> to find something inside a text, and no string matches them as a whole: <code>(And|Or)(?=[A-Z])</code> wants a capital letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in — a leading lookbehind and a trailing lookahead become text around the match:"
+msgstr "Certains motifs sont écrits pour que <code>preg_match()</code> trouve quelque chose dans un texte, et aucune chaîne ne les correspond dans son ensemble : <code>(And|Or)(?=[A-Z])</code> veut une lettre majuscule après la correspondance. <code>generateContaining()</code> crée une chaîne dans laquelle le motif trouve une correspondance — un lookbehind initial et un lookahead final deviennent du texte autour de la correspondance :"
+
+#. paragraph
+#, fuzzy
+msgid "Every string is checked with <code>preg_match()</code> before it is returned. The lengths count the whole string, the context included."
+msgstr "Chaque chaîne est vérifiée avec <code>preg_match()</code> avant d'être retournée. Les longueurs comptent l'ensemble de la chaîne, le contexte inclus."
+
+#. heading
+#, fuzzy
+msgid "Many different strings"
+msgstr "Plusieurs chaînes différentes"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> stops when <code>attempts</code> strings in a row repeat ones it already has, and says how many it found."
+msgstr "<code>generateMany()</code> s'arrête lorsque <code>attempts</code> chaînes consécutives répètent celles qu'il possède déjà, et dit combien il en a trouvées."
+
+#. heading
+#, fuzzy
+msgid "Settings"
+msgstr "Réglages"
+
+#. paragraph
+#, fuzzy
+msgid "A length you ask for overrides <code>maxRepetition</code>: <code>generate(minLength: 200)</code> on <code>\\d+</code> makes 200 digits."
+msgstr "Une longueur que vous demandez remplace <code>maxRepetition</code> : <code>generate(minLength: 200)</code> sur <code>\\d+</code> génère 200 chiffres."
+
+#. heading
+#, fuzzy
+msgid "Faker"
+msgstr "Faker"
+
+#. paragraph
+#, fuzzy
+msgid "The strings follow <code>$faker-&gt;seed()</code>, so seeded factories and tests stay repeatable. Unlike Faker's own <code>regexify()</code>, which covers classes and quantifiers, the provider takes any PCRE2 pattern."
+msgstr "Les chaînes suivent <code>$faker-&gt;seed()</code>, donc les fabriques et les tests avec graine restent répétables. Contrairement à <code>regexify()</code> de Faker lui-même, qui couvre les classes et les quantificateurs, le fournisseur accepte tout motif PCRE2."
+
+#. heading
+#, fuzzy
+msgid "How well it works"
+msgstr "Comment cela fonctionne"
+
+#. paragraph
+#, fuzzy
+msgid "On the PCRE2 test suite — every pattern that some subject of the suite matches as a whole, 1 378 of them — the generator finds a string for all of them, with each of the three seeds tried. With a length picked among those a pattern was seen to make, it hits the length in 677 cases of 678. The <a href=\"/regex/comparison\">comparison</a> runs the same patterns through other generators."
+msgstr "Sur la suite de tests PCRE2 — chaque motif que quelque sujet de la suite correspond dans son ensemble, 1 378 d'entre eux — le générateur trouve une chaîne pour tous, avec chacune des trois graines essayées. Avec une longueur choisie parmi celles qu'un motif a été vu créer, il atteint la longueur dans 677 cas sur 678. La <a href=\"/regex/comparison\">comparaison</a> exécute les mêmes motifs à travers d'autres générateurs."

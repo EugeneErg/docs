@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Reading documents"
+msgstr "Lecture de documents"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader</code> does the opposite of <code>Builder</code>: it takes a finished document and gives the objects back, so a document from another tool can be changed and written again."
+msgstr "<code>Reader</code> fait l'inverse de <code>Builder</code> : il prend un document terminé et restitue les objets, afin qu'un document provenant d'un autre outil puisse être modifié et réécrit."
+
+#. paragraph
+#, fuzzy
+msgid "<b>One reference, one object.</b> Every <code>$ref</code> to <code>Pet</code> gives the same instance, so writing the document back gives references again, not copies. A recursive schema comes back as a real cycle, through <code>DeferredSchema</code>. A component that only refers to another one (<code>PetBase: {$ref: Pet}</code>) stays a component of its own."
+msgstr "<b>Une référence, un objet.</b> Chaque <code>$ref</code> vers <code>Pet</code> renvoie la même instance, donc réécrire le document restitue des références, non des copies. Un schéma récursif revient sous forme de cycle réel, via <code>DeferredSchema</code>. Un composant qui ne fait que renvoyer à un autre (<code>PetBase: {$ref: Pet}</code>) reste un composant à part entière."
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "Plusieurs fichiers"
+
+#. paragraph
+#, fuzzy
+msgid "<code>readAll()</code> takes the documents by file name, as <code>Builder</code> does — the names are what the references between them carry:"
+msgstr "<code>readAll()</code> prend les documents par nom de fichier, comme <code>Builder</code> — ce sont les noms que portent les références entre eux :"
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "Un fichier par objet"
+
+#. paragraph
+#, fuzzy
+msgid "A description split into files of one object each — as <code>redocly split</code> writes it — is read the same way. <code>readDescription()</code> gives every file: the documents as <code>Openapi</code>, the other files as the objects they hold, ready to go back into <code>Builder</code>:"
+msgstr "Une description répartie en fichiers d'un objet chacun — comme l'écrit <code>redocly split</code> — se lit de la même manière. <code>readDescription()</code> donne chaque fichier : les documents sous forme d'<code>Openapi</code>, les autres fichiers sous forme des objets qu'ils contiennent, prêts à retourner dans <code>Builder</code> :"
+
+#. paragraph
+#, fuzzy
+msgid "A file without the <code>openapi</code> field is read as what the place that refers to it expects — a schema, a response, a path item — and in the version of the document that does. References are resolved relative to the file they stand in, as RFC 3986 resolves any. A file nothing refers to is read by its directory (<code>components/schemas/</code>, <code>components/responses/</code> and so on — <code>redocly split</code> leaves unused components so); elsewhere that is an error, and so is a file one place takes for a schema and another for a response."
+msgstr "Un fichier sans le champ <code>openapi</code> est lu comme ce que l'endroit qui y fait référence attend — un schéma, une réponse, un élément de chemin — et dans la version du document qui le fait. Les références sont résolues par rapport au fichier dans lequel elles se trouvent, comme RFC 3986 résout n'importe quelle référence. Un fichier auquel rien ne fait référence est lu par son répertoire (<code>components/schemas/</code>, <code>components/responses/</code> et ainsi de suite — <code>redocly split</code> laisse les composants inutilisés ainsi) ; ailleurs, c'est une erreur, tout comme un fichier qu'un endroit prend pour un schéma et un autre pour une réponse."
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Builder(...$files)</code> writes the same layout back. <code>readAll()</code> keeps only the documents: the objects of the other files live on inside them, so writing those back bundles the description into self-contained documents:"
+msgstr "<code>new Builder(...$files)</code> réécrit la même structure. <code>readAll()</code> ne garde que les documents : les objets des autres fichiers vivent à l'intérieur d'eux, donc les réécrire regroupe la description en documents autonomes :"
+
+#. heading
+#, fuzzy
+msgid "YAML"
+msgstr "YAML"
+
+#. paragraph
+#, fuzzy
+msgid "JSON is parsed by <code>ext-json</code>. For YAML pass a <code>YamlDecoder</code>, which needs <code>ext-yaml</code>:"
+msgstr "JSON est analysé par <code>ext-json</code>. Pour YAML, passez un <code>YamlDecoder</code>, qui nécessite <code>ext-yaml</code> :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>YamlDecoder</code> reads by the YAML 1.2 core schema, as OpenAPI requires; ext-yaml itself follows YAML 1.1, where <code>no</code> and <code>on</code> are booleans and <code>12:30</code> is a number. One limitation remains: ext-yaml hands <code>1e3</code> and <code>0o17</code> over as strings before the decoder sees them."
+msgstr "<code>YamlDecoder</code> lit selon le schéma cœur YAML 1.2, comme OpenAPI l'exige ; ext-yaml suit lui-même YAML 1.1, où <code>no</code> et <code>on</code> sont des booléens et <code>12:30</code> est un nombre. Une limitation demeure : ext-yaml transmet <code>1e3</code> et <code>0o17</code> sous forme de chaînes avant que le décodeur ne les voie."
+
+#. paragraph
+#, fuzzy
+msgid "Without ext-yaml — or with <code>symfony/yaml</code> already in the project — a decoder is a few lines over <code>DecoderInterface</code>:"
+msgstr "Sans ext-yaml — ou avec <code>symfony/yaml</code> déjà dans le projet — un décodeur tient en quelques lignes sur <code>DecoderInterface</code> :"
+
+#. paragraph
+#, fuzzy
+msgid "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+msgstr "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader::read($content, strict: false)</code> reads the document and drops such fields. Real documents have them: NestJS, for one, writes <code>in</code> and <code>name</code> on a security scheme of type <code>http</code>, where the specification defines them only for <code>apiKey</code>."
+msgstr "<code>Reader::read($content, strict: false)</code> lit le document et supprime ces champs. Les vrais documents les ont : NestJS, par exemple, écrit <code>in</code> et <code>name</code> sur un schéma de sécurité de type <code>http</code>, là où la spécification ne les définit que pour <code>apiKey</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A document that contradicts itself is refused in either mode, with the place — a path parameter that the template does not have, a requirement for a scope no flow declares, an enumeration value that its own <code>maxLength</code> excludes."
+msgstr "Un document qui se contredit est refusé dans les deux modes, avec l'endroit — un paramètre de chemin que le modèle n'a pas, une exigence pour une portée qu'aucun flux ne déclare, une valeur d'énumération que son propre <code>maxLength</code> exclut."
+
+#. heading
+#, fuzzy
+msgid "Changing and writing back"
+msgstr "Modifier et réécrire"
+
+#. paragraph
+#, fuzzy
+msgid "Every object is readonly, so a change is a new object made of the old parts. The parts are public: <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, and each map's <code>items</code>."
+msgstr "Chaque objet est en lecture seule, donc une modification crée un nouvel objet composé des anciennes parties. Les parties sont publiques : <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, et la <code>items</code> de chaque map."
+
+#. paragraph
+#, fuzzy
+msgid "The <a href=\"./recipes\">recipes</a> split a document into files, merge two, and upgrade 3.0 to 3.1 the same way."
+msgstr "Les <a href=\"./recipes\">recettes</a> divisent un document en fichiers, en fusionnent deux, et passent de 3.0 à 3.1 de la même manière."
+
+#. paragraph
+#, fuzzy
+msgid "The package's round trip is tested on seventeen large public descriptions — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes and documents from FastAPI, NestJS, drf-spectacular, Spring Boot and other generators — comparing meaning before and after."
+msgstr "Le round trip du paquet est testé sur dix-sept grandes descriptions publiques — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes et des documents de FastAPI, NestJS, drf-spectacular, Spring Boot et d'autres générateurs — en comparant le sens avant et après."

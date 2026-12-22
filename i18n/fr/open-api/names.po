@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Names, maps and extensions"
+msgstr "Noms, maps et extensions"
+
+#. heading
+#, fuzzy
+msgid "Maps take names as named arguments"
+msgstr "Les maps prennent des noms comme arguments nommés"
+
+#. paragraph
+#, fuzzy
+msgid "Everything in a document that has a name — a schema in <code>components</code>, a property, a parameter, a media type, a path — is the key of a map, and maps take their keys as named arguments:"
+msgstr "Tout ce qui a un nom dans un document — un schéma dans <code>components</code>, une propriété, un paramètre, un type de média, un chemin — est la clé d'une map, et les maps prennent leurs clés comme arguments nommés :"
+
+#. paragraph
+#, fuzzy
+msgid "A name that is not a PHP identifier — <code>application/json</code>, <code>/users/{id}</code>, <code>X-Request-Id</code>, <code>pets:read</code> — goes in by unpacking an array:"
+msgstr "Un nom qui n'est pas un identifiant PHP — <code>application/json</code>, <code>/users/{id}</code>, <code>X-Request-Id</code>, <code>pets:read</code> — passe par le déballage d'un tableau :"
+
+#. paragraph
+#, fuzzy
+msgid "PHP does not allow unpacking after named arguments, so a call is either all named or all unpacked."
+msgstr "PHP n'autorise pas le déballage après les arguments nommés, donc un appel est soit entièrement nommé, soit entièrement déballé."
+
+#. heading
+#, fuzzy
+msgid "<code>fromArray()</code> and the names '7' and '-1'"
+msgstr "<code>fromArray()</code> et les noms '7' et '-1'"
+
+#. paragraph
+#, fuzzy
+msgid "Unpacking has one trap: PHP stores the key <code>'7'</code> or <code>'-1'</code> as an integer, and an integer key becomes a <i>positional</i> argument — the name would silently disappear. So every map refuses an item without a name, and every map has <code>fromArray()</code>, which takes any names at all:"
+msgstr "Le déballage a un piège : PHP stocke la clé <code>'7'</code> ou <code>'-1'</code> comme un entier, et une clé entière devient un argument <i>positionnel</i> — le nom disparaîtrait silencieusement. Ainsi, chaque map refuse un élément sans nom, et chaque map possède <code>fromArray()</code>, qui accepte tous les noms :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fromArray()</code> is the usual choice for keys coming from data — the paths of a router, the media types of a controller."
+msgstr "<code>fromArray()</code> est le choix habituel pour les clés provenant de données — les chemins d'un routeur, les types de média d'un contrôleur."
+
+#. heading
+#, fuzzy
+msgid "Lists refuse names"
+msgstr "Les listes refusent les noms"
+
+#. paragraph
+#, fuzzy
+msgid "Lists — <code>Strings</code>, <code>Tags</code>, <code>Servers</code>, <code>Securities</code>, <code>allOf</code>, <code>oneOf</code> — are the other way round: a name would be lost when the list is written, so a named item is refused. <code>Untyped\\Schemas</code> serves both: as <code>components.schemas</code>, a <code>mapping</code> or <code>$defs</code> it needs names; as <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> or <code>prefixItems</code> it refuses them."
+msgstr "Les listes — <code>Strings</code>, <code>Tags</code>, <code>Servers</code>, <code>Securities</code>, <code>allOf</code>, <code>oneOf</code> — sont l'inverse : un nom serait perdu lors de l'écriture de la liste, donc un élément nommé est refusé. <code>Untyped\\Schemas</code> sert les deux : en tant que <code>components.schemas</code>, un <code>mapping</code> ou <code>$defs</code>, il a besoin de noms ; en tant que <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> ou <code>prefixItems</code>, il les refuse."
+
+#. paragraph
+#, fuzzy
+msgid "The one map whose items may come without a name is an operation's parameter list: a parameter registered in <code>components.parameters</code> takes its name from the registration. See <a href=\"./parameters#shared-parameters\">Parameters</a>."
+msgstr "La seule map dont les éléments peuvent ne pas avoir de nom est la liste des paramètres d'une opération : un paramètre enregistré dans <code>components.parameters</code> prend son nom de l'enregistrement. Voir <a href=\"./parameters#shared-parameters\">Paramètres</a>."
+
+#. heading
+#, fuzzy
+msgid "Extensions"
+msgstr "Extensions"
+
+#. paragraph
+#, fuzzy
+msgid "Almost every object has an <code>extensions</code> argument for the <code>x-</code> fields. The prefix is added by the package, so it is never written:"
+msgstr "Presque tous les objets ont un argument <code>extensions</code> pour les champs <code>x-</code>. Le préfixe est ajouté par le paquet, il n'est donc jamais écrit :"
+
+#. list item
+#, fuzzy
+msgid "A value is any JSON value; objects and lists are <code>Object\\OpenapiObject</code> and <code>Array\\OpenapiArray</code>, the same literals as in examples."
+msgstr "Une valeur est n'importe quelle valeur JSON ; les objets et les listes sont <code>Object\\OpenapiObject</code> et <code>Array\\OpenapiArray</code>, les mêmes littéraux que dans les exemples."
+
+#. list item
+#, fuzzy
+msgid "The rule has no exceptions: <code>x-legacy</code> written by hand becomes <code>x-x-legacy</code>. That is legal — the specification asks only that the name start with <code>x-</code> — and it keeps one spelling for every field."
+msgstr "La règle n'a pas d'exception : <code>x-legacy</code> écrit à la main devient <code>x-x-legacy</code>. Cela est légal — la spécification demande seulement que le nom commence par <code>x-</code> — et cela conserve une seule orthographe pour chaque champ."
+
+#. list item
+#, fuzzy
+msgid "The <code>x-oai-</code> and <code>x-oas-</code> prefixes are reserved by the OpenAPI Initiative in 3.1. The package accepts them, since a document with them is legal, but your own extensions are better named otherwise."
+msgstr "Les préfixes <code>x-oai-</code> et <code>x-oas-</code> sont réservés par l'OpenAPI Initiative en 3.1. Le paquet les accepte, car un document les contenant est légal, mais vos propres extensions sont mieux nommées autrement."
+
+#. paragraph
+#, fuzzy
+msgid "Three objects look like plain maps but have extensions of their own: the Paths Object, the Responses Object of an operation and the Callback Object. Theirs go into the second argument of <code>fromArray()</code>:"
+msgstr "Trois objets ressemblent à des maps simples mais ont leurs propres extensions : l'objet Paths, l'objet Responses d'une opération et l'objet Callback. Les leurs vont dans le deuxième argument de <code>fromArray()</code> :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>webhooks</code> and the sections of <code>components</code> are declared by the specification as plain <code>Map[string, …]</code>: extensions there belong to the <code>Openapi</code> or <code>Components</code> object, and setting them on the map is refused. An <code>x-…</code> key in such a map is the name of an entry — in GitHub's description, <code>components.headers</code> really has a header called <code>x-common-marker-version</code> — and it is read as one."
+msgstr "<code>webhooks</code> et les sections de <code>components</code> sont déclarées par la spécification comme des <code>Map[string, …]</code> simples : les extensions qui s'y trouvent appartiennent à l'objet <code>Openapi</code> ou <code>Components</code>, et les définir sur la map est refusé. Une clé <code>x-…</code> dans une telle map est le nom d'une entrée — dans la description de GitHub, <code>components.headers</code> a vraiment un en-tête appelé <code>x-common-marker-version</code> — et elle est lue comme telle."

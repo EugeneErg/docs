@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Paths and operations"
+msgstr "Chemins et opérations"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Paths</code> maps path templates to <code>Paths\\Path</code> objects; a path holds an operation per HTTP method, plus what its operations share."
+msgstr "<code>Paths</code> associe des modèles de chemin à des objets <code>Paths\\Path</code> ; un chemin contient une opération par méthode HTTP, plus ce que ses opérations partagent."
+
+#. paragraph
+#, fuzzy
+msgid "A path has to start with a slash, may not name the same <code>{variable}</code> twice, and every <code>{variable}</code> needs a path parameter — on the path or on each of its operations — and every path parameter a <code>{variable}</code>. The constructor of <code>Openapi</code> checks that:"
+msgstr "Un chemin doit commencer par un slash, ne peut pas nommer deux fois la même <code>{variable}</code>, et chaque <code>{variable}</code> nécessite un paramètre de chemin — sur le chemin ou sur chacune de ses opérations — et chaque paramètre de chemin un <code>{variable}</code>. Le constructeur de <code>Openapi</code> vérifie cela :"
+
+#. paragraph
+#, fuzzy
+msgid "Path keys are not PHP identifiers, so they go in by unpacking an array; <code>Paths::fromArray()</code> does the same and also takes the <code>x-</code> extensions of the Paths Object. See <a href=\"./names\">Names, maps and extensions</a>."
+msgstr "Les clés de chemin ne sont pas des identifiants PHP, elles sont donc passées par déballage d'un tableau ; <code>Paths::fromArray()</code> fait de même et prend également les extensions <code>x-</code> de l'objet Paths. Voir <a href=\"./names\">Noms, cartes et extensions</a>."
+
+#. heading
+#, fuzzy
+msgid "Operations"
+msgstr "Opérations"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Paths\\Operation</code> takes <code>responses</code>, <code>summary</code>, <code>description</code>, <code>id</code> (printed as <code>operationId</code>), <code>deprecated</code>, <code>parameters</code>, <code>requestBody</code>, <code>tags</code>, <code>security</code>, <code>servers</code>, <code>callbacks</code>, <code>externalDocs</code> and <code>extensions</code>."
+msgstr "<code>Paths\\Operation</code> prend <code>responses</code>, <code>summary</code>, <code>description</code>, <code>id</code> (affiché comme <code>operationId</code>), <code>deprecated</code>, <code>parameters</code>, <code>requestBody</code>, <code>tags</code>, <code>security</code>, <code>servers</code>, <code>callbacks</code>, <code>externalDocs</code> et <code>extensions</code>."
+
+#. paragraph
+#, fuzzy
+msgid "In 3.0 an operation needs at least one response; 3.1 allows none."
+msgstr "Dans la version 3.0, une opération nécessite au moins une réponse ; la 3.1 n'en exige aucune."
+
+#. heading
+#, fuzzy
+msgid "Responses"
+msgstr "Réponses"
+
+#. paragraph
+#, fuzzy
+msgid "A named argument cannot start with a digit, so status codes are written with an <code>x</code> that the build drops. Ranges and <code>default</code> work too:"
+msgstr "Un argument nommé ne peut pas commencer par un chiffre, donc les codes de statut sont écrits avec un <code>x</code> que la construction supprime. Les plages et <code>default</code> fonctionnent également :"
+
+#. paragraph
+#, fuzzy
+msgid "On an operation every key has to be a code, a range or <code>default</code> — <code>new Responses(ok: …)</code> does not build. The same class in <code>components.responses</code> takes ordinary names."
+msgstr "Sur une opération, chaque clé doit être un code, une plage ou <code>default</code> — <code>new Responses(ok: …)</code> ne construit pas. La même classe dans <code>components.responses</code> accepte des noms ordinaires."
+
+#. paragraph
+#, fuzzy
+msgid "A response has a <code>description</code>, <code>content</code>, <code>headers</code> and <code>links</code>:"
+msgstr "Une réponse a une <code>description</code>, un <code>content</code>, des <code>headers</code> et des <code>links</code> :"
+
+#. heading
+#, fuzzy
+msgid "Request bodies"
+msgstr "Corps de requête"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RequestBody</code> takes the same <code>Contents</code> as a response. Media types are keys; <code>Content</code> holds the <code>schema</code>, an <code>example</code> or named <code>examples</code>, and, for forms and multipart, an <code>encoding</code> per property:"
+msgstr "<code>RequestBody</code> prend le même <code>Contents</code> qu'une réponse. Les types de média sont des clés ; <code>Content</code> contient le <code>schema</code>, un <code>example</code> ou des <code>examples</code> nommés, et, pour les formulaires et le multipart, un <code>encoding</code> par propriété :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>encoding</code> means something only for <code>application/x-www-form-urlencoded</code> and <code>multipart/*</code>; <code>Contents</code> refuses it on any other media type."
+msgstr "<code>encoding</code> n'a de sens que pour <code>application/x-www-form-urlencoded</code> et <code>multipart/*</code> ; <code>Contents</code> le refuse sur tout autre type de média."
+
+#. heading
+#, fuzzy
+msgid "Links"
+msgstr "Liens"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Link</code> names the operation it leads to by the object, not by a string, so it cannot lead to an operation that does not exist. An operation that links to itself — the next page — cannot be passed to its own constructor, so the reference is deferred:"
+msgstr "Un <code>Link</code> nomme l'opération vers laquelle il mène par l'objet, et non par une chaîne, donc il ne peut pas mener à une opération qui n'existe pas. Une opération qui se lie à elle-même — la page suivante — ne peut pas être passée à son propre constructeur, donc la référence est différée :"
+
+#. paragraph
+#, fuzzy
+msgid "An operation with an <code>id</code> is printed as <code>operationId</code>; one without, as an <code>operationRef</code> pointer to its place. The target may be in <code>paths</code>, <code>webhooks</code>, <code>components.pathItems</code> or a callback, of this document or another one handed to the same <code>Builder</code>. <code>Link\\Parameter</code> has a constructor for every runtime expression — <code>requestPath()</code>, <code>requestQuery()</code>, <code>requestHeader()</code>, <code>requestBody()</code>, <code>responseHeader()</code>, <code>responseBody()</code>, <code>expression()</code> — and <code>constant()</code> / <code>json()</code> for literal values."
+msgstr "Une opération avec un <code>id</code> est affichée comme <code>operationId</code> ; une sans, comme un <code>operationRef</code> pointant vers son emplacement. La cible peut être dans <code>paths</code>, <code>webhooks</code>, <code>components.pathItems</code> ou un callback, de ce document ou d'un autre transmis au même <code>Builder</code>. <code>Link\\Parameter</code> a un constructeur pour chaque expression runtime — <code>requestPath()</code>, <code>requestQuery()</code>, <code>requestHeader()</code>, <code>requestBody()</code>, <code>responseHeader()</code>, <code>responseBody()</code>, <code>expression()</code> — et <code>constant()</code> / <code>json()</code> pour les valeurs littérales."
+
+#. heading
+#, fuzzy
+msgid "Callbacks and webhooks"
+msgstr "Callbacks et webhooks"
+
+#. paragraph
+#, fuzzy
+msgid "A callback is a map of runtime expressions to path items:"
+msgstr "Un callback est une mappe d'expressions runtime vers des éléments de chemin :"
+
+#. paragraph
+#, fuzzy
+msgid "Webhooks are 3.1 only; a 3.0 document refuses them in the constructor:"
+msgstr "Les webhooks sont réservés à la 3.1 ; un document 3.0 les refuse dans le constructeur :"
+
+#. heading
+#, fuzzy
+msgid "Servers and tags"
+msgstr "Serveurs et tags"
+
+#. paragraph
+#, fuzzy
+msgid "<code>servers</code> exist on the document, on a path and on an operation. An operation's tags are printed by name; the document's <code>tags</code> are where they get a description and <code>externalDocs</code>."
+msgstr "<code>servers</code> existent sur le document, sur un chemin et sur une opération. Les tags d'une opération sont affichés par nom ; les <code>tags</code> du document sont là où ils obtiennent une description et <code>externalDocs</code>."

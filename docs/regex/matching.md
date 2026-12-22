@@ -32,6 +32,29 @@ RegularExpression::template('^{{word}}\s+{{kinds}}$', [
 An empty list matches nothing (`(*FAIL)`). A placeholder with no value, or a value with no placeholder, throws. `\{{` is a literal `{{`. Whitespace is escaped as well, so the values stay literal under the `x` modifier — `RegularExpression::quote()` does the same for one text, and `literal()` uses it.
 :::
 
+## A pattern made of patterns
+
+A `RegularExpression` given to `template()` goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: `\1` of the second points at a group of the first, an `i` spills over the rest or is lost, two `(?<h>…)` do not compile. Here each part keeps its meaning:
+
+```php
+$date = RegularExpression::fromPattern('/(\d{4})-(\d\d)-(\d\d)/');
+$time = RegularExpression::fromPattern('/(?<hour>\d\d):(\d\d)/i');
+
+RegularExpression::template('^(["\']?){{date}}T{{time}}\1$', ['date' => $date, 'time' => $time]);
+// /^(["']?)(\d{4})-(\d\d)-(\d\d)T(?i:(?<hour>\d\d):(\d\d))\g{1}$/
+
+// one part twice: its group names kept apart
+RegularExpression::template('{{from}}-{{to}}', ['from' => $time->prefixed('from_'), 'to' => $time->prefixed('to_')]);
+```
+
+::: v-pre
+- **Groups.** Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: `\1`, `(?1)`, `(?(1)…)`, `(?(R1)…)`. A number in the template is a group of the template; a group of a part is referred to by its name.
+- **Options.** A part's `i`, `m`, `s`, `x`, `n`, `U` hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (`{{part}}+` repeats it whole), branches — and goes in bare otherwise.
+- **What throws** rather than builds something else: a part in a character class, `\Q…\E` or `(?|…)`; a part calling the whole pattern with `(?R)` or with start options such as `(*UTF)`; a part and a template that disagree on `u`, `D` or `A`; a group name given twice, unless the template has `J`.
+- **Anchors** stay as written: `/^\d{4}$/` keeps its `^` and `$`, and the linter points out one that can no longer match where it stands.
+- A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants.
+:::
+
 ## Matching
 
 ```php

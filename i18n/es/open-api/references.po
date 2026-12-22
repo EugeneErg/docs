@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "References"
+msgstr "Referencias"
+
+#. paragraph
+#, fuzzy
+msgid "There is no <code>$ref</code> string to write in this package. A reference is the object itself: put it into a section of <code>components</code>, use the same instance somewhere else, and the builder prints a <code>$ref</code> there."
+msgstr "No hay ninguna cadena <code>$ref</code> que escribir en este paquete. Una referencia es el objeto mismo: colóquela en una sección de <code>components</code>, use la misma instancia en otro lugar, y el builder imprime un <code>$ref</code> allí."
+
+#. heading
+#, fuzzy
+msgid "Components and identity"
+msgstr "Componentes e identidad"
+
+#. paragraph
+#, fuzzy
+msgid "<code>x404</code> is printed as <code>$ref: \"#/components/responses/NotFound\"</code>, and inside <code>NotFound</code> the schema as <code>$ref: \"#/components/schemas/Error\"</code>."
+msgstr "<code>x404</code> se imprime como <code>$ref: \"#/components/responses/NotFound\"</code>, y dentro de <code>NotFound</code> el esquema como <code>$ref: \"#/components/schemas/Error\"</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by <b>identity</b>, not by value. Two schemas that print the same are still two schemas, and one that is not in <code>components</code> is written out in full wherever it is used — which is what you want for a small inline schema and the reason to register a shared one."
+msgstr "Los objetos se comparan por <b>identidad</b>, no por valor. Dos esquemas que imprimen igual siguen siendo dos esquemas, y uno que no está en <code>components</code> se escribe por completo dondequiera que se use — lo cual es lo que se desea para un esquema en línea pequeño y el motivo para registrar uno compartido."
+
+#. paragraph
+#, fuzzy
+msgid "Every section of <code>components</code> works this way: <code>schemas</code>, <code>responses</code>, <code>parameters</code>, <code>examples</code>, <code>requestBodies</code>, <code>headers</code>, <code>securitySchemes</code>, <code>links</code>, <code>callbacks</code> and, in 3.1, <code>pathItems</code>."
+msgstr "Cada sección de <code>components</code> funciona así: <code>schemas</code>, <code>responses</code>, <code>parameters</code>, <code>examples</code>, <code>requestBodies</code>, <code>headers</code>, <code>securitySchemes</code>, <code>links</code>, <code>callbacks</code> y, en 3.1, <code>pathItems</code>."
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "Varios archivos"
+
+#. paragraph
+#, fuzzy
+msgid "Hand the builder several documents, and a reference into another file carries its name:"
+msgstr "Pase al builder varios documentos, y una referencia a otro archivo lleva su nombre:"
+
+#. paragraph
+#, fuzzy
+msgid "Documents that refer to each other have to be of the same version: a 3.0 document pointing into a 3.1 one would read 3.1 schemas as 3.0. The build refuses that and names both files. One <code>Builder</code> may still hold a 3.0 and a 3.1 document side by side as long as they do not refer to each other."
+msgstr "Los documentos que se refieren entre sí deben ser de la misma versión: un documento 3.0 que apunte a uno 3.1 leería los esquemas 3.1 como 3.0. La compilación lo rechaza y nombra ambos archivos. Un <code>Builder</code> aún puede contener un documento 3.0 y uno 3.1 lado a lado mientras no se refieran entre sí."
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "Un archivo por objeto"
+
+#. paragraph
+#, fuzzy
+msgid "A description may also keep single objects in files of their own — a schema, a path item, a response — the way <code>redocly split</code> lays it out. Pass such an object beside the documents, under its file name:"
+msgstr "Una descripción también puede guardar objetos individuales en archivos propios — un esquema, un elemento de ruta, una respuesta — como lo organiza <code>redocly split</code>. Pase dicho objeto junto a los documentos, bajo su nombre de archivo:"
+
+#. paragraph
+#, fuzzy
+msgid "Every use of the object becomes a reference to its file, relative to the file it stands in: in <code>openapi.yaml</code> the path is <code>$ref: paths/users.yaml</code> and the declaration of <code>User</code> is <code>$ref: schemas/User.yaml</code>; a schema that refers to itself is <code>$ref: \"#\"</code>; an operation without an id is reached by <code>operationRef: paths/users.yaml#/get</code>."
+msgstr "Cada uso del objeto se convierte en una referencia a su archivo, relativa al archivo en el que se encuentra: en <code>openapi.yaml</code> la ruta es <code>$ref: paths/users.yaml</code> y la declaración de <code>User</code> es <code>$ref: schemas/User.yaml</code>; un esquema que se refiere a sí mismo es <code>$ref: \"#\"</code>; una operación sin id se alcanza mediante <code>operationRef: paths/users.yaml#/get</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Such a file has no <code>openapi</code> field and so no version of its own: it is written in the version of the document that refers to it, and documents of different versions cannot share it. One object passed as two files is kept in the first, and the second becomes a reference to it. <code>Reader::readDescription()</code> reads such a description back — see <a href=\"./reading#a-file-per-object\">Reading documents</a>."
+msgstr "Dicho archivo no tiene el campo <code>openapi</code> y, por tanto, ninguna versión propia: se escribe en la versión del documento que se refiere a él, y documentos de distintas versiones no pueden compartirlo. Un objeto pasado como dos archivos se conserva en el primero, y el segundo se convierte en una referencia a él. <code>Reader::readDescription()</code> lee dicha descripción de nuevo — consulte <a href=\"./reading#a-file-per-object\">Leer documentos</a>."
+
+#. heading
+#, fuzzy
+msgid "A reference with a description of its own"
+msgstr "Una referencia con una descripción propia"
+
+#. paragraph
+#, fuzzy
+msgid "When a use has to say something different from the component, wrap it in <code>Reference</code>. In 3.1 a reference may carry its own <code>summary</code> and <code>description</code>:"
+msgstr "Cuando un uso deba decir algo distinto del componente, envuélvalo en <code>Reference</code>. En 3.1, una referencia puede llevar su propio <code>summary</code> y <code>description</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reference</code> takes the target object too, so there is still only one way to refer to something. It works for schemas, responses, request bodies, parameters, headers, examples, links and path items. 3.0 has no such override: there the build refuses a <code>Reference</code> with a <code>summary</code> or a <code>description</code>."
+msgstr "<code>Reference</code> también recibe el objeto de destino, por lo que sigue habiendo una sola forma de referirse a algo. Funciona para esquemas, respuestas, cuerpos de solicitud, parámetros, encabezados, ejemplos, enlaces y elementos de ruta. 3.0 no tiene tal anulación: allí la compilación rechaza un <code>Reference</code> con un <code>summary</code> o un <code>description</code>."
+
+#. heading
+#, fuzzy
+msgid "Recursive schemas"
+msgstr "Esquemas recursivos"
+
+#. paragraph
+#, fuzzy
+msgid "A schema cannot be passed to its own constructor, so the inner use is deferred with a closure:"
+msgstr "No se puede pasar un esquema a su propio constructor, por lo que el uso interno se aplaza con una clausura:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>children.items</code> becomes <code>$ref: \"#/components/schemas/Node\"</code>. A recursive schema has to be registered in <code>components</code>: written out in place, it would never end. The same trick with <code>Paths\\DeferredOperation</code> lets an operation <a href=\"./paths#links\">link to itself</a>."
+msgstr "<code>children.items</code> se convierte en <code>$ref: \"#/components/schemas/Node\"</code>. Un esquema recursivo debe registrarse en <code>components</code>: escrito en el lugar, nunca terminaría. El mismo truco con <code>Paths\\DeferredOperation</code> permite que una operación <a href=\"./paths#links\">se vincule a sí misma</a>."
+
+#. paragraph
+#, fuzzy
+msgid "In 3.1 a schema may keep schemas of its own in <code>$defs</code>; one used from there is referred to by the same rule:"
+msgstr "En 3.1, un esquema puede conservar esquemas propios en <code>$defs</code>; uno usado desde allí se referencia con la misma regla:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$dynamicRef</code> takes the target schema as well, and the builder writes its <code>$dynamicAnchor</code>:"
+msgstr "<code>$dynamicRef</code> también recibe el esquema de destino, y el builder escribe su <code>$dynamicAnchor</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "The other core keywords — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$comment</code> — live in the same <code>Resource</code> object."
+msgstr "Las demás palabras clave principales — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$comment</code> — residen en el mismo objeto <code>Resource</code>."
+
+#. heading
+#, fuzzy
+msgid "When a reference cannot be made"
+msgstr "Cuando no se puede hacer una referencia"
+
+#. paragraph
+#, fuzzy
+msgid "A reference that has nowhere to point is an error at build time, not a broken document:"
+msgstr "Una referencia que no tiene a dónde apuntar es un error en tiempo de compilación, no un documento dañado:"
+
+#. list item
+#, fuzzy
+msgid "a schema in a discriminator's <code>mapping</code> that is in no <code>components.schemas</code> — <code>ComponentsNotFoundOpenapiException</code>;"
+msgstr "un esquema en el <code>mapping</code> de un discriminador que no está en ningún <code>components.schemas</code> — <code>ComponentsNotFoundOpenapiException</code>;"
+
+#. list item
+#, fuzzy
+msgid "a <code>Link</code> to an operation that is in none of the documents — <code>OperationNotFoundOpenapiException</code>;"
+msgstr "un <code>Link</code> a una operación que no está en ninguno de los documentos — <code>OperationNotFoundOpenapiException</code>;"
+
+#. list item
+#, fuzzy
+msgid "an oauth2 <code>Scope</code> that no flow declares — <code>ScopeNotFoundOpenapiException</code>."
+msgstr "un <code>Scope</code> de oauth2 que ningún flujo declara — <code>ScopeNotFoundOpenapiException</code>."
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"./errors\">Errors</a>."
+msgstr "Consulte <a href=\"./errors\">Errores</a>."

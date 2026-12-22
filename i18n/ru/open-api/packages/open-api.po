@@ -1,0 +1,966 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "eugene-erg/open-api"
+msgstr "eugene-erg/open-api"
+
+#. paragraph
+#, fuzzy
+msgid "An object-oriented builder of <b>OpenAPI 3.0, 3.1 and 3.2</b> specifications for PHP 8.3+."
+msgstr "Объектно-ориентированный построитель спецификаций <b>OpenAPI 3.0, 3.1 и 3.2</b> для PHP 8.3+."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/open-api-docs/: guides, recipes, a comparison with the other PHP packages."
+msgstr "<b>Документация:</b> https://eugeneerg.github.io/open-api-docs/: руководства, рецепты, сравнение с другими PHP-пакетами."
+
+#. paragraph
+#, fuzzy
+msgid "Schemas, parameters, responses and security schemes are described by ordinary PHP objects. When one and the same object is used in <code>components</code> and somewhere else as well, the build turns it into a <code>$ref</code> by itself — there are no references to write by hand. The deduplication works across several files of a specification too."
+msgstr "Схемы, параметры, ответы и схемы безопасности описываются обычными PHP-объектами. Когда один и тот же объект используется в <code>components</code> и где-то ещё, сборка сама превращает его в <code>$ref</code> — ссылок писать вручную не нужно. Дедупликация работает и между несколькими файлами спецификации."
+
+#. heading
+#, fuzzy
+msgid "What it can do"
+msgstr "Что оно умеет"
+
+#. list item
+#, fuzzy
+msgid "<b>Type safety.</b> Whatever can be expressed by a type or an enum is expressed by a type or an enum."
+msgstr "<b>Безопасность типов.</b> Всё, что можно выразить через тип или перечисление, выражается через тип или перечисление."
+
+#. list item
+#, fuzzy
+msgid "<b>Automatic <code>$ref</code>s.</b> Objects are compared by identity rather than by value: the same <code>$userSchema</code> in ten places gives ten references to one schema."
+msgstr "<b>Автоматические <code>$ref</code>.</b> Объекты сравниваются по идентичности, а не по значению: один и тот же <code>$userSchema</code> в десяти местах даёт десять ссылок на одну схему."
+
+#. list item
+#, fuzzy
+msgid "<b>Multi-file specifications.</b> <code>components.yaml</code> + <code>paths.yaml</code>, with references such as <code>components.yaml#/components/schemas/User</code>, and descriptions split into files of one object each — <code>schemas/User.yaml</code>, <code>paths/users.yaml</code> — as <code>redocly split</code> lays them out."
+msgstr "<b>Спецификации из нескольких файлов.</b> <code>components.yaml</code> + <code>paths.yaml</code>, со ссылками вроде <code>components.yaml#/components/schemas/User</code>, и описаниями, разделёнными на файлы по одному объекту — <code>schemas/User.yaml</code>, <code>paths/users.yaml</code> — как это делает <code>redocly split</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Every security scheme</b>: <code>apiKey</code>, <code>http basic</code>, <code>http bearer</code>, <code>oauth2</code> (all five flows), <code>openIdConnect</code>, <code>mutualTLS</code>."
+msgstr "<b>Любая схема безопасности</b>: <code>apiKey</code>, <code>http basic</code>, <code>http bearer</code>, <code>oauth2</code> (все пять потоков), <code>openIdConnect</code>, <code>mutualTLS</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Three versions.</b> 3.0 and 3.1 differ in how <code>nullable</code> and the exclusive bounds are written — the package picks the right form itself, and the schema objects stay the same. 3.2 adds fields around the schemas, and each of them is refused in a document of an earlier version."
+msgstr "<b>Три версии.</b> 3.0 и 3.1 отличаются способом записи <code>nullable</code> и исключающих границ — пакет сам выбирает правильную форму, а объекты схем остаются прежними. 3.2 добавляет поля вокруг схем, и каждое из них отвергается в документе более ранней версии."
+
+#. list item
+#, fuzzy
+msgid "<b>Named arguments as keys.</b> <code>new Schemas(User: $user)</code> instead of arrays of strings."
+msgstr "<b>Именованные аргументы в качестве ключей.</b> <code>new Schemas(User: $user)</code> вместо массивов строк."
+
+#. list item
+#, fuzzy
+msgid "<b><code>format</code> on any type.</b> JSON Schema declares it an optional annotation, so <code>format: uri-map</code> on an object is kept; strings and numbers have an enum of the known values."
+msgstr "<b><code>format</code> для любого типа.</b> JSON Schema считает его необязательной аннотацией, поэтому <code>format: uri-map</code> у объекта сохраняется; у строк и чисел есть перечисление известных значений."
+
+#. list item
+#, fuzzy
+msgid "<b>JSON and YAML</b> on the way out, with no external dependencies."
+msgstr "<b>JSON и YAML</b> на выходе, без внешних зависимостей."
+
+#. list item
+#, fuzzy
+msgid "<b><code>x-*</code> extensions</b> on every object where the specification admits them."
+msgstr "<b>Расширения <code>x-*</code></b> на каждом объекте, где спецификация их допускает."
+
+#. list item
+#, fuzzy
+msgid "<b>Reading finished specifications</b> back into objects, with the references pointing at the same instances."
+msgstr "<b>Чтение готовых спецификаций</b> обратно в объекты, при этом ссылки указывают на одни и те же экземпляры."
+
+#. list item
+#, fuzzy
+msgid "<b>An invalid specification cannot be built</b>: PHPStan catches some of the mistakes, the constructors the rest."
+msgstr "<b>Невалидную спецификацию собрать нельзя</b>: PHPStan ловит часть ошибок, конструкторы — остальное."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Установка"
+
+#. heading
+#, fuzzy
+msgid "Quick start"
+msgstr "Быстрый старт"
+
+#. paragraph
+#, fuzzy
+msgid "For YAML the file name comes from the same key, and the format from the encoder:"
+msgstr "Для YAML имя файла берётся из того же ключа, а формат — из энкодера:"
+
+#. quote
+#, fuzzy
+msgid "<b>The file name has to be passed as a key.</b> <code>new Builder($openapi)</code> gives the numeric key <code>0</code> and, as a consequence, invalid references of the form <code>0#/components/schemas/User</code>. The constructor rejects such a call with an <code>InvalidArgumentException</code>."
+msgstr "<b>Имя файла нужно передать как ключ.</b> <code>new Builder($openapi)</code> даёт числовой ключ <code>0</code> и, в результате, невалидные ссылки вида <code>0#/components/schemas/User</code>. Конструктор отвергает такой вызов с <code>InvalidArgumentException</code>."
+
+#. heading
+#, fuzzy
+msgid "The output format"
+msgstr "Формат вывода"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Builder</code> can do both JSON and YAML. Both implementations live in the package; there are no external dependencies:"
+msgstr "<code>Builder</code> умеет и JSON, и YAML. Обе реализации находятся в пакете; внешних зависимостей нет:"
+
+#. paragraph
+#, fuzzy
+msgid "The file name is taken from the key passed to <code>Builder</code> — the encoder does not change it, so the extension is your choice: <code>new Builder(...['openapi.yaml' =&gt; $openapi])</code>. If the project already has <code>symfony/yaml</code> and you would rather use it, implementing <code>Serialization\\EncoderInterface</code> is enough."
+msgstr "Имя файла берется из ключа, переданного в <code>Builder</code> — энкодер не меняет его, поэтому выбор расширения за вами: <code>new Builder(...['openapi.yaml' =&gt; $openapi])</code>. Если в проекте уже есть <code>symfony/yaml</code> и вы предпочитаете использовать его, достаточно реализовать <code>Serialization\\EncoderInterface</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Quotes in YAML are put conservatively: a superfluous quote is acceptable, a lost type is not. The response code <code>\"200\"</code> stays a string, so does <code>3.0.3</code>, and descriptions in any language are printed unquoted."
+msgstr "Кавычки в YAML расставляются консервативно: лишняя кавычка допустима, потерянный тип — нет. Код ответа <code>\"200\"</code> остаётся строкой, так же как и <code>3.0.3</code>, а описания на любом языке выводятся без кавычек."
+
+#. heading
+#, fuzzy
+msgid "Brief and verbose"
+msgstr "Краткий и подробный"
+
+#. paragraph
+#, fuzzy
+msgid "By default the printing is brief: a value that equals its default is not printed — <code>required: false</code> on a parameter or <code>uniqueItems: false</code> on an array add nothing. The verbose form writes them out:"
+msgstr "По умолчанию вывод краткий: значение, равное значению по умолчанию, не выводится — <code>required: false</code> у параметра или <code>uniqueItems: false</code> у массива ничего не добавляют. Подробная форма записывает их:"
+
+#. paragraph
+#, fuzzy
+msgid "It is the same specification, and that is how it is checked: every test document is built verbosely, read back and built briefly — and the result has to match the brief form from the start. The third-party validator is run over both variants."
+msgstr "Это та же спецификация, и поэтому проверяется так: каждый тестовый документ собирается подробно, считывается обратно и собирается кратко — и результат должен совпадать с краткой формой изначально. Сторонний валидатор запускается над обоими вариантами."
+
+#. paragraph
+#, fuzzy
+msgid "Where a default is not merely a default, the verbose form stays silent:"
+msgstr "Где значение по умолчанию — не просто значение по умолчанию, подробная форма молчит:"
+
+#. list item
+#, fuzzy
+msgid "<code>encoding</code> in 3.1 — an explicit <code>style</code>, <code>explode</code> or <code>allowReserved</code> changes how multipart is handled there, so \"writing out the default\" would mean changing the meaning;"
+msgstr "<code>encoding</code> в 3.1 — явный <code>style</code>, <code>explode</code> или <code>allowReserved</code> меняют обработку multipart там, так что «запись значения по умолчанию» означала бы изменение смысла;"
+
+#. list item
+#, fuzzy
+msgid "<code>exclusiveMinimum</code> and <code>exclusiveMaximum</code> — in 3.0 those are flags beside a bound, and without the bound a flag is inadmissible; in 3.1 they are the bound itself, and there is nothing to write out in it;"
+msgstr "<code>exclusiveMinimum</code> и <code>exclusiveMaximum</code> — в 3.0 это флаги рядом с границей, и без границы флаг недопустим; в 3.1 это сама граница, и записывать в ней нечего;"
+
+#. list item
+#, fuzzy
+msgid "<code>nullable</code> in 3.1 — it does not exist there at all, <code>null</code> is added as a second type."
+msgstr "<code>nullable</code> в 3.1 — его там вообще нет, <code>null</code> добавляется как второй тип."
+
+#. heading
+#, fuzzy
+msgid "What the build checks"
+msgstr "Что проверяет сборка"
+
+#. paragraph
+#, fuzzy
+msgid "Some of the mistakes are caught statically: the non-negative bounds are declared as <code>int&lt;0, max&gt;</code>, so PHPStan will not let <code>minLength: -5</code> through. The rest is checked in the constructors:"
+msgstr "Часть ошибок ловится статически: неотрицательные границы объявлены как <code>int&lt;0, max&gt;</code>, так что PHPStan не пропустит <code>minLength: -5</code>. Остальное проверяется в конструкторах:"
+
+#. list item
+#, fuzzy
+msgid "a path that does not start with a slash, or <code>{id}</code> occurring twice in a template"
+msgstr "путь, не начинающийся со слэша, или <code>{id}</code>, встречающийся дважды в шаблоне"
+
+#. list item
+#, fuzzy
+msgid "a template that has <code>{id}</code> but no matching path parameter — or the other way round"
+msgstr "шаблон с <code>{id}</code>, но без соответствующего параметра пути — или наоборот"
+
+#. list item
+#, fuzzy
+msgid "an operation without a single response (in 3.0 <code>responses</code> are required, in 3.1 they may be left out)"
+msgstr "операция без единого ответа (в 3.0 <code>responses</code> обязательны, в 3.1 их можно опустить)"
+
+#. list item
+#, fuzzy
+msgid "contradictory enumerations — see \"Enumerations\""
+msgstr "противоречивые перечисления — см. «Перечисления»"
+
+#. list item
+#, fuzzy
+msgid "a lower bound above the upper one, a <code>multipleOf</code> that is not positive"
+msgstr "нижняя граница выше верхней, <code>multipleOf</code>, не являющийся положительным"
+
+#. list item
+#, fuzzy
+msgid "a <code>discriminator</code> without <code>oneOf</code> / <code>anyOf</code> / <code>allOf</code>"
+msgstr "<code>discriminator</code> без <code>oneOf</code> / <code>anyOf</code> / <code>allOf</code>"
+
+#. list item
+#, fuzzy
+msgid "<code>value</code> and <code>externalValue</code>, or <code>example</code> and <code>examples</code>, given at once"
+msgstr "<code>value</code> и <code>externalValue</code>, или <code>example</code> и <code>examples</code>, указанные одновременно"
+
+#. paragraph
+#, fuzzy
+msgid "Whatever the types express is simply absent from the API: a path parameter has no <code>allowEmptyValue</code> and no <code>allowReserved</code> (those are for query only), and its <code>required</code> is always <code>true</code>."
+msgstr "Всё, что выражают типы, просто отсутствует в API: у параметра пути нет <code>allowEmptyValue</code> и <code>allowReserved</code> (эти поля только для query), а его <code>required</code> всегда <code>true</code>."
+
+#. heading
+#, fuzzy
+msgid "And where exactly"
+msgstr "И где именно"
+
+#. paragraph
+#, fuzzy
+msgid "What refuses is always the deepest object: it knows what it is missing but not where it lies — and the call stack shows the insides of the package rather than the document. So the place is gathered on the way up: every container adds one step of its own."
+msgstr "Отказывает всегда самый глубокий объект: он знает, чего ему не хватает, но не знает, где это находится — и стек вызовов показывает внутренности пакета, а не документ. Поэтому место собирается по пути вверх: каждый контейнер добавляет свой шаг."
+
+#. paragraph
+#, fuzzy
+msgid "The pointer is written as the reader writes it — by RFC 6901 — so the path template <code>/users/{id}</code> looks like <code>~1users~1{id}</code> inside it. The first step is the file name: with several documents there is no telling which of them is at fault without it. The place is separately available as <code>$exception-&gt;place()</code> on any exception of the package."
+msgstr "Указатель записывается так, как его пишет читатель — по RFC 6901 — поэтому шаблон пути <code>/users/{id}</code> внутри него выглядит как <code>~1users~1{id}</code>. Первый шаг — имя файла: при нескольких документах без него не понять, какой из них виноват. Место доступно отдельно как <code>$exception-&gt;place()</code> на любом исключении пакета."
+
+#. paragraph
+#, fuzzy
+msgid "An object that refused inside its constructor (inverted bounds, a <code>then</code> without an <code>if</code>) does not lie in any document yet — there <code>place()</code> returns <code>null</code>, and the call stack shows the place: that is a line of your code rather than a line of the specification."
+msgstr "Объект, который отказал внутри своего конструктора (инвертированные границы, <code>then</code> без <code>if</code>), ещё не лежит ни в каком документе — там <code>place()</code> возвращает <code>null</code>, а стек вызовов показывает место: это строка вашего кода, а не строка спецификации."
+
+#. heading
+#, fuzzy
+msgid "Enumerations"
+msgstr "Перечисления"
+
+#. paragraph
+#, fuzzy
+msgid "A closed set of values is described by a schema of its own — the <code>EnumSchema</code> of its type:"
+msgstr "Замкнутое множество значений описывается своей собственной схемой — <code>EnumSchema</code> своего типа:"
+
+#. paragraph
+#, fuzzy
+msgid "Why not an <code>enum</code> parameter on an ordinary schema. Once the values are listed, any keyword that checks something (<code>minLength</code>, <code>pattern</code>, <code>minimum</code>, <code>items</code>, <code>properties</code>, <code>allOf</code>, <code>not</code>…) either holds for every value and changes nothing, or cuts some of them off — and then it is a mistake. There is no third case. So <code>EnumSchema</code> has no such parameters: the useless cannot be written, and nothing useful is lost. What is left are the annotations — <code>title</code>, <code>description</code>, <code>readOnly</code>/<code>writeOnly</code>, <code>deprecated</code>, <code>xml</code>, <code>format</code>, <code>default</code> and the 3.1 identifiers. <code>example</code> is gone for the same reason: on an enumeration it adds nothing."
+msgstr "Почему бы не использовать параметр <code>enum</code> в обычной схеме. Как только значения перечислены, любое ключевое слово, проверяющее что-то (<code>minLength</code>, <code>pattern</code>, <code>minimum</code>, <code>items</code>, <code>properties</code>, <code>allOf</code>, <code>not</code>…), либо верно для каждого значения и ничего не меняет, либо отсекает часть из них — и тогда это ошибка. Третьего случая нет. Поэтому у <code>EnumSchema</code> таких параметров нет: бесполезное записать нельзя, и ничего полезного не теряется. Остаются аннотации — <code>title</code>, <code>description</code>, <code>readOnly</code>/<code>writeOnly</code>, <code>deprecated</code>, <code>xml</code>, <code>format</code>, <code>default</code> и идентификаторы 3.1. <code>example</code> исчез по той же причине: для перечисления он ничего не добавляет."
+
+#. paragraph
+#, fuzzy
+msgid "What the package does by itself:"
+msgstr "Что пакет делает сам:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>const</code>.</b> A single value is printed as <code>const</code> in 3.1 and as a one-element <code>enum</code> in 3.0. There is no separate <code>const</code> parameter: it is the same enumeration."
+msgstr "<b><code>const</code>.</b> Одно значение выводится как <code>const</code> в 3.1 и как <code>enum</code> из одного элемента в 3.0. Отдельного параметра <code>const</code> нет: это то же самое перечисление."
+
+#. list item
+#, fuzzy
+msgid "<b><code>nullable</code>.</b> <code>null</code> is added both to the flag (the type) and to the list itself: by 3.0.3 null is inadmissible without that. Writing <code>null</code> among the values is not needed — it is an error."
+msgstr "<b><code>nullable</code>.</b> <code>null</code> добавляется и в флаг (тип), и в сам список: к 3.0.3 null недопустим без этого. Писать <code>null</code> среди значений не нужно — это ошибка."
+
+#. list item
+#, fuzzy
+msgid "<b>The checks.</b> An empty list is rejected, and so are repeats (<code>1</code> and <code>1.0</code> are one value, and the order of an object's keys does not matter), a <code>default</code> outside the list, and values that do not fit a known <code>format</code> (<code>date</code>, <code>date-time</code>, <code>email</code>, <code>uuid</code>, <code>ipv4</code>, <code>ipv6</code>, <code>byte</code>, <code>int32</code>, <code>float</code>)."
+msgstr "<b>Проверки.</b> Пустой список отвергается, так же как и повторы (<code>1</code> и <code>1.0</code> — одно значение, порядок ключей объекта не важен), <code>default</code> вне списка и значения, не подходящие под известный <code>format</code> (<code>date</code>, <code>date-time</code>, <code>email</code>, <code>uuid</code>, <code>ipv4</code>, <code>ipv6</code>, <code>byte</code>, <code>int32</code>, <code>float</code>)."
+
+#. list item
+#, fuzzy
+msgid "<b>The type.</b> For values of one type there is only the typed schema; <code>Untyped\\EnumSchema</code> accepts mixed sets alone. <code>Boolean\\EnumSchema</code> accepts a single value: a list of <code>true</code> and <code>false</code> restricts nothing."
+msgstr "<b>Тип.</b> Для значений одного типа существует только типизированная схема; <code>Untyped\\EnumSchema</code> принимает только смешанные наборы. <code>Boolean\\EnumSchema</code> принимает одно значение: список из <code>true</code> и <code>false</code> ничего не ограничивает."
+
+#. paragraph
+#, fuzzy
+msgid "When an enumeration does have to be combined with a composition, that is equivalent to an <code>allOf</code>:"
+msgstr "Когда перечисление всё же нужно сочетать с композицией, это эквивалентно <code>allOf</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "Reading a finished document, an enumeration is taken apart by its meaning. <code>example</code> and the keywords that do not apply to the type are dropped. The simple checks (<code>maxLength</code>, <code>pattern</code>, the bounds, <code>required</code>…) are applied to every value: when all of them pass, the keyword is dropped; when they do not, the document is rejected, because some of the values are unreachable. Everything else is kept without a loss, through <code>allOf</code>. A <code>nullable: true</code> without a <code>null</code> in the list is read as nullable — which is how it is written in practice."
+msgstr "При чтении готового документа перечисление разбирается по смыслу. <code>example</code> и ключевые слова, не применимые к типу, отбрасываются. Простые проверки (<code>maxLength</code>, <code>pattern</code>, границы, <code>required</code>…) применяются к каждому значению: если все проходят, ключевое слово отбрасывается; если нет — документ отвергается, так как некоторые значения недостижимы. Всё остальное сохраняется без потерь через <code>allOf</code>. <code>nullable: true</code> без <code>null</code> в списке читается как nullable — именно так это пишется на практике."
+
+#. heading
+#, fuzzy
+msgid "Extensions"
+msgstr "Расширения"
+
+#. paragraph
+#, fuzzy
+msgid "Almost every object of the specification has <code>x-*</code> fields. The prefix is always added, so the name is written without it:"
+msgstr "Почти каждый объект спецификации имеет поля <code>x-*</code>. Префикс всегда добавляется, поэтому имя пишется без него:"
+
+#. paragraph
+#, fuzzy
+msgid "That gives <code>{\"type\": \"string\", \"x-internal\": true}</code>. A name with a hyphen cannot be written as a named argument, so it is passed by unpacking. The two cannot be mixed: PHP forbids unpacking after named arguments, so it is either all named arguments or all unpacking:"
+msgstr "Это дает <code>{\"type\": \"string\", \"x-internal\": true}</code>. Имя с дефисом нельзя записать как именованный аргумент, поэтому оно передается через распаковку. И то и другое нельзя смешивать: PHP запрещает распаковку после именованных аргументов, так что либо только именованные аргументы, либо только распаковка:"
+
+#. list item
+#, fuzzy
+msgid "The rule is one and has no exceptions, so every field of the document has exactly one spelling: <code>x-legacy</code> gives <code>x-x-legacy</code>, which the specification allows (of the name it asks only that it start with <code>x-</code>). The other side of it: the prefix is never written by hand — written, it doubles."
+msgstr "Правило одно и без исключений, поэтому каждое поле документа имеет ровно одну запись: <code>x-legacy</code> даёт <code>x-x-legacy</code>, что спецификация допускает (от имени она требует только, чтобы оно начиналось с <code>x-</code>). Обратная сторона: префикс никогда не пишется вручную — написанный, он удваивается."
+
+#. list item
+#, fuzzy
+msgid "The 3.1 specification reserved the <code>x-oai-</code> and <code>x-oas-</code> prefixes for the OpenAPI Initiative. The package accepts them — a document with them is legal — but an extension of your own is better named otherwise."
+msgstr "Спецификация 3.1 зарезервировала префиксы <code>x-oai-</code> и <code>x-oas-</code> для OpenAPI Initiative. Пакет принимает их — документ с ними легален — но своё расширение лучше назвать иначе."
+
+#. list item
+#, fuzzy
+msgid "A value is any JSON value; objects and lists are given by the same <code>OpenapiObject</code> and <code>OpenapiArray</code> as the examples."
+msgstr "Значением может быть любое значение JSON; объекты и списки задаются теми же <code>OpenapiObject</code> и <code>OpenapiArray</code>, что и примеры."
+
+#. list item
+#, fuzzy
+msgid "Names such as <code>7</code> are passed through <code>Extensions::fromArray()</code>, as in every other map."
+msgstr "Имена вроде <code>7</code> передаются через <code>Extensions::fromArray()</code>, как и в любой другой карте."
+
+#. paragraph
+#, fuzzy
+msgid "Three objects that look like ordinary maps have extensions as well: the Paths Object, an operation's Responses Object and the Callback Object. Their extensions are passed as the second argument of <code>fromArray()</code>:"
+msgstr "Три объекта, похожие на обычные карты, тоже имеют расширения: объект Paths, объект Responses операции и объект Callback. Их расширения передаются вторым аргументом <code>fromArray()</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>webhooks</code> and the sections of <code>components</code>, on the other hand, the specification declares as <code>Map[string, …]</code>: extensions there belong not to the map but to the object itself (<code>Openapi</code> and <code>Components</code>), and an attempt to set them is rejected. An <code>x-…</code> name in such a map is the name of a component rather than an extension: in GitHub's <code>components.headers</code> that is the name of the <code>x-common-marker-version</code> header, and it is read as exactly that — a component."
+msgstr "<code>webhooks</code> и разделы <code>components</code>, с другой стороны, спецификация объявляет как <code>Map[string, …]</code>: расширения там принадлежат не карте, а самому объекту (<code>Openapi</code> и <code>Components</code>), и попытка установить их отвергается. Имя <code>x-…</code> в такой карте — это имя компонента, а не расширения: в <code>components.headers</code> GitHub это имя заголовка <code>x-common-marker-version</code>, и оно читается именно как компонент."
+
+#. heading
+#, fuzzy
+msgid "Response codes"
+msgstr "Коды ответов"
+
+#. paragraph
+#, fuzzy
+msgid "A named argument in PHP cannot start with a digit, so the HTTP codes are written with an <code>x</code> prefix, which the build takes off:"
+msgstr "Именованный аргумент в PHP не может начинаться с цифры, поэтому HTTP-коды пишутся с префиксом <code>x</code>, который сборка убирает:"
+
+#. paragraph
+#, fuzzy
+msgid "On an operation a response key has to be a code or <code>default</code>: <code>new Responses(ok: …)</code> will not build."
+msgstr "В операции ключ ответа должен быть кодом или <code>default</code>: <code>new Responses(ok: …)</code> не соберётся."
+
+#. heading
+#, fuzzy
+msgid "The names '7', '-1' and fromArray()"
+msgstr "Имена '7', '-1' и fromArray()"
+
+#. paragraph
+#, fuzzy
+msgid "The maps (<code>Properties</code>, <code>Examples</code>, <code>Contents</code>, <code>Schemas</code> and the rest) take names as named arguments or by unpacking an array. Unpacking has one PHP trap: the key <code>'7'</code> or <code>'-1'</code> is stored as an integer and turns into a positional argument — the name would quietly be gone. So an item of a map without a name is an error, and <code>fromArray()</code> is there for any names at all:"
+msgstr "Карты (<code>Properties</code>, <code>Examples</code>, <code>Contents</code>, <code>Schemas</code> и прочие) принимают имена как именованные аргументы или через распаковку массива. Распаковка имеет одну ловушку PHP: ключ <code>'7'</code> или <code>'-1'</code> сохраняется как целое число и превращается в позиционный аргумент — имя бесследно исчезает. Поэтому элемент карты без имени — это ошибка, а <code>fromArray()</code> предназначен для любых имён:"
+
+#. paragraph
+#, fuzzy
+msgid "The lists (<code>Strings</code>, <code>Tags</code>, <code>Servers</code>, <code>allOf</code>…) reject names instead — they would be gone when written. <code>Schemas</code> serves both: <code>components.schemas</code>, <code>mapping</code> and <code>$defs</code> require names, while <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> and <code>prefixItems</code> require their absence."
+msgstr "Списки (<code>Strings</code>, <code>Tags</code>, <code>Servers</code>, <code>allOf</code> и т.д.) вместо этого отвергают имена — они бы исчезли при записи. <code>Schemas</code> служит обоим целям: <code>components.schemas</code>, <code>mapping</code> и <code>$defs</code> требуют имён, в то время как <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> и <code>prefixItems</code> требуют их отсутствия."
+
+#. paragraph
+#, fuzzy
+msgid "The one place where an item of a map may be passed without a name is an operation's parameters: a parameter registered in <code>components.parameters</code> takes its name from the registration and is printed as a <code>$ref</code>. An unregistered nameless parameter the build rejects. A nameless <i>path</i> parameter has to be registered in the same document: the template is checked against the names its own <code>components</code> declare, which is all a document knows of itself."
+msgstr "Единственное место, где элемент карты можно передать без имени, — параметры операции: параметр, зарегистрированный в <code>components.parameters</code>, берёт своё имя из регистрации и выводится как <code>$ref</code>. Незарегистрированный безымянный параметр сборка отвергает. Безымянный <i>path</i>-параметр должен быть зарегистрирован в том же документе: шаблон проверяется по именам, которые объявляют его собственные <code>components</code>, — это всё, что документ знает о себе."
+
+#. heading
+#, fuzzy
+msgid "Required fields outside properties"
+msgstr "Обязательные поля вне свойств"
+
+#. paragraph
+#, fuzzy
+msgid "A described property is made required by the <code>Property(required: true)</code> flag. The names that <code>properties</code> does not describe — their shape comes from <code>additionalProperties</code>, <code>patternProperties</code> or a composition — are listed in the schema's own <code>required</code>:"
+msgstr "Описанное свойство становится обязательным благодаря флагу <code>Property(required: true)</code>. Имена, которые <code>properties</code> не описывает — их форма берётся из <code>additionalProperties</code>, <code>patternProperties</code> или композиции — перечислены в собственном <code>required</code> схемы:"
+
+#. paragraph
+#, fuzzy
+msgid "A name out of <code>properties</code> is rejected here (the flag is there for it), and so is a name that, with <code>additionalProperties: false</code>, matches no <code>patternProperties</code>: such an object is impossible."
+msgstr "Имя вне <code>properties</code> здесь отвергается (для этого и есть флаг), а также имя, которое при <code>additionalProperties: false</code> не совпадает ни с одним <code>patternProperties</code>: такой объект невозможен."
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "Несколько файлов"
+
+#. paragraph
+#, fuzzy
+msgid "Return several documents from the build — the references between them fall into place by themselves:"
+msgstr "Вернуть несколько документов из сборки — ссылки между ними встанут на свои места сами:"
+
+#. paragraph
+#, fuzzy
+msgid "In <code>paths.yaml</code> the references take the form <code>components.yaml#/components/schemas/User</code>."
+msgstr "В <code>paths.yaml</code> ссылки имеют вид <code>components.yaml#/components/schemas/User</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Documents that refer to each other have to agree on the version. \"An OpenAPI Description is composed of an entry document and any/all of its referenced documents\", and it conforms to one version of the specification, so a 3.0 document pointing into a 3.1 document would get whatever 3.1 wrote there — <code>{\"type\": \"null\"}</code> is a legal target and an illegal schema on the side that reads it. The build refuses that and names both files. One <code>Builder</code> may still hold documents of different versions, as long as they do not reach into each other: building the same API in both dialects is exactly that, because each document declares its own components."
+msgstr "Документы, ссылающиеся друг на друга, должны сходиться по версии. «OpenAPI Description состоит из входного документа и всех/любых его ссылочных документов», и он соответствует одной версии спецификации, поэтому документ 3.0, ссылающийся на документ 3.1, получит то, что там написал 3.1 — <code>{\"type\": \"null\"}</code> является допустимой целью и недопустимой схемой со стороны, которая это читает. Сборка отказывается от этого и называет оба файла. Один <code>Builder</code> всё ещё может содержать документы разных версий, если они не затрагивают друг друга: сборка одного и того же API в обоих диалектах — именно это, так как каждый документ объявляет свои собственные компоненты."
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "Файл на объект"
+
+#. paragraph
+#, fuzzy
+msgid "A description may also keep single objects in files of their own — a schema, a path item, a response — the way <code>redocly split</code> lays it out. Pass such an object beside the documents, under its file name:"
+msgstr "Описание также может хранить отдельные объекты в своих файлах — схему, элемент пути, ответ — так, как это делает <code>redocly split</code>. Передавайте такой объект рядом с документами, под его именем файла:"
+
+#. paragraph
+#, fuzzy
+msgid "Every use of such an object becomes a reference to its file, relative to the file it stands in: <code>/users</code> in <code>openapi.yaml</code> is <code>$ref: paths/users.yaml</code>, the schema inside that path item is <code>$ref: ../schemas/User.yaml</code>, a schema that refers to itself is <code>$ref: '#'</code>. A declaration in <code>components</code> stays where it is and is written as a reference to the file too."
+msgstr "Каждое использование такого объекта становится ссылкой на его файл, относительно файла, в котором он находится: <code>/users</code> в <code>openapi.yaml</code> — это <code>$ref: paths/users.yaml</code>, схема внутри этого элемента пути — <code>$ref: ../schemas/User.yaml</code>, схема, ссылающаяся на саму себя, — <code>$ref: '#'</code>. Объявление в <code>components</code> остаётся на месте и тоже записывается как ссылка на файл."
+
+#. paragraph
+#, fuzzy
+msgid "Such a file has no <code>openapi</code> field and so no version of its own: it is written in the dialect of the document that refers to it, and documents of different versions cannot share it. A file nothing refers to is written in the version of the description, if all its documents speak one. One object passed as two files is kept in the first of them, and the second becomes a reference to it."
+msgstr "Такой файл не имеет поля <code>openapi</code> и поэтому своей собственной версии: он записывается на диалекте документа, который на него ссылается, и документы разных версий не могут делить его. Файл, на который никто не ссылается, записывается в версии описания, если все его документы говорят на одном языке. Один объект, переданный как два файла, хранится в первом из них, а второй становится ссылкой на него."
+
+#. heading
+#, fuzzy
+msgid "Security"
+msgstr "Безопасность"
+
+#. paragraph
+#, fuzzy
+msgid "That gives <code>security: [{ \"petstoreAuth\": [\"read:pets\"] }]</code>."
+msgstr "Это даёт <code>security: [{ \"petstoreAuth\": [\"read:pets\"] }]</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The other schemes:"
+msgstr "Другие схемы:"
+
+#. paragraph
+#, fuzzy
+msgid "The oauth2 scopes are declared in the scheme itself, so a <code>Scope</code> object is what is passed: its name and its scheme come from the declaration and cannot drift apart. The specification does not require a scope to be declared — with openIdConnect the provider publishes the list, and an oauth2 document may require a scope that no flow has. Such a scope is named by its name: <code>Securities\\ScopeName</code>. The other schemes may require roles in 3.1 — <code>Securities\\Role</code>; in 3.0 their list has to be empty, and the build checks that."
+msgstr "Области OAuth2 объявляются в самой схеме, поэтому передаётся объект <code>Scope</code>: его имя и схема берутся из объявления и не могут разойтись. Спецификация не требует объявления области — с openIdConnect провайдер публикует список, и документ oauth2 может требовать область, которой нет ни в одном потоке. Такая область называется по своему имени: <code>Securities\\ScopeName</code>. Другие схемы могут требовать ролей в 3.1 — <code>Securities\\Role</code>; в 3.0 их список должен быть пуст, и сборка проверяет это."
+
+#. paragraph
+#, fuzzy
+msgid "On an operation <code>security: null</code> (the default) means \"as the document has it\", and <code>new Securities()</code> means \"the operation is open\", even when the document requires authorisation."
+msgstr "В операции <code>security: null</code> (по умолчанию) означает «как в документе», а <code>new Securities()</code> означает «операция открыта», даже когда документ требует авторизации."
+
+#. heading
+#, fuzzy
+msgid "The document's version"
+msgstr "Версия документа"
+
+#. paragraph
+#, fuzzy
+msgid "By default <code>3.0.3</code> is built. The version is set through the <code>Version</code> enum:"
+msgstr "По умолчанию собирается <code>3.0.3</code>. Версия задаётся через перечисление <code>Version</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "One and the same schema objects give a different output:"
+msgstr "Одни и те же объекты схемы дают разный вывод:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>webhooks</code> exist in 3.1 only — an attempt to set them for 3.0 makes the constructor throw an <code>InvalidArgumentException</code>:"
+msgstr "<code>webhooks</code> существуют только в 3.1 — попытка установить их для 3.0 заставляет конструктор выбросить <code>InvalidArgumentException</code>:"
+
+#. heading
+#, fuzzy
+msgid "OpenAPI 3.2"
+msgstr "OpenAPI 3.2"
+
+#. paragraph
+#, fuzzy
+msgid "3.2 keeps the schemas of 3.1 and adds what lies around them. Everything below is refused, with its place, in a document of an earlier version:"
+msgstr "3.2 сохраняет схемы 3.1 и добавляет то, что находится вокруг них. Всё ниже перечисленное отвергается, с указанием места, в документе более ранней версии:"
+
+#. paragraph
+#, fuzzy
+msgid "Also new: <code>in: querystring</code> parameters (<code>Parameters(querystring: …)</code>), the <code>cookie</code> style, <code>components.mediaTypes</code>, positional and nested encodings (<code>prefixEncoding</code>, <code>itemEncoding</code>), the device authorization flow, <code>oauth2MetadataUrl</code> and <code>deprecated</code> on security schemes, <code>Example(dataValue:, serializedValue:)</code>, <code>Discriminator(defaultMapping:)</code>, <code>Xml(nodeType:)</code> and <code>Server(name:)</code>. Documents of <code>3.2.0</code> and <code>3.2.1</code> refer to each other freely: the patch version names no feature set."
+msgstr "Также новые: параметры <code>in: querystring</code> (<code>Parameters(querystring: …)</code>), стиль <code>cookie</code>, <code>components.mediaTypes</code>, позиционные и вложенные кодировки (<code>prefixEncoding</code>, <code>itemEncoding</code>), поток авторизации устройства, <code>oauth2MetadataUrl</code> и <code>deprecated</code> для схем безопасности, <code>Example(dataValue:, serializedValue:)</code>, <code>Discriminator(defaultMapping:)</code>, <code>Xml(nodeType:)</code> и <code>Server(name:)</code>. Документы <code>3.2.0</code> и <code>3.2.1</code> свободно ссылаются друг на друга: патч-версия не называет набор функций."
+
+#. heading
+#, fuzzy
+msgid "Servers"
+msgstr "Серверы"
+
+#. heading
+#, fuzzy
+msgid "Polymorphism"
+msgstr "Полиморфизм"
+
+#. paragraph
+#, fuzzy
+msgid "The schemas out of <code>mapping</code> have to be registered in <code>components.schemas</code>, or the build fails with <code>ComponentsNotFoundOpenapiException</code>."
+msgstr "Схемы из <code>mapping</code> должны быть зарегистрированы в <code>components.schemas</code>, иначе сборка завершится с ошибкой <code>ComponentsNotFoundOpenapiException</code>."
+
+#. heading
+#, fuzzy
+msgid "Exceptions"
+msgstr "Исключения"
+
+#. paragraph
+#, fuzzy
+msgid "Every exception of the package implements <code>EugeneErg\\OpenApi\\Exceptions\\OpenapiExceptionInterface</code>:"
+msgstr "Каждое исключение пакета реализует <code>EugeneErg\\OpenApi\\Exceptions\\OpenapiExceptionInterface</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "Исключение"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Когда"
+
+#. table cell
+#, fuzzy
+msgid "a <code>Scope</code> is declared in no oauth2 flow of the document"
+msgstr "<code>Scope</code> не объявлен ни в одном потоке oauth2 документа"
+
+#. table cell
+#, fuzzy
+msgid "the scheme is not registered in <code>components.securitySchemes</code>"
+msgstr "схема не зарегистрирована в <code>components.securitySchemes</code>"
+
+#. table cell
+#, fuzzy
+msgid "a <code>Link</code> refers to an operation that is not in <code>paths</code>"
+msgstr "<code>Link</code> ссылается на операцию, которой нет в <code>paths</code>"
+
+#. table cell
+#, fuzzy
+msgid "a <code>$ref</code> is needed, but the object lies in no <code>components</code>"
+msgstr "нужен <code>$ref</code>, но объект не находится ни в каком <code>components</code>"
+
+#. table cell
+#, fuzzy
+msgid "a path template disagrees with the path parameters"
+msgstr "шаблон пути не согласуется с параметрами пути"
+
+#. table cell
+#, fuzzy
+msgid "a schema's bounds or keywords disagree with each other"
+msgstr "границы или ключевые слова схемы противоречат друг другу"
+
+#. table cell
+#, fuzzy
+msgid "the remaining violations of the specification's invariants"
+msgstr "остальные нарушения инвариантов спецификации"
+
+#. heading
+#, fuzzy
+msgid "Reading a finished specification"
+msgstr "Чтение готовой спецификации"
+
+#. paragraph
+#, fuzzy
+msgid "The task the other way round: take an existing document apart into objects, change it and write it back."
+msgstr "Задача в обратную сторону: разобрать существующий документ на объекты, изменить его и записать обратно."
+
+#. paragraph
+#, fuzzy
+msgid "A description split into files of one object each — <code>redocly split</code> writes them so — is read the same way. <code>readAll()</code> gives the documents only, the objects of the other files living on inside them, so writing them back bundles the description into self-contained documents. <code>readDescription()</code> gives every file, and its result goes straight into <code>Builder</code> to keep the layout:"
+msgstr "Описание, разделённое на файлы по одному объекту в каждом — так пишет <code>redocly split</code> — читается тем же способом. <code>readAll()</code> возвращает только документы, объекты остальных файлов живут внутри них, поэтому запись обратно собирает описание в автономные документы. <code>readDescription()</code> возвращает каждый файл, и его результат напрямую передаётся в <code>Builder</code> для сохранения разметки:"
+
+#. paragraph
+#, fuzzy
+msgid "A file without the <code>openapi</code> field is read as what the place that refers to it expects — a schema, a response, a path item — and in the dialect of the document that does. A file nothing refers to is read by its directory, <code>components/schemas/</code>, <code>components/responses/</code> and the like; elsewhere it is an error, and so is a file that one place takes for a schema and another for a response. References are resolved relative to the file they stand in, as RFC 3986 resolves any; a key that matches as it is still works."
+msgstr "Файл без поля <code>openapi</code> читается как то, что ожидает место, на которое он ссылается — схема, ответ, элемент пути — и на диалекте документа, который это делает. Файл, на который никто не ссылается, читается по его каталогу, <code>components/schemas/</code>, <code>components/responses/</code> и т.д.; в другом месте это ошибка, а также файл, который одно место принимает за схему, а другое — за ответ. Ссылки разрешаются относительно файла, в котором они находятся, как это делает RFC 3986 для любой ссылки; ключ, который совпадает как есть, всё ещё работает."
+
+#. paragraph
+#, fuzzy
+msgid "The property that matters most: <b>one and the same reference gives one and the same object</b>. A schema that a <code>$ref</code> points at from three places will be one instance — and writing it back turns that into three references again rather than three copies. Recursive schemas are restored as a real cycle, through <code>DeferredSchema</code>."
+msgstr "Самое важное свойство: <b>одна и та же ссылка даёт один и тот же объект</b>. Схема, на которую <code>$ref</code> ссылается из трёх мест, будет одним экземпляром — и запись обратно превратит это в три ссылки снова, а не в три копии. Рекурсивные схемы восстанавливаются как реальный цикл, через <code>DeferredSchema</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A document is read by its meaning rather than word for word. Whatever affects nothing is dropped, and the equivalent forms are brought to one:"
+msgstr "Документ читается по смыслу, а не буквально. То, ни на что не влияет, отбрасывается, а эквивалентные формы приводятся к одной:"
+
+#. list item
+#, fuzzy
+msgid "the values that equal their default, and the empty lists and maps;"
+msgstr "значения, равные своим значениям по умолчанию, и пустые списки и карты;"
+
+#. list item
+#, fuzzy
+msgid "an <code>example</code> that does not fit the type of its schema;"
+msgstr "<code>example</code>, не соответствующий типу своей схемы;"
+
+#. list item
+#, fuzzy
+msgid "<code>encoding</code> on content other than forms and multipart;"
+msgstr "<code>encoding</code> для контента, не являющегося формами и multipart;"
+
+#. list item
+#, fuzzy
+msgid "the siblings of a <code>$ref</code> in 3.0 (they do not apply there). In 3.1 <code>$ref</code> is an ordinary keyword, and <code>{$ref, description}</code> is read as <code>{allOf: [$ref], description}</code>; a schema of a single <code>allOf</code> becomes that member itself again when written;"
+msgstr "соседние ключи <code>$ref</code> в 3.0 (они там не применяются). В 3.1 <code>$ref</code> — обычный ключевое слово, и <code>{$ref, description}</code> читается как <code>{allOf: [$ref], description}</code>; схема из одного <code>allOf</code> при записи снова становится этим членом сам по себе;"
+
+#. list item
+#, fuzzy
+msgid "what enumerations do — see \"Enumerations\"."
+msgstr "то, что делают перечисления — см. «Перечисления»."
+
+#. paragraph
+#, fuzzy
+msgid "A component that merely refers to another one (<code>UserBase: {$ref: UserCompact}</code>) stays an object of its own: the references to <code>UserBase</code> will not wander off to <code>UserCompact</code>. A <code>null</code> in <code>example</code>, <code>default</code> and <code>value</code> is kept — that is a value, not the absence of one."
+msgstr "Компонент, который просто ссылается на другой (<code>UserBase: {$ref: UserCompact}</code>, остаётся своим собственным объектом: ссылки на <code>UserBase</code> не уйдут к <code>UserCompact</code>. <code>null</code> в <code>example</code>, <code>default</code> и <code>value</code> сохраняется — это значение, а не его отсутствие."
+
+#. paragraph
+#, fuzzy
+msgid "A document that contradicts itself is rejected with the place named: a requirement for an oauth2 scope that no flow of the scheme declares, say."
+msgstr "Документ, противоречащий сам себе, отвергается с указанием места: например, требование области oauth2, которую не объявляет ни один поток схемы."
+
+#. heading
+#, fuzzy
+msgid "Strict reading"
+msgstr "Строгое чтение"
+
+#. paragraph
+#, fuzzy
+msgid "Everything listed above the package drops <b>knowing why</b>. But a document may also carry a field the specification does not define at all — and that one cannot be dropped in silence: a document is read in order to be changed and written back, and such a field would disappear without a trace. So reading is strict by default and names every such place:"
+msgstr "Пакет отбрасывает всё перечисленное выше, <b>зная почему</b>. Но документ может также содержать поле, которое спецификация вообще не определяет — и такое нельзя отбросить молча: документ читается, чтобы его изменить и записать обратно, и такое поле исчезло бы без следа. Поэтому чтение по умолчанию строгое и называет каждое такое место:"
+
+#. paragraph
+#, fuzzy
+msgid "The second place here comes from the real Immich document: NestJS writes <code>in</code> and <code>name</code> on a scheme of type <code>http</code>, while the \"Applies To\" table in the specification declares them for <code>apiKey</code> only. The document does not break because of it, and <code>strict: false</code> reads it whole — but now it is known, rather than \"somehow gone by itself\"."
+msgstr "Второе место здесь взято из реального документа Immich: NestJS пишет <code>in</code> и <code>name</code> на схеме типа <code>http</code>, в то время как таблица «Применяется к» в спецификации объявляет их только для <code>apiKey</code>. Документ из-за этого не ломается, и <code>strict: false</code> читает его целиком — но теперь это известно, а не «как-то само исчезло»."
+
+#. paragraph
+#, fuzzy
+msgid "What was read and dropped does not count as misunderstood in strict mode: <code>uniqueItems</code> on a string, the siblings of a <code>$ref</code> in 3.0, <code>encoding</code> on JSON, an example beside an enumeration — all of that the package took apart and knows that it changes nothing."
+msgstr "То, что было прочитано и отброшено, не считается непониманием в строгом режиме: <code>uniqueItems</code> для строки, соседние ключи <code>$ref</code> в 3.0, <code>encoding</code> для JSON, пример рядом с перечислением — всё это пакет разобрал и знает, что это ничего не меняет."
+
+#. paragraph
+#, fuzzy
+msgid "A decoder of your own over another parser:"
+msgstr "Свой декодер поверх другого парсера:"
+
+#. heading
+#, fuzzy
+msgid "How it works"
+msgstr "Как это работает"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Builder</code> keeps the documents and knows their file names. All the work with references is done by <code>Process</code> — the context in which one document is built. Every <code>toObject()</code> is handed a <code>Process</code> and asks it: is this object already sitting in somebody's <code>components</code>? If it is, a <code>$ref</code> stands in its place — local, or carrying the name of a neighbouring file; if it is not, the object is written out where it is used. The document's version is available through <code>Process</code> as well, which is how the schemas can print themselves in both dialects."
+msgstr "<code>Builder</code> хранит документы и знает их имена файлов. Вся работа со ссылками выполняется <code>Process</code> — контекстом, в котором собирается один документ. Каждому <code>toObject()</code> передаётся <code>Process</code>, и он спрашивает его: находится ли этот объект уже в чьих-то <code>components</code>? Если да, на его место встаёт <code>$ref</code> — локальный или с именем соседнего файла; если нет, объект записывается там, где он используется. Версия документа также доступна через <code>Process</code>, и именно так схемы могут печатать себя на обоих диалектах."
+
+#. heading
+#, fuzzy
+msgid "How to read the class names"
+msgstr "Как читать имена классов"
+
+#. paragraph
+#, fuzzy
+msgid "Every namespace of a type holds four things, and their endings tell them apart:"
+msgstr "Каждое пространство имён типа содержит четыре вещи, и их окончания позволяют их отличить:"
+
+#. table cell
+#, fuzzy
+msgid "Name"
+msgstr "Имя"
+
+#. table cell
+#, fuzzy
+msgid "What it is"
+msgstr "Что это"
+
+#. table cell
+#, fuzzy
+msgid "Example"
+msgstr "Пример"
+
+#. table cell
+#, fuzzy
+msgid "a schema"
+msgstr "схема"
+
+#. table cell
+#, fuzzy
+msgid "a set of <b>schemas</b> — <code>allOf</code>, <code>$defs</code>, <code>components.schemas</code>"
+msgstr "набор <b>схем</b> — <code>allOf</code>, <code>$defs</code>, <code>components.schemas</code>"
+
+#. table cell
+#, fuzzy
+msgid "one <b>value</b>: <code>default</code>, <code>example</code>"
+msgstr "одно <b>значение</b>: <code>default</code>, <code>example</code>"
+
+#. table cell
+#, fuzzy
+msgid "the plural of the type"
+msgstr "множественное число типа"
+
+#. table cell
+#, fuzzy
+msgid "a set of <b>values</b>: the members of an enumeration"
+msgstr "набор <b>значений</b>: элементы перечисления"
+
+#. paragraph
+#, fuzzy
+msgid "That is, <code>Schemas</code> is about schemas, while <code>Strings</code>, <code>Integers</code>, <code>Numbers</code>, <code>Objects</code> and <code>Arrays</code> are about values. Values of mixed types have no plural of their own, so they are called <code>Untyped\\Values</code>."
+msgstr "То есть <code>Schemas</code> относится к схемам, а <code>Strings</code>, <code>Integers</code>, <code>Numbers</code>, <code>Objects</code> и <code>Arrays</code> — к значениям. Значения смешанных типов не имеют собственного множественного числа, поэтому они называются <code>Untyped\\Values</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Object\\OpenapiObject</code> and <code>Array\\OpenapiArray</code> stand apart — they are the JSON literals: the object and the list that values and extensions are made of. The prefix is not there out of spite: <code>Object</code> and <code>Array</code> are reserved words in PHP, and a class cannot be named that."
+msgstr "<code>Object\\OpenapiObject</code> и <code>Array\\OpenapiArray</code> выделены особо — это JSON-литералы: объект и список, из которых состоят значения и расширения. Префикс не из злобы: <code>Object</code> и <code>Array</code> — зарезервированные слова в PHP, и класс так назвать нельзя."
+
+#. paragraph
+#, fuzzy
+msgid "The schema reader has three neighbours to help it: <code>ValueReader</code> takes values apart, <code>EnumReader</code> the enumerations, and <code>Keywords</code> knows which type of value a keyword applies to."
+msgstr "У считывателя схем три соседа-помощника: <code>ValueReader</code> разбирает значения, <code>EnumReader</code> — перечисления, а <code>Keywords</code> знает, к какому типу значения относится ключевое слово."
+
+#. heading
+#, fuzzy
+msgid "JSON Schema 2020-12"
+msgstr "JSON Schema 2020-12"
+
+#. paragraph
+#, fuzzy
+msgid "In 3.1 a schema is a full JSON Schema. The whole vocabulary is supported: <code>const</code>, <code>if</code>/<code>then</code>/<code>else</code>, <code>prefixItems</code>, <code>contains</code>, <code>patternProperties</code>, <code>propertyNames</code>, <code>dependentRequired</code>, <code>dependentSchemas</code>, <code>unevaluated*</code>, <code>content*</code>, <code>$defs</code>, <code>$id</code>, <code>$anchor</code>, <code>$vocabulary</code>, <code>$schema</code>."
+msgstr "В 3.1 схема — это полноценная JSON Schema. Поддерживается весь словарь: <code>const</code>, <code>if</code>/<code>then</code>/<code>else</code>, <code>prefixItems</code>, <code>contains</code>, <code>patternProperties</code>, <code>propertyNames</code>, <code>dependentRequired</code>, <code>dependentSchemas</code>, <code>unevaluated*</code>, <code>content*</code>, <code>$defs</code>, <code>$id</code>, <code>$anchor</code>, <code>$vocabulary</code>, <code>$schema</code>."
+
+#. heading
+#, fuzzy
+msgid "A schema as a resource"
+msgstr "Схема как ресурс"
+
+#. paragraph
+#, fuzzy
+msgid "The words of the core vocabulary — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$dynamicAnchor</code>, <code>$dynamicRef</code>, <code>$defs</code>, <code>$comment</code> — are passed as one <code>Resource</code> object:"
+msgstr "Слова базового словаря — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$dynamicAnchor</code>, <code>$dynamicRef</code>, <code>$defs</code>, <code>$comment</code> — передаются как один объект <code>Resource</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "They are gathered together not because they are rarely needed but because the specification declares them together: these are words not about the value but about the schema itself — how to address it and by which rules to read it. Hence the shared rules, which <code>Resource</code> now checks itself: a dialect and a vocabulary are admissible at the root of a resource only, that is, beside an <code>$id</code>, and in 3.0 the whole group is absent."
+msgstr "Собраны они не потому, что редко нужны, а потому что спецификация объявляет их вместе: это слова не о значении, а о самой схеме — как к ней обращаться и по каким правилам её читать. Поэтому общие правила, которые теперь проверяет сам <code>Resource</code>: диалект и словарь допустимы только в корне ресурса, то есть рядом с <code>$id</code>, а в 3.0 вся группа отсутствует."
+
+#. paragraph
+#, fuzzy
+msgid "Addressing stays by objects — raw reference strings are not to be written anywhere. A schema that lies in <code>$defs</code> is referred to just as an ordinary component is:"
+msgstr "Обращение остаётся через объекты — сырые строки-ссылки нигде писать не надо. Схема в <code>$defs</code> ссылается как обычный компонент:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$dynamicRef</code> takes an object as well rather than a string: the builder takes its <code>$dynamicAnchor</code> itself."
+msgstr "<code>$dynamicRef</code> тоже принимает объект, а не строку: сам билдер берёт его <code>$dynamicAnchor</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A dynamic anchor is found by name rather than by pointer, and that has two consequences. A target in a neighbouring file is written with that file — <code>other.yaml#node</code> — and a target that no document declares in <code>components.schemas</code> is refused at build time: written out in place, it has no name, and the reference would lead nowhere."
+msgstr "Динамический якорь находится по имени, а не по указателю, и это имеет два последствия. Цель в соседнем файле пишется вместе с этим файлом — <code>other.yaml#node</code> — а цель, которую ни один документ не объявляет в <code>components.schemas</code>, отвергается на этапе сборки: записанная на месте, она не имеет имени, и ссылка ведёт в никуда."
+
+#. heading
+#, fuzzy
+msgid "Several types and the null type"
+msgstr "Несколько типов и тип null"
+
+#. paragraph
+#, fuzzy
+msgid "In 3.1 <code>type</code> may be an array. A <code>null</code> in it is <code>nullable</code>, and it is read as before:"
+msgstr "В 3.1 <code>type</code> может быть массивом. <code>null</code> в нём — это <code>nullable</code>, и читается как раньше:"
+
+#. paragraph
+#, fuzzy
+msgid "A schema that has no other types at all is <code>{\"type\": \"null\"}</code>: a single value is admissible. It has a schema of its own, and in 3.0, where there is no such type, the build rejects it:"
+msgstr "Схема, у которой нет других типов вообще, — это <code>{\"type\": \"null\"}</code>: допустимо одно значение. У неё есть своя схема, а в 3.0, где такого типа нет, сборка отвергает её:"
+
+#. paragraph
+#, fuzzy
+msgid "A union of several types the package describes by the type of every variant, so <code>{\"type\": [\"string\", \"integer\"]}</code> is an <code>anyOf</code> of two schemas:"
+msgstr "Объединение нескольких типов пакет описывает через тип каждого варианта, так что <code>{\"type\": [\"string\", \"integer\"]}</code> — это <code>anyOf</code> из двух схем:"
+
+#. paragraph
+#, fuzzy
+msgid "Reading the compact form, the package lays it out the same way: the keywords that apply to one of the listed types go into its branch, and the common ones stay outside, through <code>allOf</code>."
+msgstr "Читая компактную форму, пакет раскладывает её так же: ключевые слова, относящиеся к одному из перечисленных типов, попадают в его ветку, а общие остаются снаружи через <code>allOf</code>."
+
+#. heading
+#, fuzzy
+msgid "A check without a declared type"
+msgstr "Проверка без объявленного типа"
+
+#. paragraph
+#, fuzzy
+msgid "<code>{\"minLength\": 3}</code> does not mean \"a string longer than two\": a value of any other type fits such a schema, because a check on strings does not apply to it. So a check may be written without declaring a type — <code>declareType: false</code> on the schema of the type in question:"
+msgstr "<code>{\"minLength\": 3}</code> не означает «строка длиннее двух»: такое значение подходит любого другого типа, потому что проверка строк к нему не относится. Поэтому проверку можно написать без объявления типа — <code>declareType: false</code> на схеме соответствующего типа:"
+
+#. paragraph
+#, fuzzy
+msgid "The other way round: with a type declared, a keyword about values of another type means nothing — <code>uniqueItems</code> on a string always holds, because a string is not an array. Such a keyword the package does not print (see \"What the build checks\", the third principle), and reading drops it: kube-openapi writes <code>uniqueItems: true</code> on every query parameter, and the Kubernetes document has 550 such places."
+msgstr "Наоборот: с объявленным типом ключевое слово о значениях другого типа не значит ничего — <code>uniqueItems</code> для строки всегда верно, потому что строка не массив. Такое ключевое слово пакет не печатает (см. «Что проверяет сборка», третий принцип), и при чтении оно отбрасывается: kube-openapi пишет <code>uniqueItems: true</code> на каждый query-параметр, и в документе Kubernetes 550 таких мест."
+
+#. heading
+#, fuzzy
+msgid "References to operations, and pagination"
+msgstr "Ссылки на операции и пагинация"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Link</code> points at an operation by the object rather than by a name: an operation that does not exist cannot be referred to that way. But an operation that refers to itself — the \"next page\" — cannot be passed to its own constructor, so the reference is deferred by a closure, as with recursive schemas:"
+msgstr "<code>Link</code> указывает на операцию через объект, а не через имя: на несуществующую операцию так сослаться нельзя. Но операция, ссылающаяся на саму себя — «следующая страница» — не может быть передана в свой собственный конструктор, поэтому ссылка откладывается через замыкание, как с рекурсивными схемами:"
+
+#. paragraph
+#, fuzzy
+msgid "An operation that has an <code>operationId</code> is printed by it, and one without by a pointer to its place (<code>operationRef: \"#/paths/~1users/get\"</code>). A Path Item Object lives in four places — <code>paths</code>, <code>webhooks</code>, <code>components.pathItems</code> and a Callback Object — and an operation in any of them is a target a Link may name: <code>operationId</code> \"MUST be resolved within the scope of the OpenAPI Description\", not within <code>paths</code>. When the target operation is in none of the documents handed to <code>Builder</code>, the build rejects that — including when the link names it by <code>operationId</code>, where the written document itself says nothing about where that operation is."
+msgstr "Операция с <code>operationId</code> печатается по нему, а без — через указатель на её место (<code>operationRef: \"#/paths/~1users/get\"</code>). Path Item Object находится в четырёх местах — <code>paths</code>, <code>webhooks</code>, <code>components.pathItems</code> и Callback Object — и операция в любом из них может быть целью, которую назовёт Link: <code>operationId</code> «ДОЛЖЕН разрешаться в рамках OpenAPI Description», а не в <code>paths</code>. Если целевая операция не входит ни в один из документов, переданных в <code>Builder</code>, сборка отвергает это — в том числе когда ссылка называет её по <code>operationId</code>, а сам написанный документ ничего не говорит о том, где эта операция."
+
+#. heading
+#, fuzzy
+msgid "References with a description of their own"
+msgstr "Ссылки со своим описанием"
+
+#. paragraph
+#, fuzzy
+msgid "Usually there is no reference to make: pass the object, and the builder puts the <code>$ref</code> in itself. A Reference Object is needed only where the reference has to override the component's description (in 3.1 it has a <code>summary</code> and a <code>description</code> of its own):"
+msgstr "Обычно ссылка не нужна: передайте объект, и билдер сам поместит <code>$ref</code>. Reference Object нужен только там, где ссылка должна переопределить описание компонента (в 3.1 у него есть свой <code>summary</code> и <code>description</code>):"
+
+#. paragraph
+#, fuzzy
+msgid "That gives <code>{\"$ref\": \"#/components/responses/NotFound\", \"description\": \"...\"}</code> and a bare <code>$ref</code> respectively. The target is given by the same object, so there is still one way to refer to something in this package."
+msgstr "Это даёт <code>{\"$ref\": \"#/components/responses/NotFound\", \"description\": \"...\"}</code> и голый <code>$ref</code> соответственно. Цель задаётся тем же объектом, так что в этом пакете по-прежнему один способ сослаться на что-то."
+
+#. paragraph
+#, fuzzy
+msgid "A request body, a parameter and a callback are referred to the same way:"
+msgstr "Тело запроса, параметр и callback ссылаются одинаково:"
+
+#. paragraph
+#, fuzzy
+msgid "An operation's list of parameters is checked for repeats: the specification counts a parameter unique by the pair \"name + location\", and a second <code>page</code> in query is rejected — even when the first is passed by name and the second as a reference."
+msgstr "Список параметров операции проверяется на повторы: спецификация считает параметр уникальным по паре «имя + место», и второй <code>page</code> в query отвергается — даже если первый передан по имени, а второй как ссылка."
+
+#. heading
+#, fuzzy
+msgid "Limitations"
+msgstr "Ограничения"
+
+#. list item
+#, fuzzy
+msgid "By the specification a <code>Security Requirement Object</code> refers to the schemes of its own document, so the scopes are not looked up in the neighbouring files. That is a limitation of the specification rather than of the package."
+msgstr "По спецификации <code>Security Requirement Object</code> ссылается на схемы безопасности своего документа, поэтому области действия не ищутся в соседних файлах. Это ограничение спецификации, а не пакета."
+
+#. list item
+#, fuzzy
+msgid "The invariants of the specification are checked rather than the meaning of the document: the package will catch an <code>{id}</code> without a parameter or inverted bounds, but it will not tell you that a schema describes something other than what the server returns."
+msgstr "Проверяются инварианты спецификации, а не смысл документа: пакет поймает <code>{id}</code> без параметра или инвертированные границы, но не скажет, что схема описывает не то, что возвращает сервер."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Развитие"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs the same on PHP 8.3 and 8.4 with <code>ext-yaml</code> — plus <code>composer real-world</code> and <code>composer validate-output</code> as a separate job: those reach for the network and for Node.js, and their failure should not look like a failure of the tests. PHP 8.5 is run as well, as a job that does not gate the build: <code>composer.json</code> allows <code>^8.3</code>, so the runtime has to be tried somewhere, but a deprecation raised inside php-cs-fixer or PHPStan on a runtime newer than they support is not a defect of this package."
+msgstr "CI работает одинаково на PHP 8.3 и 8.4 с <code>ext-yaml</code> — плюс <code>composer real-world</code> и <code>composer validate-output</code> как отдельная задача: они обращаются к сети и к Node.js, и их сбой не должен выглядеть как сбой тестов. PHP 8.5 тоже запускается, как задача, не блокирующая сборку: <code>composer.json</code> позволяет <code>^8.3</code>, поэтому среда выполнения где-то должна быть опробована, но устаревание, возникшее внутри php-cs-fixer или PHPStan на среде новее, чем они поддерживают, — не дефект этого пакета."
+
+#. paragraph
+#, fuzzy
+msgid "<code>composer coverage</code> prints which lines the suite never executed (it needs pcov or Xdebug; the test jobs deliberately run without a driver). The number itself is not a target — the point is to look at the untouched lines."
+msgstr "<code>composer coverage</code> показывает, какие строки набор тестов никогда не выполнял (требуется pcov или Xdebug; тестовые задачи специально запускаются без драйвера). Само число не цель — суть в том, чтобы посмотреть на не тронутые строки."
+
+#. paragraph
+#, fuzzy
+msgid "The tests are arranged as pairs of files: <code>tests/Cases/&lt;Test&gt;/Objects/&lt;name&gt;.php</code> returns the objects, and <code>tests/Cases/&lt;Test&gt;/Jsons/&lt;name&gt;.json</code> the expected result. New cases are picked up automatically; there is no need to register them in the test."
+msgstr "Тесты устроены парами файлов: <code>tests/Cases/&lt;Test&gt;/Objects/&lt;name&gt;.php</code> возвращает объекты, а <code>tests/Cases/&lt;Test&gt;/Jsons/&lt;name&gt;.json</code> — ожидаемый результат. Новые случаи подхватываются автоматически; регистрировать их в тесте не нужно."
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReadmeTest</code> separately executes every PHP example in this file, so the documentation cannot drift away from the code unnoticed."
+msgstr "<code>ReadmeTest</code> отдельно выполняет каждый PHP-пример в этом файле, чтобы документация не могла незаметно отдалиться от кода."
+
+#. paragraph
+#, fuzzy
+msgid "<code>RoundTripPropertyTest</code> does the same round trips on documents nobody wrote: <code>RandomDocument</code> combines the objects of the package at random — one file and several, both versions, JSON and YAML, brief and verbose — and the properties are stated as laws rather than as expected texts. Building has to be idempotent: what is read from a built document and built again has to come out the same text. The generator carries its own xorshift, so a failure names a seed that reproduces it."
+msgstr "<code>RoundTripPropertyTest</code> делает те же обратные преобразования над документами, которые никто не писал: <code>RandomDocument</code> случайным образом комбинирует объекты пакета — один файл и несколько, обе версии, JSON и YAML, краткие и подробные — а свойства формулируются как законы, а не как ожидаемые тексты. Сборка должна быть идемпотентной: то, что прочитано из собранного документа и собрано снова, должно дать тот же текст. Генератор использует свой xorshift, поэтому сбой называет семя, воспроизводящее его."
+
+#. paragraph
+#, fuzzy
+msgid "Four defects came out of it: a Link naming an operation that lives in <code>webhooks</code>, a <code>$dynamicRef</code> whose anchor is in a neighbouring file, an enumeration of strings that lost its content annotations, and a reference to a whole <code>components</code> section that nothing could read back."
+msgstr "Из этого выявилось четыре дефекта: Link, ссылающийся на операцию из <code>webhooks</code>, <code>$dynamicRef</code>, якорь которого находится в соседнем файле, перечисление строк, потерявшее аннотации содержимого, и ссылка на весь раздел <code>components</code>, которую ничего не могло прочитать обратно."
+
+#. paragraph
+#, fuzzy
+msgid "One property is about documents nobody could write on purpose: reading any text at all either succeeds or is refused with an exception of the package. A <code>TypeError</code>, a warning or a walk that never ends would mean the reader met a shape it does not describe. The documents are the generated ones, mutated — values replaced by values of another kind, keys dropped, subtrees wrapped, keys renamed to the ones the reader treats specially. That is how the hang on a recursive YAML anchor was found."
+msgstr "Одно свойство касается документов, которые никто не мог написать намеренно: чтение любого текста либо успешно, либо отвергается с исключением пакета. <code>TypeError</code>, предупреждение или бесконечный обход означали бы, что читатель встретил форму, которую он не описывает. Документы — сгенерированные, мутированные: значения заменены значениями другого рода, ключи удалены, поддеревья обёрнуты, ключи переименованы в те, которые читатель обрабатывает особым образом. Так было найдено зависание на рекурсивном YAML-якоре."
+
+#. paragraph
+#, fuzzy
+msgid "<code>composer coverage</code> says what the suite never executed — 98% of the lines at the time of writing. The point is the list rather than the number: it is how the unreachable <code>$type</code> parameter of the value reader, an unused method of the registry and the untested refusals of the deferred schema were found."
+msgstr "<code>composer coverage</code> говорит, чего набор тестов никогда не выполнял — 98% строк на момент написания. Суть в списке, а не в числе: так были найдены недостижимый параметр <code>$type</code> считывателя значений, неиспользуемый метод реестра и непроверенные отказы отложенной схемы."
+
+#. paragraph
+#, fuzzy
+msgid "<code>RealWorldTest</code> runs the full read → write round trip on real specifications (<code>tests/Cases/RealWorldTest</code>; the sources are in <code>SOURCES.md</code>) and compares the meaning rather than the text. Everything that counts as an insignificant difference is listed in one place — <code>tests/Support/SemanticDiff.php</code>."
+msgstr "<code>RealWorldTest</code> выполняет полный цикл чтение → запись на реальных спецификациях (<code>tests/Cases/RealWorldTest</code>; источники в <code>SOURCES.md</code>) и сравнивает смысл, а не текст. Всё, что считается несущественным различием, перечислено в одном месте — <code>tests/Support/SemanticDiff.php</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The large public specifications are too big for the repository, and a separate command checks those:"
+msgstr "Большие публичные спецификации слишком велики для репозитория, и отдельная команда проверяет их:"
+
+#. paragraph
+#, fuzzy
+msgid "Besides the large public APIs (GitHub in 3.0 and 3.1, Stripe, Twilio, Asana, Discord) it deliberately gathers documents from different generators: FastAPI (Airflow), NestJS (Immich), drf-spectacular (authentik), go-swagger (Ory Kratos), kube-openapi (Kubernetes), .NET (Sonarr), Go (Hyperledger FireFly), Spring Boot (Camunda 8), openapi-extractor for PHP (Nextcloud), the Elasticsearch specification compiler and Redocly's example. Each has habits of its own, and almost every one of them brought a bug along."
+msgstr "Помимо крупных публичных API (GitHub в 3.0 и 3.1, Stripe, Twilio, Asana, Discord) он намеренно собирает документы от разных генераторов: FastAPI (Airflow), NestJS (Immich), drf-spectacular (authentik), go-swagger (Ory Kratos), kube-openapi (Kubernetes), .NET (Sonarr), Go (Hyperledger FireFly), Spring Boot (Camunda 8), openapi-extractor для PHP (Nextcloud), компилятор спецификации Elasticsearch и пример от Redocly. У каждого свои привычки, и почти каждый принёс с собой баг."
+
+#. paragraph
+#, fuzzy
+msgid "Two documents on that list the specification does not admit, and the package rejects them: Sonarr has a path parameter that the path template does not carry, Kratos a security requirement with an undeclared scheme. They cannot be read (the package's objects do not express such a thing), and quietly fixing them would be a lie, so what is checked is the refusal itself and its wording: the wording is what whoever brings such a document gets."
+msgstr "Два документа из этого списка спецификация не допускает, и пакет отвергает их: у Sonarr есть параметр пути, которого нет в шаблоне пути, а у Kratos — требование безопасности с не объявленной схемой. Их нельзя прочитать (объекты пакета не выражают такого), и тихо исправлять их было бы ложью, поэтому проверяется сам отказ и его формулировка: формулировка — то, что получает тот, кто приносит такой документ."
+
+#. paragraph
+#, fuzzy
+msgid "The report separately counts the places where the package chose an equivalent form over the original (a union of types becomes an <code>anyOf</code>, an enumeration beside an applicator becomes an <code>allOf</code>). Repeating that layout inside the check is out of the question — it would compare the code with itself — so an independent condition is checked there: that not a single value was lost."
+msgstr "Отчёт отдельно считает места, где пакет выбрал эквивалентную форму вместо исходной (объединение типов становится <code>anyOf</code>, перечисление рядом с аппликатором становится <code>allOf</code>). Повторять эту разметку внутри проверки нельзя — это сравнило бы код с самим собой — поэтому там проверяется независимое условие: что не потеряно ни одного значения."
+
+#. paragraph
+#, fuzzy
+msgid "The read → write round trip proves the document was not lost, but not that it is valid: the package could read and write in the same wrong way. That is exactly how a parameter with <code>content</code> lived for a while — the content type was printed as a <code>mimeType</code> field instead of a key inside <code>content</code>, and the reader read that mistake back. So the output is checked by a third-party validator:"
+msgstr "Цикл чтение → запись доказывает, что документ не потерян, но не то, что он валиден: пакет мог читать и записывать одинаково неправильно. Именно так параметр с <code>content</code> некоторое время существовал — тип контента печатался как поле <code>mimeType</code> вместо ключа внутри <code>content</code>, и читатель считывал эту ошибку обратно. Поэтому вывод проверяется сторонним валидатором:"
+
+#. paragraph
+#, fuzzy
+msgid "The command builds every <code>BuilderTest</code> case in JSON <b>and</b> in YAML — the YAML encoder is our own, and its mistakes are invisible in JSON (that is how the empty maps inside a sequence were found) — and runs Redocly's structural rules. Among the cases are <code>kitchen-sink-30</code> and <code>kitchen-sink-31</code>: one document per version, holding every object of the specification."
+msgstr "Команда собирает каждый случай <code>BuilderTest</code> в JSON <b>и</b> в YAML — энкодер YAML наш собственный, и его ошибки невидимы в JSON (так были найдены пустые карты внутри последовательности) — и запускает структурные правила Redocly. Среди случаев <code>kitchen-sink-30</code> и <code>kitchen-sink-31</code>: по одному документу на версию, содержащий каждый объект спецификации."
+
+#. paragraph
+#, fuzzy
+msgid "The places where the validator itself departs from the specification are listed in <code>KNOWN_DEFECTS</code> inside <code>tools/validate-output.php</code> — every one of them checked against the text of the specification:"
+msgstr "Места, где сам валидатор отклоняется от спецификации, перечислены в <code>KNOWN_DEFECTS</code> внутри <code>tools/validate-output.php</code> — каждое из них проверено по тексту спецификации:"
+
+#. list item
+#, fuzzy
+msgid "Redocly expects a string from <code>$vocabulary</code>, while JSON Schema 2020-12 declares it an object of URI =&gt; bool."
+msgstr "Redocly ожидает строку из <code>$vocabulary</code>, в то время как JSON Schema 2020-12 объявляет его объектом URI => bool."
+
+#. list item
+#, fuzzy
+msgid "Spectral (<code>oas3-schema</code>) carries the OAS 3.1.0 schema, which has no <code>$ref</code> on a Path Item (the 3.1.1 text does have it) and has a typo in the Link Object, <code>body</code> instead of <code>server</code>."
+msgstr "Spectral (<code>oas3-schema</code>) содержит схему OAS 3.1.0, в которой нет <code>$ref</code> на Path Item (в тексте 3.1.1 он есть) и есть опечатка в Link Object: <code>body</code> вместо <code>server</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A check that fails on somebody else's mistakes is worse than no check at all, so such a list is kept explicitly and with an explanation rather than silenced wholesale."
+msgstr "Проверка, которая не проходит из-за чужих ошибок, хуже, чем отсутствие проверки, поэтому такой список хранят явно и с пояснением, а не отключают целиком."
+
+#. heading
+#, fuzzy
+msgid "Licence"
+msgstr "Лицензия"
+
+#. paragraph
+#, fuzzy
+msgid "MIT. See <a href=\"https://github.com/EugeneErg/OpenApi/blob/main/LICENSE\">LICENSE</a>."
+msgstr "MIT. См. <a href=\"https://github.com/EugeneErg/OpenApi/blob/main/LICENSE\">LICENSE</a>."
+
+#. paragraph
+#, fuzzy
+msgid "Parsing JSON is built in. YAML needs <code>ext-yaml</code>, or a dozen lines of your own over <code>DecoderInterface</code>. <code>YamlDecoder</code> reads by the YAML 1.2 core schema, as OpenAPI requires: by default ext-yaml follows YAML 1.1 and turns <code>no</code> and <code>on</code> into booleans, and <code>12:30</code> and <code>1,5</code> into numbers. It also keeps <code>{}</code> apart from <code>[]</code>, which ext-yaml by itself returns alike: <code>security: [{}]</code> stays a requirement that may be met without authorization. One limitation: <code>1e3</code> and <code>0o17</code> ext-yaml hands over as a string before the parsing even starts, so they are better avoided in the numeric keywords."
+msgstr "Парсинг JSON встроен. YAML требует <code>ext-yaml</code>, или около десятка строк своего кода поверх <code>DecoderInterface</code>. <code>YamlDecoder</code> читает в соответствии с ядерной схемой YAML 1.2, как требует OpenAPI: по умолчанию ext-yaml следует YAML 1.1 и превращает <code>no</code> и <code>on</code> в булевы значения, а <code>12:30</code> и <code>1,5</code> — в числа. Он также разделяет <code>{}</code> и <code>[]</code>, которые ext-yaml сам по себе возвращает одинаково: <code>security: [{}]</code> остаётся требованием, которое может быть удовлетворено без авторизации. Ограничение: <code>1e3</code> и <code>0o17</code> ext-yaml передаёт как строку ещё до начала разбора, поэтому в числовых ключевых словах их лучше избегать."
+
+#, fuzzy
+#~ msgid "Parsing JSON is built in. YAML needs <code>ext-yaml</code>, or a dozen lines of your own over <code>DecoderInterface</code>. <code>YamlDecoder</code> reads by the YAML 1.2 core schema, as OpenAPI requires: by default ext-yaml follows YAML 1.1 and turns <code>no</code> and <code>on</code> into booleans, and <code>12:30</code> and <code>1,5</code> into numbers. One limitation: <code>1e3</code> and <code>0o17</code> ext-yaml hands over as a string before the parsing even starts, so they are better avoided in the numeric keywords."
+#~ msgstr "Разбор JSON встроен. YAML требует <code>ext-yaml</code>, или десятка своих строк поверх <code>DecoderInterface</code>. <code>YamlDecoder</code> читает по основной схеме YAML 1.2, как требует OpenAPI: по умолчанию ext-yaml следует YAML 1.1 и превращает <code>no</code> и <code>on</code> в логические значения, а <code>12:30</code> и <code>1,5</code> — в числа. Ограничение: <code>1e3</code> и <code>0o17</code> ext-yaml передаёт как строку ещё до начала разбора, поэтому в числовых ключевых словах их лучше избегать."

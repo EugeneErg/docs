@@ -191,6 +191,7 @@ export const products = [
         { link: 'matching', text: 'Matching and replacing' },
         { link: 'syntax-tree', text: 'The syntax tree' },
         { link: 'analysing', text: 'Analysing patterns' },
+        { link: 'ecmascript', text: 'JavaScript and JSON Schema' },
       ] },
     ],
     extras: [{ link: 'playground', text: 'Playground' }],
@@ -199,6 +200,7 @@ export const products = [
         { slug: 'regular-expression', repo: 'RegularExpression', name: 'eugene-erg/regular-expression', summary: 'PCRE patterns as objects: strings that match them or miss them, matching with exceptions, the syntax tree.' },
       ] },
       { title: 'Tools', packages: [
+        { slug: 'phpunit', repo: 'regular-expression-phpunit', name: 'eugene-erg/regular-expression-phpunit', summary: 'PHPUnit assertions: two patterns match the same, proven; a validator accepts what a pattern does; no ReDoS.' },
         { slug: 'regex-grammar', repo: 'regex-grammar', name: 'eugene-erg/regex-grammar', summary: 'Recursive patterns as parsers: (?(DEFINE)…), (?&name) and (?R) become a grammar whose named groups are the nodes of a tree.' },
       ] },
       { title: 'Under the hood', packages: [

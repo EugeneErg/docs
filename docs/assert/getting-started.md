@@ -14,10 +14,10 @@ PHP 8.3+ with `ext-mbstring`. There are no other dependencies.
 use EugeneErg\Assert\Assert;
 
 $signup = Assert::all(
-    Assert::key('email')->isString()->matchesRegularExpression('/^[^@\s]+@[^@\s]+$/'),
+    Assert::key('email')->isString()->regex('/^[^@\s]+@[^@\s]+$/'),
     Assert::key('password')->isString()->length()->between(8, 64),
     Assert::key('passwordRepeat')->equal(Assert::ref('password')),
-    Assert::key('age')->optional()->isInteger()->greaterThanOrEqual(18),
+    Assert::key('age')->optional()->isInt()->greaterThanOrEqual(18),
 );
 ```
 

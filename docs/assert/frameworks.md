@@ -119,9 +119,29 @@ Route::get('/orders/{id}', #[Responds(OrderView::class)] fn(ShowOrder $query) =>
 
 Give such a route a name: the document takes the name of the operation from it.
 
+### Data as the return type
+
+A controller can also return its data directly. The return type says what it answers, and `#[Status]` gives the code: on the data class (`#[Status(202)] final class Queued`) or on the method. Without it the code is 200, and 204 for `void`.
+
+```php
+/** @throws OrderNotFound */
+#[Status(201)]
+public function create(NewOrder $order): OrderView
+{
+    return $this->orders->create($order);
+}
+
+#[Status(404)]
+final class OrderNotFound extends FailureException {}   // throw new OrderNotFound('No order 7');
+```
+
+A `Failure` the controller throws (a `FailureException`, or any exception implementing the interface) is answered with its `Problem` in `application/problem+json`; in Laravel it is not reported, and it stays a Problem whatever `assert.errors` is. The `@throws` of the controller put each status of its failures into the document.
+
+What the framework writes itself is left to it: a `Response`, a `Reply`, `mixed`, and in Laravel models, collections, views and other `Responsable` objects. A nullable data class (`?OrderView`) is an error, since null answers nothing: return `void` or declare `#[Responds]`.
+
 ## Routes for the OpenAPI document
 
-With eugene-erg/assert-open-api installed, each adapter's `OpenApi\RouteDescriber` describes the routes whose controller or closure declares `#[Responds]`. The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out.
+With eugene-erg/assert-open-api installed, each adapter's `OpenApi\RouteDescriber` describes the routes whose controller or closure declares `#[Responds]` or returns a data class (or `void`). The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out.
 
 ```php
 // Symfony: the security scheme of each firewall, by its pattern
@@ -138,8 +158,12 @@ What each description takes from the route:
 - A route answering GET does not get a separate HEAD.
 - A route answering any method is left out, with a warning.
 - The request class is the controller argument marked `#[FromRequest]`. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files.
-- The responses are the `#[Responds]` of the controller.
-- Access in Symfony comes from `#[IsGranted]`. In Laravel it comes from the `auth` and `can` middleware.
+- The responses are the `#[Responds]` of the controller, or its return type with `#[Status]`.
+- Each status of the failures in its `@throws` is a `Problem` response.
+- Access in Symfony comes from `access_control` in `security.yaml` and from `#[IsGranted]`. Any role of the rule lets a caller in, and every role of `#[IsGranted]` is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of `servers`. OpenAPI cannot say who calls from where, so a rule only for your internal network is written in words into the description of the operation, and the command warns. A rule that differs by host, scheme, method or path for one route is an error.
+- Access in Laravel comes from `auth`, `auth.basic` and `can`, wherever the route gets them: on the route, from its controller (`HasMiddleware`, or `middleware()` in the constructor), from a middleware group, or through an alias, including your own `Authenticate` class.
+- If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open.
+- The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description.
 
 `$described->warnings` lists what could not be described.
 
@@ -159,7 +183,33 @@ Commit the file, so every change of the API shows in review as a diff of the doc
 - run: php artisan assert:openapi --check
 ```
 
+The servers of the API go in `servers`, as a list of URLs, or of a URL with a description each.
+
+With `examples: true` (`'examples' => true` in Laravel) the document gets an example for each string with a pattern: the simplest string the pattern matches, by [eugene-erg/regular-expression](/regex/). It is off by default, because readers take an example as a promise: "AAA-0000" passes a pattern of currency codes and is not one. A string with a format, an enumeration or a second pattern gets no example, and neither does one whose example would break its length.
+
+The command also warns about patterns worth a second look, such as a pattern open to ReDoS or a `$` without `D`; `--check` does not fail on them.
+
 The command also prints the warnings of the routes and the rules the document cannot express, such as `iban`.
+
+### Moving an application over gradually
+
+An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:
+
+```bash
+bin/console assert:openapi --base legacy.json     # or base: in config/packages/assert.yaml
+php artisan assert:openapi --base=legacy.json     # or 'base' in config/assert.php
+```
+
+The routes of Assert are laid into the base:
+
+- An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named.
+- Everything else in the base stays as it is.
+- Schemas that only the replaced operations needed are removed.
+- The command prints how many it replaced; `-v` lists them.
+
+Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option.
+
+Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml.
 
 ## Messages
 

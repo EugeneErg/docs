@@ -6,12 +6,13 @@ This library turns the pattern into the inputs:
 
 ```php
 use EugeneErg\RegularExpression\RegularExpression;
+use EugeneErg\RegularExpression\Generation\StringGenerator;
 
 $sku = RegularExpression::fromPattern('/[A-Z]{3}-\d{4}/');
 
-$sku->generate();                         // e.g. "GEE-0403"
-$sku->generateMany(20);                   // twenty different SKUs
-$sku->generateMany(20, matching: false);  // twenty near misses, e.g. "FCN9867", "YQO8-68", "IMJ4-282", "EEL-403["
+(new StringGenerator())->generate($sku);                         // e.g. "GEE-0403"
+(new StringGenerator())->generateMany($sku, 20);                   // twenty different SKUs
+(new StringGenerator())->generateMany($sku, 20, matching: false);  // twenty near misses, e.g. "FCN9867", "YQO8-68", "IMJ4-282", "EEL-403["
 ```
 
 What sets it apart:
@@ -33,5 +34,5 @@ The same `RegularExpression` object also matches, replaces and splits — with a
 ## When not to use it
 
 - **Only a safer `preg_*`.** If you never generate strings, composer/pcre is the smaller, de-facto standard wrapper.
-- **Static analysis of patterns.** For ReDoS detection, explaining patterns, or PHPStan, Psalm and Rector rules, PHPRegex is the richer toolkit.
-- **Strings from other regex dialects.** Patterns are read as PCRE2 reads them; JavaScript or POSIX patterns may mean something else.
+- **Reports for an audit.** ReDoS, linting, explaining, PHPStan, Psalm, Rector and a language server are [here too](/regex/analysing); PHPRegex has more rules and more report formats.
+- **Other regex dialects.** Patterns are read as PCRE2 reads them. JavaScript's are [translated](/regex/ecmascript) both ways; POSIX, Java or .NET patterns may mean something else.

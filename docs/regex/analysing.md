@@ -1,9 +1,13 @@
 # Analysing patterns
 
+Each analysis is a class that takes the pattern: `Explain\Explainer`, `Pcre\Requirements`, `ReDoS\Detector`,
+`Lint\Linter` and `Optimize\Optimizer`, all under `EugeneErg\RegularExpression\`. Since 3.0 none of them is a
+method of `RegularExpression`.
+
 ## In plain words
 
 ```php
-RegularExpression::fromPattern('/^(?<y>\d{4})-(\d\d)$/m')->explain();
+(new Explainer())->explain(RegularExpression::fromPattern('/^(?<y>\d{4})-(\d\d)$/m'));
 ```
 
 ```
@@ -21,7 +25,7 @@ One part per line, nested as the pattern is. The `m` and `s` modes, including th
 ## ReDoS
 
 ```php
-$found = RegularExpression::fromPattern('/^(a+)+$/')->findReDoS();
+$found = (new Detector())->find(RegularExpression::fromPattern('/^(a+)+$/'));
 
 $found[0]->kind;     // "exponential" (or "polynomial")
 $found[0]->part;     // "(a+)+"
@@ -39,17 +43,17 @@ PHP builds bring different PCRE2 releases; a pattern written on one may not comp
 ```php
 $pattern = RegularExpression::fromPattern('/(*pla:a)(?<n>a){2,}+\g<n>/');
 
-$pattern->pcreRequirements();
+(new Requirements())->of($pattern);
 // ['alphabetic assertion names: (*pla:…), (*atomic:…)' => '10.33']
-$pattern->minimumPcreVersion();   // "10.33"
+(new Requirements())->minimum($pattern);   // "10.33"
 ```
 
-The syntax a release brought, from 10.23 to 10.47, the newest first; `minimumPcreVersion()` is `"10.30"` for a pattern that needs nothing newer. It is checked against a real PCRE2 10.42 on the PCRE2 test suite, both ways: each pattern it says needs a release after 10.42 is one 10.42 refuses to compile, and each pattern 10.42 refuses is one it says needs a later release.
+The syntax a release brought, from 10.23 to 10.47, the newest first; `minimum()` is `"10.30"` for a pattern that needs nothing newer. It is checked against a real PCRE2 10.42 on the PCRE2 test suite, both ways: each pattern it says needs a release after 10.42 is one 10.42 refuses to compile, and each pattern 10.42 refuses is one it says needs a later release.
 
 ## Lint
 
 ```php
-foreach (RegularExpression::fromPattern('/^(?:jpe?g|png|gif)$|[A-z]+\.[jpg|png]/')->lint() as $finding) {
+foreach (Linter::default()->lint(RegularExpression::fromPattern('/^(?:jpe?g|png|gif)$|[A-z]+\.[jpg|png]/')) as $finding) {
     echo "$finding->severity $finding->rule: $finding->part → $finding->fix\n";
 }
 // warning class.suspiciousRange: A-z → A-Za-z
@@ -62,23 +66,49 @@ Each `Finding` has the `rule`, a `severity`, a `message` in plain English, the `
 |---|---|
 | error | `unicode.multibyteWithoutU`: `[é]` or `é+` without `u` — PCRE reads the character as bytes |
 | warning: never matches | `anchor.impossible` (`a^b`, `a\zb`, `a$b`), `anchor.impossibleBoundary` (`a\bb`), `backreference.unset` (`\1(a)`), `quantifier.possessiveImpossible` (`a*+a`), `lookaround.impossible` (`(?=a)b`), `alternation.unreachable` (`(?:dog\|dogs)` at the end) |
-| warning | `anchor.alternation` (`^a\|b\|c$`), `class.suspiciousRange` (`[A-z]`), `class.alternation` (`[jpg\|png]`), `class.octalReference` (`[\1]`), `unicode.propertyWithoutU`, `quantifier.lazyAtEnd` (`a.+?`), `quantifier.emptyRepeat` (`(a*)*`), `quantifier.assertion` (`(?=a)+`), `alternation.dotNewline` (`(.\|\n)`), `alternation.duplicate`, `quantifier.zero` (`b{0}`), `redos` |
-| info | `class.digits` (`[0-9]`), `quantifier.mergeable` (`\d\d\d\d`, `aa*`), `alternation.characters` (`(?:a\|b)`), `alternation.empty` (`(?:ab\|)`), `group.redundant` (`(?:ab)c`), `group.empty`, `group.emptyCapture`, `class.duplicate` (`[a-z_\d0-9]`), `class.single` (`[.]`), `class.singleRange` (`[a-a]`), `quantifier.redundant` (`b{1}`), `modifier.unused` (`/\d+/i`), `modifier.redundant` (`(?i)` under `i`), `group.quantifiedCapture` (`(\d)+`), `literal.invisible`, `anchor.dollarNewline` (`^\d+$` lets `"1\n"` through) |
+| warning | `anchor.alternation` (`^a\|b\|c$`), `class.suspiciousRange` (`[A-z]`), `class.alternation` (`[jpg\|png]`), `class.octalReference` (`[\1]`), `unicode.propertyWithoutU`, `quantifier.lazyAtEnd` (`a.+?`), `quantifier.emptyRepeat` (`(a*)*`), `quantifier.assertion` (`(?=a)+`), `alternation.dotNewline` (`(.\|\n)`), `alternation.duplicate`, `quantifier.zero` (`b{0}`), `redos`, `class.grapheme` (`[👨‍👩‍👧]`: one character to the eye, several to a class), `pcre.meaningChanges` (`a{,3}`: text before PCRE2 10.43, a repeat since) |
+| warning: by [proof](#compare) | `pattern.impossible` (`^(?=.*\d)[a-z]+$`: no string matches), `alternation.redundant` (`(?:[\w%]\|%[0-9A-F]{2})*`: the class takes the `%` already), `group.alwaysEmpty` (`^\w+(\d*)$`) |
+| info | `class.digits` (`[0-9]`), `quantifier.mergeable` (`\d\d\d\d`, `aa*`), `alternation.characters` (`(?:a\|b)`), `alternation.empty` (`(?:ab\|)`), `group.redundant` (`(?:ab)c`), `group.empty`, `group.emptyCapture`, `class.duplicate` (`[a-z_\d0-9]`), `class.single` (`[.]`), `class.singleRange` (`[a-a]`), `quantifier.redundant` (`b{1}`), `modifier.unused` (`/\d+/i`), `modifier.redundant` (`(?i)` under `i`), `group.quantifiedCapture` (`(\d)+`), `literal.invisible`, `lookaround.redundant` (`(?!a)b`), `anchor.dollarNewline` (`^\d+$` lets `"1\n"` through) |
 
-35 rules in all. A rule speaks only when it is sure: `^\s+|\s+$` trims both ends and is left alone, `^` after a line break in `m` mode is fine, a lazy repeat in `U` mode is greedy, `[\w.+-]` is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by `(*FAIL)`, and every simplification matches all the same.
+41 rules in all. A rule speaks only when it is sure: `^\s+|\s+$` trims both ends and is left alone, `^` after a line break in `m` mode is fine, a lazy repeat in `U` mode is greedy, `[\w.+-]` is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by `(*FAIL)`, and every simplification matches all the same.
 
 `lint(reDoSSeconds: 0)` leaves the ReDoS search out.
 
 ## Optimize
 
 ```php
-$o = RegularExpression::fromPattern('/(?:[0-9][0-9][0-9][0-9])-(?:a|b)/i')->optimize();
+$o = Optimizer::default()->optimize(RegularExpression::fromPattern('/(?:[0-9][0-9][0-9][0-9])-(?:a|b)/i'));
 
 $o->optimized;   // /\d{4}-[ab]/i
 $o->changes;     // ['[0-9] becomes \d', '\d\d\d\d becomes \d{4}', '(?:\d{4}) becomes \d{4}', 'a|b becomes [ab]', …]
 ```
 
-It makes the simplifications the linter reports, and drops a lazy repeat that ends the pattern, a branch written twice and modifiers that change nothing. Every set of rewrites is kept only when PCRE matches the same with both patterns — every match, its groups and offsets — on strings made from each of them, their near misses and strings containing a match. That is a check, not a proof; on the PCRE2 test suite no optimized pattern matches a subject differently.
+It makes the simplifications the linter reports, and drops a lazy repeat that ends the pattern, a branch written twice and modifiers that change nothing. Every set of rewrites is [proven](#compare) to give the same `$matches` for every string, and `$o->proven` says so. Where a pattern is beyond proof (a backreference, recursion), PCRE must match the same with both patterns on strings made from each of them, their near misses and strings containing a match.
+
+## Compare
+
+What holds of two patterns for every string there is, not for a sample, with the shortest string that refutes it:
+
+```php
+use EugeneErg\RegularExpression\Automata\Comparer;
+
+$comparer = new Comparer();
+$digits = RegularExpression::fromPattern('/^\d+$/');
+
+$comparer->same($digits, RegularExpression::fromPattern('/^[0-9]+$/'))->holds;     // true: proven
+$comparer->same($digits, RegularExpression::fromPattern('/^\d+$/D'))->subject;     // "0\n": not the same, and why
+```
+
+| | True when |
+|---|---|
+| `same($a, $b)` | both give the same `$matches`, groups included, in `preg_match()`, `preg_match_all()`, `preg_replace()` and `preg_split()`; `groups: false` compares the whole match only |
+| `matchSame($a, $b)` | both find a match in the same strings, wherever it is |
+| `includes($wide, $narrow)` | `$wide` finds a match in every string `$narrow` does |
+| `disjoint($a, $b)` | no string has a match of both: two routes that never clash |
+
+`holds` is `true`, `false`, or `null` when it cannot be told, with the `reason`: backreferences, recursion, conditions on groups, `\X`, `\K`, verbs such as `(*SKIP)`, groups captured in a lookaround, `u` on one side only, or too many states. Lookarounds, atomic groups, possessive and lazy repeats and the order of branches are covered. A `false` is confirmed by PCRE before it is given.
+
+The engine is checked against PCRE itself on its own test suite and on 671 patterns from real code. Of those, 645 can be proven the same as their normalized form, in 3 ms at the median.
 
 ## PHPStan
 
@@ -106,6 +136,18 @@ parameters:
         lintSimplifications: true   # off by default
 ```
 
+### preg_*() calls
+
+The constant patterns of `preg_match()`, `preg_replace()` and the others are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:
+
+```php
+preg_match('/^[A-z]+$/', $name);              // the range A-z takes the punctuation between letters and digits too
+preg_replace('/(\w+)/', '$10', $text);        // no group 10, it is replaced by nothing: write ${1}0
+preg_replace('/(?<y>\d+)/', '${y}', $text);   // put in as it is written: a replacement takes groups by number only
+```
+
+A pattern that does not compile is reported by PHPStan itself. `preg: false` switches this off.
+
 ### Laravel and Symfony
 
 Frameworks keep patterns in plain strings. The extension knows where to look and checks them as its own — compiling, lint, ReDoS — without depending on either framework:
@@ -130,7 +172,7 @@ A route's part is checked as the router compiles it: anchored, with `sDu`. `fram
 
 ## Psalm
 
-The same checks — patterns that do not compile, ReDoS, the linter, the patterns of Laravel and Symfony — run in Psalm:
+The same checks — patterns that do not compile, ReDoS, the linter, `preg_*()` calls, the patterns of Laravel and Symfony — run in Psalm:
 
 ```bash
 vendor/bin/psalm-plugin enable eugene-erg/regular-expression
@@ -145,7 +187,7 @@ vendor/bin/psalm-plugin enable eugene-erg/regular-expression
 </plugins>
 ```
 
-The settings are those of the PHPStan extension, all optional: `reDoS`, `reDoSSeconds`, `lint`, `lintSimplifications`, `frameworks`. The issues are `InvalidRegularExpression`, `RegularExpressionReDoS`, `RegularExpressionLint` and `UnknownRegularExpressionGroup`.
+The settings are those of the PHPStan extension, all optional: `reDoS`, `reDoSSeconds`, `lint`, `lintSimplifications`, `preg`, `frameworks`. The issues are `InvalidRegularExpression`, `RegularExpressionReDoS`, `RegularExpressionLint` and `UnknownRegularExpressionGroup`.
 
 The groups are typed as in PHPStan. For Psalm, `RegularExpression` and `MatchResult` take the pattern as a template, which `match()` and `matchAll()` carry on:
 
@@ -157,7 +199,7 @@ $m?->group('tld');    // string|null
 $m?->group('hots');   // UnknownRegularExpressionGroup
 ```
 
-A plain `RegularExpression` in a signature still means any pattern. The callback of `replace()` is not typed this way in Psalm yet.
+A plain `RegularExpression` in a signature still means any pattern. The callback of `replace()` gets the same type.
 
 ## Rector
 
@@ -190,12 +232,39 @@ One pattern at a time, with no analyser:
 vendor/bin/regex lint '/^[A-z]+$/'           # --all adds the notes, --json
 vendor/bin/regex explain '/^(?<y>\d{4})$/'
 vendor/bin/regex optimize '/[0-9][0-9]+/'
+vendor/bin/regex compare '/^\d+$/' '/^\d+$/D'   # not the same: "0\n"; --no-groups
 vendor/bin/regex generate '/[A-Z]{2}\d{3}/' --count=5 --seed=1   # --not, --containing, --min, --max
 vendor/bin/regex redos '/^(a+)+$/'
 vendor/bin/regex pcre '/(*pla:a)b/'
+vendor/bin/regex lsp                         # the language server, see below
 ```
 
-`-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, or `redos` an input PCRE gives up on, and 2 for a pattern that does not compile.
+`-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, `redos` an input PCRE gives up on or `compare` a difference, and 2 for a pattern that does not compile or a comparison that cannot be decided.
+
+## In the editor
+
+`vendor/bin/regex lsp` is a language server. An editor that speaks the Language Server Protocol shows, as you write PHP:
+
+- the findings of the linter and ReDoS under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;
+- on hover, the pattern in plain words, with strings it matches and strings it does not;
+- quick fixes: those of the linter, and "Simplify" where the shorter pattern is proven to match the same.
+
+It reads the patterns of `preg_*()` calls, of this library, and of the rules of Laravel, Symfony and Assert. It needs `composer require --dev nikic/php-parser`.
+
+In **PhpStorm** install the free plugin [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) and add a language server in its settings: the command `php $PROJECT_DIR$/vendor/bin/regex lsp`, and in *Mappings*, *File name patterns*, `*.php` with the language id `php`.
+
+In **Neovim** 0.11 and later:
+
+```lua
+vim.lsp.config('regex', {
+  cmd = { 'vendor/bin/regex', 'lsp' },
+  filetypes = { 'php' },
+  root_markers = { 'composer.json' },
+})
+vim.lsp.enable('regex')
+```
+
+Helix and Sublime Text, and the settings, are in the [README](https://github.com/EugeneErg/RegularExpression#in-the-editor). VS Code starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as [Generic LSP Client](https://github.com/llllvvuu/vscode-glspc), takes the command `vendor/bin/regex lsp` for PHP files in its settings.
 
 ## In real code
 

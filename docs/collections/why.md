@@ -25,4 +25,4 @@ function notify(Users $users): void { /* every element is a User, guaranteed */ 
 - **Data you only pass through.** A decoded JSON payload that goes straight into a template does not need a type.
 - **You need mutation.** These collections are immutable by design; there is no mutable variant.
 
-How it compares with ramsey/collection, loophp/collection and noctud/collection: [Comparison](/collections/comparison).
+How it compares with ramsey/collection, loophp/collection, noctud/collection and eboreum/collections: [Comparison](/collections/comparison).

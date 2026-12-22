@@ -46,7 +46,7 @@ $sync = new CatalogSync($translator, __DIR__, [
     new FilePattern('lang/{locale}.json', 'json', 'lang/*.json'),
 ]);
 
-foreach ($sync->sync('en', ['de', 'fr']) as $file) {
+foreach ($sync->sync('en', ['de', 'fr'])->files as $file) {
     echo $file->path, ' ', $file->action->name, ' ', count($file->machineKeys), " machine\n";
 }
 ```

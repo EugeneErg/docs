@@ -19,6 +19,7 @@ use EugeneErg\GoogleInformalIcuI18nTranslator\Client\Client;
 use EugeneErg\GoogleInformalIcuI18nTranslator\Client\PsrClient;
 use EugeneErg\GoogleInformalIcuI18nTranslator\GoogleInformalTranslator;
 use EugeneErg\ICUMessageFormatParser\Parser;
+use EugeneErg\IcuI18nTranslator\Exceptions\UnwritableMessagesException;
 use EugeneErg\MarkdownFormatterIcuI18nTranslator\MarkdownFormatter;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Client\ClientInterface;
@@ -165,4 +166,9 @@ $translator = $storage->translator(
 );
 
 $translator->addFile('markdown', $name, $page, 'en');
-echo $translator->updateFile('markdown', $name, $page, $locale);
+
+try {
+    echo $translator->updateFile('markdown', $name, $page, $locale);
+} catch (UnwritableMessagesException $exception) {
+    echo $exception->content; // a text Google did not translate stays in English
+}

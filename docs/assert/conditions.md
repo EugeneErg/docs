@@ -5,7 +5,7 @@
 `optional($ref, $rule)` passes when the key is missing. When the key is present, the rule must hold, even if the value is `null`:
 
 ```php
-$age = Assert::optional(Assert::ref('age'), Assert::isInteger(Assert::ref('age')));
+$age = Assert::optional(Assert::ref('age'), Assert::isInt(Assert::ref('age')));
 
 $age->validate([]);              // true
 $age->validate(['age' => 5]);    // true
@@ -38,6 +38,6 @@ The condition's own failures are never reported, and `not()` does not negate the
 `not(when(c, t, e))` negates the branch that was chosen. Without `$else`, a failed condition is reported instead, because "c and not t" needs `c`:
 
 ```php
-Assert::not(Assert::optional(Assert::ref('age'), Assert::isInteger(Assert::ref('age'))))->violations([]);
+Assert::not(Assert::optional(Assert::ref('age'), Assert::isInt(Assert::ref('age'))))->violations([]);
 // age must exist
 ```

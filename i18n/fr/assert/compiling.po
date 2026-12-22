@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Compiling"
+msgstr "Compilation"
+
+#. paragraph
+#, fuzzy
+msgid "A rule that runs many times can be compiled: its check is written once as plain PHP code that reads the data directly, with no objects per rule."
+msgstr "Une règle qui s'exécute plusieurs fois peut être compilée : sa vérification est écrite une seule fois sous forme de code PHP brut qui lit les données directement, sans objet par règle."
+
+#. heading
+#, fuzzy
+msgid "How it works"
+msgstr "Fonctionnement"
+
+#. paragraph
+#, fuzzy
+msgid "The compiled code only answers one question: do the data pass? For the rule above it looks like this:"
+msgstr "Le code compilé ne répond qu'à une seule question : les données sont-elles valides ? Pour la règle ci-dessus, cela ressemble à ceci :"
+
+#. paragraph
+#, fuzzy
+msgid "When the answer is no, the rule itself is asked for the violations. So messages, paths, translations and <code>anyOf</code> alternatives are always those of the rule: there is no second implementation to drift apart. Invalid data take as long as without compiling; the code stops at the first failure."
+msgstr "Lorsque la réponse est non, la règle elle-même est interrogée pour les violations. Ainsi, les messages, les chemins, les traductions et les alternatives <code>anyOf</code> sont toujours ceux de la règle : il n'y a pas de seconde implémentation qui pourrait diverger. Les données invalides prennent autant de temps que sans compilation ; le code s'arrête au premier échec."
+
+#. heading
+#, fuzzy
+msgid "What becomes code"
+msgstr "Ce qui devient du code"
+
+#. paragraph
+#, fuzzy
+msgid "Types, comparisons and <code>between</code>, strict <code>equal</code> and <code>in</code>, <code>empty</code>, <code>exists</code>, patterns, formats, <code>length()</code>, <code>byteLength()</code> and <code>count()</code>, callbacks (called as they are), chains with <code>optional()</code> and <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> and <code>some</code>, references up the data with <code>parent()</code>."
+msgstr "Types, comparaisons et <code>between</code>, égalité stricte <code>equal</code> et <code>in</code>, <code>empty</code>, <code>exists</code>, motifs, formats, <code>length()</code>, <code>byteLength()</code> et <code>count()</code>, rappels (appelés tels quels), chaînes avec <code>optional()</code> et <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> et <code>some</code>, références vers le haut des données avec <code>parent()</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Everything else still works: a rule or an expression class of your own, loose comparisons, <code>keys()</code> and <code>eachKey()</code> are called from the code as objects, in the node of the data they stand in."
+msgstr "Tout le reste fonctionne toujours : une règle ou une classe d'expression personnelle, les comparaisons non strictes, <code>keys()</code> et <code>eachKey()</code> sont appelés depuis le code comme des objets, dans le nœud des données qu'ils représentent."
+
+#. paragraph
+#, fuzzy
+msgid "The code is pruned as it is written: a check already made on the same path is not made again (<code>isString()-&gt;length()</code> checks the type once), and a length, a count or a proven int needs no guard before a comparison. Data that pass make no object at all: the node of the data is made only when a rule of your own asks for it."
+msgstr "Le code est élagué au fur et à mesure qu'il est écrit : une vérification déjà effectuée sur le même chemin n'est pas refaite (<code>isString()-&gt;length()</code> vérifie le type une seule fois), et une longueur, un compte ou un int prouvé n'a besoin d'aucune garde avant une comparaison. Les données qui passent ne créent aucun objet : le nœud des données n'est créé que lorsqu'une règle personnelle le demande."
+
+#. heading
+#, fuzzy
+msgid "A plain function"
+msgstr "Une fonction simple"
+
+#. paragraph
+#, fuzzy
+msgid "For a hot path, the check alone, with no method call around it:"
+msgstr "Pour un chemin critique, la vérification seule, sans appel de méthode autour :"
+
+#. paragraph
+#, fuzzy
+msgid "A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns for the same <code>if</code> written by hand."
+msgstr "Une chaîne de 1 à 64 caractères prend environ 75 ns de cette façon, contre 25–40 ns pour le même <code>if</code> écrit à la main."
+
+#. heading
+#, fuzzy
+msgid "When to compile"
+msgstr "Quand compiler"
+
+#. list item
+#, fuzzy
+msgid "<b>The rule is reused</b>: a request body checked on every call, a list of records. Compiling takes longer than one check, so build the compiled rule once and keep it, as you keep the rule."
+msgstr "<b>La règle est réutilisée</b> : un corps de requête vérifié à chaque appel, une liste d'enregistrements. La compilation prend plus de temps qu'une seule vérification, donc construisez la règle compilée une fois et gardez-la, comme vous gardez la règle."
+
+#. list item
+#, fuzzy
+msgid "<b>Most data are valid</b>: that is where the time goes. On invalid data compiling changes nothing."
+msgstr "<b>La plupart des données sont valides</b> : c'est là que le temps passe. Sur des données invalides, la compilation ne change rien."
+
+#. paragraph
+#, fuzzy
+msgid "A compiled rule is a rule: it can be put inside other rules, negated, and translated like any other."
+msgstr "Une règle compilée est une règle : elle peut être placée à l'intérieur d'autres règles, négée, et traduite comme n'importe quelle autre."
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "Vitesse"
+
+#. paragraph
+#, fuzzy
+msgid "1 000 lines of a valid order, from the <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">benchmark</a>:"
+msgstr "1 000 lignes d'une commande valide, du <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">benchmark</a> :"
+
+#. table cell
+#, fuzzy
+msgid "Assert"
+msgstr "Assert"
+
+#. table cell
+#, fuzzy
+msgid "Assert, compiled"
+msgstr "Assert, compilé"
+
+#. table cell
+#, fuzzy
+msgid "Respect\\Validation"
+msgstr "Respect\\Validation"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "8.7 ms"
+msgstr "8,7 ms"
+
+#. table cell
+#, fuzzy
+msgid "0.40 ms"
+msgstr "0,40 ms"
+
+#. table cell
+#, fuzzy
+msgid "6.0 ms"
+msgstr "6,0 ms"
+
+#. table cell
+#, fuzzy
+msgid "157 ms"
+msgstr "157 ms"

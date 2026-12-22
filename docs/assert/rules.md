@@ -17,7 +17,7 @@ Each rule below, except the logic ones, also exists as a [chain](/assert/chains)
 | `optional($ref, $rule)` | the key is missing, or the rule holds |
 
 ```php
-Assert::any(Assert::isNull(Assert::value()), Assert::isInteger(Assert::value()))->violations('x');
+Assert::any(Assert::isNull(Assert::value()), Assert::isInt(Assert::value()))->violations('x');
 // value must be of type null, string given or value must be of type int, string given
 
 Assert::some(Assert::ref('roles'), Assert::equal(Assert::value(), 'admin'))->violations(['roles' => ['user', 'guest']]);
@@ -31,7 +31,7 @@ Assert::some(Assert::ref('roles'), Assert::equal(Assert::value(), 'admin'))->vio
 | `exists($ref)` | `id must exist` |
 | `keys($ref, required: [...], optional: [...], extra: false)` | `user.id must exist`, `user.x must not exist` |
 | `type($x, 'int\|string')` | `value must be of type int\|string, float given` |
-| `isString`, `isInteger`, `isFloat`, `isBool`, `isNull`, `isArray`, `isObject`, `isIterable`, `isCallable`, `isNumeric` | `value must be of type string, int given` |
+| `isString`, `isInt`, `isFloat`, `isBool`, `isNull`, `isArray`, `isObject`, `isIterable`, `isCallable`, `isNumeric` | `value must be of type string, int given` |
 | `instanceOf($x, Countable::class)` | `value must be of type Countable, stdClass given` |
 | `isA($x, $class, allowString: false)` | `value must be a "Countable"` |
 | `isSubclassOf($x, $class, allowString: false)` | `value must be a subclass of "Exception"` |
@@ -92,8 +92,8 @@ Assert::eachKey(Assert::ref('roles'), Assert::isString(Assert::value()))->violat
 
 | Rule | Message |
 |---|---|
-| `matchesRegularExpression($x, '/^a/')` | `value must match "/^a/"` |
-| `isRegularExpression($x)` | `value must be a valid regular expression` |
+| `regex($x, '/^a/')` | `value must match "/^a/"` |
+| `isRegex($x)` | `value must be a valid regular expression` |
 
 | `startsWith($x, 'ab')`, `endsWith`, `contains` | `value must start with "ab"` |
 | `alpha($x, unicode: false)` | `value must contain only letters` |
@@ -105,7 +105,7 @@ Assert::eachKey(Assert::ref('roles'), Assert::isString(Assert::value()))->violat
 | `hexColor($x)` | `value must be a hexadecimal color` |
 | `semver($x)` | `value must be a semantic version` |
 
-A broken pattern in `matchesRegularExpression` is reported, not thrown: `"/^a" must be a valid regular expression (No ending delimiter '/' found)`.
+A broken pattern in `regex` is reported, not thrown: `"/^a" must be a valid regular expression (No ending delimiter '/' found)`.
 
 - The other string of `startsWith`, `endsWith` and `contains` may come from the data: `startsWith(Assert::ref('code'), Assert::ref('prefix'))`.
 - `alpha` and `alphanumeric` take ASCII; with `unicode: true`, letters of any alphabet with their marks, and digits of any script. `digits` is always 0-9: it checks a string of digits, not a number.

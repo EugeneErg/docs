@@ -18,7 +18,7 @@ Every argument of a rule is an **operand**: either a literal, or an expression t
 `ref()` steps into arrays, `ArrayAccess` objects and public properties of objects. String keys are joined with dots and integer keys are written in brackets: `items[1].qty`.
 
 ```php
-Assert::isInteger(Assert::ref('items', 1, 'qty'))->violations($data);
+Assert::isInt(Assert::ref('items', 1, 'qty'))->violations($data);
 // items[1].qty must be of type int, string given
 ```
 
@@ -27,7 +27,7 @@ Assert::isInteger(Assert::ref('items', 1, 'qty'))->violations($data);
 A missing key, or a key under a missing one, resolves to `null`, so a type rule reports it naturally:
 
 ```php
-Assert::isInteger(Assert::ref('x'))->violations([]);  // x must be of type int, null given
+Assert::isInt(Assert::ref('x'))->violations([]);  // x must be of type int, null given
 ```
 
 To tell "missing" from "null", use `exists`:

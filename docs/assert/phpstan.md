@@ -6,11 +6,11 @@ After a rule about a value has passed, PHPStan knows what the value is.
 Assert::that($id)->isString()->notEmpty()->assert();
 // $id is non-falsy-string from here on
 
-if (Assert::isInteger($qty)->validate()) {
+if (Assert::isInt($qty)->validate()) {
     // $qty is int here
 }
 
-Assert::that($page)->nullable()->isInteger()->greaterThan(0)->assert();
+Assert::that($page)->nullable()->isInt()->greaterThan(0)->assert();
 // $page is int<1, max>|null
 ```
 
@@ -29,7 +29,7 @@ The extension needs nothing at runtime: PHPStan loads it, your code does not.
 
 | Rule | Type after |
 |---|---|
-| `isString()`, `isInteger()`, `isFloat()`, `isBool()`, `isNull()`, `isArray()`, `isObject()`, `isIterable()`, `isCallable()`, `isNumeric()` | the type |
+| `isString()`, `isInt()`, `isFloat()`, `isBool()`, `isNull()`, `isArray()`, `isObject()`, `isIterable()`, `isCallable()`, `isNumeric()` | the type |
 | `type('int\|string')`, `instanceOf(Order::class)` | the types, the class |
 | `equal(5)`, `in(['a', 'b'])` | `5`, `'a'\|'b'` (strict comparisons with literals) |
 | `notEmpty()` | the type without `null`, `false`, `0`, `''`, `'0'`, `[]` |
@@ -37,6 +37,41 @@ The extension needs nothing at runtime: PHPStan loads it, your code does not.
 | `nullable()` | the rest, or `null` |
 
 Rules after `length()` or `count()` are about the measure, so they narrow nothing: `->isString()->length()->between(1, 10)` gives `string`.
+
+## Elements only the PHPDoc names
+
+Assert reads attributes, not PHPDoc. A list whose PHPDoc says `list<Line>` while no `#[Each]` does is hydrated as a list of arrays, and nothing fails until the code calls a method of `Line`. PHPStan tells it before:
+
+```php
+#[A\Keys(A\KeyCase::Snake)]
+final readonly class Order
+{
+    /**
+     * @param list<Line> $lines
+     */
+    public function __construct(public array $lines) {}
+}
+```
+
+```
+PHPDoc says the elements of App\Order::$lines are App\Line, but #[Each] does not, and Assert reads only attributes.
+💡 Name the class for Assert: #[Each(\App\Line::class)]
+```
+
+It looks at the classes data are read as: those given to `Assert::hydrate()` or `Assert::attributes()`, those with an attribute of Assert, and those they hold or extend. It is silent where no attribute can tell the elements: scalars, elements of several classes, `null` among them, interfaces and classes of PHP.
+
+Name readers and attributes of your own:
+
+```neon
+parameters:
+    assert:
+        readers:
+            - App\Http\Reader::read      # takes the class first, or named "class"
+        marks:
+            - App\Http\FromRequest       # over a class or its property
+```
+
+The identifier to ignore it by is `assert.unnamedElements`.
 
 ## What does not
 

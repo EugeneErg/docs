@@ -278,7 +278,7 @@ vendor/bin/regex mcp                         # the server for coding agents, see
 
 ```bash
 vendor/bin/regex scan src config         # file:line: message [code]; vendor/ and dot directories are skipped
-vendor/bin/regex scan src --github       # annotations on the lines of a pull request; or --json
+vendor/bin/regex scan src --format=github   # annotations on the lines of a pull request
 vendor/bin/regex scan src --call='App\Str::matches#1'   # a call of your own: the pattern is its second argument
 ```
 
@@ -293,6 +293,43 @@ reads the PHP files without running them and without an analyser; it needs `comp
 | Assertions | PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\Validation, eugene-erg/assert |
 
 A pattern is read where it is kept: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by `foreach`, and what is put together of these with `.`, `sprintf()` or `implode()`. The calls whose pattern is known only at run time are counted, and `--unread` lists them.
+
+#### In CI
+
+| `--format=` | For |
+|---|---|
+| `github` | annotations of GitHub Actions |
+| `sarif` | GitHub's code scanning, and other services that take SARIF 2.1.0 |
+| `gitlab` | Code Quality of GitLab |
+| `checkstyle`, `junit` | Jenkins, reviewdog, test reports |
+| `text`, `json` | people and scripts |
+
+GitHub's code scanning keeps what was found and shows what a pull request adds:
+
+```yaml
+- run: vendor/bin/regex scan src --format=sarif > regex.sarif || true
+- uses: github/codeql-action/upload-sarif@v4
+  with: { sarif_file: regex.sarif }
+```
+
+In GitLab:
+
+```yaml
+regex:
+  script: vendor/bin/regex scan src --format=gitlab > regex.json
+  artifacts:
+    when: always
+    reports: { codequality: regex.json }
+```
+
+A project that has findings already keeps them, and is told of the new ones only:
+
+```bash
+vendor/bin/regex scan src --write-baseline=regex-baseline.json   # once; commit the file
+vendor/bin/regex scan src --baseline=regex-baseline.json
+```
+
+The exit code is 1 for an error or a likely mistake, 2 when a file does not parse, 0 otherwise.
 
 `// @regex-ignore` on the line, or the one above, leaves its findings out; `// @regex-ignore class.single, redos` leaves out these.
 

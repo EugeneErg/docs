@@ -79,22 +79,21 @@ $model = new Logged(new PromptedJson(new OpenAiCompatible(
 $llm = new LlmTranslator($model);
 
 $file = json_encode([
-    'cart' => '{count, plural, one {One item in your cart} other {# items in your cart}}',
-    'delete' => '{count, plural, one {Delete this file?} other {Delete # files?}}',
-    'pay' => 'Pay with Acme Pay at checkout',
-    'back' => 'Return to checkout',
-    'after' => 'You can change the address after checkout',
-    'button' => 'Checkout',
-    'login' => 'Sign in with GitHub',
-    'orders' => '{count, plural, =0 {No orders in Acme Pay} one {# order in Acme Pay} other {# orders in Acme Pay}}',
+    'guests' => '{count, plural, one {Your friend is coming} other {# friends are coming}}',
+    'comment' => '{count, plural, one {A new comment was added} other {# new comments were added}}',
+    'days' => '{count, plural, one {Tomorrow is the last day} other {# days left}}',
+    'step' => 'You are at the checkout of Night Owl',
+    'without' => 'Leave without checkout',
+    'cart' => 'Your cart is empty. Fill the cart in Blue Door',
+    'thanks' => 'Night Owl thanks you for the cart',
 ], JSON_THROW_ON_ERROR);
-$glossary = new Glossary(['Acme Pay', 'GitHub'], ['checkout' => ['ru' => 'оформление заказа', 'fr' => 'validation du panier']]);
+$glossary = new Glossary(['Night Owl', 'Blue Door'], ['checkout' => ['ru' => 'касса', 'pl' => 'kasa'], 'cart' => ['ru' => 'тележка', 'pl' => 'wózek']]);
 
 foreach ([
     ['whole messages, glossary', 'ru', $llm, $glossary],
     ['whole messages, no glossary', 'ru', $llm, new Glossary()],
     ['texts only, glossary', 'ru', new TextsOnly($llm), $glossary],
-    ['texts only, glossary', 'fr', new TextsOnly($llm), $glossary],
+    ['whole messages, glossary', 'pl', $llm, $glossary],
 ] as [$title, $locale, $provider, $words]) {
     echo "\n===== {$title}: {$locale}\n";
     $before = $model->asked;

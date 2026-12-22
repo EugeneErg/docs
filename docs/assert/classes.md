@@ -97,7 +97,7 @@ Each class tells it for itself, a class inside too. An object given instead of a
 - an array becomes the class of its property; of a union of classes, the class whose attributes it passes;
 - a value becomes the case of a backed enum, a string a date (in the format of `#[DateFormat]`);
 - an array of a collection becomes the collection, its elements built too;
-- the elements of `#[Each(Line::class)]` become `Line`, in arrays of arrays too;
+- the elements of `#[Each(Line::class)]` become `Line`, in arrays of arrays too; those of an enum its cases, those of a date dates. `list<Line>` in the PHPDoc is not read: [PHPStan reports](./phpstan#elements-only-the-phpdoc-names) a list where only it names the class;
 - an object of the class is returned as it is.
 
 ## Back to the data

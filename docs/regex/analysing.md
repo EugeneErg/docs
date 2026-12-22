@@ -236,9 +236,35 @@ vendor/bin/regex compare '/^\d+$/' '/^\d+$/D'   # not the same: "0\n"; --no-grou
 vendor/bin/regex generate '/[A-Z]{2}\d{3}/' --count=5 --seed=1   # --not, --containing, --min, --max
 vendor/bin/regex redos '/^(a+)+$/'
 vendor/bin/regex pcre '/(*pla:a)b/'
+vendor/bin/regex lsp                         # the language server, see below
 ```
 
 `-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, `redos` an input PCRE gives up on or `compare` a difference, and 2 for a pattern that does not compile or a comparison that cannot be decided.
+
+## In the editor
+
+`vendor/bin/regex lsp` is a language server. An editor that speaks the Language Server Protocol shows, as you write PHP:
+
+- the findings of the linter and ReDoS under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;
+- on hover, the pattern in plain words, with strings it matches and strings it does not;
+- quick fixes: those of the linter, and "Simplify" where the shorter pattern is proven to match the same.
+
+It reads the patterns of `preg_*()` calls, of this library, and of the rules of Laravel, Symfony and Assert. It needs `composer require --dev nikic/php-parser`.
+
+In **PhpStorm** install the free plugin [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) and add a language server in its settings: the command `php $PROJECT_DIR$/vendor/bin/regex lsp`, and in *Mappings*, *File name patterns*, `*.php` with the language id `php`.
+
+In **Neovim** 0.11 and later:
+
+```lua
+vim.lsp.config('regex', {
+  cmd = { 'vendor/bin/regex', 'lsp' },
+  filetypes = { 'php' },
+  root_markers = { 'composer.json' },
+})
+vim.lsp.enable('regex')
+```
+
+Helix and Sublime Text, and the settings, are in the [README](https://github.com/EugeneErg/RegularExpression#in-the-editor). VS Code starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as [Generic LSP Client](https://github.com/llllvvuu/vscode-glspc), takes the command `vendor/bin/regex lsp` for PHP files in its settings.
 
 ## In real code
 

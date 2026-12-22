@@ -32,25 +32,35 @@ The [benchmark](https://github.com/EugeneErg/Assert/tree/main/benchmarks) valida
 
 | Lines | Assert | Assert, [compiled](./compiling) | Symfony | Laravel | Respect |
 |---:|---:|---:|---:|---:|---:|
-| 10 | 0.10 ms | 0.01 ms | 0.26 ms | 1.7 ms | 0.08 ms |
-| 100 | 0.87 ms | 0.04 ms | 1.9 ms | 15 ms | 0.49 ms |
-| 1 000 | 8.7 ms | 0.39 ms | 19 ms | 152 ms | 4.5 ms |
-| 10 000 | 86 ms | 4.0 ms | 190 ms | 1 612 ms | 46 ms |
+| 10 | 0.04 ms | 0.01 ms | 0.38 ms | 3.6 ms | 0.12 ms |
+| 100 | 0.22 ms | 0.05 ms | 2.9 ms | 23 ms | 0.92 ms |
+| 1 000 | 2.4 ms | 0.75 ms | 28 ms | 234 ms | 7.1 ms |
+| 10 000 | 21 ms | 5.1 ms | 418 ms | 3 617 ms | 113 ms |
 
 ### Every line invalid, all errors collected
 
 | Lines | Assert | Symfony | Laravel | Respect |
 |---:|---:|---:|---:|---:|
-| 100 | 1.4 ms, 0.2 MB | 2.3 ms, 0.1 MB | 20 ms, 0.4 MB | 6.6 ms, 4.5 MB |
-| 1 000 | 14 ms, 2.0 MB | 22 ms, 0.8 MB | 205 ms, 3.3 MB | 82 ms, 44 MB |
-| 10 000 | 159 ms, 20 MB | 219 ms, 7.8 MB | 2 139 ms, 32 MB | 905 ms, 441 MB |
+| 100 | 2.1 ms, 0.2 MB | 4.9 ms, 0.1 MB | 31 ms, 0.4 MB | 9.1 ms, 4.5 MB |
+| 1 000 | 21 ms, 2.0 MB | 43 ms, 0.8 MB | 301 ms, 3.3 MB | 156 ms, 44 MB |
+| 10 000 | 317 ms, 20 MB | 440 ms, 7.8 MB | 3 337 ms, 32 MB | 1 596 ms, 441 MB |
 
-- **Compiled**, Assert checks valid data about 12× faster than Respect, 50× faster than Symfony and 400× faster than Laravel. Compiling does not change invalid data: the rule collects the violations.
-- **Against Symfony**, plain Assert is about 2× faster on valid data and 1.5× on invalid. Symfony keeps violations in about 2.5× less memory.
-- **Against Laravel**, plain Assert is about 18× faster on valid data and 13× on invalid.
-- **Against Respect**, plain Assert is about 2× slower on valid data: each of its rules resolves its operands, because any of them can be a reference into the data. On invalid data it is about 6× faster and uses about 20× less memory, because Respect builds a tree of exceptions for its messages.
+- **On valid data**, plain Assert is about 3× faster than Respect, 12× faster than Symfony and 100× faster than Laravel. It [compiles](./compiling) the rule of a long list by itself after 40 elements; compiled from the start, it is another 3 to 4× faster. A rule with a callback is not compiled by itself.
+- **On invalid data**, Assert is about 1.4 to 2× faster than Symfony, 10× faster than Laravel and 5× faster than Respect, which takes about 20× more memory for its tree of exceptions. Symfony keeps violations in about 2.5× less memory.
 
-The numbers depend on the machine; the script is in the repository, so you can run it on yours.
+### An object built from the data
+
+The same classes read by [`hydrate()`](./classes#building-the-object) and by Valinor 2.8 with its cache warmed up, in a warm process.
+
+| Lines | valid, Assert | valid, Valinor | invalid, Assert | invalid, Valinor |
+|---:|---:|---:|---:|---:|
+| 1 | 0.03 ms | 0.16 ms | 0.10 ms | 0.19 ms |
+| 10 | 0.05 ms | 0.49 ms | 0.52 ms | 0.57 ms |
+| 100 | 0.52 ms | 3.1 ms | 3.4 ms | 2.7 ms |
+| 1 000 | 3.3 ms | 20 ms | 30 ms | 32 ms |
+| 10 000 | 39 ms | 222 ms | 309 ms | 640 ms |
+
+The numbers depend on the machine; the scripts are in the repository, so you can run them on yours.
 
 ## When to pick something else
 
@@ -58,3 +68,4 @@ The numbers depend on the machine; the script is in the repository, so you can r
 - **You live in the Symfony profiler** or need its constraints that reach outside the data (`UniqueEntity`): Symfony Validator; Assert's [adapter](./frameworks) still runs beside it.
 - **Your rules read the database** (`exists:users,id`, `unique:...`) inside Laravel forms: Laravel validation for those, Assert for the rest through its [adapter](./frameworks).
 - **You need one of 150+ ready rules** (phone numbers, postal codes, national IDs of many countries): Respect\Validation.
+- **You convert while mapping**: a value of one type made from another, an object made by a named constructor, a field computed from two: Valinor. `hydrate()` takes the data as they are: `"5"` is not an int.

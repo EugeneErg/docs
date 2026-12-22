@@ -62,7 +62,7 @@ A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns fo
 - **The rule is reused**: a request body checked on every call, a list of records. Compiling takes longer than one check, so build the compiled rule once and keep it, as you keep the rule.
 - **Most data are valid**: that is where the time goes. On invalid data compiling changes nothing.
 
-[Classes with attributes](./classes) need no call. Since 1.1 `Assert::attributes()` and `Assert::hydrate()` compile a class in the process after 40 checks, about what compiling costs: a request with a few rows compiles nothing, a list of 1 000 rows becomes objects about 4× faster, and a long-living worker compiles all it uses. There is nothing to set up, no files to write and none to clear.
+A long list needs no call. `each()` compiles the rule of its elements in the process after 40 checks, about what compiling costs, and a [class with attributes](./classes) is compiled the same way, in `Assert::attributes()` and `Assert::hydrate()`. A request with a few rows compiles nothing; a list of 1 000 rows is checked about 6× faster and becomes objects about 4× faster. There is nothing to set up, no files to write and none to clear. A rule with a callback or a rule class of your own is never compiled by itself: your code is called once for each value.
 
 A compiled rule is a rule: it can be put inside other rules, negated, and translated like any other.
 
@@ -72,4 +72,4 @@ A compiled rule is a rule: it can be put inside other rules, negated, and transl
 
 | Assert | Assert, compiled | Respect\Validation | Laravel |
 |---:|---:|---:|---:|
-| 8.7 ms | 0.40 ms | 6.0 ms | 157 ms |
+| 2.4 ms | 0.75 ms | 7.1 ms | 234 ms |

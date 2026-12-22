@@ -192,6 +192,7 @@ export const products = [
         { link: 'syntax-tree', text: 'The syntax tree' },
         { link: 'analysing', text: 'Analysing patterns' },
         { link: 'ecmascript', text: 'JavaScript and JSON Schema' },
+        { link: 'transpiling', text: 'Python, Go and Rust' },
       ] },
     ],
     extras: [{ link: 'playground', text: 'Playground' }],

@@ -85,6 +85,7 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Laravel, Symfony | their patterns in routes, validation rules and constraints, checked through PHPStan and Psalm | packages of their own |
 | Psalm | a plugin: invalid patterns, ReDoS, lint, `preg_*()` calls, Laravel and Symfony, types of groups | yes |
 | Rector | optimizing patterns, plain text to `str_replace()` and `explode()` | yes |
+| Other languages | JavaScript, Python, Go and Rust: the same matches and groups, checked in each engine; what is not the same is refused | JavaScript, HTML, Python, Go and Rust, with the losses reported |
 | Language server | findings in place, a pattern in words with examples, fixes proven to match the same | findings, hover, fixes, completion |
 
 PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, more report formats, and a language server that completes patterns too. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.

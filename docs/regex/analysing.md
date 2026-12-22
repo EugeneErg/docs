@@ -236,6 +236,7 @@ vendor/bin/regex compare '/^\d+$/' '/^\d+$/D'   # not the same: "0\n"; --no-grou
 vendor/bin/regex generate '/[A-Z]{2}\d{3}/' --count=5 --seed=1   # --not, --containing, --min, --max
 vendor/bin/regex redos '/^(a+)+$/'
 vendor/bin/regex pcre '/(*pla:a)b/'
+vendor/bin/regex transpile '/^\d+$/D' --to=go   # javascript, python, go or rust; --code
 vendor/bin/regex lsp                         # the language server, see below
 ```
 

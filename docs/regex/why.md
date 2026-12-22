@@ -35,4 +35,4 @@ The same `RegularExpression` object also matches, replaces and splits — with a
 
 - **Only a safer `preg_*`.** If you never generate strings, composer/pcre is the smaller, de-facto standard wrapper.
 - **Reports for an audit.** ReDoS, linting, explaining, PHPStan, Psalm, Rector and a language server are [here too](/regex/analysing); PHPRegex has more rules and more report formats.
-- **Other regex dialects.** Patterns are read as PCRE2 reads them. JavaScript's are [translated](/regex/ecmascript) both ways; POSIX, Java or .NET patterns may mean something else.
+- **Other regex dialects.** Patterns are read as PCRE2 reads them. JavaScript's are [translated](/regex/ecmascript) both ways, and PCRE's written [for Python, Go and Rust](/regex/transpiling); POSIX, Java or .NET patterns may mean something else.

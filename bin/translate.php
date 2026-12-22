@@ -44,6 +44,9 @@ use EugeneErg\GoogleInformalIcuI18nTranslator\Client\PsrClient;
 use EugeneErg\GoogleInformalIcuI18nTranslator\GoogleInformalTranslator;
 use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use EugeneErg\ICUMessageFormatParser\Parser;
+use EugeneErg\IcuI18nTranslator\DataTransferObjects\SourceText;
+use EugeneErg\IcuI18nTranslator\DataTransferObjects\TranslationRequest;
+use EugeneErg\IcuI18nTranslator\DataTransferObjects\TranslationResult;
 use EugeneErg\IcuI18nTranslator\TranslatorInterface;
 use EugeneErg\IcuI18nTranslator\ValueObjects\Translated;
 use EugeneErg\JsonFormatterIcuI18nTranslator\JsonFormatter;
@@ -159,14 +162,9 @@ $markdown = new MarkdownFormatter(
 // offline, a text without translation is given back as it is: its page shows it in English until a run with a
 // provider translates it into the catalogs
 $asIs = new class implements TranslatorInterface {
-    public function translate(array $pattern, string $fromLocale, string $toLocale, string|null $context = null): array
+    public function translate(TranslationRequest $request): TranslationResult
     {
-        return $pattern;
-    }
-
-    public function translateWithDetect(array $pattern, string $toLocale, string|null $context = null): Translated
-    {
-        return new Translated('en', $pattern);
+        return new TranslationResult(array_map(static fn (SourceText $text): Translated => new Translated($text->pattern, 'en'), $request->texts));
     }
 
     public function canTranslate(string $toLocale, string|null $fromLocale = null): bool
@@ -224,7 +222,7 @@ $sync = new CatalogSync($translator, $root . '/', [
     ),
 ]);
 
-foreach ($sync->sync('en', $only === null ? $languages : [$only]) as $file) {
+foreach ($sync->sync('en', $only === null ? $languages : [$only])->files as $file) {
     if ($file->action !== SyncAction::Unchanged) {
         printf("%-8s %s\n", strtolower($file->action->name), substr($file->path, strlen($root) + 1));
     }

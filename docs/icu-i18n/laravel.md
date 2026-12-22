@@ -62,12 +62,24 @@ php artisan i18n:sync --show-machine               # which keys a provider trans
   left out of its file (Laravel shows the source language for it), the rest is written, and the command lists it as
   `not written: key — reason` and exits with 1, so CI sees it. Write it into the file by hand: the next run keeps it.
 
+One text may need two translations: "Open" of a menu and "Open" of an order. Say what a message is about by its Laravel
+key, `*` for any part of it, in `config/icu-i18n.php`:
+
+```php
+'contexts' => [
+    'orders.status.*' => 'state of an order',
+    '*.button' => 'command on a button',
+],
+```
+
+The messages that got a new context are translated again on the next run. The command names the patterns no message has.
+
 The command is a wrapper of `LangSync`, which your code can call too:
 
 ```php
 use EugeneErg\LaravelIcuI18nTranslate\Sync\LangSync;
 
-foreach (app(LangSync::class)->sync('en', ['ru', 'de']) as $file) {
+foreach (app(LangSync::class)->sync('en', ['ru', 'de'])->files as $file) {
     // $file->path, $file->action, $file->machineKeys, $file->unwritten
 }
 ```

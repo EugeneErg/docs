@@ -262,7 +262,8 @@ vendor/bin/regex mcp                         # the server for coding agents, see
 
 - the findings of the linter and ReDoS under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;
 - on hover, the pattern in plain words, with strings it matches and strings it does not;
-- quick fixes: those of the linter, and "Simplify" where the shorter pattern is proven to match the same.
+- quick fixes: those of the linter, and "Simplify" where the shorter pattern is proven to match the same;
+- as you type, what may follow: escapes, Unicode properties, groups, the names of the pattern's own groups, modifiers, each with what it means.
 
 It reads the patterns of `preg_*()` calls, of this library, and of the rules of Laravel, Symfony and Assert. It needs `composer require --dev nikic/php-parser`.
 

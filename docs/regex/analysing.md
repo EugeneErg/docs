@@ -66,10 +66,11 @@ Each `Finding` has the `rule`, a `severity`, a `message` in plain English, the `
 |---|---|
 | error | `unicode.multibyteWithoutU`: `[é]` or `é+` without `u` — PCRE reads the character as bytes |
 | warning: never matches | `anchor.impossible` (`a^b`, `a\zb`, `a$b`), `anchor.impossibleBoundary` (`a\bb`), `backreference.unset` (`\1(a)`), `quantifier.possessiveImpossible` (`a*+a`), `lookaround.impossible` (`(?=a)b`), `alternation.unreachable` (`(?:dog\|dogs)` at the end) |
-| warning | `anchor.alternation` (`^a\|b\|c$`), `class.suspiciousRange` (`[A-z]`), `class.alternation` (`[jpg\|png]`), `class.octalReference` (`[\1]`), `unicode.propertyWithoutU`, `quantifier.lazyAtEnd` (`a.+?`), `quantifier.emptyRepeat` (`(a*)*`), `quantifier.assertion` (`(?=a)+`), `alternation.dotNewline` (`(.\|\n)`), `alternation.duplicate`, `quantifier.zero` (`b{0}`), `redos` |
-| info | `class.digits` (`[0-9]`), `quantifier.mergeable` (`\d\d\d\d`, `aa*`), `alternation.characters` (`(?:a\|b)`), `alternation.empty` (`(?:ab\|)`), `group.redundant` (`(?:ab)c`), `group.empty`, `group.emptyCapture`, `class.duplicate` (`[a-z_\d0-9]`), `class.single` (`[.]`), `class.singleRange` (`[a-a]`), `quantifier.redundant` (`b{1}`), `modifier.unused` (`/\d+/i`), `modifier.redundant` (`(?i)` under `i`), `group.quantifiedCapture` (`(\d)+`), `literal.invisible`, `anchor.dollarNewline` (`^\d+$` lets `"1\n"` through) |
+| warning | `anchor.alternation` (`^a\|b\|c$`), `class.suspiciousRange` (`[A-z]`), `class.alternation` (`[jpg\|png]`), `class.octalReference` (`[\1]`), `unicode.propertyWithoutU`, `quantifier.lazyAtEnd` (`a.+?`), `quantifier.emptyRepeat` (`(a*)*`), `quantifier.assertion` (`(?=a)+`), `alternation.dotNewline` (`(.\|\n)`), `alternation.duplicate`, `quantifier.zero` (`b{0}`), `redos`, `class.grapheme` (`[👨‍👩‍👧]`: one character to the eye, several to a class), `pcre.meaningChanges` (`a{,3}`: text before PCRE2 10.43, a repeat since) |
+| warning: by [proof](#compare) | `pattern.impossible` (`^(?=.*\d)[a-z]+$`: no string matches), `alternation.redundant` (`(?:[\w%]\|%[0-9A-F]{2})*`: the class takes the `%` already), `group.alwaysEmpty` (`^\w+(\d*)$`) |
+| info | `class.digits` (`[0-9]`), `quantifier.mergeable` (`\d\d\d\d`, `aa*`), `alternation.characters` (`(?:a\|b)`), `alternation.empty` (`(?:ab\|)`), `group.redundant` (`(?:ab)c`), `group.empty`, `group.emptyCapture`, `class.duplicate` (`[a-z_\d0-9]`), `class.single` (`[.]`), `class.singleRange` (`[a-a]`), `quantifier.redundant` (`b{1}`), `modifier.unused` (`/\d+/i`), `modifier.redundant` (`(?i)` under `i`), `group.quantifiedCapture` (`(\d)+`), `literal.invisible`, `lookaround.redundant` (`(?!a)b`), `anchor.dollarNewline` (`^\d+$` lets `"1\n"` through) |
 
-35 rules in all. A rule speaks only when it is sure: `^\s+|\s+$` trims both ends and is left alone, `^` after a line break in `m` mode is fine, a lazy repeat in `U` mode is greedy, `[\w.+-]` is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by `(*FAIL)`, and every simplification matches all the same.
+41 rules in all. A rule speaks only when it is sure: `^\s+|\s+$` trims both ends and is left alone, `^` after a line break in `m` mode is fine, a lazy repeat in `U` mode is greedy, `[\w.+-]` is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by `(*FAIL)`, and every simplification matches all the same.
 
 `lint(reDoSSeconds: 0)` leaves the ReDoS search out.
 
@@ -135,6 +136,18 @@ parameters:
         lintSimplifications: true   # off by default
 ```
 
+### preg_*() calls
+
+The constant patterns of `preg_match()`, `preg_replace()` and the others are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:
+
+```php
+preg_match('/^[A-z]+$/', $name);              // the range A-z takes the punctuation between letters and digits too
+preg_replace('/(\w+)/', '$10', $text);        // no group 10, it is replaced by nothing: write ${1}0
+preg_replace('/(?<y>\d+)/', '${y}', $text);   // put in as it is written: a replacement takes groups by number only
+```
+
+A pattern that does not compile is reported by PHPStan itself. `preg: false` switches this off.
+
 ### Laravel and Symfony
 
 Frameworks keep patterns in plain strings. The extension knows where to look and checks them as its own — compiling, lint, ReDoS — without depending on either framework:
@@ -159,7 +172,7 @@ A route's part is checked as the router compiles it: anchored, with `sDu`. `fram
 
 ## Psalm
 
-The same checks — patterns that do not compile, ReDoS, the linter, the patterns of Laravel and Symfony — run in Psalm:
+The same checks — patterns that do not compile, ReDoS, the linter, `preg_*()` calls, the patterns of Laravel and Symfony — run in Psalm:
 
 ```bash
 vendor/bin/psalm-plugin enable eugene-erg/regular-expression
@@ -174,7 +187,7 @@ vendor/bin/psalm-plugin enable eugene-erg/regular-expression
 </plugins>
 ```
 
-The settings are those of the PHPStan extension, all optional: `reDoS`, `reDoSSeconds`, `lint`, `lintSimplifications`, `frameworks`. The issues are `InvalidRegularExpression`, `RegularExpressionReDoS`, `RegularExpressionLint` and `UnknownRegularExpressionGroup`.
+The settings are those of the PHPStan extension, all optional: `reDoS`, `reDoSSeconds`, `lint`, `lintSimplifications`, `preg`, `frameworks`. The issues are `InvalidRegularExpression`, `RegularExpressionReDoS`, `RegularExpressionLint` and `UnknownRegularExpressionGroup`.
 
 The groups are typed as in PHPStan. For Psalm, `RegularExpression` and `MatchResult` take the pattern as a template, which `match()` and `matchAll()` carry on:
 
@@ -186,7 +199,7 @@ $m?->group('tld');    // string|null
 $m?->group('hots');   // UnknownRegularExpressionGroup
 ```
 
-A plain `RegularExpression` in a signature still means any pattern. The callback of `replace()` is not typed this way in Psalm yet.
+A plain `RegularExpression` in a signature still means any pattern. The callback of `replace()` gets the same type.
 
 ## Rector
 

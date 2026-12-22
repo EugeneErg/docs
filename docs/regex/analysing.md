@@ -238,6 +238,7 @@ vendor/bin/regex redos '/^(a+)+$/'
 vendor/bin/regex pcre '/(*pla:a)b/'
 vendor/bin/regex transpile '/^\d+$/D' --to=go   # javascript, python, go or rust; --code
 vendor/bin/regex lsp                         # the language server, see below
+vendor/bin/regex mcp                         # the server for coding agents, see below
 ```
 
 `-` reads the pattern from the input. The exit code is 1 when `lint` finds an error or a likely mistake, `redos` an input PCRE gives up on or `compare` a difference, and 2 for a pattern that does not compile or a comparison that cannot be decided.
@@ -266,6 +267,33 @@ vim.lsp.enable('regex')
 ```
 
 Helix and Sublime Text, and the settings, are in the [README](https://github.com/EugeneErg/RegularExpression#in-the-editor). VS Code starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as [Generic LSP Client](https://github.com/llllvvuu/vscode-glspc), takes the command `vendor/bin/regex lsp` for PHP files in its settings.
+
+## For coding agents
+
+`vendor/bin/regex mcp` is a server of the [Model Context Protocol](https://modelcontextprotocol.io): an agent that writes PHP asks it instead of guessing what a pattern does. In Claude Code, in the project:
+
+```bash
+claude mcp add --scope project regex -- php vendor/bin/regex mcp
+```
+
+Other clients take the same command in their configuration, with the full path if they do not start it in the project:
+
+```json
+{"mcpServers": {"regex": {"command": "php", "args": ["/path/to/project/vendor/bin/regex", "mcp"]}}}
+```
+
+| Tool | Answers |
+|---|---|
+| `regex_check` | does PHP compile it, likely mistakes with fixes, strings that make PCRE give up |
+| `regex_test` | what it matches in the strings given, with groups and offsets |
+| `regex_compare` | do two patterns match the same: [proven](#compare), or the shortest string that tells them apart |
+| `regex_examples` | strings it matches and near misses |
+| `regex_explain` | the pattern in plain English |
+| `regex_simplify` | the same pattern shorter |
+| `regex_transpile` | the pattern [for JavaScript, Python, Go or Rust](/regex/transpiling) |
+| `regex_from_javascript` | a pattern of JavaScript, JSON Schema or OpenAPI for PHP |
+
+The tools read no files, change nothing and use no network.
 
 ## In real code
 

@@ -90,3 +90,38 @@ msgstr "<code>RegularExpressions</code> はパターンを順次適用し、そ�
 #, fuzzy
 msgid "Replacements may be strings and callbacks mixed, one for each pattern."
 msgstr "置換は文字列とコールバックを混在させ、各パターンに 1 つずつ指定できます。"
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "パターンで構成されるパターン"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over the rest or is lost, two <code>(?&lt;h&gt;…)</code> do not compile. Here each part keeps its meaning:"
+msgstr "<code>template()</code> に渡された <code>RegularExpression</code> は、テキストではなくパターンの一部として入ります。文字列として結合したパターンは、警告もなく壊れます：2番目の <code>\\1</code> は1つ目のグループを指し、<code>i</code> は残りに波及するか失われ、2つの <code>(?&lt;h&gt;…)</code> はコンパイルされません。ここでは各部分がその意味を保持します："
+
+#. list item
+#, fuzzy
+msgid "<b>Groups.</b> Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. A number in the template is a group of the template; a group of a part is referred to by its name."
+msgstr "<b>グループ。</b> 数字は、パーツとその後のテンプレート内で、グループが現在位置する場所に移動し、構文木がそれを行い、テキストに対する正規表現ではありません：<code>\\1</code>、<code>(?1)</code>、<code>(?(1)…)</code>、<code>(?(R1)…)</code>。テンプレート内の数字はテンプレートのグループであり、パーツのグループはその名前で参照されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>Options.</b> A part's <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (<code>{{part}}+</code> repeats it whole), branches — and goes in bare otherwise."
+msgstr "<b>オプション。</b> パーツの <code>i</code>、<code>m</code>、<code>s</code>、<code>x</code>、<code>n</code>、<code>U</code> はそのパーツ内でのみ有効であり、テンプレートのオプションは内部に到達しません。パーツは必要に応じてグループ化されます—オプション、量指定子（<code>{{part}}+</code> はそれを全体で繰り返す）、分岐—それ以外はそのまま入ります。"
+
+#. list item
+#, fuzzy
+msgid "<b>What throws</b> rather than builds something else: a part in a character class, <code>\\Q…\\E</code> or <code>(?|…)</code>; a part calling the whole pattern with <code>(?R)</code> or with start options such as <code>(*UTF)</code>; a part and a template that disagree on <code>u</code>, <code>D</code> or <code>A</code>; a group name given twice, unless the template has <code>J</code>."
+msgstr "<b>構築する代わりに例外をスローするもの：</b> 文字クラス内のパーツ、<code>\\Q…\\E</code> または <code>(?|…)</code>；<code>(?R)</code> または <code>(*UTF)</code> のような開始オプションで全体のパターンを呼び出すパーツ；<code>u</code>、<code>D</code> または <code>A</code> でパーツとテンプレートが一致しない場合；テンプレートが <code>J</code> を持たない限り、2回与えられたグループ名。"
+
+#. list item
+#, fuzzy
+msgid "<b>Anchors</b> stay as written: <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code>, and the linter points out one that can no longer match where it stands."
+msgstr "<b>アンカー</b> は書かれたまま保持されます：<code>/^\\d{4}$/</code> はその <code>^</code> と <code>$</code> を保持し、リンターは現在の位置ではもはや一致し得ないアンカーを指摘します。"
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants."
+msgstr "リストはパーツとテキストを混在させることができ、PHPStan と Psalm は定数で構成されたテンプレートのグループを認識します。"

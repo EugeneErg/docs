@@ -123,11 +123,6 @@ msgstr "OpenAPIドキュメントのルート"
 
 #. paragraph
 #, fuzzy
-msgid "With eugene-erg/assert-open-api installed, each adapter's <code>OpenApi\\RouteDescriber</code> describes the routes whose controller or closure declares <code>#[Responds]</code>. The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out."
-msgstr "eugene-erg/assert-open-api をインストールすると、各アダプターの <code>OpenApi\\RouteDescriber</code> が、コントローラーまたはクロージャで <code>#[Responds]</code> を宣言するルートを記述します。ブリッジはこれらの記述からドキュメントの操作を構築します。他のバンドルやパッケージのルートは除外されます。"
-
-#. paragraph
-#, fuzzy
 msgid "What each description takes from the route:"
 msgstr "各記述がルートから取得する内容:"
 
@@ -156,16 +151,6 @@ msgstr "任意のメソッドに応答するルートは、警告とともに除
 msgid "The request class is the controller argument marked <code>#[FromRequest]</code>. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files."
 msgstr "リクエストクラスは、<code>#[FromRequest]</code> でマークされたコントローラーの引数です。そのボディは、リーダーが消費する形式で読み取られるか、ファイルを受け取る場合は multipart/form-data として読み取られます。"
 
-#. list item
-#, fuzzy
-msgid "The responses are the <code>#[Responds]</code> of the controller."
-msgstr "レスポンスは、コントローラーの <code>#[Responds]</code> です。"
-
-#. list item
-#, fuzzy
-msgid "Access in Symfony comes from <code>#[IsGranted]</code>. In Laravel it comes from the <code>auth</code> and <code>can</code> middleware."
-msgstr "Symfony ではアクセスは <code>#[IsGranted]</code> から、Laravel では <code>auth</code> と <code>can</code> ミドルウェアから取得されます。"
-
 #. paragraph
 #, fuzzy
 msgid "<code>$described-&gt;warnings</code> lists what could not be described."
@@ -190,6 +175,133 @@ msgstr "ファイルをコミットして、API の変更がすべてドキュ�
 #, fuzzy
 msgid "The command also prints the warnings of the routes and the rules the document cannot express, such as <code>iban</code>."
 msgstr "このコマンドは、ルートの警告と、ドキュメントで表現できないルール（<code>iban</code> など）も出力します。"
+
+#. heading
+#, fuzzy
+msgid "Data as the return type"
+msgstr "データを戻り値の型として"
+
+#. paragraph
+#, fuzzy
+msgid "A controller can also return its data directly. The return type says what it answers, and <code>#[Status]</code> gives the code: on the data class (<code>#[Status(202)] final class Queued</code>) or on the method. Without it the code is 200, and 204 for <code>void</code>."
+msgstr "コントローラはデータを直接返すこともできます。戻り値の型は何を返すかを示し、<code>#[Status]</code> がステータスコードを指定します。データクラス (<code>#[Status(202)] final class Queued</code>) またはメソッドに指定します。指定しない場合、コードは 200、<code>void</code> の場合は 204 です。"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Failure</code> the controller throws (a <code>FailureException</code>, or any exception implementing the interface) is answered with its <code>Problem</code> in <code>application/problem+json</code>; in Laravel it is not reported, and it stays a Problem whatever <code>assert.errors</code> is. The <code>@throws</code> of the controller put each status of its failures into the document."
+msgstr "コントローラが投げる <code>Failure</code> (<code>FailureException</code>、またはインターフェースを実装する任意の例外) は、その <code>Problem</code> を <code>application/problem+json</code> で返します。Laravel では報告されず、<code>assert.errors</code> が何であっても Problem のままです。コントローラの <code>@throws</code> は、その失敗の各ステータスをドキュメントに記載します。"
+
+#. paragraph
+#, fuzzy
+msgid "What the framework writes itself is left to it: a <code>Response</code>, a <code>Reply</code>, <code>mixed</code>, and in Laravel models, collections, views and other <code>Responsable</code> objects. A nullable data class (<code>?OrderView</code>) is an error, since null answers nothing: return <code>void</code> or declare <code>#[Responds]</code>."
+msgstr "フレームワークが自ら書き出すものは任せます：<code>Response</code>、<code>Reply</code>、<code>mixed</code>、そして Laravel のモデル、コレクション、ビュー、その他の <code>Responsable</code> オブジェクトです。nullable なデータクラス (<code>?OrderView</code>) はエラーです。null は何も返さないため、<code>void</code> を返すか <code>#[Responds]</code> を宣言してください。"
+
+#. paragraph
+#, fuzzy
+msgid "With eugene-erg/assert-open-api installed, each adapter's <code>OpenApi\\RouteDescriber</code> describes the routes whose controller or closure declares <code>#[Responds]</code> or returns a data class (or <code>void</code>). The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out."
+msgstr "eugene-erg/assert-open-api がインストールされている場合、各アダプターの <code>OpenApi\\RouteDescriber</code> は、コントローラまたはクロージャが <code>#[Responds]</code> を宣言するか、データクラス (<code>void</code> を含む) を返すルートを記述します。ブリッジはこれらの記述からドキュメントの操作を構築します。他のバンドルやパッケージのルートは除外されます。"
+
+#. list item
+#, fuzzy
+msgid "The responses are the <code>#[Responds]</code> of the controller, or its return type with <code>#[Status]</code>."
+msgstr "レスポンスはコントローラの <code>#[Responds]</code>、または <code>#[Status]</code> を付けた戻り値の型です。"
+
+#. list item
+#, fuzzy
+msgid "Each status of the failures in its <code>@throws</code> is a <code>Problem</code> response."
+msgstr "<code>@throws</code> にある失敗の各ステータスは、<code>Problem</code> レスポンスです。"
+
+#. list item
+#, fuzzy
+msgid "Access in Symfony comes from <code>access_control</code> in <code>security.yaml</code> and from <code>#[IsGranted]</code>. Any role of the rule lets a caller in, and every role of <code>#[IsGranted]</code> is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of <code>servers</code>. OpenAPI cannot say who calls from where, so a rule only for your internal network is written in words into the description of the operation, and the command warns. A rule that differs by host, scheme, method or path for one route is an error."
+msgstr "Symfony におけるアクセスは、<code>security.yaml</code> の <code>access_control</code> と <code>#[IsGranted]</code> から得られます。ルールのいずれかのロールで呼び出し元を許可し、<code>#[IsGranted]</code> のすべてのロールがその上で必要です。ルールは、API の呼び出し元が直面するもの、つまり <code>servers</code> のホストへのパブリックアドレスからのリクエストに対するルールです。OpenAPI は誰がどこから呼び出すかを言えないため、内部ネットワーク専用のルールは操作の説明に文章で記述され、コマンドが警告します。ホスト、スキーム、メソッド、パスによって異なるルールはエラーです。"
+
+#. list item
+#, fuzzy
+msgid "Access in Laravel comes from <code>auth</code>, <code>auth.basic</code> and <code>can</code>, wherever the route gets them: on the route, from its controller (<code>HasMiddleware</code>, or <code>middleware()</code> in the constructor), from a middleware group, or through an alias, including your own <code>Authenticate</code> class."
+msgstr "Laravel におけるアクセスは、<code>auth</code>、<code>auth.basic</code>、<code>can</code> から得られます。ルートがそれらを取得する場所はどこでも構いません：ルート上、コントローラから (<code>HasMiddleware</code> またはコンストラクタの <code>middleware()</code>)、ミドルウェアグループから、またはエイリアスを通じて、独自の <code>Authenticate</code> クラスを含みます。"
+
+#. list item
+#, fuzzy
+msgid "If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open."
+msgstr "ルートが閉じられているが、そのファイアウォールまたはガードにセキュリティスキームが指定されていない場合、記述することは警告ではなくエラーです。ルートは決してオープンとして記述されません。"
+
+#. list item
+#, fuzzy
+msgid "The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description."
+msgstr "操作の概要と説明は、コントローラまたはクロージャの PHPDoc から得られます。最初の段落が概要で、その後の段落（最初のタグまで）が説明です。"
+
+#. paragraph
+#, fuzzy
+msgid "The servers of the API go in <code>servers</code>, as a list of URLs, or of a URL with a description each."
+msgstr "API のサーバーは <code>servers</code> に、URL のリスト、または各 URL に説明を付けたものとして記述します。"
+
+#. paragraph
+#, fuzzy
+msgid "With <code>examples: true</code> (<code>'examples' =&gt; true</code> in Laravel) the document gets an example for each string with a pattern: the simplest string the pattern matches, by <a href=\"/regex/\">eugene-erg/regular-expression</a>. It is off by default, because readers take an example as a promise: \"AAA-0000\" passes a pattern of currency codes and is not one. A string with a format, an enumeration or a second pattern gets no example, and neither does one whose example would break its length."
+msgstr "<code>examples: true</code> (<code>'examples' =&gt; true</code> in Laravel) を指定すると、パターンを持つ各文字列に対して、そのパターンにマッチする最も単純な文字列を <a href=\"/regex/\">eugene-erg/regular-expression</a> によって例としてドキュメントに追加します。デフォルトではオフです。読み手は例を約束と受け取るためです。「AAA-0000」は通貨コードのパターンにマッチしますが、通貨コードではありません。フォーマット、列挙、または 2 つ目のパターンを持つ文字列、および例が長さ制約を破る文字列には例が付きません。"
+
+#. paragraph
+#, fuzzy
+msgid "The command also warns about patterns worth a second look, such as a pattern open to ReDoS or a <code>$</code> without <code>D</code>; <code>--check</code> does not fail on them."
+msgstr "コマンドは、ReDoS にさらされるパターンや <code>$</code> だけで <code>D</code> がないパターンなど、もう一度見直す価値のあるパターンについても警告します。<code>--check</code> はこれらで失敗しません。"
+
+#. heading
+#, fuzzy
+msgid "Moving an application over gradually"
+msgstr "アプリケーションを段階的に移行する"
+
+#. paragraph
+#, fuzzy
+msgid "An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:"
+msgstr "アプリケーションが一度に Assert に移行することは稀です。古いコントローラは多くの場合、別のツール (NelmioApiDocBundle, Scramble, L5-Swagger) または手動で記述されており、API には依然として 1 つのドキュメントが必要です。そのドキュメントをベースとして指定します："
+
+#. paragraph
+#, fuzzy
+msgid "The routes of Assert are laid into the base:"
+msgstr "Assert のルートはベースに組み込まれます："
+
+#. list item
+#, fuzzy
+msgid "An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named."
+msgstr "ルートが記述する操作は、変数の名前が何であれ、ベース内の同じメソッドとパスの操作を置き換えます。"
+
+#. list item
+#, fuzzy
+msgid "Everything else in the base stays as it is."
+msgstr "ベースのその他のすべてはそのまま残ります。"
+
+#. list item
+#, fuzzy
+msgid "Schemas that only the replaced operations needed are removed."
+msgstr "置き換えられた操作だけが必要だったスキーマは削除されます。"
+
+#. list item
+#, fuzzy
+msgid "The command prints how many it replaced; <code>-v</code> lists them."
+msgstr "コマンドは置き換えた数を出力し、<code>-v</code> で一覧表示します。"
+
+#. paragraph
+#, fuzzy
+msgid "Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option."
+msgstr "移行する各コントローラは、古い説明からコードに照らしてチェックされたものに移行します。ベースに何も残らなくなったら、オプションを削除してください。"
+
+#. paragraph
+#, fuzzy
+msgid "Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml."
+msgstr "競合は場所と解決策を示してコマンドを停止させます。例えば、ベースがまだあなたのものと同名の別のスキーマを使用している場合や、別の OpenAPI バージョンである場合です。ベースは別ファイルでなければならず、書き出されたドキュメントであってはなりません。そうしないと、削除したルートがそこに残ってしまいます。YAML 形式のベースには ext-yaml または symfony/yaml が必要です。"
+
+#, fuzzy
+#~ msgid "With eugene-erg/assert-open-api installed, each adapter's <code>OpenApi\\RouteDescriber</code> describes the routes whose controller or closure declares <code>#[Responds]</code>. The bridge builds the operations of the document from these descriptions. Routes of other bundles and packages are left out."
+#~ msgstr "eugene-erg/assert-open-api をインストールすると、各アダプターの <code>OpenApi\\RouteDescriber</code> が、コントローラーまたはクロージャで <code>#[Responds]</code> を宣言するルートを記述します。ブリッジはこれらの記述からドキュメントの操作を構築します。他のバンドルやパッケージのルートは除外されます。"
+
+#, fuzzy
+#~ msgid "The responses are the <code>#[Responds]</code> of the controller."
+#~ msgstr "レスポンスは、コントローラーの <code>#[Responds]</code> です。"
+
+#, fuzzy
+#~ msgid "Access in Symfony comes from <code>#[IsGranted]</code>. In Laravel it comes from the <code>auth</code> and <code>can</code> middleware."
+#~ msgstr "Symfony ではアクセスは <code>#[IsGranted]</code> から、Laravel では <code>auth</code> と <code>can</code> ミドルウェアから取得されます。"
 
 #, fuzzy
 #~ msgid "In Laravel the service provider is discovered, and a violation is its <code>ValidationException</code> (a 422 with <code>path.id</code>, <code>query.page</code>). In Symfony add <code>AssertBundle</code> to <code>config/bundles.php</code>; a violation is a 422 whose previous is the <code>ValidationFailedException</code> of the validator, as <code>#[MapRequestPayload]</code> throws. A body not in its format is a 400 in both. The class itself knows no framework."

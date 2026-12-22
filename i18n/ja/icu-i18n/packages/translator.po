@@ -518,11 +518,6 @@ msgstr "<code>other</code> と同じテキストの形式（ここではロシ�
 
 #. list item
 #, fuzzy
-msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one batch with the variants, and asks again for forms that stayed empty."
-msgstr "<code>translateMessage()</code> は形式を一度だけ翻訳します。その数字が最初にフォーマットされたときです。<code>getFile()</code> はファイル全体の形式をバリアントとともに一度にバッチ翻訳し、空のままの形式については再度問い合わせます。"
-
-#. list item
-#, fuzzy
 msgid "A slot can be written by hand: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
 msgstr "スロットは手動で記述できます: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>。"
 
@@ -646,16 +641,6 @@ msgstr "独自のテンプレートから作成されたファイルは、<code>
 msgid "It needs a format implementing <code>TemplateMergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise)."
 msgstr "これには <code>TemplateMergingFormatterInterface</code> を実装した形式が必要です（それ以外は <code>FormatCannotMergeException</code>）。"
 
-#. paragraph
-#, fuzzy
-msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file. It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
-msgstr "形式が書き込めない翻訳（プロバイダがLaravelの行に <code>|</code> を入れたなど）は、ファイル全体を無駄にしません。それはまだ翻訳されていないかのように除外されます（Laravelはフォールバック言語のテキストを表示します）。残りのファイルは <code>UnwritableMessagesException</code> とともに提供され、何が除外され、なぜかを示します："
-
-#. paragraph
-#, fuzzy
-msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was."
-msgstr "その後、各翻訳が個別に試行され、失敗するものが見つかります。どの翻訳も単独では失敗しない障害（ソースのメッセージ、ファイル全体）は、そのままスローされます。"
-
 #. heading
 #, fuzzy
 msgid "Browse and edit translations"
@@ -665,11 +650,6 @@ msgstr "翻訳の閲覧と編集"
 #, fuzzy
 msgid "Multiple translation backends"
 msgstr "複数の翻訳バックエンド"
-
-#. paragraph
-#, fuzzy
-msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>. A provider is skipped and the next one is tried when it throws, when it loses or invents an argument placeholder (the translated <code>{count}</code> must come back exactly), or when it cannot detect the source language. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
-msgstr "複数のAPIキーをお持ちの場合やフォールバックチェーンをご希望の場合は、複数の翻訳者を登録してください。<code>canTranslate()</code> が <code>true</code> を返すものの中から順に試行されます。プロバイダが例外をスローした場合、引数プレースホルダーを失ったりでっち上げたりした場合（翻訳された <code>{count}</code> は正確に戻ってくる必要があります）、またはソース言語を検出できない場合はスキップされ、次のプロバイダが試行されます。すべての適切なプロバイダが失敗した場合、最後の失敗を <code>getPrevious()</code> として <code>TranslationFailedException</code> がスローされます："
 
 #. heading
 #, fuzzy
@@ -725,21 +705,6 @@ msgstr "機械翻訳を更新するには（より良いプロバイダに切り
 #, fuzzy
 msgid "A person who checked machine translations approves them: they become manual, their texts stay, and refreshing no longer removes them (a corrected text is approved with <code>setTranslate()</code> or an import):"
 msgstr "機械翻訳を確認した人が承認すると、それらは manual になり、テキストはそのまま残り、更新によっても削除されなくなります（修正されたテキストは <code>setTranslate()</code> またはインポートで承認されます）："
-
-#. heading
-#, fuzzy
-msgid "Batch translation"
-msgstr "バッチ翻訳"
-
-#. paragraph
-#, fuzzy
-msgid "<code>getFile()</code> collects every variant of the file that is missing in the requested language and sends them together: one request per source language and context, each distinct text once. A provider gets the whole batch when it implements <code>BatchTranslatorInterface</code>:"
-msgstr "<code>getFile()</code> は、要求された言語に欠けているファイルのすべてのバリアントを収集してまとめて送信します。ソース言語とコンテキストごとに1回のリクエスト、各異なるテキストを1回ずつ送信します。プロバイダが <code>BatchTranslatorInterface</code> を実装している場合、バッチ全体を受け取ります："
-
-#. paragraph
-#, fuzzy
-msgid "Other providers receive the texts one by one. Failures are handled per text: a text that a provider spoils (lost placeholder, wrong number of results, exception) is asked from the next provider, the rest is kept."
-msgstr "他のプロバイダはテキストを1つずつ受け取ります。失敗はテキストごとに処理されます。プロバイダが損なうテキスト（プレースホルダーの紛失、結果数の不一致、例外など）は次のプロバイダに問い合わせられ、残りは保持されます。"
 
 #. heading
 #, fuzzy
@@ -918,11 +883,6 @@ msgstr "ページまたはページサイズが 1 未満で <code>getGroups()</c
 
 #. table cell
 #, fuzzy
-msgid "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: the format cannot write some translations; <code>$content</code> is the file without them, <code>$messages</code> what was left out and why"
-msgstr "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: フォーマットが一部の翻訳を書き込めません。<code>$content</code> はそれらを含まないファイル、<code>$messages</code> は除外されたものとその理由"
-
-#. table cell
-#, fuzzy
 msgid "<code>getFile()</code> asked for more languages than the format holds, or for none"
 msgstr "<code>getFile()</code> がフォーマットが保持する言語より多くの言語、または言語なしを要求しました"
 
@@ -953,11 +913,6 @@ msgstr "<code>WriteTranslateRepositoryInterface::delete()</code> は翻訳のグ
 
 #. list item
 #, fuzzy
-msgid "<code>ReadTranslateRepositoryInterface::groupLinksByKey()</code> returns the group links in a locale; a link with <code>source_id</code> is a machine translation (no schema change: the column already exists)."
-msgstr "<code>ReadTranslateRepositoryInterface::groupLinksByKey()</code> はロケール内のグループリンクを返します。<code>source_id</code> を持つリンクは機械翻訳です（スキーマ変更なし：列は既に存在します）。"
-
-#. list item
-#, fuzzy
 msgid "<code>WriteGroupRepositoryInterface::delete()</code> is never called by the library: groups are shared translation memory."
 msgstr "<code>WriteGroupRepositoryInterface::delete()</code> はライブラリによって決して呼び出されません：グループは共有翻訳メモリです。"
 
@@ -970,11 +925,6 @@ msgstr "サービスは <code>@internal</code> です：<code>Translator</code> 
 #, fuzzy
 msgid "Static analysis &amp; tests"
 msgstr "静的解析 &amp; テスト"
-
-#. paragraph
-#, fuzzy
-msgid "Besides unit tests with mocks, <code>tests/PluralSlotsTest.php</code> runs the translator end to end on in-memory repositories (<code>tests/Support</code>) and checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
-msgstr "モックを使用した単体テストに加え、<code>tests/PluralSlotsTest.php</code> はインメモリリポジトリ（<code>tests/Support</code>）上で翻訳者をエンドツーエンドで実行し、php-intl（パーサーの <code>EquivalenceChecker</code>）で出力を検証します。"
 
 #. heading
 #, fuzzy
@@ -1003,21 +953,6 @@ msgstr "セキュリティ修正"
 
 #. table cell
 #, fuzzy
-msgid "4.x — LTS"
-msgstr "4.x — LTS"
-
-#. table cell
-#, fuzzy
-msgid "until 5.0"
-msgstr "5.0 まで"
-
-#. table cell
-#, fuzzy
-msgid "until 2028-12-01"
-msgstr "2028-12-01 まで"
-
-#. table cell
-#, fuzzy
 msgid "3.x"
 msgstr "3.x"
 
@@ -1040,3 +975,295 @@ msgstr "ライセンス"
 #, fuzzy
 msgid "MIT"
 msgstr "MIT"
+
+#. table cell
+#, fuzzy
+msgid "Glossary"
+msgstr "用語集"
+
+#. table cell
+#, fuzzy
+msgid "✅ names guaranteed with any provider, terms as far as it takes them"
+msgstr "✅ どのプロバイダーでも名前は保証され、用語は必要な限り適用されます"
+
+#. table cell
+#, fuzzy
+msgid "the service's own"
+msgstr "サービス固有の"
+
+#. paragraph
+#, fuzzy
+msgid "Everything is read and written in lists: <code>getFile()</code> of a file makes the same few calls (five when nothing is missing) for ten messages and for ten thousand. A list may be longer than a query of your database allows (<code>IN (…)</code>, bound parameters): split it inside the repository."
+msgstr "すべてリストで読み書きされます: ファイルの <code>getFile()</code> は同じ少数の呼び出し（何も欠けていなければ5回）を10件のメッセージでも1万件のメッセージでも行います。リストはデータベースのクエリが許可する長さ（<code>IN (…)</code>、バインドパラメータ）を超える場合があります。リポジトリ内で分割してください。"
+
+#. list item
+#, fuzzy
+msgid "<code>$request-&gt;texts</code> are all the texts to translate at once, each once; the result names them by the same numbers."
+msgstr "<code>$request-&gt;texts</code> は一度に翻訳するすべてのテキストで、それぞれ1回ずつです。結果は同じ番号でそれらを名前付けします。"
+
+#. list item
+#, fuzzy
+msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key): when every provider throws, so does <code>getFile()</code>."
+msgstr "翻訳できなかったテキストは理由とともに <code>failures</code> に送られるか、除外されます。他のテキストは保持され、その1つだけが次のプロバイダーに渡されます。リクエスト全体が失敗した場合のみ（サービスダウン、キーが間違っているなど）例外をスローしてください。すべてのプロバイダーが例外をスローした場合、<code>getFile()</code> も例外をスローします。"
+
+#. list item
+#, fuzzy
+msgid "<code>$request-&gt;fromLocale</code> is null when the language is not known (<code>translateText('Hello', 'de')</code>): detect it and return it in <code>Translated::$locale</code>."
+msgstr "<code>$request-&gt;fromLocale</code> は言語が不明な場合 null です（<code>translateText('Hello', 'de')</code> など）。それを検出し、<code>Translated::$locale</code> に返してください。"
+
+#. list item
+#, fuzzy
+msgid "<code>SourceText</code> has what is known of the text: <code>context</code>, <code>note</code> (what the file explains to translators) and <code>keys</code> (its names in the file), <code>terms</code> (those of your <a href=\"#glossary\">glossary</a> it has). Use what your service has a place for."
+msgstr "<code>SourceText</code> にはテキストについて知られていることが含まれます: <code>context</code>、<code>note</code>（ファイルが翻訳者に説明する内容）、<code>keys</code>（ファイル内での名前）、<code>terms</code>（あなたの <a href=\"#glossary\">用語集</a> にあるもの）。サービスが対応しているものを使用してください。"
+
+#. list item
+#, fuzzy
+msgid "English <code>one</code> is the number 1 alone, so it is often written without the number: <code>one {One post} other {# posts}</code>. Russian <code>one</code> is 1, 21, 31…, French 0 and 1: \"Один пост\" would be shown for 21. When the form has more numbers in the target language and <code>other</code> shows the number, <code>one</code> is translated from it: the provider gets \"21 posts\", and the file has <code>one {# пост}</code>. For a text of 1 alone in every language write <code>=1 {One post}</code>: it stays exact. What a person wrote stays; <code>deleteMachineTranslations()</code> makes providers translate the older texts again."
+msgstr "英語の <code>one</code> は数字の1のみなので、数字なしで書かれることが多いです: <code>one {One post} other {# posts}</code>。ロシア語の <code>one</code> は1, 21, 31…、フランス語は0と1です。「Один пост」は21の場合に表示されます。ターゲット言語で形式に複数の数字があり、<code>other</code> が数字を表示する場合、<code>one</code> はそこから翻訳されます。プロバイダーは \"21 posts\" を受け取り、ファイルには <code>one {# пост}</code> があります。すべての言語で1のみのテキストには <code>=1 {One post}</code> を記述してください。正確なままです。人が書いた内容はそのまま残ります。<code>deleteMachineTranslations()</code> はプロバイダーに古いテキストを再翻訳させます。"
+
+#. list item
+#, fuzzy
+msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one request with the variants, and asks again for forms that stayed empty."
+msgstr "<code>translateMessage()</code> はフォームを一度だけ翻訳します。最初に数字がフォーマットされたときです。<code>getFile()</code> はファイル全体のフォームをバリアント付きで1回のリクエストで翻訳し、空のままのフォームを再度リクエストします。"
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "コンテキスト"
+
+#. paragraph
+#, fuzzy
+msgid "One text may have two meanings, \"Open\" of a menu and \"Open\" of an order, and two translations in most languages. A context tells them apart: it is a part of what a translation is stored under, and providers get it. Gettext and XLIFF files have a place for it; for formats that have not (PHP arrays, JSON) it is given by the keys:"
+msgstr "1つのテキストに2つの意味がある場合があります。メニューの「Open」と注文の「Open」で、ほとんどの言語で2つの翻訳があります。コンテキストはそれらを区別します。コンテキストは翻訳が保存される一部であり、プロバイダーはそれを受け取ります。GettextとXLIFFファイルにはその場所があります。形式にない場合（PHP配列、JSONなど）はキーで指定されます:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. <code>context:</code> is that of the whole file; the two and the one of the message are joined: <code>\"shop / state of an order\"</code>."
+msgstr "<code>*</code> はドットを含むキーの任意の部分であり、最初に一致したパターンがカウントされます。<code>context:</code> はファイル全体のものです。2つとメッセージのものは結合されます: <code>\"shop / state of an order\"</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again, for it. Its old translation made by a provider is not taken back from a file read with <code>ImportMode::Changes</code>: it is what the context was given to correct. That needs the stored translations; with an empty storage nothing tells who made the text, and it counts as a person's: delete the line from the translated file once."
+msgstr "新しいコンテキストを持つメッセージは、そのために再翻訳されます。プロバイダーによって作成された古い翻訳は、<code>ImportMode::Changes</code> で読み取られたファイルから取り戻されません。それがコンテキストが与えられた理由を修正するものだからです。これには保存された翻訳が必要です。空のストレージでは誰がテキストを作成したかを示すものがなく、それは人の作成したものとしてカウントされます。翻訳済みファイルから行を一度削除してください。"
+
+#. paragraph
+#, fuzzy
+msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file, and neither does a text no provider translates (every model broke one of its placeholders). It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), the next call asks for it again, and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
+msgstr "形式が書き込めない翻訳（プロバイダーがLaravelの行に <code>|</code> を入れたなど）はファイル全体を台無しにしません。また、どのプロバイダーも翻訳しないテキスト（すべてのモデルがプレースホルダーの1つを壊したなど）も同様です。それは翻訳されていないかのように除外されます（Laravelはフォールバック言語のテキストを表示します）。次の呼び出しで再度リクエストされ、ファイルの残りは <code>UnwritableMessagesException</code> とともに返されます。これは何が除外され、なぜかを示します:"
+
+#. paragraph
+#, fuzzy
+msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was. A request of several texts that every provider fails as a whole is thrown too (<code>TranslationFailedException</code>): they are down or out of their quota, and it is not the texts."
+msgstr "各翻訳は失敗するものを見つけるために個別に試されます。どの翻訳も単独で失敗しない障害（ソースのメッセージ、ファイル全体など）はそのままスローされます。すべてのプロバイダーが全体として失敗する複数のテキストのリクエストもスローされます（<code>TranslationFailedException</code>）。それらはダウンしているかクォータを超えており、テキストのせいではありません。"
+
+#. paragraph
+#, fuzzy
+msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+msgstr "複数のAPIキーをお持ちの場合やフォールバックチェーンをご希望の場合は、複数の翻訳者を登録してください。それらは <code>canTranslate()</code> が <code>true</code> を返すものの中で順に試され、テキストごとに処理されます。プロバイダーが失敗した、除外した、または損なったテキスト（引数のプレースホルダーを失う、または作り出す。翻訳された <code>{count}</code> は正確に戻ってくる必要があります）は次のプロバイダーに渡され、残りは保持されます。すべての適切なプロバイダーが失敗した場合、<code>TranslationFailedException</code> がスローされ、最後の障害が <code>getPrevious()</code> として設定されます:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getMachineKeys()</code> lists the keys of a file that wait for a person, for a review:"
+msgstr "<code>getMachineKeys()</code> は、ファイルの中で人がレビューを待っているキーをリストします:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>except:</code> names keys to leave as they are stored: <code>importTranslations('json', 'messages', $json, 'ru', except: ['cart.items'])</code>."
+msgstr "<code>except:</code> は保存されたままにするキーを指定します: <code>importTranslations('json', 'messages', $json, 'ru', except: ['cart.items'])</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Say once how the words of your project are translated:"
+msgstr "プロジェクトの単語の翻訳方法を一度だけ指定してください:"
+
+#. list item
+#, fuzzy
+msgid "<b>Names</b> (<code>keep</code>) are guaranteed with every provider: a name goes as a placeholder, like an argument, and is put back as it was. A provider of whole messages sees the name; an answer without it is not taken."
+msgstr "<b>名前</b>（<code>keep</code>）はすべてのプロバイダーで保証されます。名前はプレースホルダーとして渡され、引数のように扱われ、元のまま戻されます。メッセージ全体を扱うプロバイダーは名前を認識します。名前がない回答は受け入れられません。"
+
+#. list item
+#, fuzzy
+msgid "<b>Terms</b> are a request: a provider gets the terms each text has (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), and only it can write them in the case and the number of the sentence. Language models follow them; a provider with glossaries of its own (DeepL, Google Cloud Advanced, Amazon) takes the one you made in its service; the others do not know terms."
+msgstr "<b>用語</b> はリクエストです。プロバイダーは各テキストの用語（<code>SourceText::$terms</code>、<code>SourceMessage::$terms</code>）を受け取り、文の格と数でそれらを書き込むことができます。言語モデルはそれに従います。独自の用語集を持つプロバイダー（DeepL、Google Cloud Advanced、Amazon）は、そのサービスで作成したものを取得します。他のプロバイダーは用語を知りません。"
+
+#. list item
+#, fuzzy
+msgid "Names are found as they are written, terms in any case; both as whole words: \"checkouts\" is another word. A translation for <code>pt</code> is for <code>pt_BR</code> too, when that has none of its own."
+msgstr "名前は書かれた通りに見つけられ、用語は大文字小文字を問わず見つけられます。どちらも単語全体として扱われます。「checkouts」は別の単語です。<code>pt</code> の翻訳は、<code>pt_BR</code> に独自の翻訳がない場合、それも対象となります。"
+
+#. list item
+#, fuzzy
+msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
+msgstr "用語集を変更しても、既に翻訳されたものは何も変わりません。単語のメッセージを再翻訳してください:"
+
+#. paragraph
+#, fuzzy
+msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
+msgstr "キーは、ファイルが何も説明しない短いテキストが何であるかをモデルに伝えます（PHP配列、JSON）。<code>menu.open</code> の下の「Open」は動詞です。これはヒントであり、翻訳が保存される一部ではありません。キーの名前を変更しても翻訳は保持され、複数のキーの下にある1つのテキストはすべてのキーに対して1つの翻訳を持ちます。そのようなテキストを区別するには <a href=\"#contexts\">コンテキスト</a> があります。テキストそのものであるキー（gettext、LaravelのJSONファイル）は渡されず、<code>translateMessage()</code> のキーも渡されません。これはキーを持たないためです。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "5.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "5.0 reads and writes the storage in lists, and has one way to ask a provider. Nothing changes for those who use <code>Translator</code> with ready packages: update them together. The tables stay as they are."
+msgstr "5.0 はストレージをリストで読み書きし、プロバイダーに問い合わせる方法を1つに統一しました。既存のパッケージで <code>Translator</code> を使用している方に変更はありません。それらを一緒に更新してください。テーブルはそのままです。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Providers.</b> <code>TranslatorInterface</code> is <code>canTranslate()</code> and <code>translate(TranslationRequest $request): TranslationResult</code> (see <a href=\"#2-providers-translatorinterface\">Providers</a>):"
+msgstr "<b>プロバイダー。</b> <code>TranslatorInterface</code> は <code>canTranslate()</code> と <code>translate(TranslationRequest $request): TranslationResult</code> です（<a href=\"#2-providers-translatorinterface\">プロバイダー</a> を参照）:"
+
+#. list item
+#, fuzzy
+msgid "<code>BatchTranslatorInterface</code> is gone: every request is a list of texts. <code>translateWithDetect()</code> is a request with <code>fromLocale</code> null."
+msgstr "<code>BatchTranslatorInterface</code> は削除されました。すべてのリクエストはテキストのリストです。<code>translateWithDetect()</code> は <code>fromLocale</code> が null のリクエストです。"
+
+#. list item
+#, fuzzy
+msgid "<code>PartialBatchException</code> is gone: return the failures in <code>TranslationResult</code>."
+msgstr "<code>PartialBatchException</code> は削除されました。失敗は <code>TranslationResult</code> に返してください。"
+
+#. list item
+#, fuzzy
+msgid "A text comes with its own context, note and keys. A request may have texts of several contexts."
+msgstr "テキストは独自のコンテキスト、注記、キーとともに提供されます。リクエストには複数のコンテキストのテキストを含めることができます。"
+
+#. list item
+#, fuzzy
+msgid "<code>new Translated($pattern, $locale)</code>: the arguments changed places, and the language is optional."
+msgstr "<code>new Translated($pattern, $locale)</code>: 引数の順序が変更され、言語はオプションです。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Repositories.</b>"
+msgstr "<b>リポジトリ。</b>"
+
+#. table cell
+#, fuzzy
+msgid "Was"
+msgstr "以前"
+
+#. table cell
+#, fuzzy
+msgid "Is"
+msgstr "現在"
+
+#. table cell
+#, fuzzy
+msgid "<code>findByPattern()</code> (any language), <code>findMany()</code>"
+msgstr "<code>findByPattern()</code>（任意の言語）、<code>findMany()</code>"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Entities\\GroupTranslate</code> holds the <code>Translate</code> itself instead of its id."
+msgstr "<code>Entities\\GroupTranslate</code> は、<code>Translate</code> 自体をその ID の代わりに保持します。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Behaviour.</b> The stored order of a file always follows the file. A text no provider translated is asked once in a call instead of twice."
+msgstr "<b>動作。</b> ファイルの保存順序は常にファイルに従います。プロバイダーが翻訳しなかったテキストは、1回の呼び出しで2回ではなく1回だけ問い合わせられます。"
+
+#. table cell
+#, fuzzy
+msgid "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: some translations are left out — the format cannot write them, or no provider made them; <code>$content</code> is the file without them, <code>$messages</code> what was left out and why"
+msgstr "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: 一部の翻訳は除外されます。形式が書き込めないか、プロバイダーが作成しなかったためです。<code>$content</code> はそれらを含まないファイルで、<code>$messages</code> は除外されたものとその理由です"
+
+#. list item
+#, fuzzy
+msgid "<code>ReadTranslateRepositoryInterface::links()</code> returns the links of groups with their translates; a link with <code>source_id</code> is a machine translation."
+msgstr "<code>ReadTranslateRepositoryInterface::links()</code> は、翻訳を持つグループのリンクを返します。<code>source_id</code> を持つリンクは機械翻訳です。"
+
+#. list item
+#, fuzzy
+msgid "<code>ReadPathRepositoryInterface::listByParentIds()</code> keeps the order of creation: it is the order of the file."
+msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> は作成順序を保持します。それはファイルの順序です。"
+
+#. list item
+#, fuzzy
+msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
+msgstr "テキストは大文字小文字とスペースを含めて正確に比較されます。データベースの照合順序に注意してください。"
+
+#. paragraph
+#, fuzzy
+msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+msgstr "テストはメモリ内リポジトリ（<code>src/Testing</code>）で翻訳者をエンドツーエンドで実行します。<code>tests/StorageCallsTest.php</code> は呼び出し回数がファイルサイズに応じて増加しないことを確認します。<code>tests/PluralSlotsTest.php</code> は php-intl（パーサーの <code>EquivalenceChecker</code>）で出力を確認します。"
+
+#. table cell
+#, fuzzy
+msgid "5.x — LTS"
+msgstr "5.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 6.0"
+msgstr "6.0まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22 まで"
+
+#. table cell
+#, fuzzy
+msgid "4.x"
+msgstr "4.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-01"
+msgstr "2027-12-01まで"
+
+#, fuzzy
+#~ msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one batch with the variants, and asks again for forms that stayed empty."
+#~ msgstr "<code>translateMessage()</code> は形式を一度だけ翻訳します。その数字が最初にフォーマットされたときです。<code>getFile()</code> はファイル全体の形式をバリアントとともに一度にバッチ翻訳し、空のままの形式については再度問い合わせます。"
+
+#, fuzzy
+#~ msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file. It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
+#~ msgstr "形式が書き込めない翻訳（プロバイダがLaravelの行に <code>|</code> を入れたなど）は、ファイル全体を無駄にしません。それはまだ翻訳されていないかのように除外されます（Laravelはフォールバック言語のテキストを表示します）。残りのファイルは <code>UnwritableMessagesException</code> とともに提供され、何が除外され、なぜかを示します："
+
+#, fuzzy
+#~ msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was."
+#~ msgstr "その後、各翻訳が個別に試行され、失敗するものが見つかります。どの翻訳も単独では失敗しない障害（ソースのメッセージ、ファイル全体）は、そのままスローされます。"
+
+#, fuzzy
+#~ msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>. A provider is skipped and the next one is tried when it throws, when it loses or invents an argument placeholder (the translated <code>{count}</code> must come back exactly), or when it cannot detect the source language. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+#~ msgstr "複数のAPIキーをお持ちの場合やフォールバックチェーンをご希望の場合は、複数の翻訳者を登録してください。<code>canTranslate()</code> が <code>true</code> を返すものの中から順に試行されます。プロバイダが例外をスローした場合、引数プレースホルダーを失ったりでっち上げたりした場合（翻訳された <code>{count}</code> は正確に戻ってくる必要があります）、またはソース言語を検出できない場合はスキップされ、次のプロバイダが試行されます。すべての適切なプロバイダが失敗した場合、最後の失敗を <code>getPrevious()</code> として <code>TranslationFailedException</code> がスローされます："
+
+#, fuzzy
+#~ msgid "Batch translation"
+#~ msgstr "バッチ翻訳"
+
+#, fuzzy
+#~ msgid "<code>getFile()</code> collects every variant of the file that is missing in the requested language and sends them together: one request per source language and context, each distinct text once. A provider gets the whole batch when it implements <code>BatchTranslatorInterface</code>:"
+#~ msgstr "<code>getFile()</code> は、要求された言語に欠けているファイルのすべてのバリアントを収集してまとめて送信します。ソース言語とコンテキストごとに1回のリクエスト、各異なるテキストを1回ずつ送信します。プロバイダが <code>BatchTranslatorInterface</code> を実装している場合、バッチ全体を受け取ります："
+
+#, fuzzy
+#~ msgid "Other providers receive the texts one by one. Failures are handled per text: a text that a provider spoils (lost placeholder, wrong number of results, exception) is asked from the next provider, the rest is kept."
+#~ msgstr "他のプロバイダはテキストを1つずつ受け取ります。失敗はテキストごとに処理されます。プロバイダが損なうテキスト（プレースホルダーの紛失、結果数の不一致、例外など）は次のプロバイダに問い合わせられ、残りは保持されます。"
+
+#, fuzzy
+#~ msgid "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: the format cannot write some translations; <code>$content</code> is the file without them, <code>$messages</code> what was left out and why"
+#~ msgstr "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: フォーマットが一部の翻訳を書き込めません。<code>$content</code> はそれらを含まないファイル、<code>$messages</code> は除外されたものとその理由"
+
+#, fuzzy
+#~ msgid "<code>ReadTranslateRepositoryInterface::groupLinksByKey()</code> returns the group links in a locale; a link with <code>source_id</code> is a machine translation (no schema change: the column already exists)."
+#~ msgstr "<code>ReadTranslateRepositoryInterface::groupLinksByKey()</code> はロケール内のグループリンクを返します。<code>source_id</code> を持つリンクは機械翻訳です（スキーマ変更なし：列は既に存在します）。"
+
+#, fuzzy
+#~ msgid "Besides unit tests with mocks, <code>tests/PluralSlotsTest.php</code> runs the translator end to end on in-memory repositories (<code>tests/Support</code>) and checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+#~ msgstr "モックを使用した単体テストに加え、<code>tests/PluralSlotsTest.php</code> はインメモリリポジトリ（<code>tests/Support</code>）上で翻訳者をエンドツーエンドで実行し、php-intl（パーサーの <code>EquivalenceChecker</code>）で出力を検証します。"
+
+#, fuzzy
+#~ msgid "4.x — LTS"
+#~ msgstr "4.x — LTS"
+
+#, fuzzy
+#~ msgid "until 5.0"
+#~ msgstr "5.0 まで"
+
+#, fuzzy
+#~ msgid "until 2028-12-01"
+#~ msgstr "2028-12-01 まで"

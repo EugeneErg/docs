@@ -158,11 +158,6 @@ msgstr "<b>ファイルがある場合：</b>人が変更した内容が最初�
 
 #. paragraph
 #, fuzzy
-msgid "Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
-msgstr "各<code>SyncedFile</code>は、その<code>path</code>、その<code>action</code>（<code>Created</code>、<code>Updated</code>、<code>Unchanged</code>）、および<code>machineKeys</code>：ドットで連結されたキー（プロバイダーが作成し、誰も承認していないテキストを持つキー）を示します。コミットする前に確認してください。"
-
-#. paragraph
-#, fuzzy
 msgid "A translation the format cannot write (a provider put <code>|</code> into a Laravel line, say) does not stop the sync: it is left out of its file, as if it were not translated yet, the rest of the file is written, and it is listed in <code>unwritten</code> (<code>UnwrittenMessage</code>: <code>key()</code>, <code>locale</code>, <code>reason</code>). The next sync asks again. A tool should report them and fail, so CI sees it."
 msgstr "形式が書き出せない翻訳（プロバイダーが Laravel の行に <code>|</code> を入れたなど）は、同期を停止しません。そのファイルから除外され、まだ翻訳されていないかのように扱われ、ファイルの残りは書き出され、<code>unwritten</code> にリストされます（<code>UnwrittenMessage</code>：<code>key()</code>、<code>locale</code>、<code>reason</code>）。次の同期で再度処理されます。ツールはこれらを報告して失敗させるべきです。そうすれば CI で検出できます。"
 
@@ -206,21 +201,6 @@ msgstr "バグ修正"
 msgid "Security fixes"
 msgstr "セキュリティ修正"
 
-#. table cell
-#, fuzzy
-msgid "1.x — LTS"
-msgstr "1.x — LTS"
-
-#. table cell
-#, fuzzy
-msgid "until 2.0"
-msgstr "2.0 まで"
-
-#. table cell
-#, fuzzy
-msgid "until 2028-12-02"
-msgstr "2028-12-02 まで"
-
 #. paragraph
 #, fuzzy
 msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
@@ -235,3 +215,114 @@ msgstr "ライセンス"
 #, fuzzy
 msgid "MIT"
 msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "コンテキスト"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Open\" of a menu and \"Open\" of an order. PHP arrays, JSON and YAML have no place to say it; the sync takes it by keys:"
+msgstr "1つのテキストに2つの翻訳が必要な場合があります。メニューの「Open」と注文の「Open」です。PHPの配列、JSON、YAMLにはそれを記述する場所はなく、同期はキーで行います："
+
+#. paragraph
+#, fuzzy
+msgid "<code>keys</code> of a pattern is what stands before the keys of its files. <code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. Patterns no message has come back in <code>SyncResult::$unusedContexts</code>: a typo, perhaps."
+msgstr "パターンの<code>keys</code>とは、そのファイルのキーの前に来る部分です。<code>*</code>はドットを含むキーの任意の部分に一致し、最初に一致したパターンが採用されます。メッセージが1つも返ってこなかったパターンは<code>SyncResult::$unusedContexts</code>に入ります。入力ミスの可能性があります。"
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again: a translation a provider made without it is not taken back from the file. With a translator that remembers nothing between runs, nothing tells who made that text, and it is kept: delete its line from the translated files once."
+msgstr "新しいコンテキストを持つメッセージは再翻訳されます。プロバイダがコンテキストなしで作成した翻訳はファイルから取り戻されません。実行間で何も記憶しない翻訳者の場合、誰がそのテキストを作成したかを示すものはなく、そのまま保持されます。翻訳済みファイルからその行を1回削除してください。"
+
+#. paragraph
+#, fuzzy
+msgid "The result, a <code>SyncResult</code>, has <code>files</code>. Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+msgstr "結果である<code>SyncResult</code>には<code>files</code>があります。各<code>SyncedFile</code>はその<code>path</code>、<code>action</code>（<code>Created</code>、<code>Updated</code>、<code>Unchanged</code>）、および<code>machineKeys</code>（ドットで結合されたキー。プロバイダが作成し、誰も承認していないテキストのキー）を示します。コミットする前に確認してください。"
+
+#. paragraph
+#, fuzzy
+msgid "Messages of a source file that cannot be taken (broken markup in an XLIFF) are in <code>SyncResult::$skipped</code>, by file and key, with the reason: what was stored for them before stays."
+msgstr "ソースファイルから取得できないメッセージ（XLIFFの不正なマークアップなど）は、ファイルとキーごとに理由とともに<code>SyncResult::$skipped</code>に入ります。それらに以前保存されていた内容はそのまま残ります。"
+
+#. paragraph
+#, fuzzy
+msgid "A command prints it with <code>SyncReport</code>, so none forgets what was left out:"
+msgstr "コマンドは<code>SyncReport</code>でこれを出力するので、何が省略されたか誰も忘れません："
+
+#. heading
+#, fuzzy
+msgid "Translating again"
+msgstr "再翻訳"
+
+#. paragraph
+#, fuzzy
+msgid "A changed <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> changes nothing that is translated already. <code>retranslate</code> has the machine translations of the messages with some words in their source text made again:"
+msgstr "変更された<a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">用語集</a>は、既に翻訳済みのものには何も変更しません。<code>retranslate</code>は、ソーステキストに含まれるいくつかの単語が再作成されたメッセージの機械翻訳を取得します："
+
+#. list item
+#, fuzzy
+msgid "Words are whole and in any case. What people wrote stays."
+msgstr "単語は全体で、大文字小文字を問わず一致します。人が書いた内容はそのまま残ります。"
+
+#. list item
+#, fuzzy
+msgid "The providers are asked before any file is written. What none of them translates keeps its old translation, and when they are down, everything does."
+msgstr "ファイルが書き込まれる前にプロバイダに問い合わせます。どのプロバイダも翻訳しないものは古い翻訳のままになり、プロバイダがダウンしている場合はすべてがそのままになります。"
+
+#. list item
+#, fuzzy
+msgid "Who made a text is what the translator remembers between runs: with an empty storage every text of the files is a person's, and nothing is translated again."
+msgstr "誰がテキストを作成したかは、翻訳者が実行間で記憶するものです。ストレージが空の場合、ファイル内のすべてのテキストは人のものであり、何も再翻訳されません。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "2.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. <code>sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5用。<code>sync()</code>は<code>SyncResult</code>を返します。返された内容はその<code>files</code>に含まれます。"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "3.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22 まで"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "2027-12-02まで"
+
+#, fuzzy
+#~ msgid "Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+#~ msgstr "各<code>SyncedFile</code>は、その<code>path</code>、その<code>action</code>（<code>Created</code>、<code>Updated</code>、<code>Unchanged</code>）、および<code>machineKeys</code>：ドットで連結されたキー（プロバイダーが作成し、誰も承認していないテキストを持つキー）を示します。コミットする前に確認してください。"
+
+#, fuzzy
+#~ msgid "1.x — LTS"
+#~ msgstr "1.x — LTS"
+
+#, fuzzy
+#~ msgid "until 2.0"
+#~ msgstr "2.0 まで"
+
+#, fuzzy
+#~ msgid "until 2028-12-02"
+#~ msgstr "2028-12-02 まで"

@@ -23,11 +23,6 @@ msgstr "<b>ドキュメント:</b> https://eugeneerg.github.io/assert-docs/: ガ
 
 #. list item
 #, fuzzy
-msgid "<b>Chains for the common case.</b> <code>Assert::key('email')-&gt;isString()-&gt;matchesRegularExpression('/@/')</code>, with <code>optional()</code>, <code>nullable()</code>, <code>length()</code> and <code>count()</code>."
-msgstr "<b>一般的なケースのためのチェーン。</b> <code>Assert::key('email')-&gt;isString()-&gt;matchesRegularExpression('/@/')</code>、<code>optional()</code>、<code>nullable()</code>、<code>length()</code>、<code>count()</code> を使用。"
-
-#. list item
-#, fuzzy
 msgid "<b>One entry point for everything else.</b> <code>Assert::*</code> builds every rule. The first argument is the subject, and any argument can be a literal or a reference into the data."
 msgstr "<b>それ以外のすべてのエントリポイント。</b> <code>Assert::*</code> がすべてのルールを構築します。最初の引数は対象で、どの引数もリテラルまたはデータへの参照にできます。"
 
@@ -308,11 +303,6 @@ msgstr "デフォルトのないプロパティは存在しなければなりま
 
 #. list item
 #, fuzzy
-msgid "<code>new A\\Field('minQty')</code> is another property of the same object; <code>#[A\\Each(Line::class)]</code> checks each element by a class, <code>#[A\\Each(new A\\Email())]</code> by attributes."
-msgstr "<code>new A\\Field('minQty')</code> は同じオブジェクトの別のプロパティです；<code>#[A\\Each(Line::class)]</code> はクラスで各要素をチェックし、<code>#[A\\Each(new A\\Email())]</code> は属性でチェックします。"
-
-#. list item
-#, fuzzy
 msgid "<code>A\\Length</code>, <code>A\\Count</code>, <code>A\\NotBlank</code>, <code>A\\NotEmpty</code>, <code>A\\Type</code> (for elements: <code>#[A\\Each(new A\\Type('string'))]</code>) add to the rules of the facade. An attribute of your own extends <code>A\\Constraint</code>."
 msgstr "<code>A\\Length</code>、<code>A\\Count</code>、<code>A\\NotBlank</code>、<code>A\\NotEmpty</code>、<code>A\\Type</code>（要素の場合：<code>#[A\\Each(new A\\Type('string'))]</code>）はファサードのルールに追加されます。独自の属性は <code>A\\Constraint</code> を拡張します。"
 
@@ -330,11 +320,6 @@ msgstr "日付（<code>DateTimeImmutable</code>、<code>DateTimeInterface</code>
 #, fuzzy
 msgid "These are ordinary rules: they compile, and PHPStan narrows <code>assert($data)</code> to <code>array|Order</code>."
 msgstr "これらは通常のルールです：コンパイルされ、PHPStan が <code>assert($data)</code> を <code>array|Order</code> に絞り込みます。"
-
-#. paragraph
-#, fuzzy
-msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. A public property outside the constructor is set after."
-msgstr "チェックしてから構築：<code>Assert::hydrate()</code> は属性を通過したデータのオブジェクトを作成します。コンストラクタはキーを名前で受け取ります；配列はそのプロパティのクラス（ユニオンの場合、属性を通過するクラス）になり、バックド列挙型の値はそのケース、日付文字列は日付（<code>#[DateFormat]</code> のフォーマットで）、コレクションの配列はコレクション、<code>#[Each(Line::class)]</code> の要素は行になります。コンストラクタ外の public プロパティは後に設定されます。"
 
 #. paragraph
 #, fuzzy
@@ -455,3 +440,60 @@ msgstr "開発"
 #, fuzzy
 msgid "The codebase is kept at 100% line coverage and 100% mutation score (MSI)."
 msgstr "コードベースは 100% の行カバレッジと 100% の変異スコア (MSI) を維持しています。"
+
+#. list item
+#, fuzzy
+msgid "<b>Chains for the common case.</b> <code>Assert::key('email')-&gt;isString()-&gt;regex('/@/')</code>, with <code>optional()</code>, <code>nullable()</code>, <code>length()</code> and <code>count()</code>."
+msgstr "<b>一般的なケースのためのチェーン。</b> <code>Assert::key('email')-&gt;isString()-&gt;regex('/@/')</code>, <code>optional()</code>, <code>nullable()</code>, <code>length()</code> および <code>count()</code> で。"
+
+#. list item
+#, fuzzy
+msgid "<code>new A\\Field('minQty')</code> is another property of the same object; <code>#[A\\Each(Line::class)]</code> checks each element by a class (an enum or a date too), <code>#[A\\Each(new A\\Email())]</code> by attributes."
+msgstr "<code>new A\\Field('minQty')</code> は同じオブジェクトの別のプロパティです。<code>#[A\\Each(Line::class)]</code> はクラス（列挙型や日付も可）で各要素をチェックし、<code>#[A\\Each(new A\\Email())]</code> は属性でチェックします。"
+
+#. paragraph
+#, fuzzy
+msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. A public property outside the constructor is set after. An array is checked by all the constructor takes, a private or a plain parameter too, and by the type of the parameter where the property has another; a readonly property the constructor makes itself need not be told. So data that do not fit are a <code>ValidationException</code>, not an error of PHP from the constructor."
+msgstr "チェックしてから構築：<code>Assert::hydrate()</code> は、属性を通過したデータからオブジェクトを作成します。コンストラクタはキーを名前で受け取り、配列はそのプロパティのクラス（共用体の場合は属性を通過したクラス）、バックド列挙型の値はそのケース、日付文字列は日付（<code>#[DateFormat]</code> の形式）、コレクションの配列はコレクション、<code>#[Each(Line::class)]</code> の要素は行として扱います。コンストラクタの外にある public プロパティは後に設定されます。配列はコンストラクタが受け取るすべてのキー、private またはプレーンなパラメータ、およびプロパティが別の型を持つ場合のパラメータの型によってチェックされます。readonly プロパティでコンストラクタが自動的に処理するものは指定する必要はありません。したがって、データが適合しない場合は PHP のコンストラクタエラーではなく <code>ValidationException</code> となります。"
+
+#. paragraph
+#, fuzzy
+msgid "A key of no property is let by, so an API you read may add fields. For data your own clients send, <code>extra: false</code> reports it, and a typo in an optional key does not pass unseen:"
+msgstr "存在しないプロパティのキーは無視されるため、読み取る API はフィールドを追加できます。自社クライアントが送信するデータについては、<code>extra: false</code> で報告し、オプションキーのタイポも見逃されません："
+
+#. paragraph
+#, fuzzy
+msgid "A class inside tells it for itself. An object given instead of an array is not checked for it."
+msgstr "クラス内部で自ら伝えます。配列の代わりにオブジェクトが渡された場合、それについてはチェックされません。"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern means little to the person who typed the value. With eugene-erg/regular-expression installed (it is suggested, not required), a template of <code>regex()</code> may say <code>{example}</code>: the simplest string the pattern matches."
+msgstr "パターンは値を入力した人にとってほとんど意味を持ちません。eugene-erg/regular-expression がインストールされている場合（推奨ですが必須ではありません）、<code>regex()</code> のテンプレートは <code>{example}</code> と記述できます。これはパターンにマッチする最も単純な文字列です。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>{example}</code> is empty where there is none: the library not installed, the rule negated, a pattern nothing matches. The English template stays <code>match {pattern}</code>; an example is yours to choose, since \"AAA-0000\" passes a pattern of codes of currencies and is none."
+msgstr "<code>{example}</code> は、例がない場合は空になります。ライブラリがインストールされていない、ルールが否定されている、パターンにマッチするものがない場合です。英語のテンプレートは <code>match {pattern}</code> のままです。例はお客様で選択してください。「AAA-0000」は通貨コードのパターンに合致するが、例ではありません。"
+
+#. paragraph
+#, fuzzy
+msgid "And it reports a list whose PHPDoc names a class that <code>#[Each]</code> does not (<code>assert.unnamedElements</code>). Assert reads attributes, not PHPDoc, so the elements would stay arrays where the code expects objects:"
+msgstr "また、PHPDoc でクラスを指定しているが <code>#[Each]</code> が指定していないリストを報告します（<code>assert.unnamedElements</code>）。Assert は属性を読み取り、PHPDoc は読み取らないため、要素はコードがオブジェクトを期待する場所で配列のままになります："
+
+#. paragraph
+#, fuzzy
+msgid "Only classes data are read as are looked at: given to <code>Assert::hydrate()</code> or <code>Assert::attributes()</code>, marked by an attribute of Assert, or held by one of these. Name readers and attributes of your own in the config:"
+msgstr "読み取られるのは、参照されたクラスのデータのみです。<code>Assert::hydrate()</code> または <code>Assert::attributes()</code> に渡されたもの、Assert の属性でマークされたもの、またはこれらのいずれかに保持されたものです。独自のリーダー名と属性を設定ファイルで指定してください："
+
+#, fuzzy
+#~ msgid "<b>Chains for the common case.</b> <code>Assert::key('email')-&gt;isString()-&gt;matchesRegularExpression('/@/')</code>, with <code>optional()</code>, <code>nullable()</code>, <code>length()</code> and <code>count()</code>."
+#~ msgstr "<b>一般的なケースのためのチェーン。</b> <code>Assert::key('email')-&gt;isString()-&gt;matchesRegularExpression('/@/')</code>、<code>optional()</code>、<code>nullable()</code>、<code>length()</code>、<code>count()</code> を使用。"
+
+#, fuzzy
+#~ msgid "<code>new A\\Field('minQty')</code> is another property of the same object; <code>#[A\\Each(Line::class)]</code> checks each element by a class, <code>#[A\\Each(new A\\Email())]</code> by attributes."
+#~ msgstr "<code>new A\\Field('minQty')</code> は同じオブジェクトの別のプロパティです；<code>#[A\\Each(Line::class)]</code> はクラスで各要素をチェックし、<code>#[A\\Each(new A\\Email())]</code> は属性でチェックします。"
+
+#, fuzzy
+#~ msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. A public property outside the constructor is set after."
+#~ msgstr "チェックしてから構築：<code>Assert::hydrate()</code> は属性を通過したデータのオブジェクトを作成します。コンストラクタはキーを名前で受け取ります；配列はそのプロパティのクラス（ユニオンの場合、属性を通過するクラス）になり、バックド列挙型の値はそのケース、日付文字列は日付（<code>#[DateFormat]</code> のフォーマットで）、コレクションの配列はコレクション、<code>#[Each(Line::class)]</code> の要素は行になります。コンストラクタ外の public プロパティは後に設定されます。"

@@ -103,11 +103,6 @@ msgstr "すべての回答がチェックされます：元と同じ数のプレ
 
 #. list item
 #, fuzzy
-msgid "A text that fails the check is asked again on its own; if it fails again, the call throws and a <code>ProviderChain</code> moves on to the next provider. A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>."
-msgstr "チェックに失敗したテキストは自動的に再送信されます。再度失敗した場合、呼び出しは例外をスローし、<code>ProviderChain</code> は次のプロバイダーに移動します。ネットワーク エラーは翻訳ツールによって再試行されません：HTTP クライアントがすでにレート制限と過負荷（429、5xx、529、<code>Retry-After</code> を尊重）を再試行しています。<code>RetryPolicy</code> を参照してください。"
-
-#. list item
-#, fuzzy
 msgid "Texts without letters (<code>{{0}} %</code>, <code>42</code>) are not sent at all."
 msgstr "文字を含まないテキスト（<code>{{0}} %</code>、<code>42</code> など）はまったく送信されません。"
 
@@ -186,21 +181,6 @@ msgstr "バグ修正"
 msgid "Security fixes"
 msgstr "セキュリティ修正"
 
-#. table cell
-#, fuzzy
-msgid "1.x — LTS"
-msgstr "1.x — LTS"
-
-#. table cell
-#, fuzzy
-msgid "until 2.0"
-msgstr "2.0 まで"
-
-#. table cell
-#, fuzzy
-msgid "until 2028-11-30"
-msgstr "2028-11-30 まで"
-
 #. paragraph
 #, fuzzy
 msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
@@ -215,3 +195,94 @@ msgstr "ライセンス"
 #, fuzzy
 msgid "MIT"
 msgstr "MIT"
+
+#. paragraph
+#, fuzzy
+msgid "The schema goes into the prompt, and the answer is read as text: its JSON object is the first in it that is valid JSON and has the keys the schema requires — code fences and words around it are dropped, braces in those words too (a model that writes \"{{0}} stays as is\" before its object). A text the model gives no valid translation of fails with what was wrong and what the model answered."
+msgstr "スキーマはプロンプトに組み込まれ、回答はテキストとして読み取られます。その JSON オブジェクトは、有効な JSON であり、スキーマが要求するキーを持つ最初のものです（コードフェンスやその周囲の単語、それらの単語内の波括弧は削除されます。モデルが \"{{0}} stays as is\" と書く場合、オブジェクトの前はそのままです）。モデルが有効な翻訳を与えないテキストは、何が間違っていたかとモデルが回答した内容とともに失敗します。"
+
+#. paragraph
+#, fuzzy
+msgid "Names that stay as they are and terms with a translation of their own are the <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the translator, not <code>instructions</code>: the model gets only the words each text has, and an answer that lost a name is not taken."
+msgstr "そのまま残る名前と独自の翻訳を持つ用語は、翻訳者の <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">用語集</a> であり、<code>instructions</code> ではありません。モデルは各テキストに含まれる単語のみを受け取り、名前を失った回答は採用されません。"
+
+#. list item
+#, fuzzy
+msgid "A text that fails the check is asked again on its own, and the model is shown why its translation was not taken (\"the placeholders … were changed in …\"): a model mends a mistake it is shown. If it fails again, only that text goes to the next provider; a text no provider translates is left out of its file."
+msgstr "チェックに失敗したテキストは単独で再度問い合わせられ、モデルにはなぜ翻訳が採用されなかったかが示されます（\"… のプレースホルダーが … で変更されました\"）。モデルは示された間違いを修正します。再度失敗した場合、そのテキストのみが次のプロバイダに送られ、どのプロバイダも翻訳しないテキストはファイルから除外されます。"
+
+#. list item
+#, fuzzy
+msgid "A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>. When it comes midway (a quota has run out), what the model translated is kept and the rest goes to the next provider."
+msgstr "ネットワークエラーは翻訳者によって再試行されません。HTTP クライアントがすでにレート制限と過負荷（429、5xx、529、<code>Retry-After</code> を尊重）を再試行しており、<code>RetryPolicy</code> を参照してください。途中で発生した場合（クォータが使い切れたなど）、モデルが翻訳した部分は保持され、残りは次のプロバイダに送られます。"
+
+#. list item
+#, fuzzy
+msgid "Every text goes with what is known of it: its context, the note its file has for translators and up to five of its keys, and the terms of the glossary it has, to be put into the case and the number of the sentence."
+msgstr "すべてのテキストには、既知の情報（コンテキスト、ファイルの翻訳者向けメモ、最大 5 つのキー、および該当する用語集の用語）が添付され、文の格と数に合わせて配置されます。"
+
+#. list item
+#, fuzzy
+msgid "A provider that failed after answering 200 (OpenRouter puts the error in the body, alone or beside a part of the answer) is a <code>TransportException</code> with its message, like a network error: not asked again text by text. An answer with no content says its finish reason; one cut off by the token limit — a reasoning model can spend it all on its reasoning and write nothing — says so."
+msgstr "200 応答後に失敗したプロバイダ（OpenRouter はエラーをボディに、単独または回答の一部とともに配置します）は、ネットワークエラーと同様に、そのメッセージを持つ <code>TransportException</code> です。テキストごとに再試行されることはありません。コンテンツのない回答は終了理由を示し、トークン制限で切断された場合（推論モデルは推論にすべてを費やし、何も書かないことがあります）はその旨が示されます。"
+
+#. list item
+#, fuzzy
+msgid "The call that fails says why: what was wrong with the answer, and what the model answered."
+msgstr "失敗した呼び出しは、回答の何が間違っていたかとモデルが回答した内容を伝えます。"
+
+#. list item
+#, fuzzy
+msgid "The keys of a message go with it too, up to five (\"menu.open\", \"status.open\"): in PHP arrays and JSON they are all that says whether \"Open\" is a verb or a state. A key that is the text itself is not sent."
+msgstr "メッセージのキーも添付されます（最大 5 つ、\"menu.open\"、\"status.open\" など）。PHP 配列と JSON では、これらが \"Open\" が動詞か状態かを示すすべてです。キーがテキストそのものである場合は送信されません。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "2.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. Creating <code>LlmTranslator</code> stays as it is; called directly, it has one method for texts, <code>translate(TranslationRequest $request): TranslationResult</code>, instead of <code>translate()</code>, <code>translateBatch()</code> and <code>translateWithDetect()</code>."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5 用。<code>LlmTranslator</code> の作成はそのままです。直接呼び出す場合、テキスト用のメソッドは 1 つ、<code>translate(TranslationRequest $request): TranslationResult</code> であり、<code>translate()</code>、<code>translateBatch()</code>、<code>translateWithDetect()</code> の代わりとなります。"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "3.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22 まで"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-11-30"
+msgstr "2027-11-30 まで"
+
+#, fuzzy
+#~ msgid "A text that fails the check is asked again on its own; if it fails again, the call throws and a <code>ProviderChain</code> moves on to the next provider. A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>."
+#~ msgstr "チェックに失敗したテキストは自動的に再送信されます。再度失敗した場合、呼び出しは例外をスローし、<code>ProviderChain</code> は次のプロバイダーに移動します。ネットワーク エラーは翻訳ツールによって再試行されません：HTTP クライアントがすでにレート制限と過負荷（429、5xx、529、<code>Retry-After</code> を尊重）を再試行しています。<code>RetryPolicy</code> を参照してください。"
+
+#, fuzzy
+#~ msgid "1.x — LTS"
+#~ msgstr "1.x — LTS"
+
+#, fuzzy
+#~ msgid "until 2.0"
+#~ msgstr "2.0 まで"
+
+#, fuzzy
+#~ msgid "until 2028-11-30"
+#~ msgstr "2028-11-30 まで"

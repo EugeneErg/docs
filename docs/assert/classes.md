@@ -69,6 +69,26 @@ final readonly class Customer
 
 The checks and their messages use the key (`mail must be an email address`), `A\Field('firstName')` reads it, `hydrate()` takes it and `extract()` writes it. A parameter of the constructor that is no property takes `#[From]` too.
 
+## Keys of no property
+
+By default they are let by: a class also reads the answers of an API, which may add fields any day. For data your own clients send, refuse them, or a typo in an optional key passes unseen:
+
+```php
+#[A\Keys(extra: false)]                // with a case: #[A\Keys(A\KeyCase::Snake, extra: false)]
+final readonly class CreateOrder
+{
+    public function __construct(
+        public string $id,
+        public ?string $priority = null,
+    ) {}
+}
+
+Assert::hydrate(CreateOrder::class, ['id' => 'a', 'prioritty' => 'high']);
+// ValidationException: prioritty must not exist
+```
+
+Each class tells it for itself, a class inside too. An object given instead of an array is not checked for it. In a request it is about the keys of the body: parameters of the query, headers and cookies are never refused. In the OpenAPI document it is `additionalProperties: false`.
+
 ## Building the object
 
 `Assert::hydrate(Order::class, $data, $message = null)` checks first and throws what [`assert()`](./violations#the-exception) throws, so the object is built only from data that passed:

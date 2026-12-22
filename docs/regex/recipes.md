@@ -113,3 +113,31 @@ $iban->maxLength();   // 34
 ```
 
 Not a proof — the generator gives up after `attempts` tries — but a fast hint that a pattern is broken.
+
+## Rewriting a pattern safely
+
+[eugene-erg/regular-expression-phpunit](/regex/packages/phpunit) has assertions for tests of patterns. A rewritten pattern is proven to match what the old one did, groups included; where that is beyond proof, strings made from both are tried. A failure shows a short string that tells them apart:
+
+```bash
+composer require --dev eugene-erg/regular-expression-phpunit
+```
+
+```php
+use EugeneErg\RegularExpressionPhpUnit\AssertsPatterns;
+
+final class SlugTest extends TestCase
+{
+    use AssertsPatterns;
+
+    public function testTheRewrittenPatternMatchesTheSame(): void
+    {
+        self::assertPatternsAgree('/^(?:[a-z]|[0-9])+$/D', '/^[a-z0-9]+$/D');
+    }
+
+    // a check written in PHP against the pattern it replaces
+    public function testTheValidatorDoesWhatThePatternDid(): void
+    {
+        self::assertAcceptsWhatPatternDoes('/^\d+$/D', ctype_digit(...));
+    }
+}
+```

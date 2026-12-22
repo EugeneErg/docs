@@ -1,0 +1,25 @@
+# Temporary, not to be merged: see experiment/keys.php
+name: Keys experiment
+on:
+  pull_request:
+    paths: [experiment/**]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: EugeneErg/llm-icu-i18n-translator, ref: feature/keys-in-the-prompt, path: llm }
+      - uses: actions/checkout@v4
+        with: { repository: EugeneErg/ICU-i18n-translator, ref: feature/keys-for-providers, path: core }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: intl, tools: composer }
+      - run: composer require --working-dir=llm --no-interaction --no-progress symfony/http-client nyholm/psr7
+        env: { COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}' }
+      - run: cp -r core/src/. llm/vendor/eugene-erg/icu-i18n-translator/src/
+      - run: php experiment/keys.php llm
+        env: { LLM_API_KEY: '${{ secrets.OPENROUTER_API_KEY }}' }

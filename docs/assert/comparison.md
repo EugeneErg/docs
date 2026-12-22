@@ -16,6 +16,7 @@ Symfony Validator and Laravel validation are what most PHP applications already 
 | Negation of any rule | `not()`, composites by De Morgan | no | `not()` | no | no |
 | All failures at once | yes | yes | `assert()` | yes | no, stops at the first |
 | Failure as data | code, path, parameters | violations with path, code, parameters | a tree of exceptions | messages by field | an exception message |
+| Phone numbers and postal codes | [by country](/assert/packages/countries) | no | yes | no | no |
 | Ready rules | ~80 | ~70 | 150+ | ~100 | ~90 |
 | Attributes on DTOs | [yes](./classes) | yes | no | no | no |
 | An object built from the data checked | [`hydrate()`](./classes#building-the-object) | with the Serializer, a second description | no | no | no |
@@ -67,5 +68,5 @@ The numbers depend on the machine; the scripts are in the repository, so you can
 
 - **You only guard function arguments** and want Psalm to narrow types after the check, or want no objects at all: webmozart/assert. With PHPStan, Assert [narrows types too](./phpstan).
 - **You live in the Symfony profiler**: Symfony Validator; Assert's [adapter](./frameworks) still runs beside it.
-- **You need one of 150+ ready rules** (phone numbers, postal codes, national IDs of many countries): Respect\Validation.
+- **You need the national numbers of many countries**: Respect\Validation has more of them. Phone numbers of any country, postal codes of 181 and the numbers of Russia are in [assert-countries](/assert/packages/countries).
 - **You convert while mapping**: a value of one type made from another, an object made by a named constructor, a field computed from two: Valinor. `hydrate()` takes the data as they are: `"5"` is not an int.

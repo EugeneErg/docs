@@ -37,6 +37,9 @@ export const products = [
       { title: 'Core', packages: [
         { slug: 'assert', repo: 'Assert', name: 'eugene-erg/assert', summary: 'Composable validation rules with references between fields and structured violations.' },
       ] },
+      { title: 'Rules', packages: [
+        { slug: 'countries', repo: 'assert-countries', name: 'eugene-erg/assert-countries', summary: 'Phone numbers, postal codes and national numbers by country.' },
+      ] },
       { title: 'Integrations', packages: [
         { slug: 'http', repo: 'assert-http', name: 'eugene-erg/assert-http', summary: 'Fields of a class from the path, the query, the headers, the cookies and the body of a request, in the styles of OpenAPI.' },
         { slug: 'icu-i18n-translator', repo: 'assert-icu-i18n-translator', name: 'eugene-erg/assert-icu-i18n-translator', summary: 'Messages in any language, machine-translated with eugene-erg/icu-i18n-translator.' },

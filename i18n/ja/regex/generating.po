@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "文字列の生成"
+
+#. table cell
+#, fuzzy
+msgid "Method"
+msgstr "メソッド"
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "結果："
+
+#. table cell
+#, fuzzy
+msgid "one string the whole pattern matches"
+msgstr "パターン全体に一致する1つの文字列"
+
+#. table cell
+#, fuzzy
+msgid "one string it does not match"
+msgstr "一致しない1つの文字列"
+
+#. table cell
+#, fuzzy
+msgid "<code>$count</code> different strings, matching or not"
+msgstr "<code>$count</code> 種類の異なる文字列（一致するものもそうでないものも）"
+
+#. heading
+#, fuzzy
+msgid "How a string is made"
+msgstr "文字列の生成方法"
+
+#. paragraph
+#, fuzzy
+msgid "The syntax tree of the pattern is walked with random choices: a branch of an alternation, a repeat count, a character from those a class allows. On the way:"
+msgstr "パターンの構文木をランダムな選択でたどります：選択の枝、繰り返し回数、クラスが許可する文字。途中で："
+
+#. list item
+#, fuzzy
+msgid "<b>backreferences</b> repeat what their group made, <b>subroutine calls</b> and <b>recursion</b> make the group again, and a call like <code>(?1(2))</code> keeps the groups it returns;"
+msgstr "<b>バックリファレンス</b> はグループが生成したものを繰り返し、<b>サブルーチン呼び出し</b> と <b>再帰</b> はグループを再び生成し、<code>(?1(2))</code> のような呼び出しは返されるグループを保持します；"
+
+#. list item
+#, fuzzy
+msgid "<b>conditionals</b> follow their condition — a group set or not, recursion, the PCRE version;"
+msgstr "<b>条件分岐</b> はその条件に従います — グループが設定されているかどうか、再帰、PCRE のバージョン；"
+
+#. list item
+#, fuzzy
+msgid "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a part that breaks one is made again; a positive lookbehind may write its text over what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> is met at once;"
+msgstr "<b>ルックアラウンド</b>、<code>\\b</code>、<code>^</code>、<code>$</code> はその位置でチェックされ、それを破る部分は再生成されます。肯定ルックビハインドはそれ以前のテキストを上書きする場合があるため、<code>(?&gt;.*)(?&lt;=abcd)</code> はすぐに検出されます；"
+
+#. list item
+#, fuzzy
+msgid "a branch with an end anchor that more text must follow is not taken: <code>(?:\\d+(?:\\s|$)){30}\\w+</code> never picks <code>$</code> too early;"
+msgstr "後続のテキストが必要な末尾アンカーを持つ枝は選択されません：<code>(?:\\d+(?:\\s|$)){30}\\w+</code> は <code>$</code> を早すぎるタイミングで選びません；"
+
+#. list item
+#, fuzzy
+msgid "<b><code>(*ACCEPT)</code></b> ends the call or the match, <b><code>(*FAIL)</code></b> abandons the attempt; <b>scan substrings</b> <code>(*scs:…)</code> make their group fit."
+msgstr "<b><code>(*ACCEPT)</code></b> は呼び出しまたはマッチを終了し、<b><code>(*FAIL)</code></b> は試行を放棄します。<b>スキャンサブストリング</b> <code>(*scs:…)</code> はグループを適合させます。"
+
+#. paragraph
+#, fuzzy
+msgid "Characters come from printable ASCII first, then from the rest of Latin-1 or, with the <code>u</code> modifier, Unicode, when a class (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) allows nothing simpler:"
+msgstr "文字はまず表示可能な ASCII から、次に Latin-1 の残りから、または <code>u</code> 修飾子付きでは Unicode から取得されます。クラス（<code>\\p{Cyrillic}</code>、<code>[^\\x00-\\x7f]</code>）がより単純なものを許可しない場合："
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "長さ"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points with the <code>u</code> modifier, bytes without. The generator does not make strings and throw away the wrong ones: it picks a length between the bounds, then branches and repeat counts so that the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups."
+msgstr "長さは文字単位です：<code>u</code> 修飾子付きではコードポイント、それ以外ではバイトです。ジェネレータは文字列を作成して間違ったものを捨てるのではなく、境界間の長さを選び、その後、枝と繰り返し回数を選んで各部分の合計がその長さになるようにします。サブルーチン呼び出しとバックリファレンスは、グループの長さでカウントされます。"
+
+#. paragraph
+#, fuzzy
+msgid "A length the pattern cannot have is refused before any attempt:"
+msgstr "パターンが取り得ない長さは、いかなる試行の前にも拒否されます："
+
+#. paragraph
+#, fuzzy
+msgid "When the lengths are only known roughly — <code>(?:ab)+</code> cannot have 3 characters, but its bounds are 2 to unlimited — the generator tries <code>attempts</code> times and then says it found nothing."
+msgstr "長さがおおよそしかわからない場合 — <code>(?:ab)+</code> は 3 文字を取り得ませんが、境界は 2 から無制限です — ジェネレータは <code>attempts</code> 回試行した後、何も見つからなかったと報告します。"
+
+#. heading
+#, fuzzy
+msgid "Near misses"
+msgstr "ニアミス"
+
+#. paragraph
+#, fuzzy
+msgid "Three times in four, a non-matching string is a matching one with one change — sometimes two or three: a character taken out, put in, replaced, or two swapped. The characters put in come from the pattern itself and from printable ASCII, so <code>\\d</code> gets a letter and <code>-</code> goes missing. The rest are random strings. Without the <code>u</code> modifier no byte beyond ASCII is made up, so the strings stay valid UTF-8."
+msgstr "4 回に 3 回、不一致の文字列は 1 つの変更（時には 2 つまたは 3 つ）を加えた一致する文字列です：文字を削除、挿入、置換、または 2 つを入れ替えます。挿入される文字はパターン自体と表示可能な ASCII から来るため、<code>\\d</code> には文字が入り、<code>-</code> が欠落します。残りはランダムな文字列です。<code>u</code> 修飾子なしでは ASCII 以外のバイトは作成されないため、文字列は有効な UTF-8 のままです。"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern that matches every string, such as <code>/.*/s</code>, has no non-matching string: the generator throws after <code>attempts</code> tries."
+msgstr "<code>/.*/s</code> のようにすべての文字列に一致するパターンには不一致の文字列が存在しません：ジェネレータは <code>attempts</code> 回の試行後に例外をスローします。"
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "検索用パターン"
+
+#. paragraph
+#, fuzzy
+msgid "Some patterns are written for <code>preg_match()</code> to find something inside a text, and no string matches them as a whole: <code>(And|Or)(?=[A-Z])</code> wants a capital letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in — a leading lookbehind and a trailing lookahead become text around the match:"
+msgstr "テキスト内の何かを見つけるために <code>preg_match()</code> で書かれたパターンもあり、それらに全体として一致する文字列はありません：<code>(And|Or)(?=[A-Z])</code> はマッチの後に大文字を必要とします。<code>generateContaining()</code> はパターンがマッチを見つける文字列を作成します — 先行ルックビハインドと後行ルックアヘッドはマッチの周囲のテキストになります："
+
+#. paragraph
+#, fuzzy
+msgid "Every string is checked with <code>preg_match()</code> before it is returned. The lengths count the whole string, the context included."
+msgstr "返される前に、すべての文字列が <code>preg_match()</code> でチェックされます。長さはコンテキストを含む文字列全体をカウントします。"
+
+#. heading
+#, fuzzy
+msgid "Many different strings"
+msgstr "多くの異なる文字列"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> stops when <code>attempts</code> strings in a row repeat ones it already has, and says how many it found."
+msgstr "<code>generateMany()</code> は、連続して <code>attempts</code> 文字列が既にあるものと重複した場合に停止し、見つかった数を報告します。"
+
+#. heading
+#, fuzzy
+msgid "Settings"
+msgstr "設定"
+
+#. paragraph
+#, fuzzy
+msgid "A length you ask for overrides <code>maxRepetition</code>: <code>generate(minLength: 200)</code> on <code>\\d+</code> makes 200 digits."
+msgstr "指定した長さは <code>maxRepetition</code> をオーバーライドします：<code>\\d+</code> に対する <code>generate(minLength: 200)</code> は 200 桁の数字を作成します。"
+
+#. heading
+#, fuzzy
+msgid "Faker"
+msgstr "Faker"
+
+#. paragraph
+#, fuzzy
+msgid "The strings follow <code>$faker-&gt;seed()</code>, so seeded factories and tests stay repeatable. Unlike Faker's own <code>regexify()</code>, which covers classes and quantifiers, the provider takes any PCRE2 pattern."
+msgstr "文字列は <code>$faker-&gt;seed()</code> に従うため、シード済みのファクトリとテストは繰り返し可能なままです。クラスと量指定子をカバーする Faker 独自の <code>regexify()</code> とは異なり、プロバイダは任意の PCRE2 パターンを受け付けます。"
+
+#. heading
+#, fuzzy
+msgid "How well it works"
+msgstr "動作の品質"
+
+#. paragraph
+#, fuzzy
+msgid "On the PCRE2 test suite — every pattern that some subject of the suite matches as a whole, 1 378 of them — the generator finds a string for all of them, with each of the three seeds tried. With a length picked among those a pattern was seen to make, it hits the length in 677 cases of 678. The <a href=\"/regex/comparison\">comparison</a> runs the same patterns through other generators."
+msgstr "PCRE2 テストスイート上で — スイートのある対象が全体として一致するすべてのパターン、1,378 個 — ジェネレータは 3 つのシードそれぞれでそれらすべてに対して文字列を見つけます。パターンが生成することが確認された長さの中から選ばれた長さでは、678 件中 677 件でその長さに一致します。<a href=\"/regex/comparison\">比較</a> は同じパターンを他のジェネレータで実行します。"
+
+#. paragraph
+#, fuzzy
+msgid "The methods of <code>Generation\\StringGenerator</code>, each given the <code>RegularExpression</code>:"
+msgstr "<code>Generation\\StringGenerator</code> のメソッドは、それぞれ <code>RegularExpression</code> を与えられます："
+
+#. table cell
+#, fuzzy
+msgid "one string the pattern finds a match in, as <code>preg_match()</code> searches"
+msgstr "<code>preg_match()</code> が検索するように、パターンに一致する 1 つの文字列"
+
+#. table cell
+#, fuzzy
+msgid "the simplest matching string, the same every time: for people to read"
+msgstr "最も単純な一致文字列。常に同じ。人向けに読みやすく"
+
+#. paragraph
+#, fuzzy
+msgid "The generator's own settings are in its constructor (see <a href=\"#settings\">settings</a>). Every string is matched against the whole pattern by PCRE before it is returned; when none is found, <code>Generation\\NoStringFoundException</code> says why."
+msgstr "ジェネレータ独自の設定はコンストラクタにあります（<a href=\"#settings\">settings</a> を参照）。返される前に、すべての文字列が PCRE によってパターン全体と照合されます。一致するものがない場合、<code>Generation\\NoStringFoundException</code> がその理由を示します。"
+
+#. heading
+#, fuzzy
+msgid "The simplest string"
+msgstr "最も単純な文字列"
+
+#. paragraph
+#, fuzzy
+msgid "For an example in documentation or in an error message, where a random string would change every run and read worse: the first branch, the fewest repeats, the plainest character of each class (a small letter, a capital, a digit, other printable ASCII, then a small letter beyond ASCII, the lowest), the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed. A test holds the string of each of 671 real patterns, so it does not change within 3.x. A pattern that cannot match (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>) throws <code>NoStringFoundException</code>."
+msgstr "ドキュメントやエラーメッセージの例として、実行ごとに変わるランダムな文字列では読みにくい場合に使用します。最初の分岐、最も繰り返しが少ないもの、各クラスの最も単純な文字（小文字、大文字、数字、その他の印字可能な ASCII、次に ASCII 以外の小文字、最小のもの）、表記通りの大文字小文字を使用します。先読みや後方参照がその文字列を拒否する場合、固定シードで検索を続行します。テストは 671 個の実際のパターンごとに文字列を保持するため、3.x では変更されません。一致できないパターン（<code>[^\\s\\S]</code>, <code>a(?!a)a</code>）は <code>NoStringFoundException</code> をスローします。"
+
+#, fuzzy
+#~ msgid "Three methods, all on <code>RegularExpression</code>:"
+#~ msgstr "3つのメソッド、すべて <code>RegularExpression</code> 上のもの："
+
+#, fuzzy
+#~ msgid "Each takes an optional <code>StringGenerator $generator</code> as its last argument (see <a href=\"#settings\">settings</a>). Every string is matched against the whole pattern by PCRE before it is returned; when none is found, <code>RegularExpressionException</code> says why."
+#~ msgstr "各メソッドは、最後の引数としてオプションの <code>StringGenerator $generator</code> を取ります（<a href=\"#settings\">設定</a>を参照）。返される前に、すべての文字列が PCRE によってパターン全体に対して照合されます。見つからない場合は、<code>RegularExpressionException</code> が理由を示します。"

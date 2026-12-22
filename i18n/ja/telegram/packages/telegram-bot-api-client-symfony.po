@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/telegram-bot-api-client-symfony"
+msgstr "eugeneerg/telegram-bot-api-client-symfony"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://symfony.com\">Symfony</a> integration for <a href=\"https://github.com/EugeneErg/TelegramBotApiClient\">eugeneerg/telegram-bot-api-client</a>, the fully typed Telegram Bot API client: the bot as a service, updates as Symfony events, a webhook route and console commands."
+msgstr "<a href=\"https://symfony.com\">Symfony</a> 向けの <a href=\"https://github.com/EugeneErg/TelegramBotApiClient\">eugeneerg/telegram-bot-api-client</a> 統合。完全に型付けされた Telegram Bot API クライアント：ボットをサービスとして、アップデートを Symfony イベントとして、Webhook ルートとコンソールコマンドを提供します。"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "インストール"
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, Symfony 6.4, 7 or 8. Without Symfony Flex, add the bundle to <code>config/bundles.php</code>:"
+msgstr "PHP 8.2+、Symfony 6.4、7、8。Symfony Flex を使わない場合は、<code>config/bundles.php</code> にバンドルを追加します："
+
+#. heading
+#, fuzzy
+msgid "Configuration"
+msgstr "設定"
+
+#. paragraph
+#, fuzzy
+msgid "Everything else is optional:"
+msgstr "その他はすべてオプションです："
+
+#. table cell
+#, fuzzy
+msgid "Option"
+msgstr "オプション"
+
+#. table cell
+#, fuzzy
+msgid "Default"
+msgstr "デフォルト"
+
+#. table cell
+#, fuzzy
+msgid "the cURL client of the library"
+msgstr "ライブラリの cURL クライアント"
+
+#. table cell
+#, fuzzy
+msgid "a PSR-18 service id, e.g. <code>psr18.http_client</code> for Symfony HttpClient"
+msgstr "PSR-18 サービス ID。例：Symfony HttpClient の <code>psr18.http_client</code>"
+
+#. table cell
+#, fuzzy
+msgid "a self-hosted Bot API server"
+msgstr "自ホスト型 Bot API サーバー"
+
+#. table cell
+#, fuzzy
+msgid "the Telegram test environment"
+msgstr "Telegram テスト環境"
+
+#. table cell
+#, fuzzy
+msgid "send files by absolute path (a self-hosted server started with <code>--local</code>)"
+msgstr "絶対パスでファイルを送信（<code>--local</code> で起動した自ホストサーバー）"
+
+#. table cell
+#, fuzzy
+msgid "attempts for requests that are safe to repeat"
+msgstr "繰り返しが安全なリクエストの試行回数"
+
+#. paragraph
+#, fuzzy
+msgid "The logger is the application's <code>logger</code> service."
+msgstr "ロガーはアプリケーションの <code>logger</code> サービスです。"
+
+#. heading
+#, fuzzy
+msgid "Sending"
+msgstr "送信"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Bot</code>, <code>Telegram</code> and <code>InitDataValidator</code> are services; inject them:"
+msgstr "<code>Bot</code>、<code>Telegram</code>、<code>InitDataValidator</code> はサービスです。注入してください："
+
+#. heading
+#, fuzzy
+msgid "Receiving"
+msgstr "受信"
+
+#. paragraph
+#, fuzzy
+msgid "Each update is dispatched through the Symfony event dispatcher as an event of its own class, so a listener takes exactly the updates it names:"
+msgstr "各アップデートは独自のクラスのイベントとして Symfony イベントディスパッチャ経由でディスパッチされるため、リスナーは名前を指定したアップデートのみを受け取ります："
+
+#. paragraph
+#, fuzzy
+msgid "The updates come in one of two ways."
+msgstr "アップデートは 2 つの方法のいずれかで届きます。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Webhook.</b> Import the route and tell Telegram the URL:"
+msgstr "<b>Webhook.</b> ルートをインポートし、Telegram に URL を通知します："
+
+#. paragraph
+#, fuzzy
+msgid "<code>POST /telegram/webhook</code> answers 403 to a request without the configured secret token, 400 to a body that is not an update, and 200 once the listeners are done. A failing listener fails the request, and Telegram sends the update again later."
+msgstr "<code>POST /telegram/webhook</code> は、設定済みのシークレットトークンがないリクエストに 403 を、アップデートではないボディに 400 を、リスナーの処理が完了したら 200 を返します。リスナーが失敗するとリクエストも失敗し、Telegram は後でアップデートを再送信します。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Long polling</b>, without a public URL, e.g. in development:"
+msgstr "<b>ロングポーリング</b>（公開 URL なし、開発中など）："
+
+#. paragraph
+#, fuzzy
+msgid "A failing listener is logged and polling goes on; <code>--stop-on-error</code> stops instead, and the update comes again on the next start. <code>--limit=1000</code> stops after that many updates, for a supervisor to restart the worker. SIGINT and SIGTERM stop it after the update being handled (with the pcntl extension)."
+msgstr "失敗したリスナーはログに記録され、ポーリングは続行されます。<code>--stop-on-error</code> は代わりに停止し、アップデートは次回の起動時に再送信されます。<code>--limit=1000</code> は指定した数のアップデート後に停止し、スーパーバイザーがワーカーを再起動できるようにします。SIGINT と SIGTERM は、処理中のアップデートが完了した後に停止します（pcntl 拡張機能が必要）。"
+
+#. paragraph
+#, fuzzy
+msgid "Telegram keeps one way at a time: <code>telegram:webhook:delete</code> goes back to long polling, <code>telegram:webhook:info</code> shows which is in use and the last delivery error."
+msgstr "Telegram は一度に 1 つの方法のみを維持します。<code>telegram:webhook:delete</code> はロングポーリングに戻し、<code>telegram:webhook:info</code> は現在使用中の方法と最後の配信エラーを表示します。"
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "テスト"
+
+#. paragraph
+#, fuzzy
+msgid "<code>FakeTelegram</code> from the library is a PSR-18 client that answers as Telegram would. Point the bundle at it in the test environment:"
+msgstr "ライブラリの <code>FakeTelegram</code> は、Telegram のように応答する PSR-18 クライアントです。テスト環境でバンドルをこれに向けてください："
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "バージョニング"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://semver.org/\">Semantic Versioning</a>. Before 1.0 a minor release may rename configuration keys or commands, with the steps in the <a href=\"https://github.com/EugeneErg/telegram-bot-api-client-symfony/blob/main/CHANGELOG.md\">changelog</a>; a patch release never breaks anything."
+msgstr "<a href=\"https://semver.org/\">セマンティックバージョニング</a>。1.0 以前では、マイナーリリースで設定キーやコマンドの名前が変更される場合があり、手順は <a href=\"https://github.com/EugeneErg/telegram-bot-api-client-symfony/blob/main/CHANGELOG.md\">変更履歴</a> に記載されています。パッチリリースで互換性が損なわれることはありません。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/telegram-bot-api-client-symfony/blob/main/README.ru.md\">Русская версия</a> · <a href=\"https://eugeneerg.github.io/docs/telegram/\">Documentation</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/telegram-bot-api-client-symfony/blob/main/README.ru.md\">ロシア語版</a> · <a href=\"https://eugeneerg.github.io/docs/telegram/\">ドキュメント</a>"
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/telegram-bot-api-client-symfony/blob/main/README.ru.md\">Русская версия</a> · <a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/\">Documentation</a>"
+#~ msgstr "<a href=\"https://github.com/EugeneErg/telegram-bot-api-client-symfony/blob/main/README.ru.md\">ロシア語版</a> · <a href=\"https://eugeneerg.github.io/telegram-bot-api-client-docs/\">ドキュメント</a>"

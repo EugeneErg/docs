@@ -1,0 +1,848 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Laravel ICU i18n Translate"
+msgstr "Laravel ICU i18n 翻訳"
+
+#. paragraph
+#, fuzzy
+msgid "A Laravel package that wires <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> into a standard Laravel application, providing Eloquent-backed repositories, auto-registered database migrations, and a pre-configured service container binding."
+msgstr "標準的なLaravelアプリケーションに <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> を組み込むLaravelパッケージです。Eloquentベースのリポジトリ、自動登録されるデータベースマイグレーション、事前設定済みのサービスコンテナバインディングを提供します。"
+
+#. heading
+#, fuzzy
+msgid "Table of Contents"
+msgstr "目次"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#overview\">Overview</a>"
+msgstr "<a href=\"#overview\">概要</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#architecture\">Architecture</a>"
+msgstr "<a href=\"#architecture\">アーキテクチャ</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#requirements\">Requirements</a>"
+msgstr "<a href=\"#requirements\">要件</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#installation\">Installation</a>"
+msgstr "<a href=\"#installation\">インストール</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#database-setup\">Database Setup</a>"
+msgstr "<a href=\"#database-setup\">データベース設定</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#configuration\">Configuration</a>"
+msgstr "<a href=\"#configuration\">設定</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#usage\">Usage</a>"
+msgstr "<a href=\"#usage\">使用方法</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#translating-plain-text\">Translating plain text</a>"
+msgstr "<a href=\"#translating-plain-text\">プレーンテキストの翻訳</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#translating-icu-messages\">Translating ICU messages</a>"
+msgstr "<a href=\"#translating-icu-messages\">ICUメッセージの翻訳</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#adding-an-externalai-neural-translator\">Adding an external AI/neural translator</a>"
+msgstr "<a href=\"#adding-an-externalai-neural-translator\">外部 AI/ニューラル翻訳機の追加</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#working-with-files-and-formatters\">Working with files and formatters</a>"
+msgstr "<a href=\"#working-with-files-and-formatters\">ファイルとフォーマッタの操作</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#translating-lang-with-i18nsync\">Translating lang/ with i18n:sync</a>"
+msgstr "<a href=\"#translating-lang-with-i18nsync\">i18n:sync による lang/ の翻訳</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#managing-translations-manually\">Managing translations manually</a>"
+msgstr "<a href=\"#managing-translations-manually\">翻訳の手動管理</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#comparison-with-laravels-built-in-localisation\">Comparison with Laravel's built-in localisation</a>"
+msgstr "<a href=\"#comparison-with-laravels-built-in-localisation\">Laravel組み込みローカライゼーションとの比較</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-5x\">Upgrading to 5.x</a>"
+msgstr "<a href=\"#upgrading-to-5x\">5.x へのアップグレード</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-4x\">Upgrading to 4.x</a>"
+msgstr "<a href=\"#upgrading-to-4x\">4.x へのアップグレード</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-3x\">Upgrading to 3.x</a>"
+msgstr "<a href=\"#upgrading-to-3x\">3.x へのアップグレード</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-2x\">Upgrading to 2.x</a>"
+msgstr "<a href=\"#upgrading-to-2x\">2.x へのアップグレード</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#testing\">Testing</a>"
+msgstr "<a href=\"#testing\">テスト</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#contributing\">Contributing</a>"
+msgstr "<a href=\"#contributing\">コントリビューション</a>"
+
+#. heading
+#, fuzzy
+msgid "Overview"
+msgstr "概要"
+
+#. paragraph
+#, fuzzy
+msgid "This package provides the Laravel-specific <b>persistence layer</b> (Eloquent models + repositories) for the <code>eugene-erg/icu-i18n-translator</code> core library. The core library understands ICU Message Format patterns and can route translation requests through pluggable external translators (e.g. DeepL, Google Translate, GPT) and formatters (e.g. JSON, YAML localisation files). This package stores the results in your app's database so every translated string is cached and reused on subsequent requests."
+msgstr "このパッケージは、<code>eugene-erg/icu-i18n-translator</code> コアライブラリのための Laravel 固有の <b>永続化レイヤー</b> (Eloquent モデル + リポジトリ) を提供します。コアライブラリは ICU Message Format パターンを理解し、プラグ可能な外部翻訳機 (DeepL、Google Translate、GPT など) やフォーマッタ (JSON、YAML ローカライゼーションファイルなど) を介して翻訳リクエストをルーティングできます。このパッケージは結果をアプリのデータベースに保存するため、翻訳済みの文字列はすべてキャッシュされ、後続のリクエストで再利用されます。"
+
+#. heading
+#, fuzzy
+msgid "Key features"
+msgstr "主な機能"
+
+#. list item
+#, fuzzy
+msgid "Full ICU Message Format support: plurals, genders, selects, date/number formatting."
+msgstr "ICU Message Format を完全にサポート: 複数形、性別、選択、日付/数値の書式設定。"
+
+#. list item
+#, fuzzy
+msgid "Database-cached translations — the external translator API is called at most once per unique string per locale."
+msgstr "データベースキャッシュ済み翻訳 — 外部翻訳 API はロケールごとに一意の文字列あたり最大 1 回呼び出されます。"
+
+#. list item
+#, fuzzy
+msgid "Optional source-language detection when the original locale is unknown."
+msgstr "元のロケールが不明な場合の、オプションのソース言語検出。"
+
+#. list item
+#, fuzzy
+msgid "File-path tree for organising translation keys the same way as traditional <code>lang/</code> files."
+msgstr "従来の <code>lang/</code> ファイルと同じ方法で翻訳キーを整理するためのファイルパスツリー。"
+
+#. list item
+#, fuzzy
+msgid "Auto-discoverable via Laravel's package discovery — zero config for the <code>ServiceProvider</code>."
+msgstr "Laravel のパッケージ検出により自動検出可能 — <code>ServiceProvider</code> の設定は不要。"
+
+#. heading
+#, fuzzy
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#. heading
+#, fuzzy
+msgid "Database schema"
+msgstr "データベーススキーマ"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "テーブル"
+
+#. table cell
+#, fuzzy
+msgid "Purpose"
+msgstr "目的"
+
+#. table cell
+#, fuzzy
+msgid "One row per unique ICU pattern + context + source locale combination (unique <code>hash</code> + <code>locale</code>)"
+msgstr "一意の ICU パターン + コンテキスト + ソースロケールの組み合わせごとに 1 行 (一意の <code>hash</code> + <code>locale</code>)"
+
+#. table cell
+#, fuzzy
+msgid "One row per unique translated pattern per locale"
+msgstr "ロケールごとに一意の翻訳済みパターンごとに 1 行"
+
+#. table cell
+#, fuzzy
+msgid "Pivot: maps a group variant key to a translated pattern"
+msgstr "ピボット: グループバリアントキーを翻訳済みパターンにマッピング"
+
+#. table cell
+#, fuzzy
+msgid "Hierarchical key tree for file-based translation organisation; <code>note</code> keeps what a file explains about a message to a translator"
+msgstr "ファイルベースの翻訳整理のための階層キー木; <code>note</code> はファイルが翻訳者にメッセージについて説明する内容を保持します"
+
+#. heading
+#, fuzzy
+msgid "Requirements"
+msgstr "要件"
+
+#. list item
+#, fuzzy
+msgid "PHP 8.2+"
+msgstr "PHP 8.2+"
+
+#. list item
+#, fuzzy
+msgid "Laravel 12 or 13"
+msgstr "Laravel 12 または 13"
+
+#. list item
+#, fuzzy
+msgid "<code>php-intl</code> extension (for <code>MessageFormatter</code> and ICU support)"
+msgstr "<code>php-intl</code> 拡張機能 (<code>MessageFormatter</code> と ICU サポート用)"
+
+#. list item
+#, fuzzy
+msgid "<code>php-mbstring</code> extension"
+msgstr "<code>php-mbstring</code> 拡張機能"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "インストール"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel's package auto-discovery registers the <code>ServiceProvider</code> automatically. No entry in <code>config/app.php</code> is needed."
+msgstr "Laravel のパッケージ自動検出により <code>ServiceProvider</code> が自動的に登録されます。<code>config/app.php</code> へのエントリは不要です。"
+
+#. heading
+#, fuzzy
+msgid "Database Setup"
+msgstr "データベース設定"
+
+#. paragraph
+#, fuzzy
+msgid "Run the included migrations to create the four tables:"
+msgstr "付属のマイグレーションを実行して、4 つのテーブルを作成します:"
+
+#. paragraph
+#, fuzzy
+msgid "The package loads its own migrations via <code>$this-&gt;loadMigrationsFrom(...)</code> in the service provider, so the migration files don't need to be published to your <code>database/migrations</code> folder."
+msgstr "このパッケージはサービスプロバイダ内で <code>$this-&gt;loadMigrationsFrom(...)</code> を介して独自のマイグレーションを読み込むため、マイグレーションファイルを <code>database/migrations</code> フォルダに公開する必要はありません。"
+
+#. paragraph
+#, fuzzy
+msgid "To keep the translator's tables in a database of their own, name its connection before migrating:"
+msgstr "翻訳機のテーブルを独自のデータベースに保持する場合は、マイグレーション前に接続名を指定します:"
+
+#. paragraph
+#, fuzzy
+msgid "The migrations and the models use that connection."
+msgstr "マイグレーションとモデルはその接続を使用します。"
+
+#. heading
+#, fuzzy
+msgid "Configuration"
+msgstr "設定"
+
+#. paragraph
+#, fuzzy
+msgid "The service provider binds <code>Translator</code> into the container, with two lists you can override in your own service provider:"
+msgstr "サービスプロバイダはコンテナに <code>Translator</code> をバインドし、独自のサービスプロバイダでオーバーライド可能な 2 つのリストがあります:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>) holds the settings of <code>i18n:sync</code> and the database connection."
+msgstr "<code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>) は <code>i18n:sync</code> とデータベース接続の設定を保持します。"
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "使用方法"
+
+#. paragraph
+#, fuzzy
+msgid "Resolve the <code>Translator</code> class from the container wherever you need it:"
+msgstr "必要な場所でコンテナから <code>Translator</code> クラスを解決します:"
+
+#. heading
+#, fuzzy
+msgid "Translating plain text"
+msgstr "プレーンテキストの翻訳"
+
+#. heading
+#, fuzzy
+msgid "Translating ICU messages"
+msgstr "ICUメッセージの翻訳"
+
+#. paragraph
+#, fuzzy
+msgid "ICU Message Format lets you embed pluralisation, date formatting, and conditional logic directly in your strings:"
+msgstr "ICU Message Format を使用すると、複数形、日付の書式設定、条件ロジックを文字列に直接埋め込めます:"
+
+#. paragraph
+#, fuzzy
+msgid "The translator understands which \"case\" applies for the given values, looks up or creates only the necessary database entries, and returns the formatted string."
+msgstr "翻訳機は指定された値にどの「ケース」が適用されるかを理解し、必要なデータベースエントリのみを検索または作成し、書式設定済みの文字列を返します。"
+
+#. heading
+#, fuzzy
+msgid "Adding an external AI/neural translator"
+msgstr "外部 AI/ニューラル翻訳機の追加"
+
+#. paragraph
+#, fuzzy
+msgid "Then register it:"
+msgstr "次に登録します:"
+
+#. paragraph
+#, fuzzy
+msgid "Language models translate whole ICU messages (<code>MessageTranslatorInterface</code>): take <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">eugene-erg/llm-icu-i18n-translator</a> or <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">eugene-erg/claude-icu-i18n-translator</a> and put the <code>LlmTranslator</code> in the same list, before the text translators."
+msgstr "言語モデルは ICU メッセージ全体を翻訳します (<code>MessageTranslatorInterface</code>): <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">eugene-erg/llm-icu-i18n-translator</a> または <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">eugene-erg/claude-icu-i18n-translator</a> を取得し、<code>LlmTranslator</code> をテキスト翻訳機よりも前に同じリストに配置します。"
+
+#. heading
+#, fuzzy
+msgid "Working with files and formatters"
+msgstr "ファイルとフォーマッタの操作"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>Translator</code> can import and export translation files in any format you provide a formatter for:"
+msgstr "<code>Translator</code> は、フォーマッタを提供する任意の形式で翻訳ファイルをインポートおよびエクスポートできます:"
+
+#. paragraph
+#, fuzzy
+msgid "Ready formats are packages: JSON, PHP arrays (<code>lang/*/*.php</code>, parsed, never executed), YAML, Android <code>strings.xml</code>. See <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#3-choose-file-formats\">the core README</a> for the list and for writing your own <code>FormatterInterface</code>."
+msgstr "利用可能な形式はパッケージです: JSON、PHP 配列 (<code>lang/*/*.php</code>、解析され、決して実行されません)、YAML、Android <code>strings.xml</code>。リストと独自の <code>FormatterInterface</code> の作成方法については、<a href=\"https://github.com/EugeneErg/ICU-i18n-translator#3-choose-file-formats\">コア README</a> を参照してください。"
+
+#. heading
+#, fuzzy
+msgid "Translating lang/ with i18n:sync"
+msgstr "i18n:sync による lang/ の翻訳"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php artisan i18n:sync</code> writes <code>lang/</code> in every configured language from its source language:"
+msgstr "<code>php artisan i18n:sync</code> は、ソース言語からすべての設定済み言語の <code>lang/</code> を書き出します:"
+
+#. list item
+#, fuzzy
+msgid "The source files are <code>lang/{source}/**/*.php</code> and <code>lang/{source}.json</code>; <code>lang/vendor/</code> is left alone."
+msgstr "ソースファイルは <code>lang/{source}/**/*.php</code> と <code>lang/{source}.json</code> です。<code>lang/vendor/</code> はそのままにします。"
+
+#. list item
+#, fuzzy
+msgid "A missing file is created. An existing one is read first: what a person wrote there is kept and never sent to a provider again; only missing texts are translated. The file is written over itself: comments, key order and layout stay, keys the source no longer has are removed (php-array and json formatters 1.2+; an older formatter writes the file anew, keeping its texts but not its comments and layout)."
+msgstr "不足しているファイルは作成されます。既存のファイルはまず読み込まれます: そこに人が書いた内容は保持され、プロバイダに再送信されることはありません。不足しているテキストのみが翻訳されます。ファイルはそれ自体に上書きされます: コメント、キーの順序、レイアウトは保持され、ソースになくなったキーは削除されます (php-array と json フォーマッタ 1.2+; 古いフォーマッタはファイルを新規に書き込み、テキストは保持しますがコメントとレイアウトは保持しません)。"
+
+#. list item
+#, fuzzy
+msgid "Every file says how many of its texts a provider made: PHP arrays have no place for a \"needs review\" mark, so review them before you commit. A text you correct in the file becomes manual on the next run; to approve texts as they are, import the file yourself: <code>importTranslations('php', 'lang/messages.php', $content, 'ru')</code>."
+msgstr "すべてのファイルは、プロバイダが作成したテキストの数を示します: PHP 配列には「レビューが必要」マークを置く場所がないため、コミットする前にレビューしてください。ファイルで修正したテキストは、次の実行時に手動になります。テキストをそのまま承認するには、ファイルを自分でインポートしてください: <code>importTranslations('php', 'lang/messages.php', $content, 'ru')</code>。"
+
+#. list item
+#, fuzzy
+msgid "A translation that cannot be a Laravel line (a provider put <code>|</code> into it, say) does not stop the sync: it is left out of its file, so Laravel shows the source language for it, the rest is written, and the command lists it (<code>not written: key — reason</code>) and exits with 1, so CI sees it. Write it into the file by hand: the next run keeps it."
+msgstr "Laravel の行にできない翻訳 (プロバイダが <code>|</code> を挿入したなど) は同期を停止しません: そのファイルから除外され、Laravel はそれに対してソース言語を表示し、残りは書き出され、コマンドはそれをリストアップします (<code>not written: key — reason</code>) そして終了コード 1 で終了するため CI が検知します。ファイルに手動で書き込んでください: 次の実行では保持されます。"
+
+#. list item
+#, fuzzy
+msgid "The command uses the formatters named in <code>icu-i18n.formats</code> (<code>php</code> and <code>json</code>), which are registered by default with the Laravel syntax. If you bind your own list, keep them in it:"
+msgstr "このコマンドは <code>icu-i18n.formats</code> で名前が指定されたフォーマッタ (<code>php</code> と <code>json</code>) を使用します。これらはデフォルトで Laravel 構文で登録されています。独自のリストをバインドする場合は、それらを含めてください:"
+
+#. paragraph
+#, fuzzy
+msgid "The command is a thin wrapper for scripts and CI; the work is done by <code>LangSync</code>, which code can call itself. It is <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> set up for <code>lang/</code>:"
+msgstr "このコマンドはスクリプトと CI 用の薄いラッパーであり、作業はコードからそれ自体を呼び出せる <code>LangSync</code> によって行われます。これは <code>lang/</code> 用に設定された <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> です:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>SyncedFile</code>, <code>SyncAction</code> and <code>SyncException</code> are the sync package's (<code>EugeneErg\\SyncIcuI18nTranslator\\…</code>)."
+msgstr "<code>SyncedFile</code>、<code>SyncAction</code>、<code>SyncException</code> は同期パッケージ (<code>EugeneErg\\SyncIcuI18nTranslator\\…</code>) のものです。"
+
+#. paragraph
+#, fuzzy
+msgid "Machine translations a person checked are approved in code, with the core's <code>$translator-&gt;approveMachineTranslations($groupId, 'ru')</code> (translator 4.2)."
+msgstr "人がチェックした機械翻訳はコードで承認され、コアの <code>$translator-&gt;approveMachineTranslations($groupId, 'ru')</code> (translator 4.2) を使用します。"
+
+#. heading
+#, fuzzy
+msgid "Managing translations manually"
+msgstr "翻訳の手動管理"
+
+#. paragraph
+#, fuzzy
+msgid "You can read, update, or delete translations without going through the external API:"
+msgstr "外部 API を経由せずに、翻訳を読み取り、更新、削除できます:"
+
+#. heading
+#, fuzzy
+msgid "Comparison with Laravel's built-in localisation"
+msgstr "Laravel 組み込みローカライゼーションとの比較"
+
+#. table cell
+#, fuzzy
+msgid "Feature"
+msgstr "機能"
+
+#. table cell
+#, fuzzy
+msgid "Laravel <code>lang/</code> files"
+msgstr "Laravel <code>lang/</code>ファイル"
+
+#. table cell
+#, fuzzy
+msgid "This package"
+msgstr "このパッケージ"
+
+#. table cell
+#, fuzzy
+msgid "Format"
+msgstr "形式"
+
+#. table cell
+#, fuzzy
+msgid "PHP arrays / JSON files"
+msgstr "PHP 配列 / JSON ファイル"
+
+#. table cell
+#, fuzzy
+msgid "ICU Message Format"
+msgstr "ICU Message Format"
+
+#. table cell
+#, fuzzy
+msgid "Pluralisation"
+msgstr "複数形"
+
+#. table cell
+#, fuzzy
+msgid "<code>trans_choice</code>, <code>|</code> syntax"
+msgstr "<code>trans_choice</code>, <code>|</code> 構文"
+
+#. table cell
+#, fuzzy
+msgid "Full ICU <code>plural</code>, <code>select</code>, <code>selectordinal</code>"
+msgstr "フル ICU <code>plural</code>, <code>select</code>, <code>selectordinal</code>"
+
+#. table cell
+#, fuzzy
+msgid "Date/number formatting"
+msgstr "日付/数値の書式設定"
+
+#. table cell
+#, fuzzy
+msgid "Manual"
+msgstr "手動"
+
+#. table cell
+#, fuzzy
+msgid "Built-in ICU formatting via <code>php-intl</code>"
+msgstr "<code>php-intl</code> による組み込み ICU 書式設定"
+
+#. table cell
+#, fuzzy
+msgid "Auto-translation"
+msgstr "自動翻訳"
+
+#. table cell
+#, fuzzy
+msgid "✔ via pluggable external translators"
+msgstr "✔ プラグ可能な外部翻訳機経由"
+
+#. table cell
+#, fuzzy
+msgid "Storage"
+msgstr "ストレージ"
+
+#. table cell
+#, fuzzy
+msgid "Files"
+msgstr "ファイル"
+
+#. table cell
+#, fuzzy
+msgid "Database (cached, reusable)"
+msgstr "データベース (キャッシュ済み、再利用可能)"
+
+#. table cell
+#, fuzzy
+msgid "Translation caching"
+msgstr "翻訳キャッシュ"
+
+#. table cell
+#, fuzzy
+msgid "None (files always read)"
+msgstr "なし (ファイルは常に読み取り)"
+
+#. table cell
+#, fuzzy
+msgid "DB cache — external API called once per string"
+msgstr "DB キャッシュ — 外部 API は文字列ごとに 1 回呼び出し"
+
+#. table cell
+#, fuzzy
+msgid "Source language detection"
+msgstr "ソース言語検出"
+
+#. table cell
+#, fuzzy
+msgid "✔ (requires a detector-capable driver)"
+msgstr "✔ (検出機能付きドライバが必要)"
+
+#. table cell
+#, fuzzy
+msgid "Context-aware translation"
+msgstr "コンテキスト対応翻訳"
+
+#. table cell
+#, fuzzy
+msgid "✔ via <code>context</code> parameter"
+msgstr "✔ <code>context</code> パラメータ経由"
+
+#. table cell
+#, fuzzy
+msgid "File import/export"
+msgstr "ファイルのインポート/エクスポート"
+
+#. table cell
+#, fuzzy
+msgid "N/A"
+msgstr "N/A"
+
+#. table cell
+#, fuzzy
+msgid "✔ via <code>FormatterInterface</code>"
+msgstr "✔ <code>FormatterInterface</code> 経由"
+
+#. table cell
+#, fuzzy
+msgid "PHP version"
+msgstr "PHP バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Laravel version"
+msgstr "Laravel バージョン"
+
+#. table cell
+#, fuzzy
+msgid "All"
+msgstr "すべて"
+
+#. paragraph
+#, fuzzy
+msgid "Use this package when you need machine translation, ICU-standard plural rules (especially for non-European languages), or want to manage translations from a database/admin UI. Stick with Laravel's built-in system when you manage translations manually through source-controlled files."
+msgstr "機械翻訳、ICU 標準の複数形ルール (特に非ヨーロッパ言語向け)、またはデータベース/管理 UI から翻訳を管理したい場合はこのパッケージを使用してください。ソース管理されたファイルを通じて翻訳を手動で管理する場合は、Laravel の組み込みシステムを引き続き使用してください。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "5.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "Version 5 lets a key be longer than 255 characters (a key of <code>lang/*.json</code> is a whole sentence) and runs on PostgreSQL, MySQL and MariaDB as on SQLite. Run the migrations:"
+msgstr "バージョン 5 ではキーを 255 文字より長くできます (<code>lang/*.json</code> のキーは文章全体です) そして SQLite と同様に PostgreSQL、MySQL、MariaDB で動作します。マイグレーションを実行します:"
+
+#. list item
+#, fuzzy
+msgid "<code>icu_i18n_paths.value</code> becomes <code>TEXT</code>; keys are found by a new <code>value_hash</code> column (md5 of the key), unique per parent. Rolling the migration back fails while a key is longer than 255 characters."
+msgstr "<code>icu_i18n_paths.value</code> は <code>TEXT</code> になります; キーは新しい <code>value_hash</code> 列 (キーの md5) で検索され、親ごとに一意です。キーが 255 文字を超えている間は、マイグレーションのロールバックに失敗します。"
+
+#. list item
+#, fuzzy
+msgid "<code>i18n:sync</code> runs on <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a>: <code>SyncedFile</code>, <code>SyncAction</code> and <code>SyncException</code> moved from <code>EugeneErg\\LaravelIcuI18nTranslate\\Sync</code> to <code>EugeneErg\\SyncIcuI18nTranslator</code>, and <code>LangSync::files()</code> returns its <code>CatalogFile</code>s; <code>LangFile</code> is gone. The files, their names in the translator and the output of the command stay the same."
+msgstr "<code>i18n:sync</code> は <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> で実行されます: <code>SyncedFile</code>, <code>SyncAction</code>, <code>SyncException</code> は <code>EugeneErg\\LaravelIcuI18nTranslate\\Sync</code> から <code>EugeneErg\\SyncIcuI18nTranslator</code> に移動し, <code>LangSync::files()</code> はその <code>CatalogFile</code>s を返します; <code>LangFile</code> は削除されました。ファイル, 翻訳ツール内での名前, コマンドの出力は変更されません。"
+
+#. list item
+#, fuzzy
+msgid "Fixed: a fresh install on MySQL or MariaDB failed on the paths index (an expression index MySQL does not take in that form), and storing a translation link on PostgreSQL asked for an <code>id</code> column the links table does not have."
+msgstr "修正済み: MySQL または MariaDB への新規インストールがパスインデックス (MySQL がその形式で受け入れない式インデックス) で失敗し, PostgreSQL で翻訳リンクの保存時にリンクテーブルにない <code>id</code> 列が要求される問題を修正しました。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "4.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "Version 4 uses the translator 4: a file can say more about a message than its text. A context (PO <code>msgctxt</code>) tells apart the same text, and a note for translators (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, a String Catalog comment) is kept with the key and given to language-model providers. Run the migrations:"
+msgstr "バージョン 4 は翻訳ツール 4 を使用します: ファイルはメッセージのテキスト以上の情報を記述できます。コンテキスト (PO <code>msgctxt</code>) は同じテキストを区別し, 翻訳者向けの注釈 (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, String Catalog のコメント) はキーとともに保持され, 言語モデルプロバイダに渡されます。マイグレーションを実行してください:"
+
+#. list item
+#, fuzzy
+msgid "<code>icu_i18n_paths</code> gets a nullable <code>note</code> column."
+msgstr "<code>icu_i18n_paths</code> に null 許容の <code>note</code> 列が追加されます。"
+
+#. list item
+#, fuzzy
+msgid "Your own formatters wrap their messages in <code>Message</code>; see the core's <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-4x\">Upgrading to 4.x</a>."
+msgstr "独自のフォーマッタはメッセージを <code>Message</code> でラップします; コアの <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-4x\">4.x へのアップグレード</a> を参照してください。"
+
+#. list item
+#, fuzzy
+msgid "Update the formatter packages together with this one: their versions for the translator 4 are json, php-array, yaml 1.1, xliff and xcstrings 1.2, po 1.1, android 2.2."
+msgstr "このパッケージとフォーマッタパッケージを一緒に更新してください: 翻訳ツール 4 用のバージョンは json, php-array, yaml 1.1, xliff および xcstrings 1.2, po 1.1, android 2.2 です。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 3.x"
+msgstr "3.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "Version 3 uses the translator 3: formats get a <code>TranslationFile</code> (a file can hold several languages, as XLIFF and PO do) and parse messages with a <code>MessageSyntaxInterface</code>. There are no new migrations."
+msgstr "バージョン 3 は翻訳ツール 3 を使用します: 形式は <code>TranslationFile</code> を取得します (ファイルは XLIFF や PO のように複数の言語を保持できます) そしてメッセージを <code>MessageSyntaxInterface</code> で解析します。新しいマイグレーションはありません。"
+
+#. list item
+#, fuzzy
+msgid "<code>addFile(..., asTranslation: true)</code> is now <code>importTranslations($format, $name, $content, $locale)</code>."
+msgstr "<code>addFile(..., asTranslation: true)</code> は <code>importTranslations($format, $name, $content, $locale)</code> に変更されました。"
+
+#. list item
+#, fuzzy
+msgid "<code>getFile($format, $name, ...$locales)</code>: the locale is positional, <code>locale:</code> is no longer a named argument."
+msgstr "<code>getFile($format, $name, ...$locales)</code>: ロケールは位置引数であり, <code>locale:</code> は名前付き引数ではなくなりました。"
+
+#. list item
+#, fuzzy
+msgid "Your own formatters implement the new <code>FormatterInterface</code>; see the core's <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-3x\">Upgrading to 3.x</a>."
+msgstr "独自のフォーマッタは新しい <code>FormatterInterface</code> を実装します; コアの <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-3x\">3.x へのアップグレード</a> を参照してください。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "2.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "Version 2 uses <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\"><code>eugene-erg/icu-i18n-translator</code> 2</a> (plural form slots, translation import, machine/manual translations, batch translation, locale normalization). Run the migrations:"
+msgstr "バージョン 2 は <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\"><code>eugene-erg/icu-i18n-translator</code> 2</a> を使用します (複数形スロット, 翻訳インポート, 機械/手動翻訳, バッチ翻訳, ロケール正規化). マイグレーションを実行してください:"
+
+#. list item
+#, fuzzy
+msgid "<code>locale</code> columns grow to 35 characters: ICU spellings such as <code>zh_Hant_TW</code> or <code>sr_Latn_RS</code> did not fit into 8."
+msgstr "<code>locale</code> 列は 35 文字に拡張されます: <code>zh_Hant_TW</code> や <code>sr_Latn_RS</code> などの ICU 表記は 8 文字に収まりませんでした。"
+
+#. list item
+#, fuzzy
+msgid "A group is unique per text, context <b>and locale</b>: the same text may be a message in several source languages (before, the second one failed on the unique index)."
+msgstr "グループはテキスト, コンテキスト <b>およびロケール</b> ごとに一意です: 同じテキストが複数のソース言語のメッセージである場合があります (以前は, 2 番目のものが一意インデックスで失敗しました)."
+
+#. list item
+#, fuzzy
+msgid "Stored locales are rewritten to the spelling the translator uses now (<code>en-US</code> → <code>en_US</code>, <code>EN</code> → <code>en</code>). Rows that become duplicates are merged into the oldest one; when both merged groups have a translation for the same key and language, the one of the oldest group is kept."
+msgstr "保存されたロケールは翻訳ツールが現在使用する表記に書き換えられます (<code>en-US</code> → <code>en_US</code>, <code>EN</code> → <code>en</code>). 重複となる行は最も古いものにマージされます; 両方のマージ済みグループが同じキーと言語の翻訳を持つ場合, 最も古いグループのものが保持されます。"
+
+#. paragraph
+#, fuzzy
+msgid "No code changes are needed in your application unless you implemented the translator interfaces yourself: <code>ReadTranslateRepositoryInterface</code> has a new method <code>groupLinksByKey()</code> (implemented here), and <code>Translator::addFile()</code> now returns an <code>ImportResult</code>."
+msgstr "翻訳ツールインターフェイスを独自に実装していない限り, アプリケーションにコード変更は必要ありません: <code>ReadTranslateRepositoryInterface</code> には新しいメソッド <code>groupLinksByKey()</code> (ここで実装済み) があり, <code>Translator::addFile()</code> は <code>ImportResult</code> を返すようになりました。"
+
+#. paragraph
+#, fuzzy
+msgid "Also fixed in this version: <code>getFiles()</code> listed every path instead of the files only, and <code>getGroups()</code>/<code>getFiles()</code> pages had no stable order."
+msgstr "このバージョンでも修正済み: <code>getFiles()</code> はファイルのみではなくすべてのパスをリストし, <code>getGroups()</code>/<code>getFiles()</code> ページに安定した順序がありませんでした。"
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "テスト"
+
+#. paragraph
+#, fuzzy
+msgid "The package ships with a feature test suite that covers the repositories, the migrations and <code>i18n:sync</code> against an SQLite in-memory database using Orchestra Testbench; CI runs it on PostgreSQL, MySQL and MariaDB too."
+msgstr "このパッケージには, Orchestra Testbench を使用して SQLite インメモリデータベースに対してリポジトリ, マイグレーション, <code>i18n:sync</code> をカバーする機能テストスイートが同梱されています; CI は PostgreSQL, MySQL, MariaDB でも実行します。"
+
+#. paragraph
+#, fuzzy
+msgid "The database a server URL names is wiped by the tests. To add your own tests, extend <code>Tests\\Feature\\RepositoryTestCase</code>, which configures the database and runs the package migrations."
+msgstr "テストはサーバー URL が指定するデータベースを消去します. 独自のテストを追加するには, <code>Tests\\Feature\\RepositoryTestCase</code> を拡張してください. これはデータベースを設定し, パッケージのマイグレーションを実行します。"
+
+#. heading
+#, fuzzy
+msgid "Contributing"
+msgstr "コントリビューション"
+
+#. list item
+#, fuzzy
+msgid "Fork the repository."
+msgstr "リポジトリをフォークしてください。"
+
+#. list item
+#, fuzzy
+msgid "Create a feature branch."
+msgstr "機能ブランチを作成してください。"
+
+#. list item
+#, fuzzy
+msgid "Fix one of the known bugs listed above, or add a new feature."
+msgstr "上記にリストされた既知のバグのいずれかを修正するか, 新機能を追加してください。"
+
+#. list item
+#, fuzzy
+msgid "Add tests that cover the change."
+msgstr "変更をカバーするテストを追加してください。"
+
+#. list item
+#, fuzzy
+msgid "Run <code>./vendor/bin/phpunit</code> and <code>./vendor/bin/phpstan analyse</code> — both must pass."
+msgstr "<code>./vendor/bin/phpunit</code> と <code>./vendor/bin/phpstan analyse</code> を実行してください — 両方ともパスする必要があります。"
+
+#. list item
+#, fuzzy
+msgid "Open a pull request."
+msgstr "プルリクエストを開いてください。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "サポート対象バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "開始"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "バグ修正"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "セキュリティ修正"
+
+#. table cell
+#, fuzzy
+msgid "4.x"
+msgstr "4.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-02"
+msgstr "2027-06-02 まで"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行が約束する内容と脆弱性の報告方法: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">サポートポリシー</a> と <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">セキュリティポリシー</a>。"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"#upgrading-to-6x\">Upgrading to 6.x</a>"
+msgstr "<a href=\"#upgrading-to-6x\">6.x へのアップグレード</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Take a ready one (<a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>) or implement <code>TranslatorInterface</code>:"
+msgstr "既製のものを利用する (<a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>) か、<code>TranslatorInterface</code> を実装する:"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Open\" of a menu and \"Open\" of an order. Say what a message is about by its Laravel key in <code>config/icu-i18n.php</code>:"
+msgstr "1 つのテキストに 2 つの翻訳が必要な場合があります: メニューの「開く」と注文の「開く」。メッセージが何についてのものかは、Laravel キーを <code>config/icu-i18n.php</code> で指定してください:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits counts. The messages that got a new context are translated again on the next run; those a person wrote stay. The command names the patterns no message has: a typo, perhaps."
+msgstr "<code>*</code> はキーの任意の部分（ドットを含む）であり、最初に一致したパターンが適用されます。新しいコンテキストが付与されたメッセージは次の実行時に再翻訳され、人が書いたものはそのまま残ります。コマンドは、どのメッセージにも一致しないパターン（入力ミスなど）を表示します。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 6.x"
+msgstr "6.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5: a sync of 400 keys makes tens of queries instead of thousands. No migrations."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5 の場合: 400 キーの同期で数千件ではなく数十件のクエリが発生します。マイグレーションは不要です。"
+
+#. list item
+#, fuzzy
+msgid "Update the providers and formats together with this package: <code>composer update \"eugene-erg/*\" -W</code>."
+msgstr "プロバイダとフォーマットをこのパッケージと一緒に更新してください：<code>composer update \"eugene-erg/*\" -W</code>。"
+
+#. list item
+#, fuzzy
+msgid "A provider of your own has one method for texts, <code>translate(TranslationRequest $request): TranslationResult</code>, see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "独自のプロバイダはテキスト用に 1 つのメソッド <code>translate(TranslationRequest $request): TranslationResult</code> を持ち、翻訳ツールの <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">5.x へのアップグレード</a> を参照してください。"
+
+#. list item
+#, fuzzy
+msgid "<code>LangSync::sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "<code>LangSync::sync()</code> は <code>SyncResult</code> を返します。返された内容はその <code>files</code> に含まれます。"
+
+#. list item
+#, fuzzy
+msgid "<code>icu-i18n.contexts</code> is new; a published config without it works."
+msgstr "<code>icu-i18n.contexts</code> は新規です。公開された設定にこれがなくても動作します。"
+
+#. table cell
+#, fuzzy
+msgid "6.x — LTS"
+msgstr "6.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 7.0"
+msgstr "7.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22 まで"
+
+#. table cell
+#, fuzzy
+msgid "5.x"
+msgstr "5.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "2027-12-02まで"
+
+#, fuzzy
+#~ msgid "Implement <code>TranslatorInterface</code> from the core package:"
+#~ msgstr "コアパッケージから <code>TranslatorInterface</code> を実装します:"
+
+#, fuzzy
+#~ msgid "5.x — LTS"
+#~ msgstr "5.x — LTS"
+
+#, fuzzy
+#~ msgid "until 6.0"
+#~ msgstr "6.0 まで"
+
+#, fuzzy
+#~ msgid "until 2028-12-02"
+#~ msgstr "2028-12-02 まで"

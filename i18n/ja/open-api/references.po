@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "References"
+msgstr "参照"
+
+#. paragraph
+#, fuzzy
+msgid "There is no <code>$ref</code> string to write in this package. A reference is the object itself: put it into a section of <code>components</code>, use the same instance somewhere else, and the builder prints a <code>$ref</code> there."
+msgstr "このパッケージに書き込む <code>$ref</code> 文字列はありません。参照はオブジェクトそのものです：<code>components</code> セクションに入れ、同じインスタンスを別の場所で使用し、ビルダーがそこに <code>$ref</code> を出力します。"
+
+#. heading
+#, fuzzy
+msgid "Components and identity"
+msgstr "コンポーネントと同一性"
+
+#. paragraph
+#, fuzzy
+msgid "<code>x404</code> is printed as <code>$ref: \"#/components/responses/NotFound\"</code>, and inside <code>NotFound</code> the schema as <code>$ref: \"#/components/schemas/Error\"</code>."
+msgstr "<code>x404</code> は <code>$ref: \"#/components/responses/NotFound\"</code> として出力され、<code>NotFound</code> の中ではスキーマが <code>$ref: \"#/components/schemas/Error\"</code> として出力されます。"
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by <b>identity</b>, not by value. Two schemas that print the same are still two schemas, and one that is not in <code>components</code> is written out in full wherever it is used — which is what you want for a small inline schema and the reason to register a shared one."
+msgstr "オブジェクトは値ではなく <b>同一性</b> で比較されます。同じように出力される 2 つのスキーマであっても、それは 2 つのスキーマであり、<code>components</code> にないものは使用される場所すべてで全体が書き出されます。これは小さなインラインスキーマにとって望ましい動作であり、共有スキーマを登録する理由でもあります。"
+
+#. paragraph
+#, fuzzy
+msgid "Every section of <code>components</code> works this way: <code>schemas</code>, <code>responses</code>, <code>parameters</code>, <code>examples</code>, <code>requestBodies</code>, <code>headers</code>, <code>securitySchemes</code>, <code>links</code>, <code>callbacks</code> and, in 3.1, <code>pathItems</code>."
+msgstr "<code>components</code> のすべてのセクションはこのように動作します：<code>schemas</code>、<code>responses</code>、<code>parameters</code>、<code>examples</code>、<code>requestBodies</code>、<code>headers</code>、<code>securitySchemes</code>、<code>links</code>、<code>callbacks</code>、そして 3.1 では <code>pathItems</code> です。"
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "複数のファイル"
+
+#. paragraph
+#, fuzzy
+msgid "Hand the builder several documents, and a reference into another file carries its name:"
+msgstr "ビルダーに複数のドキュメントを渡すと、別のファイルへの参照はその名前を持ちます："
+
+#. paragraph
+#, fuzzy
+msgid "Documents that refer to each other have to be of the same version: a 3.0 document pointing into a 3.1 one would read 3.1 schemas as 3.0. The build refuses that and names both files. One <code>Builder</code> may still hold a 3.0 and a 3.1 document side by side as long as they do not refer to each other."
+msgstr "互いを参照するドキュメントは同じバージョンでなければなりません：3.0 のドキュメントが 3.1 のドキュメントを指すと、3.1 のスキーマを 3.0 として読み取ってしまいます。ビルドはこれを拒否し、両方のファイル名を示します。1 つの <code>Builder</code> は、互いを参照しなければ、3.0 と 3.1 のドキュメントを並べて保持できます。"
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "オブジェクトごとにファイル"
+
+#. paragraph
+#, fuzzy
+msgid "A description may also keep single objects in files of their own — a schema, a path item, a response — the way <code>redocly split</code> lays it out. Pass such an object beside the documents, under its file name:"
+msgstr "記述は、単一のオブジェクト（スキーマ、パスアイテム、レスポンスなど）を独自のファイルに保持することもできます。<code>redocly split</code> が配置する方法です。そのようなオブジェクトをファイル名でドキュメントの横に渡します："
+
+#. paragraph
+#, fuzzy
+msgid "Every use of the object becomes a reference to its file, relative to the file it stands in: in <code>openapi.yaml</code> the path is <code>$ref: paths/users.yaml</code> and the declaration of <code>User</code> is <code>$ref: schemas/User.yaml</code>; a schema that refers to itself is <code>$ref: \"#\"</code>; an operation without an id is reached by <code>operationRef: paths/users.yaml#/get</code>."
+msgstr "オブジェクトの使用はすべて、そのファイルからの相対パスでの参照になります：<code>openapi.yaml</code> ではパスが <code>$ref: paths/users.yaml</code>、<code>User</code> の宣言が <code>$ref: schemas/User.yaml</code>、自己を参照するスキーマが <code>$ref: \"#\"</code>、ID のない操作は <code>operationRef: paths/users.yaml#/get</code> で到達します。"
+
+#. paragraph
+#, fuzzy
+msgid "Such a file has no <code>openapi</code> field and so no version of its own: it is written in the version of the document that refers to it, and documents of different versions cannot share it. One object passed as two files is kept in the first, and the second becomes a reference to it. <code>Reader::readDescription()</code> reads such a description back — see <a href=\"./reading#a-file-per-object\">Reading documents</a>."
+msgstr "そのようなファイルには <code>openapi</code> フィールドがなく、独自のバージョンもありません：それを参照するドキュメントのバージョンで書き込まれ、異なるバージョンのドキュメントはそれを共有できません。1 つのオブジェクトを 2 つのファイルとして渡すと、最初のファイルに保持され、2 番目のファイルはそれに対する参照になります。<code>Reader::readDescription()</code> はそのような説明を読み戻します — <a href=\"./reading#a-file-per-object\">ドキュメントの読み取り</a> を参照してください。"
+
+#. heading
+#, fuzzy
+msgid "A reference with a description of its own"
+msgstr "独自の説明を持つ参照"
+
+#. paragraph
+#, fuzzy
+msgid "When a use has to say something different from the component, wrap it in <code>Reference</code>. In 3.1 a reference may carry its own <code>summary</code> and <code>description</code>:"
+msgstr "使用側がコンポーネントと異なることを述べる必要がある場合は、<code>Reference</code> でラップします。3.1 では、参照は独自の <code>summary</code> と <code>description</code> を持つことができます："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reference</code> takes the target object too, so there is still only one way to refer to something. It works for schemas, responses, request bodies, parameters, headers, examples, links and path items. 3.0 has no such override: there the build refuses a <code>Reference</code> with a <code>summary</code> or a <code>description</code>."
+msgstr "<code>Reference</code> は対象オブジェクトも受け取るため、何かを参照する方法は依然として 1 つだけです。これはスキーマ、レスポンス、リクエストボディ、パラメータ、ヘッダー、例、リンク、パスアイテムで動作します。3.0 にはこのようなオーバーライドはありません：3.0 では、<code>summary</code> または <code>description</code> を持つ <code>Reference</code> をビルドが拒否します。"
+
+#. heading
+#, fuzzy
+msgid "Recursive schemas"
+msgstr "再帰スキーマ"
+
+#. paragraph
+#, fuzzy
+msgid "A schema cannot be passed to its own constructor, so the inner use is deferred with a closure:"
+msgstr "スキーマをそれ自身のコンストラクタに渡すことはできないため、内部での使用はクロージャで延期されます："
+
+#. paragraph
+#, fuzzy
+msgid "<code>children.items</code> becomes <code>$ref: \"#/components/schemas/Node\"</code>. A recursive schema has to be registered in <code>components</code>: written out in place, it would never end. The same trick with <code>Paths\\DeferredOperation</code> lets an operation <a href=\"./paths#links\">link to itself</a>."
+msgstr "<code>children.items</code> は <code>$ref: \"#/components/schemas/Node\"</code> になります。再帰スキーマは <code>components</code> に登録する必要があります：インラインで書き出すと終わらなくなります。<code>Paths\\DeferredOperation</code> を使った同じテクニックで、操作が <a href=\"./paths#links\">それ自身にリンク</a> できます。"
+
+#. paragraph
+#, fuzzy
+msgid "In 3.1 a schema may keep schemas of its own in <code>$defs</code>; one used from there is referred to by the same rule:"
+msgstr "3.1 では、スキーマは独自のスキーマを <code>$defs</code> に保持できます; そこから使用されるものは同じルールで参照されます："
+
+#. paragraph
+#, fuzzy
+msgid "<code>$dynamicRef</code> takes the target schema as well, and the builder writes its <code>$dynamicAnchor</code>:"
+msgstr "<code>$dynamicRef</code> は対象スキーマも受け取り、ビルダーはその <code>$dynamicAnchor</code> を書き込みます："
+
+#. paragraph
+#, fuzzy
+msgid "The other core keywords — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$comment</code> — live in the same <code>Resource</code> object."
+msgstr "その他のコアキーワード — <code>$id</code>、<code>$schema</code>、<code>$vocabulary</code>、<code>$anchor</code>、<code>$comment</code> — は同じ <code>Resource</code> オブジェクトに存在します。"
+
+#. heading
+#, fuzzy
+msgid "When a reference cannot be made"
+msgstr "参照を作成できない場合"
+
+#. paragraph
+#, fuzzy
+msgid "A reference that has nowhere to point is an error at build time, not a broken document:"
+msgstr "指す先がない参照は、ビルド時のエラーであり、壊れたドキュメントではありません："
+
+#. list item
+#, fuzzy
+msgid "a schema in a discriminator's <code>mapping</code> that is in no <code>components.schemas</code> — <code>ComponentsNotFoundOpenapiException</code>;"
+msgstr "<code>components.schemas</code> に存在しない、識別子の <code>mapping</code> 内のスキーマ — <code>ComponentsNotFoundOpenapiException</code>;"
+
+#. list item
+#, fuzzy
+msgid "a <code>Link</code> to an operation that is in none of the documents — <code>OperationNotFoundOpenapiException</code>;"
+msgstr "どのドキュメントにも存在しない操作への <code>Link</code> — <code>OperationNotFoundOpenapiException</code>;"
+
+#. list item
+#, fuzzy
+msgid "an oauth2 <code>Scope</code> that no flow declares — <code>ScopeNotFoundOpenapiException</code>."
+msgstr "どのフローも宣言していない oauth2 <code>Scope</code> — <code>ScopeNotFoundOpenapiException</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"./errors\">Errors</a>."
+msgstr "<a href=\"./errors\">エラー</a> を参照してください。"

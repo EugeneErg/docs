@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "regex-grammar"
+msgstr "regex-grammar"
+
+#. paragraph
+#, fuzzy
+msgid "Recursive PCRE patterns as parsers. PCRE tells whether a pattern with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code> matches, but keeps nothing of what its recursions matched. This package turns such a pattern into a grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>, whose named groups are the nodes of a tree, and checks the grammar against PCRE. Patterns are read by <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a>."
+msgstr "再帰的PCREパターンをパーサーとして。PCREは、<code>(?(DEFINE)…)</code>、<code>(?&amp;name)</code>、<code>(?R)</code>を含むパターンがマッチするかどうかを判定しますが、再帰でマッチした内容は何も保持しません。このパッケージは、そのようなパターンを<a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>の文法に変換します。名前付きグループは木のノードとなり、文法をPCREでチェックします。パターンは<a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a>で読み取られます。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegexGrammar::from()</code> takes the pattern with its delimiters and modifiers, or a <code>RegularExpression</code>."
+msgstr "<code>RegexGrammar::from()</code>は、区切り文字と修飾子付きのパターン、または<code>RegularExpression</code>を受け取ります。"
+
+#. heading
+#, fuzzy
+msgid "How a pattern becomes a grammar"
+msgstr "パターンが文法になる仕組み"
+
+#. table cell
+#, fuzzy
+msgid "In the pattern"
+msgstr "パターン内"
+
+#. table cell
+#, fuzzy
+msgid "In the grammar"
+msgstr "文法内"
+
+#. table cell
+#, fuzzy
+msgid "the whole pattern"
+msgstr "パターン全体"
+
+#. table cell
+#, fuzzy
+msgid "the start rule <code>pattern</code>, the root of the tree (<code>(?R)</code> if a group is named <code>pattern</code>)"
+msgstr "開始ルール<code>pattern</code>、木のルート（グループが<code>pattern</code>と名付けられている場合は<code>(?R)</code>）"
+
+#. table cell
+#, fuzzy
+msgid "a named group <code>(?&lt;sum&gt;…)</code>"
+msgstr "名前付きグループ<code>(?&lt;sum&gt;…)</code>"
+
+#. table cell
+#, fuzzy
+msgid "a rule <code>sum</code> that makes a node <code>sum</code>"
+msgstr "ノード<code>sum</code>を作成するルール<code>sum</code>"
+
+#. table cell
+#, fuzzy
+msgid "a numbered group that is called, <code>(…)</code> with <code>(?1)</code>"
+msgstr "呼び出される番号付きグループ、<code>(?1)</code>を伴う<code>(…)</code>"
+
+#. table cell
+#, fuzzy
+msgid "a rule <code>(?1)</code>, which makes no node"
+msgstr "ノードを作成しないルール<code>(?1)</code>"
+
+#. table cell
+#, fuzzy
+msgid "references to these rules"
+msgstr "これらのルールへの参照"
+
+#. table cell
+#, fuzzy
+msgid "its groups are rules; it matches nothing"
+msgstr "そのグループはルールであり、何もマッチしない"
+
+#. table cell
+#, fuzzy
+msgid "everything between the calls"
+msgstr "呼び出し間のすべて"
+
+#. table cell
+#, fuzzy
+msgid "PCRE patterns, matched by PCRE with its own backtracking"
+msgstr "PCREパターン、PCRE独自のバックトラッキングでマッチング"
+
+#. paragraph
+#, fuzzy
+msgid "The grammar reads the whole subject, from its start to its end. The modifiers <code>i</code>, <code>m</code>, <code>s</code>, <code>D</code>, <code>U</code> and <code>n</code> reach every part; <code>x</code> is read before."
+msgstr "文法は対象文字列全体を、その先頭から末尾まで読み取ります。修飾子<code>i</code>、<code>m</code>、<code>s</code>、<code>D</code>、<code>U</code>、<code>n</code>はすべての部分に適用されます。<code>x</code>は先に読み取られます。"
+
+#. heading
+#, fuzzy
+msgid "Where a grammar and the pattern part ways"
+msgstr "文法とパターンが分かれるところ"
+
+#. paragraph
+#, fuzzy
+msgid "Where calls meet a choice or a repeat, the grammar does not backtrack, as no PEG does: a branch that matches is taken for good, and a repeat repeats as often as it can. <code>(?&amp;a)|(?&amp;a)y</code> never matches <code>xy</code> as a grammar, where PCRE tries the second branch."
+msgstr "呼び出しが選択または反復に遭遇した場合、他のPEGと同様に文法はバックトラックしません。マッチした枝は確定的に採用され、反復は可能な限り繰り返されます。文法として<code>(?&amp;a)|(?&amp;a)y</code>は<code>xy</code>を決してマッチしません。PCREは二番目の枝を試行します。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>mismatches()</code> reads strings the pattern matches, and near misses, with the grammar and with the pattern matched whole, and returns the subjects they read differently, shortest first. Put the longer branch first when it finds some. An empty list is a good sign, not a proof; <code>$samples</code> and <code>$seed</code> say how many strings are tried and which."
+msgstr "<code>mismatches()</code>は、パターンがマッチする文字列と、それに近い文字列を文法およびパターン全体でマッチングして読み取り、読み取りが異なる対象を短い順に返します。見つかった場合は、より長い枝を先に配置してください。空のリストは良い兆候ですが証明ではありません。<code>$samples</code>と<code>$seed</code>で、試行する文字列の数とどの文字列かを指定します。"
+
+#. heading
+#, fuzzy
+msgid "What a grammar cannot say"
+msgstr "文法で表現できないこと"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ConversionException</code> is thrown for:"
+msgstr "<code>ConversionException</code>がスローされるのは次の場合："
+
+#. list item
+#, fuzzy
+msgid "a backreference, <code>\\1</code> or <code>\\k&lt;name&gt;</code>: it matches text found before;"
+msgstr "バックリファレンス<code>\\1</code>または<code>\\k&lt;name&gt;</code>：以前に見つかったテキストをマッチングする；"
+
+#. list item
+#, fuzzy
+msgid "a condition other than <code>DEFINE</code>, <code>(?(1)…|…)</code>;"
+msgstr "<code>DEFINE</code>以外の条件、<code>(?(1)…|…)</code>；"
+
+#. list item
+#, fuzzy
+msgid "a call that gives back groups, <code>(?1(2))</code>;"
+msgstr "グループを返す呼び出し、<code>(?1(2))</code>；"
+
+#. list item
+#, fuzzy
+msgid "a lazy repeat or a lookbehind around calls;"
+msgstr "呼び出し周辺の貪欲でない反復またはルックビハインド；"
+
+#. list item
+#, fuzzy
+msgid "modifiers that change between calls, <code>(?i)</code> or <code>(?i:…)</code>, and start options such as <code>(*UCP)</code>."
+msgstr "呼び出し間で変更される修飾子、<code>(?i)</code>または<code>(?i:…)</code>、および<code>(*UCP)</code>のような開始オプション。"
+
+#. paragraph
+#, fuzzy
+msgid "Backreferences and conditions are refused anywhere in the pattern. A lazy repeat, a lookbehind or a modifier inside a part between calls is PCRE's and works as usual."
+msgstr "バックリファレンスと条件はパターンのどこでも拒否されます。呼び出し間の部分内の貪欲でない反復、ルックビハインド、または修飾子はPCREのものであり、通常通り動作します。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

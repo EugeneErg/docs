@@ -1,0 +1,273 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Google Informal ICU i18n Translator"
+msgstr "Google Informal ICU i18n 翻訳ツール"
+
+#. paragraph
+#, fuzzy
+msgid "A translation provider for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> backed by the free (informal) Google Translate endpoint. The translator hands the provider plain texts with <code>{{_N_}}</code> placeholders, never ICU structure: plural and select forms are handled by the translator itself."
+msgstr "無料（非公式）の Google Translate エンドポイントをバックエンドとする、<a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> 向けの翻訳プロバイダです。翻訳プロバイダにはプレースホルダー <code>{{_N_}}</code> を付与したプレーンテキストが渡され、ICU 構造は渡されません。複数形（plural）と選択（select）の形式は翻訳プロバイダ自身が処理します。"
+
+#. quote
+#, fuzzy
+msgid "The informal endpoint has no SLA and can change or rate-limit at any time. Use it for development and drafts, and put a reliable provider first in a <code>ProviderChain</code> for production."
+msgstr "非公式エンドポイントには SLA がなく、いつ変更されたりレート制限されたりする可能性があります。開発やドラフト用に使用し、本番環境では <code>ProviderChain</code> で信頼できるプロバイダを最初に指定してください。"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "インストール"
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>ext-intl</code> and <code>eugene-erg/icu-i18n-translator</code> 2.x, 3.x or 4.x."
+msgstr "PHP 8.2 以上、<code>ext-intl</code>、<code>eugene-erg/icu-i18n-translator</code> 2.x、3.x、4.x が必要です。"
+
+#. paragraph
+#, fuzzy
+msgid "Then a PSR-18 HTTP client with PSR-17 factories, for example <code>guzzlehttp/guzzle</code> with <code>guzzlehttp/psr7</code>, or <code>symfony/http-client</code> with <code>nyholm/psr7</code>."
+msgstr "次に、PSR-17 ファクトリを備えた PSR-18 HTTP クライアントが必要です。例: <code>guzzlehttp/guzzle</code> と <code>guzzlehttp/psr7</code>、または <code>symfony/http-client</code> と <code>nyholm/psr7</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Up to 2.x the package was named <code>eugene-erg/google-informal-icu-i18n-translate</code>, unlike its repository; from 3.0 it is <code>eugene-erg/google-informal-icu-i18n-translator</code>. The code is the same: replace the name in <code>composer.json</code>."
+msgstr "2.x まではパッケージ名は <code>eugene-erg/google-informal-icu-i18n-translate</code> でした（リポジトリ名とは異なります）。3.0 からは <code>eugene-erg/google-informal-icu-i18n-translator</code> です。コードは同じです：<code>composer.json</code> の名前を置き換えてください。"
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "使用方法"
+
+#. paragraph
+#, fuzzy
+msgid "Pass it to the translator as a provider (alone or inside a <code>ProviderChain</code>)."
+msgstr "これを翻訳プロバイダとして渡してください（単独または <code>ProviderChain</code> 内で）。"
+
+#. heading
+#, fuzzy
+msgid "The client"
+msgstr "クライアント"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Client</code> is the endpoint itself, for what the translator does not need: alternative translations, the dictionary, romanization."
+msgstr "<code>Client</code> はエンドポイントそのもので、翻訳プロバイダが不要とするもの（代替翻訳、辞書、ローマ字変換など）に対応します。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>GoogleTranslateType</code> chooses what Google returns: <code>Translation</code> (<code>t</code>), <code>AlternativeTranslations</code> (<code>at</code>), <code>Romanization</code> (<code>rm</code>), <code>Dictionary</code> (<code>bd</code>), <code>QualityCheck</code> (<code>qc</code>), <code>Examples</code> (<code>ex</code>), <code>Synonyms</code> (<code>ss</code>), <code>RelatedWords</code> (<code>rw</code>), <code>Morphology</code> (<code>md</code>); fields of the types not asked for are <code>null</code>."
+msgstr "<code>GoogleTranslateType</code> は Google が返す内容を選択します：<code>Translation</code>（<code>t</code>）、<code>AlternativeTranslations</code>（<code>at</code>）、<code>Romanization</code>（<code>rm</code>）、<code>Dictionary</code>（<code>bd</code>）、<code>QualityCheck</code>（<code>qc</code>）、<code>Examples</code>（<code>ex</code>）、<code>Synonyms</code>（<code>ss</code>）、<code>RelatedWords</code>（<code>rw</code>）、<code>Morphology</code>（<code>md</code>）。要求しなかった型のフィールドは <code>null</code> です。"
+
+#. paragraph
+#, fuzzy
+msgid "The second argument of <code>Client</code> is the base URL (<code>https://translate.googleapis.com</code>), for a proxy or a test server. The transport is <code>ClientInterface::sendRequest($method, $uri, $body, $headers)</code>: <code>PsrClient</code> implements it over PSR-18, and a decorator of it adds logging, retries or authentication."
+msgstr "<code>Client</code> の第 2 引数はベース URL（<code>https://translate.googleapis.com</code>）で、プロキシやテストサーバーに使用します。トランスポートは <code>ClientInterface::sendRequest($method, $uri, $body, $headers)</code> で、<code>PsrClient</code> が PSR-18 上で実装し、そのデコレータでロギング、リトライ、認証を追加できます。"
+
+#. paragraph
+#, fuzzy
+msgid "Errors are under <code>EugeneErg\\GoogleInformalIcuI18nTranslator\\Client\\Exceptions</code>, all extending <code>Exception</code> (a <code>RuntimeException</code>):"
+msgstr "エラーは <code>EugeneErg\\GoogleInformalIcuI18nTranslator\\Client\\Exceptions</code> にあり、すべて <code>Exception</code>（<code>RuntimeException</code>）を拡張します："
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "例外"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "発生時"
+
+#. table cell
+#, fuzzy
+msgid "a 4xx response or another PSR-18 error"
+msgstr "4xx レスポンス、またはその他の PSR-18 エラー"
+
+#. table cell
+#, fuzzy
+msgid "<code>NetworkException</code> (a <code>ClientException</code>)"
+msgstr "<code>NetworkException</code>（<code>ClientException</code>）"
+
+#. table cell
+#, fuzzy
+msgid "a 5xx response or a PSR-18 network error"
+msgstr "5xx レスポンス、または PSR-18 ネットワークエラー"
+
+#. table cell
+#, fuzzy
+msgid "<code>TimeoutException</code> (a <code>ClientException</code>)"
+msgstr "<code>TimeoutException</code>（<code>ClientException</code>）"
+
+#. table cell
+#, fuzzy
+msgid "a PSR-18 request error: timeout or abort"
+msgstr "PSR-18 リクエストエラー：タイムアウトまたは中断"
+
+#. table cell
+#, fuzzy
+msgid "<code>RefusedException</code> (a <code>ClientException</code>)"
+msgstr "<code>RefusedException</code>（<code>ClientException</code>）"
+
+#. table cell
+#, fuzzy
+msgid "a redirect instead of an answer — to google.com/sorry, a captcha: too many requests from the address, or an address of a data centre (GitHub's runners); its message says what to do"
+msgstr "回答の代わりにリダイレクト：google.com/sorry へ、CAPTCHA（アドレスからのリクエスト過多、またはデータセンターのアドレス（GitHub のランナー））。メッセージに対処方法が記載されています"
+
+#. table cell
+#, fuzzy
+msgid "a 2xx response whose body is not JSON"
+msgstr "ボディが JSON でない 2xx レスポンス"
+
+#. heading
+#, fuzzy
+msgid "Locales"
+msgstr "ロケール"
+
+#. paragraph
+#, fuzzy
+msgid "ICU locales are mapped to Google language codes:"
+msgstr "ICU ロケールは Google 言語コードにマッピングされます："
+
+#. table cell
+#, fuzzy
+msgid "Locale"
+msgstr "ロケール"
+
+#. table cell
+#, fuzzy
+msgid "Google"
+msgstr "Google"
+
+#. paragraph
+#, fuzzy
+msgid "Languages detected by Google come back as ICU locales (<code>zh-CN</code> → <code>zh_CN</code>), and Google's legacy codes are understood both ways (<code>iw</code> = <code>he</code>, <code>jw</code> = <code>jv</code>, <code>in</code> = <code>id</code>)."
+msgstr "Google で検出された言語は ICU ロケールとして返されます（<code>zh-CN</code> → <code>zh_CN</code>）。Google のレガシーコードは両方向で理解されます（<code>iw</code> = <code>he</code>、<code>jw</code> = <code>jv</code>、<code>in</code> = <code>id</code>）。"
+
+#. heading
+#, fuzzy
+msgid "Batches"
+msgstr "バッチ"
+
+#. paragraph
+#, fuzzy
+msgid "<code>GoogleInformalTranslator</code> implements <code>BatchTranslatorInterface</code>: the translator sends all texts of a message in one call. They are joined with numbered separators into requests of at most <code>maxBatchLength</code> characters. Texts are sent in a POST form body (Google rejects URLs longer than about 16 KB, which is only ~3 000 Cyrillic characters). If Google damages or reorders a separator, that request falls back to one request per text, so a batch never mixes up translations. The default, 30 000 characters, is the largest Google was seen to keep whole: at 60 000 it lost a separator, and the fallback would ask hundreds of requests instead of one."
+msgstr "<code>GoogleInformalTranslator</code> は <code>BatchTranslatorInterface</code> を実装します：翻訳プロバイダはメッセージのすべてのテキストを 1 回の呼び出しで送信します。これらは番号付き区切り文字で結合され、最大 <code>maxBatchLength</code> 文字のリクエストになります。テキストは POST フォーム本体で送信されます（Google は約 16 KB を超える URL を拒否します。これはキリル文字で約 3,000 文字のみです）。Google が区切り文字を破損または再順序付けした場合、そのリクエストはテキストごとに 1 回のリクエストにフォールバックするため、バッチで翻訳が混ざることはありません。デフォルトの 30,000 文字は、Google が全体を維持しているのが確認された最大サイズです：60,000 文字では区切り文字を失い、フォールバックでは 1 回の代わりに何百ものリクエストが必要になります。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "開発"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "サポート対象バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "バージョン"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "開始"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "バグ修正"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "セキュリティ修正"
+
+#. table cell
+#, fuzzy
+msgid "2.x"
+msgstr "2.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-02"
+msgstr "2027-06-02 まで"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行が約束する内容と脆弱性の報告方法: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">サポートポリシー</a> と <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">セキュリティポリシー</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "ライセンス"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"
+
+#. paragraph
+#, fuzzy
+msgid "Without <code>fromLocale</code> Google detects the source language and it is returned with the translation. When Google refuses midway (too many requests), what it translated is kept and the rest goes to the next provider. <code>canTranslate($to, $from)</code> says whether Google supports the languages. The list of languages is asked once and cached for a day in the PSR-16 cache (key <code>GoogleInformalTranslator:getSupportedLanguages</code>)."
+msgstr "<code>fromLocale</code> を指定しない場合、Google がソース言語を検出し、翻訳とともに返されます。Google が途中で拒否した場合（リクエスト過多など）、翻訳済みの部分は保持され、残りは次のプロバイダに回されます。<code>canTranslate($to, $from)</code> は Google が言語をサポートしているかどうかを示します。サポート言語のリストは 1 回取得され、PSR-16 キャッシュに 1 日間保存されます（キー <code>GoogleInformalTranslator:getSupportedLanguages</code>）。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "4.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. Creating the provider stays as it is; called directly, it has one method for texts, <code>translate(TranslationRequest $request): TranslationResult</code>, instead of <code>translate()</code>, <code>translateBatch()</code> and <code>translateWithDetect()</code>."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5 用。プロバイダの作成方法は変更ありません。直接呼び出した場合、テキスト用のメソッドは 1 つ、<code>translate(TranslationRequest $request): TranslationResult</code> で、<code>translate()</code>、<code>translateBatch()</code>、<code>translateWithDetect()</code> の代わりとなります。"
+
+#. table cell
+#, fuzzy
+msgid "4.x — LTS"
+msgstr "4.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 5.0"
+msgstr "5.0 まで"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22 まで"
+
+#. table cell
+#, fuzzy
+msgid "3.x"
+msgstr "3.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "2027-12-02まで"
+
+#, fuzzy
+#~ msgid "<code>translateWithDetect()</code> lets Google detect the source language and returns it with the translation; <code>canTranslate($to, $from)</code> says whether Google supports the languages. The list of languages is asked once and cached for a day in the PSR-16 cache (key <code>GoogleInformalTranslator:getSupportedLanguages</code>)."
+#~ msgstr "<code>translateWithDetect()</code> は Google にソース言語を検出させ、翻訳とともに返します。<code>canTranslate($to, $from)</code> は Google が言語をサポートしているかどうかを返します。言語リストは 1 回取得され、PSR-16 キャッシュに 1 日間キャッシュされます（キー <code>GoogleInformalTranslator:getSupportedLanguages</code>）。"
+
+#, fuzzy
+#~ msgid "3.x — LTS"
+#~ msgstr "3.x — LTS"
+
+#, fuzzy
+#~ msgid "until 4.0"
+#~ msgstr "4.0 まで"
+
+#, fuzzy
+#~ msgid "until 2028-12-02"
+#~ msgstr "2028-12-02 まで"

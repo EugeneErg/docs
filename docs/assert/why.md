@@ -26,7 +26,7 @@ What it gives you:
 ## When not to use it
 
 - **Mapping with transformations.** `Assert::hydrate()` and `Assert::extract()` turn data into objects and back, keys renamed by `#[From]` and `#[Keys]` included. Data that come in several shapes become the class of a union they fit. Computed fields, or a value of one type made from another, need a mapper (Symfony Serializer, Valinor): check before it or after.
-- **Validation tied to a framework's UI.** The [adapters](/assert/frameworks) put the errors where Laravel and Symfony put theirs, but the profiler of Symfony, or rules of Laravel that read the database (`unique:users`), stay theirs: keep those rules in the framework and the rest in Assert.
+- **Validation tied to a framework's UI.** The [adapters](/assert/frameworks) put the errors where Laravel and Symfony put theirs, and ask [the database](/assert/database) as theirs do, but the profiler of Symfony shows only the constraints of Symfony.
 - **Rules of many countries.** Phone numbers, postal codes, national IDs: Respect\Validation has them ready.
 
 See the [comparison](/assert/comparison) with Respect\Validation, Laravel validation and webmozart/assert, with benchmarks.

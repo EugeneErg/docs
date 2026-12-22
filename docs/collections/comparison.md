@@ -5,18 +5,20 @@ pageClass: comparison-page
 
 # Comparison
 
-PHP collection libraries differ in three things: whether the element type is checked at runtime, whether a collection can change, and whether a subclass can carry the rules of the domain. The table compares the libraries most often used for typed collections; the facts were checked in December 2026.
+PHP collection libraries differ in whether the element type is checked at runtime, whether a collection can change, and whether a subclass can carry the rules of the domain. ramsey/collection and loophp/collection are the most installed of these; noctud/collection and eboreum/collections are the closest to this library. The facts were checked on 22 December 2026 in the source of ramsey/collection 2.1.1, loophp/collection 7.6.1, noctud/collection 0.2.1 and eboreum/collections 3.0.0.
 
 ## Features
 
-| | Element type checked at runtime | Immutable | Domain subclasses with invariants |
-|---|---|---|---|
-| PHP arrays + PHPDoc | no | no | no |
-| ramsey/collection | yes | no | subclasses, no invariant hook |
-| loophp/collection, noctud/collection | no | yes | no |
-| **eugeneerg/collections** | yes | yes | yes |
+| | **This library** | ramsey/collection | loophp/collection | noctud/collection | eboreum/collections |
+|---|---|---|---|---|---|
+| Element type checked at runtime | yes | yes | on request, `strict()` | no; keys of string and int maps are | yes |
+| Immutable | yes | no | yes, lazy | both variants | yes |
+| Your own typed classes | one constant | one method, `getType()` | no, the class is final | a trait and a constructor | one method, `isElementAccepted()` |
+| Rule for the whole collection | checked for every new instance | not after `filter()`, which clones | no | in your constructor, which operations that keep the type call again | not after `withFiltered()`, which clones |
+| Maps with objects as keys | yes | no | keys of any type, looked up by a scan | yes | no |
+| PHP | 8.2 | 8.1 | 8.1 | 8.4 | 8.5 |
 
-The niche is the combination: immutable collections whose element type is enforced at runtime and checked statically, declared as small domain classes.
+What this library adds is the combination: the element type is enforced at runtime, PHPStan checks that the declared type matches `@extends`, and a rule such as *never empty* or *one line per product* holds after every operation. With noctud/collection you can keep such rules too, and check the type of the elements yourself in the constructor.
 
 ## Speed
 
@@ -32,7 +34,7 @@ The arrays use `usort()` with a comparator, as such code usually does; `sortBy()
 
 ## When to pick something else
 
-- **You need mutation.** These collections are immutable by design. ramsey/collection checks the element type at runtime and lets you change a collection in place.
-- **You want lazy pipelines** over large or endless iterables, where nothing is computed until it is read: loophp/collection.
+- **You need mutation.** These collections are immutable by design. ramsey/collection checks the element type at runtime and lets you change a collection in place; noctud/collection has a mutable variant of every type.
+- **You want lazy pipelines** over large or endless iterables, where nothing is computed until it is read: loophp/collection, or the `Sequence` of noctud/collection.
 - **Hot loops over millions of scalars.** A collection is an object around an array; for raw number crunching a plain array is faster.
 - **Data you only pass through.** A decoded JSON payload that goes straight into a template does not need a type; an array with PHPDoc is enough.

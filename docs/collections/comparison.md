@@ -22,15 +22,20 @@ What this library adds is the combination: the element type is enforced at runti
 
 ## Speed
 
-The [benchmark](https://github.com/EugeneErg/Collections/tree/main/benchmarks) runs a typical chain — filter, sort by a field, take ten, map — on n objects. PHP 8.3.6, ramsey/collection 2.1, phpbench; the mode of 3 × 20 runs after a warm-up. More numbers, and what they mean for your code: [Performance](./performance).
+The same [tasks](https://github.com/EugeneErg/Collections/tree/main/benchmarks/rivals) in every library: 1 000 objects, microseconds, the best of 60 runs on one machine. PHP 8.5, December 2026, eugeneerg/collections 1.4.2 and the versions above.
 
-| n | Arrays | **This library** | With an O(n) invariant | ramsey/collection |
-|---:|---:|---:|---:|---:|
-| 10 | 0.002 ms | 0.005 ms | 0.009 ms | 0.008 ms |
-| 1 000 | 0.25 ms | 0.11 ms | 0.40 ms | 1.4 ms |
-| 100 000 | 54 ms | 22 ms | 70 ms | 270 ms |
+| | **This library** | ramsey | loophp, `strict()` | noctud, no type check | eboreum |
+|---|---:|---:|---:|---:|---:|
+| A list from an array | 22 | 64 | 120 | 0.1 | 19 |
+| A list, one element at a time | 74 | 72 | — | 31 | — |
+| filter → sort → take 10 → map | 67 | 742 | 461 | 196 | 164 |
+| filter → map → first | 39 | 62 | 10 | 4 | 37 |
+| A map with object keys | 195 | — | — | 111 | — |
+| 1 000 lookups by object key | 113 | — | — | 84 | — |
+| A map `string => int` | 100 | 107 | — | 0.1 | — |
+| 1 000 lookups by string key | 48 | 60 | — | 38 | — |
 
-The arrays use `usort()` with a comparator, as such code usually does; `sortBy()` computes each key once and sorts with `array_multisort()`, which is why it wins here. Building a list of 100 000 objects from an array takes 4.7 ms here and 10 ms with ramsey/collection.
+noctud/collection does not look at the elements, so it only keeps the array it is given. loophp/collection and the `Sequence` of noctud/collection are lazy: when only the first result matters, they stop at it. How this library compares with plain arrays: [Performance](./performance).
 
 ## When to pick something else
 

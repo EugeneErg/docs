@@ -9,7 +9,7 @@ use EugeneErg\RegularExpression\Transpile\{Dialect, Transpiler};
 $regex = RegularExpression::fromPattern('/^(?<id>\d++)-\w+$/D');
 $transpiler = new Transpiler();
 
-$transpiler->transpile($regex, Dialect::Python)->code;   // re.compile(r'^(?P<id>[0-9]++)-[0-9A-Z_a-z]+\Z')
+$transpiler->transpile($regex, Dialect::Python)->code;   // re.compile(r'^(?P<id>(?>[0-9]+))-[0-9A-Z_a-z]+\Z')
 $transpiler->transpile($regex, Dialect::Go)->code;       // regexp.MustCompile(`^(?P<id>\d+)-\w+\z`)
 $transpiler->transpile($regex, Dialect::Rust)->code;     // Regex::new(r"^(?P<id>[0-9]+)-[0-9A-Z_a-z]+\z").unwrap()
 ```

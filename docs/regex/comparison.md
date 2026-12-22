@@ -13,7 +13,7 @@ The [benchmark](https://github.com/EugeneErg/RegularExpression/tree/main/benchma
 
 | | This library | PHPRegex generator | ReverseRegex | RegRev | Faker `regexify()` |
 |---|---:|---:|---:|---:|---:|
-| Version | 2.7 | 2.0.0-RC1 | 0.8.0 | 0.4.0 | 1.24 |
+| Version | 3.11 | 2.0.0-RC1 | 0.8.0 | 0.4.0 | 1.24 |
 | Matched as a whole | **659** | 647 | 298 | 336 | 170 |
 | A match found in it | 12 | 17 | 36 | 34 | 137 |
 | Not matched | 0 | 0 | 102 | 97 | 364 |
@@ -38,10 +38,14 @@ A pattern read once and 20 strings made from it, over the 671 patterns:
 
 | | Median | 90th percentile |
 |---|---:|---:|
-| This library | **17 µs** | 47 µs |
-| PHPRegex generator | 73 µs | 116 µs |
+| This library | **8 µs** | 25 µs |
+| PHPRegex generator | 89 µs | 138 µs |
 
-The first string of a pattern costs more, reading it: 25 ms at the median in a fresh process for this library, 82 ms for PHPRegex. ReverseRegex, RegRev and `regexify()` are quicker still on what they support.
+The first string of a pattern costs more, reading it: 36 ms at the median in a fresh process for this library, 116 ms for PHPRegex. ReverseRegex, RegRev and `regexify()` are quicker still on what they support.
+
+### PHPRegex in development
+
+2.0.0-RC1 is its newest release. Its repository on 22 December 2026 does better: 655 of the 671 patterns matched as a whole and no errors, 1 359 of the 1 378, and 11 µs a string at the median.
 
 ### What else they offer
 
@@ -86,16 +90,29 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Laravel, Symfony | their patterns in routes, validation rules and constraints, checked through PHPStan and Psalm | packages of their own |
 | Psalm | a plugin: invalid patterns, ReDoS, lint, `preg_*()` calls, Laravel and Symfony, types of groups | yes |
 | Rector | optimizing patterns, plain text to `str_replace()` and `explode()` | yes |
-| Other languages | JavaScript, Python, Go and Rust: the same matches and groups, checked in each engine; what is not the same is refused | JavaScript, HTML, Python, Go and Rust, with the losses reported |
-| Language server | findings in place, a pattern in words with examples, fixes proven to match the same | findings, hover, fixes, completion |
+| Other languages | JavaScript, Python, Go and Rust, checked in each engine; what is not the same is refused | JavaScript, HTML, Python, Go and Rust, checked in each engine, with the losses reported |
+| Language server | findings in place, a pattern in words with examples, fixes proven to match the same, completion | findings, hover, fixes, completion |
 | MCP server for coding agents | checking, running, comparing with proof, examples, explaining, simplifying, writing for JavaScript, Python, Go and Rust, and from JavaScript | validating, explaining, formatting, transpiling, ReDoS; a release candidate |
 
-PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, more report formats, and a language server that completes patterns too. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
+### The same patterns in other languages
+
+The 671 patterns written by both for each language and run there, on strings each pattern matches and near misses. PHPRegex is its repository on 22 December 2026, told it writes for Python 3.13 and the newest `regex` crate.
+
+| Patterns written | This library | PHPRegex |
+|---|---:|---:|
+| JavaScript | **657** | 591 |
+| Python | **658** | 587 |
+| Go | **595** | 551 |
+| Rust | **596** | 552 |
+
+What either wrote gives the matches of PCRE, but for one thing in Go and Rust: a string that ends with a line break, which `$` without `D` lets through and those languages cannot say. This library keeps the match, and the match takes the line break with it; PHPRegex writes `$`, which does not match there: 143 of its patterns. Each says so beside the pattern.
+
+PHPRegex is the toolkit for auditing the patterns of a codebase: more rules, more report formats, more libraries whose calls it reads. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
 
 ## When to pick something else
 
 - **You only want `preg_*` that cannot fail silently**: composer/pcre.
 - **You build many patterns from user input in different ways**: T-Regx.
-- **You want patterns completed as you type**: PHPRegex.
+- **You check patterns against several PHP versions, or let users submit patterns**: PHPRegex judges a pattern for a range of PHP and PCRE2 releases, and has validators for submitted patterns in Symfony and Laravel.
 - **Your formats are simple and Faker is already there**: `regexify()` covers classes and quantifiers — and 170 of the 671 patterns above as a whole.
 - **You need a library with years of use**: every one above has more users than this one.

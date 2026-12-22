@@ -85,7 +85,7 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | PCRE versions | the release each piece of syntax needs, checked against PCRE2 10.42 on the suite; for the PHP versions of a project, what some of them refuse, of a pattern the running PHP takes | validation as any chosen release or range would |
 | Patterns from users | `PatternGuard`, a constraint for Symfony, a rule for Laravel | a constraint for Symfony, a rule for Laravel |
 | PHPStan | invalid patterns, unknown groups, in replacements too, ReDoS, types of matches; `preg_*()` calls included | yes |
-| Lint rules | `Linter`: 41 rules, four of them by proof over the whole pattern, your own added, any left out, each tested on the PCRE2 suite and real patterns; in PHPStan and Psalm; `vendor/bin/regex lint` for one pattern, `vendor/bin/regex scan` for a codebase, as text, JSON or GitHub annotations | 57 rules on patterns; a CLI that scans code, with five report formats; PHPStan |
+| Lint rules | `Linter`: 50 rules, seven of them by proof over the whole pattern, your own added, any left out, each tested on the PCRE2 suite and real patterns; in PHPStan and Psalm; `vendor/bin/regex lint` for one pattern, `vendor/bin/regex scan` for a codebase, as text, JSON or GitHub annotations | 57 rules on patterns; a CLI that scans code, with five report formats; PHPStan |
 | Calls read in code | `preg_*()`, `filter_var()`, `RegexIterator`; composer/pcre, nette/utils, spatie/regex, Laravel and Symfony strings, Finder; PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\Validation; your own | the same but for Laravel's fluent strings, Symfony's strings, Finder, Pest and Respect\Validation; your own, by an attribute too |
 | Optimising | `Optimizer`: each rewrite proven to give the same `$matches`; checked by PCRE on strings where it is beyond proof | each rewrite proven equal by automata |
 | Two patterns | `Comparer`: the same `$matches`, one including the other, nothing in common, or the shortest string that refutes it; lookarounds and atomic groups too | equivalence, intersection and subset, by automata |
@@ -109,7 +109,7 @@ The 671 patterns written by both for each language and run there, on strings eac
 
 What either wrote gives the matches of PCRE, but for one thing in Go and Rust: a string that ends with a line break, which `$` without `D` lets through and those languages cannot say. This library keeps the match, and the match takes the line break with it; PHPRegex writes `$`, which does not match there: 143 of its patterns. Each says so beside the pattern.
 
-PHPRegex is the toolkit for auditing the patterns of a codebase: more rules and more report formats. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
+PHPRegex has more rules about what a pattern costs and what PCRE's JIT does with it, and more report formats. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
 
 ## When to pick something else
 

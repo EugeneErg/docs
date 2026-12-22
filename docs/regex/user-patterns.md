@@ -56,6 +56,12 @@ $request->validate([
 
 `new ValidPattern(translated: true)` takes the messages from your `validation.pattern.redos`, `validation.pattern.invalid` and so on, with `:part` for the part of the pattern.
 
+## Without the JIT
+
+The pattern `accept()` gives starts with `(*NO_JIT)`: PCRE matches it without compiling it to machine code. Errors in its JIT let a pattern made for them write past PCRE's memory — one in every release before PCRE2 10.49, and PHP brings 10.44 or older. Whoever submits a pattern could be the one to make it. `new PatternGuard(jit: true)` keeps the JIT, for patterns of people you trust; long texts are matched faster with it.
+
+A validation rule only checks the text of the pattern: use the pattern `accept()` gives, not the text in `preg_match()`.
+
 ## What it does not promise
 
 No check finds every slow pattern. Keep PCRE's limits (`pcre.backtrack_limit`), match texts of a bounded length, and match with `$regex->matches()`: where PCRE gives up it throws, while `preg_match()` returns `false`, which reads as "no match".

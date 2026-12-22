@@ -92,11 +92,12 @@ Each `Finding` has the `rule`, a `severity`, a `message` in plain English, the `
 |---|---|
 | error | `unicode.multibyteWithoutU`: `[é]` or `é+` without `u` — PCRE reads the character as bytes |
 | warning: never matches | `anchor.impossible` (`a^b`, `a\zb`, `a$b`), `anchor.impossibleBoundary` (`a\bb`), `backreference.unset` (`\1(a)`), `quantifier.possessiveImpossible` (`a*+a`), `lookaround.impossible` (`(?=a)b`), `alternation.unreachable` (`(?:dog\|dogs)` at the end) |
-| warning | `anchor.alternation` (`^a\|b\|c$`), `class.suspiciousRange` (`[A-z]`), `class.alternation` (`[jpg\|png]`), `class.octalReference` (`[\1]`), `unicode.propertyWithoutU`, `quantifier.lazyAtEnd` (`a.+?`), `quantifier.emptyRepeat` (`(a*)*`), `quantifier.assertion` (`(?=a)+`), `alternation.dotNewline` (`(.\|\n)`), `alternation.duplicate`, `quantifier.zero` (`b{0}`), `redos`, `class.grapheme` (`[👨‍👩‍👧]`: one character to the eye, several to a class), `pcre.meaningChanges` (`a{,3}`: text before PCRE2 10.43, a repeat since) |
+| warning | `anchor.alternation` (`^a\|b\|c$`), `class.suspiciousRange` (`[A-z]`), `class.alternation` (`[jpg\|png]`), `class.octalReference` (`[\1]`), `unicode.propertyWithoutU`, `quantifier.lazyAtEnd` (`a.+?`), `quantifier.emptyRepeat` (`(a*)*`), `quantifier.assertion` (`(?=a)+`), `alternation.dotNewline` (`(.\|\n)`), `alternation.duplicate`, `quantifier.zero` (`b{0}`), `redos`, `class.grapheme` (`[👨‍👩‍👧]`: one character to the eye, several to a class), `pcre.meaningChanges` (`a{,3}`: text before PCRE2 10.43, a repeat since), `dot.unescaped` (`/www.example.com/`, `/.php$/`), `class.numbers` (`[1-12]`: 1 or 2), `quantifier.asText` (`\d{1-3}`), `class.backspace` (`[\s\b]`), `unicode.codePointWithoutU` (`\x{e9}`: a byte, not é) |
 | warning: by [proof](#compare) | `pattern.impossible` (`^(?=.*\d)[a-z]+$`: no string matches), `alternation.redundant` (`(?:[\w%]\|%[0-9A-F]{2})*`: the class takes the `%` already), `group.alwaysEmpty` (`^\w+(\d*)$`) |
-| info | `class.digits` (`[0-9]`), `quantifier.mergeable` (`\d\d\d\d`, `aa*`), `alternation.characters` (`(?:a\|b)`), `alternation.empty` (`(?:ab\|)`), `group.redundant` (`(?:ab)c`), `group.empty`, `group.emptyCapture`, `class.duplicate` (`[a-z_\d0-9]`), `class.single` (`[.]`), `class.singleRange` (`[a-a]`), `quantifier.redundant` (`b{1}`), `modifier.unused` (`/\d+/i`), `modifier.redundant` (`(?i)` under `i`), `group.quantifiedCapture` (`(\d)+`), `literal.invisible`, `lookaround.redundant` (`(?!a)b`), `anchor.dollarNewline` (`^\d+$` lets `"1\n"` through) |
+| info | `class.digits` (`[0-9]`), `quantifier.mergeable` (`\d\d\d\d`, `aa*`), `alternation.characters` (`(?:a\|b)`), `alternation.empty` (`(?:ab\|)`), `group.redundant` (`(?:ab)c`), `group.empty`, `group.emptyCapture`, `class.duplicate` (`[a-z_\d0-9]`), `class.single` (`[.]`), `class.singleRange` (`[a-a]`), `quantifier.redundant` (`b{1}`), `modifier.unused` (`/\d+/i`), `modifier.redundant` (`(?i)` under `i`), `group.quantifiedCapture` (`(\d)+`), `literal.invisible`, `lookaround.redundant` (`(?!a)b`), `anchor.dollarNewline` (`^\d+$` lets `"1\n"` through), `literal.spaces` (two spaces in a row) |
+| info: by [proof](#compare) | `quantifier.lazyToClass` (`".*?"` → `"[^"\n]*"`), `quantifier.uselessLazy` (`a+?b`), `lookaround.repeat` (`(?=.*\d.*)` → `(?=.*\d)`) |
 
-41 rules in all. A rule speaks only when it is sure: `^\s+|\s+$` trims both ends and is left alone, `^` after a line break in `m` mode is fine, a lazy repeat in `U` mode is greedy, `[\w.+-]` is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by `(*FAIL)`, and every simplification matches all the same.
+50 rules in all. A rule speaks only when it is sure: `^\s+|\s+$` trims both ends and is left alone, `^` after a line break in `m` mode is fine, a lazy repeat in `U` mode is greedy, `[\w.+-]` is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by `(*FAIL)`, and every simplification matches all the same.
 
 `lint(reDoSSeconds: 0)` leaves the ReDoS search out.
 
@@ -171,6 +172,8 @@ preg_match('/^[A-z]+$/', $name);              // the range A-z takes the punctua
 preg_replace('/(\w+)/', '$10', $text);        // no group 10, it is replaced by nothing: write ${1}0
 preg_replace('/(?<y>\d+)/', '${y}', $text);   // put in as it is written: a replacement takes groups by number only
 preg_match('/^' . preg_quote($path) . '/', $x);   // a $path with a / breaks the pattern: write preg_quote($path, '/')
+preg_match('/[0-9]*/', $code);                // matches every string, proven: the test tells nothing
+preg_match('/^admin|root$/', $name);          // takes "administrator" and "chroot"
 ```
 
 In `preg_*()` a pattern that does not compile is reported by PHPStan itself. Calls of your own are named: `calls: ['App\Str::matches#1']`, `#1` when the pattern is the second argument. `preg: false` switches this off.
@@ -348,9 +351,10 @@ The tools read no files, change nothing and use no network.
 
 ## In real code
 
-The linter run on the 671 patterns of the [benchmark corpus](/regex/comparison) — Laravel, Symfony, Monolog and the libraries they bring — reports one likely mistake and ten repeats PCRE gives up on; the notes are left out here.
+The linter run on the 671 patterns of the [benchmark corpus](/regex/comparison) — Laravel, Symfony, Monolog and the libraries they bring — reports two likely mistakes and ten repeats PCRE gives up on; the notes are left out here.
 
 - `symfony/string`, `WcswidthDataGenerator.php`: `/^([A-H\d]{4,})(?:\.\.([A-H\d]{4,}))? +; [W|F]/m` — the class `[W|F]` matches `W`, `F` and `|`; `(?:W|F)` or `[WF]` was meant.
+- `laravel/framework`, `ApiInstallCommand.php`: `/\d{4}_\d{2}_\d{2}_\d{6}_create_personal_access_tokens_table.php/` — the dot before `php` is any character; no harm there.
 - `laravel/framework`, `Validation/Rules/Password.php`: `/(\p{Ll}+.*\p{Lu})|(\p{Lu}+.*\p{Ll})/u` — on about 3 000 letters of one case PCRE gives up and `preg_match()` returns `false` instead of `0` — in a few milliseconds with the JIT. Here it does no harm: `false` fails the check as `0` would, and a password with both cases matches at once. In code that tells `false` from `0`, or runs without the JIT, it would.
 - `symfony/finder` (`NumberComparator`, `DateComparator`), `monolog/monolog` (`Utils`), `laravel/framework` (`BladeCompiler`), `symfony/routing` and `symfony/error-handler` (class name checks): `\s*` or a repeated group next to one that matches the same, on inputs written by developers rather than users.
 

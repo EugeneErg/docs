@@ -82,18 +82,14 @@ $file = json_encode([
     'guests' => '{count, plural, one {Your friend is coming} other {# friends are coming}}',
     'comment' => '{count, plural, one {A new comment was added} other {# new comments were added}}',
     'days' => '{count, plural, one {Tomorrow is the last day} other {# days left}}',
-    'step' => 'You are at the checkout of Night Owl',
-    'without' => 'Leave without checkout',
-    'cart' => 'Your cart is empty. Fill the cart in Blue Door',
-    'thanks' => 'Night Owl thanks you for the cart',
+    'invite' => '{count, plural, one {An invitation is waiting for you} other {# invitations are waiting for you}}',
+    'device' => '{count, plural, one {This device was signed out} other {# devices were signed out}}',
+    'winner' => '{count, plural, one {The winner has been chosen} other {# winners have been chosen}}',
 ], JSON_THROW_ON_ERROR);
-$glossary = new Glossary(['Night Owl', 'Blue Door'], ['checkout' => ['ru' => 'касса', 'pl' => 'kasa'], 'cart' => ['ru' => 'тележка', 'pl' => 'wózek']]);
 
 foreach ([
-    ['whole messages, glossary', 'ru', $llm, $glossary],
-    ['whole messages, no glossary', 'ru', $llm, new Glossary()],
-    ['texts only, glossary', 'ru', new TextsOnly($llm), $glossary],
-    ['whole messages, glossary', 'pl', $llm, $glossary],
+    ['whole messages', 'ru', $llm, new Glossary()],
+    ['whole messages', 'uk', $llm, new Glossary()],
 ] as [$title, $locale, $provider, $words]) {
     echo "\n===== {$title}: {$locale}\n";
     $before = $model->asked;

@@ -25,6 +25,7 @@ export const products = [
         { link: 'violations', text: 'Violations' },
         { link: 'custom-rules', text: 'Custom rules' },
         { link: 'classes', text: 'Classes and objects' },
+        { link: 'database', text: 'The database' },
         { link: 'compiling', text: 'Compiling' },
         { link: 'phpstan', text: 'PHPStan' },
         { link: 'frameworks', text: 'Laravel and Symfony' },

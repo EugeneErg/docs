@@ -194,6 +194,7 @@ export const products = [
         { link: 'analysing', text: 'Analysing patterns' },
         { link: 'ecmascript', text: 'JavaScript and JSON Schema' },
         { link: 'transpiling', text: 'Python, Go and Rust' },
+        { link: 'user-patterns', text: 'Patterns from users' },
       ] },
     ],
     extras: [{ link: 'playground', text: 'Playground' }],

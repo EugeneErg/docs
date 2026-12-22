@@ -58,6 +58,23 @@ If you already have an array, `fromIterable()` is faster still: see [Performance
 
 Map builders have `put()`, `putAll()` and `putMerged($key, $value, $combine)`, which combines a value with the one already under the key.
 
+## Lazy chains
+
+`filter()` and `map()` make a new list each. When only the start of the result matters, or the source is large, `lazy()` runs the whole chain one element at a time and stops as soon as the result is known:
+
+```php
+$email = $users->lazy()->filter(fn(User $u) => $u->isActive())->map(fn(User $u) => $u->email)->first();
+
+$ten = $users->lazy()
+    ->filter(fn(User $u) => $u->isActive())
+    ->take(10)
+    ->into(Users::class); // Users: the elements and the invariants are checked here
+```
+
+`LazyList::from()` takes any iterable, such as a generator that reads a file line by line, so the file is never in memory at once. Pass a closure that makes the generator if the chain is read more than once: every reading runs it again.
+
+A `LazyList` is not a collection: it checks no types and has no `count()`. Sorting, grouping and `unique()` need all the elements, so they stay on lists.
+
 ## What is checked when
 
 - **Entering:** factories, `append()`, `with()`, builders and `unserialize()` check each new element.

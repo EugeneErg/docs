@@ -154,8 +154,8 @@ $markdown = new MarkdownFormatter(
     frontmatter: ['hero.text', 'hero.tagline', 'hero.actions.*.text', 'features.*.title', 'features.*.details'],
     links: ['hero.actions.*.link'],
     anchors: true,
-    // a link to a page of the site leads to the page in the language
-    link: static fn (string $url, string $locale): string => str_starts_with($url, '/') && !str_starts_with($url, '//') ? '/' . $locale . $url : $url,
+    // a link to a page of the site leads to the page in the language; a file of public/, such as a picture, is one for all
+    link: static fn (string $url, string $locale): string => preg_match('{^/(?!/)(?![^?#]*\.(?!html\b|md\b)\w+(?:[?#]|$))}', $url) === 1 ? '/' . $locale . $url : $url,
     machine: 'machineTranslated',
 );
 

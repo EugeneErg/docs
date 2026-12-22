@@ -14,12 +14,14 @@ let php = null;
 
 const tabs = [
   ['explain', 'Explain'],
+  ['diagram', 'Diagram'],
   ['lint', 'Lint'],
   ['optimize', 'Optimize'],
   ['generate', 'Generate'],
   ['match', 'Match'],
   ['redos', 'ReDoS'],
   ['ecma', 'JavaScript'],
+  ['transpile', 'Python, Go, Rust'],
   ['tree', 'Groups'],
   ['pcre', 'PCRE versions'],
   ['grammar', 'Grammar'],
@@ -166,6 +168,18 @@ onMounted(async () => {
 
       <pre v-else-if="tab === 'explain'">{{ section }}</pre>
 
+      <!-- the library escapes what stands in the picture -->
+      <div v-else-if="tab === 'diagram'" class="diagram" v-html="section"></div>
+
+      <div v-else-if="tab === 'transpile'">
+        <template v-for="one in section" :key="one.language">
+          <h4>{{ one.language }}</h4>
+          <pre v-if="one.code">{{ one.code }}</pre>
+          <p v-else>No equivalent. What stands in the way:</p>
+          <ul><li v-for="(line, i) in one.notes ?? one.issues" :key="i">{{ line }}</li></ul>
+        </template>
+      </div>
+
       <div v-else-if="tab === 'lint'">
         <p v-if="!section?.length">Nothing found.</p>
         <ul>
@@ -264,6 +278,10 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.diagram { overflow-x: auto; }
+/* the colours of the site's theme, not of the system's */
+.diagram :deep(svg.regex-diagram) { max-width: none; --line:#64748b;--ink:#0f172a;--paper:transparent;--text:#dcfce7;--text-line:#16a34a;--set:#dbeafe;--set-line:#2563eb;--place:#f1f5f9;--place-line:#64748b;--call:#ffedd5;--call-line:#ea580c;--group:#94a3b8;--look:#a855f7 }
+:global(.dark .diagram svg.regex-diagram) { --line:#94a3b8;--ink:#e2e8f0;--paper:transparent;--text:#14532d;--text-line:#22c55e;--set:#1e3a8a;--set-line:#60a5fa;--place:#1e293b;--place-line:#94a3b8;--call:#7c2d12;--call-line:#fb923c;--group:#64748b;--look:#c084fc }
 .playground { display: grid; gap: 12px; margin-top: 16px; }
 label { display: grid; gap: 4px; font-size: 14px; color: var(--vp-c-text-2); }
 input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); font-size: 14px; }

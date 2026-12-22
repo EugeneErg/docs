@@ -103,11 +103,6 @@ msgstr "Chaque réponse est vérifiée : les mêmes marqueurs autant de fois que
 
 #. list item
 #, fuzzy
-msgid "A text that fails the check is asked again on its own; if it fails again, the call throws and a <code>ProviderChain</code> moves on to the next provider. A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>."
-msgstr "Un texte qui échoue à la vérification est redemandé seul ; s'il échoue à nouveau, l'appel lève une exception et une <code>ProviderChain</code> passe au fournisseur suivant. Une erreur réseau n'est pas retentée par le traducteur : le client HTTP a déjà retenté les limites de taux et les surcharges (429, 5xx, 529, en respectant <code>Retry-After</code>), voir <code>RetryPolicy</code>."
-
-#. list item
-#, fuzzy
 msgid "Texts without letters (<code>{{0}} %</code>, <code>42</code>) are not sent at all."
 msgstr "Les textes sans lettres (<code>{{0}} %</code>, <code>42</code>) ne sont pas envoyés du tout."
 
@@ -196,22 +191,93 @@ msgstr "Correctifs de bogues"
 msgid "Security fixes"
 msgstr "Correctifs de sécurité"
 
-#. table cell
-#, fuzzy
-msgid "1.x — LTS"
-msgstr "1.x — LTS"
-
-#. table cell
-#, fuzzy
-msgid "until 2.0"
-msgstr "jusqu'à 2.0"
-
-#. table cell
-#, fuzzy
-msgid "until 2028-11-30"
-msgstr "jusqu'au 2028-11-30"
-
 #. paragraph
 #, fuzzy
 msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
 msgstr "Ce que promettent les lignes, et comment signaler une vulnérabilité : la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">politique de support</a> et la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">politique de sécurité</a>."
+
+#. paragraph
+#, fuzzy
+msgid "The schema goes into the prompt, and the answer is read as text: its JSON object is the first in it that is valid JSON and has the keys the schema requires — code fences and words around it are dropped, braces in those words too (a model that writes \"{{0}} stays as is\" before its object). A text the model gives no valid translation of fails with what was wrong and what the model answered."
+msgstr "Le schéma est intégré à la requête, et la réponse est lue comme du texte : son objet JSON est le premier qui soit un JSON valide et possède les clés requises par le schéma — les blocs de code et les mots autour sont supprimés, y compris les accolades dans ces mots (un modèle qui écrit \"{{0}} reste tel quel\" avant son objet). Un texte pour lequel le modèle ne donne aucune traduction valide échoue en indiquant ce qui n'allait pas et ce que le modèle a répondu."
+
+#. list item
+#, fuzzy
+msgid "A text that fails the check is asked again on its own, and the model is shown why its translation was not taken (\"the placeholders … were changed in …\"): a model mends a mistake it is shown. If it fails again, only that text goes to the next provider; a text no provider translates is left out of its file."
+msgstr "Un texte qui échoue à la vérification est redemandé seul, et le modèle voit pourquoi sa traduction n'a pas été retenue (\"les espaces réservés … ont été modifiés en …\"): un modèle corrige une erreur qu'on lui montre. S'il échoue à nouveau, seul ce texte est envoyé au fournisseur suivant ; un texte qu'aucun fournisseur ne traduit est omis de son fichier."
+
+#. list item
+#, fuzzy
+msgid "A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>. When it comes midway (a quota has run out), what the model translated is kept and the rest goes to the next provider."
+msgstr "Une erreur réseau n'est pas retentée par le traducteur : le client HTTP a déjà retenté les limites de taux et les surcharges (429, 5xx, 529, en respectant <code>Retry-After</code>), voir <code>RetryPolicy</code>. Lorsqu'elle survient en cours de route (un quota est épuisé), ce que le modèle a traduit est conservé et le reste est envoyé au fournisseur suivant."
+
+#. list item
+#, fuzzy
+msgid "Every text goes with what is known of it: its context, the note its file has for translators and up to five of its keys."
+msgstr "Chaque texte est accompagné de ce qui est connu de lui : son contexte, la note que son fichier contient pour les traducteurs et jusqu'à cinq de ses clés."
+
+#. list item
+#, fuzzy
+msgid "A provider that failed after answering 200 (OpenRouter puts the error in the body, alone or beside a part of the answer) is a <code>TransportException</code> with its message, like a network error: not asked again text by text. An answer with no content says its finish reason; one cut off by the token limit — a reasoning model can spend it all on its reasoning and write nothing — says so."
+msgstr "Un fournisseur qui a échoué après avoir répondu 200 (OpenRouter place l'erreur dans le corps, seule ou à côté d'une partie de la réponse) est une <code>TransportException</code> avec son message, comme une erreur réseau : il n'est pas redemandé texte par texte. Une réponse sans contenu indique sa raison de fin ; une réponse coupée par la limite de tokens — un modèle de raisonnement peut tout consacrer à son raisonnement et ne rien écrire — l'indique également."
+
+#. list item
+#, fuzzy
+msgid "The call that fails says why: what was wrong with the answer, and what the model answered."
+msgstr "L'appel qui échoue indique pourquoi : ce qui n'allait pas dans la réponse, et ce que le modèle a répondu."
+
+#. list item
+#, fuzzy
+msgid "The keys of a message go with it too, up to five (\"menu.open\", \"status.open\"): in PHP arrays and JSON they are all that says whether \"Open\" is a verb or a state. A key that is the text itself is not sent."
+msgstr "Les clés d'un message l'accompagnent également, jusqu'à cinq (\"menu.open\", \"status.open\"): dans les tableaux PHP et le JSON, elles sont tout ce qui permet de savoir si \"Open\" est un verbe ou un état. Une clé qui est le texte lui-même n'est pas envoyée."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Mise à niveau vers 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. Creating <code>LlmTranslator</code> stays as it is; called directly, it has one method for texts, <code>translate(TranslationRequest $request): TranslationResult</code>, instead of <code>translate()</code>, <code>translateBatch()</code> and <code>translateWithDetect()</code>."
+msgstr "Pour <code>eugene-erg/icu-i18n-translator</code> 5. La création de <code>LlmTranslator</code> reste telle quelle ; appelée directement, elle possède une méthode pour les textes, <code>translate(TranslationRequest $request): TranslationResult</code>, au lieu de <code>translate()</code>, <code>translateBatch()</code> et <code>translateWithDetect()</code>."
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "jusqu'à 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "jusqu'au 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-11-30"
+msgstr "jusqu'au 2027-11-30"
+
+#, fuzzy
+#~ msgid "A text that fails the check is asked again on its own; if it fails again, the call throws and a <code>ProviderChain</code> moves on to the next provider. A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>."
+#~ msgstr "Un texte qui échoue à la vérification est redemandé seul ; s'il échoue à nouveau, l'appel lève une exception et une <code>ProviderChain</code> passe au fournisseur suivant. Une erreur réseau n'est pas retentée par le traducteur : le client HTTP a déjà retenté les limites de taux et les surcharges (429, 5xx, 529, en respectant <code>Retry-After</code>), voir <code>RetryPolicy</code>."
+
+#, fuzzy
+#~ msgid "1.x — LTS"
+#~ msgstr "1.x — LTS"
+
+#, fuzzy
+#~ msgid "until 2.0"
+#~ msgstr "jusqu'à 2.0"
+
+#, fuzzy
+#~ msgid "until 2028-11-30"
+#~ msgstr "jusqu'au 2028-11-30"

@@ -158,11 +158,6 @@ msgstr "<b>eine Datei:</b> was eine Person darin geändert hat, wird zuerst eing
 
 #. paragraph
 #, fuzzy
-msgid "Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
-msgstr "Jede <code>SyncedFile</code> gibt ihren <code>path</code>, ihre <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) und die <code>machineKeys</code>: Schlüssel (mit Punkten verbunden), deren Text ein Anbieter erstellt und keine Person genehmigt hat — überprüfen Sie sie, bevor Sie committen."
-
-#. paragraph
-#, fuzzy
 msgid "<code>sync($source, $locales, dryRun: true)</code> only says which files would be created or updated: nothing is read into the translator and nothing is written."
 msgstr "<code>sync($source, $locales, dryRun: true)</code> sagt nur, welche Dateien erstellt oder aktualisiert würden: nichts wird in den Übersetzer eingelesen und nichts wird geschrieben."
 
@@ -211,21 +206,6 @@ msgstr "Fehlerbehebungen"
 msgid "Security fixes"
 msgstr "Sicherheitsupdates"
 
-#. table cell
-#, fuzzy
-msgid "1.x — LTS"
-msgstr "1.x — LTS"
-
-#. table cell
-#, fuzzy
-msgid "until 2.0"
-msgstr "bis 2.0"
-
-#. table cell
-#, fuzzy
-msgid "until 2028-12-02"
-msgstr "bis 2028-12-02"
-
 #. paragraph
 #, fuzzy
 msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
@@ -235,3 +215,89 @@ msgstr "Was die Zeilen versprechen und wie Sie eine Sicherheitslücke melden: di
 #, fuzzy
 msgid "A translation the format cannot write (a provider put <code>|</code> into a Laravel line, say) does not stop the sync: it is left out of its file, as if it were not translated yet, the rest of the file is written, and it is listed in <code>unwritten</code> (<code>UnwrittenMessage</code>: <code>key()</code>, <code>locale</code>, <code>reason</code>). The next sync asks again. A tool should report them and fail, so CI sees it."
 msgstr "Eine Übersetzung, die das Format nicht schreiben kann (ein Anbieter hat <code>|</code> in eine Laravel-Zeile gesetzt, zum Beispiel), stoppt den Sync nicht: sie wird aus ihrer Datei ausgelassen, als wäre sie noch nicht übersetzt, der Rest der Datei wird geschrieben, und sie wird in <code>unwritten</code> aufgeführt (<code>UnwrittenMessage</code>: <code>key()</code>, <code>locale</code>, <code>reason</code>). Der nächste Sync fragt sie erneut ab. Ein Tool sollte sie melden und fehlschlagen, damit CI es sieht."
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "Kontexte"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Open\" of a menu and \"Open\" of an order. PHP arrays, JSON and YAML have no place to say it; the sync takes it by keys:"
+msgstr "Ein Text kann zwei Übersetzungen brauchen: „Öffnen“ eines Menüs und „Öffnen“ einer Bestellung. PHP-Arrays, JSON und YAML haben keine Möglichkeit, das zu sagen; der Abgleich erfolgt über die Schlüssel:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>keys</code> of a pattern is what stands before the keys of its files. <code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. Patterns no message has come back in <code>SyncResult::$unusedContexts</code>: a typo, perhaps."
+msgstr "<code>keys</code> eines Musters ist das, was vor den Schlüsseln seiner Dateien steht. <code>*</code> ist ein beliebiger Teil eines Schlüssels, Punkte eingeschlossen, und das erste Muster, das auf einen Schlüssel passt, zählt. Muster, für die keine Nachricht in <code>SyncResult::$unusedContexts</code> zurückkam: vielleicht ein Tippfehler."
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again: a translation a provider made without it is not taken back from the file. With a translator that remembers nothing between runs, nothing tells who made that text, and it is kept: delete its line from the translated files once."
+msgstr "Eine Nachricht, die einen neuen Kontext erhält, wird erneut übersetzt: eine Übersetzung, die ein Anbieter ohne diesen Kontext erstellt hat, wird nicht aus der Datei zurückgenommen. Mit einem Übersetzer, der sich zwischen den Durchläufen an nichts erinnert, sagt nichts, wer diesen Text erstellt hat, und er wird beibehalten: löschen Sie die Zeile einmal aus den übersetzten Dateien."
+
+#. paragraph
+#, fuzzy
+msgid "The result, a <code>SyncResult</code>, has <code>files</code>. Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+msgstr "Das Ergebnis, ein <code>SyncResult</code>, hat <code>files</code>. Jede <code>SyncedFile</code> gibt ihren <code>path</code>, ihre <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) und die <code>machineKeys</code> an: Schlüssel (mit Punkten verbunden), deren Text ein Anbieter erstellt und noch keine Person genehmigt hat – überprüfen Sie diese, bevor Sie committen."
+
+#. paragraph
+#, fuzzy
+msgid "Messages of a source file that cannot be taken (broken markup in an XLIFF) are in <code>SyncResult::$skipped</code>, by file and key, with the reason: what was stored for them before stays."
+msgstr "Nachrichten einer Quelldatei, die nicht übernommen werden können (fehlerhafte Auszeichnung in einer XLIFF), befinden sich in <code>SyncResult::$skipped</code>, nach Datei und Schlüssel, mit dem Grund: was zuvor für sie gespeichert war, bleibt erhalten."
+
+#. paragraph
+#, fuzzy
+msgid "A command prints it with <code>SyncReport</code>, so none forgets what was left out:"
+msgstr "Ein Befehl gibt es mit <code>SyncReport</code> aus, damit niemand vergisst, was ausgelassen wurde:"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Upgrade auf 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. <code>sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "Für <code>eugene-erg/icu-i18n-translator</code> 5. <code>sync()</code> gibt ein <code>SyncResult</code> zurück: was es zurückgibt, befindet sich in seinem <code>files</code>."
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "bis 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "bis 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "bis 2027-12-02"
+
+#, fuzzy
+#~ msgid "Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+#~ msgstr "Jede <code>SyncedFile</code> gibt ihren <code>path</code>, ihre <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) und die <code>machineKeys</code>: Schlüssel (mit Punkten verbunden), deren Text ein Anbieter erstellt und keine Person genehmigt hat — überprüfen Sie sie, bevor Sie committen."
+
+#, fuzzy
+#~ msgid "1.x — LTS"
+#~ msgstr "1.x — LTS"
+
+#, fuzzy
+#~ msgid "until 2.0"
+#~ msgstr "bis 2.0"
+
+#, fuzzy
+#~ msgid "until 2028-12-02"
+#~ msgstr "bis 2028-12-02"

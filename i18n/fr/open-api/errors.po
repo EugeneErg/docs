@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Erreurs"
+
+#. paragraph
+#, fuzzy
+msgid "A document the specification does not allow cannot be built. Some mistakes cannot even be written — a path parameter has no <code>required: false</code>, an enumeration has no <code>pattern</code>, a non-negative bound is <code>int&lt;0, max&gt;</code> for PHPStan — and the rest are refused with an exception."
+msgstr "Un document que la spécification n'autorise pas ne peut pas être construit. Certaines erreurs ne peuvent même pas être écrites — un paramètre de chemin n'a pas <code>required: false</code>, une énumération n'a pas <code>pattern</code>, une borne non négative est <code>int&lt;0, max&gt;</code> pour PHPStan — et le reste est refusé avec une exception."
+
+#. heading
+#, fuzzy
+msgid "When"
+msgstr "Quand"
+
+#. list item
+#, fuzzy
+msgid "<b>In a constructor</b>, for what an object knows about itself: inverted bounds, a <code>multipleOf</code> that is not positive, a discriminator without <code>oneOf</code>/<code>anyOf</code>/<code>allOf</code>, <code>example</code> together with <code>examples</code>, <code>value</code> together with <code>externalValue</code>, a repeated or impossible enumeration value, a path template that disagrees with its parameters, a 3.1 field in a 3.0 <code>Openapi</code>."
+msgstr "<b>Dans un constructeur</b>, pour ce qu'un objet sait de lui-même : des bornes inversées, un <code>multipleOf</code> qui n'est pas positif, un discriminateur sans <code>oneOf</code>/<code>anyOf</code>/<code>allOf</code>, <code>example</code> avec <code>examples</code>, <code>value</code> avec <code>externalValue</code>, une valeur d'énumération répétée ou impossible, un modèle de chemin qui ne correspond pas à ses paramètres, un champ 3.1 dans un <code>Openapi</code> 3.0."
+
+#. list item
+#, fuzzy
+msgid "<b>In the build</b> (<code>prepareToSave()</code>, <code>encode()</code>, <code>save()</code>), for what depends on the document: a reference to something registered nowhere, a keyword the document's version does not have, a parameter listed twice, an oauth2 scope that no flow declares."
+msgstr "<b>Dans la construction</b> (<code>prepareToSave()</code>, <code>encode()</code>, <code>save()</code>), pour ce qui dépend du document : une référence à quelque chose qui n'est enregistré nulle part, un mot-clé que la version du document n'a pas, un paramètre listé deux fois, une portée oauth2 qu'aucun flux ne déclare."
+
+#. heading
+#, fuzzy
+msgid "Where"
+msgstr "Où"
+
+#. paragraph
+#, fuzzy
+msgid "The object that refuses is the deepest one, and it does not know where in the document it is. So on the way up every container adds its step, and the message starts with the place as a JSON pointer, file name first:"
+msgstr "L'objet qui refuse est le plus profond, et il ne sait pas où il se trouve dans le document. Ainsi, en remontant, chaque conteneur ajoute son étape, et le message commence par l'emplacement sous forme de pointeur JSON, le nom du fichier d'abord :"
+
+#. paragraph
+#, fuzzy
+msgid "The pointer follows RFC 6901, so <code>/users/{id}</code> appears as <code>~1users~1{id}</code>. <code>place()</code> returns it separately. An object refused in its own constructor is not in any document yet: there <code>place()</code> is <code>null</code>, and the stack trace points at the line of your code that built it."
+msgstr "Le pointeur suit la RFC 6901, donc <code>/users/{id}</code> apparaît comme <code>~1users~1{id}</code>. <code>place()</code> le retourne séparément. Un objet refusé dans son propre constructeur n'est pas encore dans un document : là, <code>place()</code> est <code>null</code>, et la pile d'appels pointe vers la ligne de votre code qui l'a construit."
+
+#. heading
+#, fuzzy
+msgid "What"
+msgstr "Quoi"
+
+#. paragraph
+#, fuzzy
+msgid "Every exception of the package implements <code>EugeneErg\\OpenApi\\Exceptions\\OpenapiExceptionInterface</code>:"
+msgstr "Chaque exception du package implémente <code>EugeneErg\\OpenApi\\Exceptions\\OpenapiExceptionInterface</code> :"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "Exception"
+
+#. table cell
+#, fuzzy
+msgid "a schema's keywords disagree with each other or with the version"
+msgstr "les mots-clés d'un schéma sont en désaccord entre eux ou avec la version"
+
+#. table cell
+#, fuzzy
+msgid "a path template disagrees with the path parameters"
+msgstr "un modèle de chemin est en désaccord avec les paramètres de chemin"
+
+#. table cell
+#, fuzzy
+msgid "a <code>$ref</code> is needed, but the object is in no <code>components</code>"
+msgstr "un <code>$ref</code> est nécessaire, mais l'objet n'est dans aucun <code>components</code>"
+
+#. table cell
+#, fuzzy
+msgid "a requirement uses a scheme not registered in <code>components.securitySchemes</code>"
+msgstr "une exigence utilise un schéma non enregistré dans <code>components.securitySchemes</code>"
+
+#. table cell
+#, fuzzy
+msgid "a <code>Scope</code> is declared in no oauth2 flow of the document"
+msgstr "un <code>Scope</code> est déclaré dans aucun flux oauth2 du document"
+
+#. table cell
+#, fuzzy
+msgid "a <code>Link</code> leads to an operation that is in none of the documents"
+msgstr "un <code>Link</code> mène à une opération qui n'est dans aucun des documents"
+
+#. table cell
+#, fuzzy
+msgid "<code>Reader</code> met a document that is broken or that it cannot read"
+msgstr "<code>Reader</code> a rencontré un document qui est cassé ou qu'il ne peut pas lire"
+
+#. table cell
+#, fuzzy
+msgid "the other invariants of the specification"
+msgstr "les autres invariantes de la spécification"
+
+#. paragraph
+#, fuzzy
+msgid "They extend the SPL exceptions — <code>InvalidArgumentException</code>, <code>LogicException</code>, <code>RuntimeException</code> — that fit them."
+msgstr "Elles étendent les exceptions de la SPL — <code>InvalidArgumentException</code>, <code>LogicException</code>, <code>RuntimeException</code> — qui leur correspondent."
+
+#. heading
+#, fuzzy
+msgid "What is not checked"
+msgstr "Ce qui n'est pas vérifié"
+
+#. paragraph
+#, fuzzy
+msgid "The invariants of the specification are checked, not the meaning of the API: the package catches <code>{id}</code> without a parameter, but not a schema that describes something other than what the server returns. For that, test the server against the document."
+msgstr "Les invariantes de la spécification sont vérifiées, pas le sens de l'API : le package détecte <code>{id}</code> sans paramètre, mais pas un schéma qui décrit autre chose que ce que le serveur retourne. Pour cela, testez le serveur par rapport au document."
+
+#. paragraph
+#, fuzzy
+msgid "Running a linter such as Redocly or Spectral over the output is still worth it — style rules are not the specification. The package's own test documents go through Redocly's structural rules, in JSON and in YAML."
+msgstr "Exécuter un linter tel que Redocly ou Spectral sur la sortie en vaut toujours la peine — les règles de style ne sont pas la spécification. Les documents de test du package passent par les règles structurelles de Redocly, en JSON et en YAML."

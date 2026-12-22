@@ -7,7 +7,7 @@ what one cannot translate, or translates wrong, goes to the next.
 |---|---|---|---|
 | Any language model | [llm](/icu-i18n/packages/llm) | whole messages and texts | OpenAI-compatible servers (OpenAI, OpenRouter, DeepSeek, Mistral, Ollama, LM Studio, vLLM), command-line tools |
 | Claude | [claude](/icu-i18n/packages/claude) | whole messages and texts | the Anthropic API, or the `claude` command-line tool with its own sign-in |
-| DeepL | [deepl](/icu-i18n/packages/deepl) | texts | the context of a message steers the translation; formality |
+| DeepL | [deepl](/icu-i18n/packages/deepl) | texts | the context of a message steers the translation; formality; a glossary of your account |
 | Google Cloud Translation | [google-cloud](/icu-i18n/packages/google-cloud) | texts | Basic with an API key; Advanced with a service account: glossaries, Google's language model |
 | Azure AI Translator | [azure](/icu-i18n/packages/azure) | texts | regional resources, custom domains, containers, Custom Translator models |
 | Amazon Translate | [amazon](/icu-i18n/packages/amazon) | texts | formality, custom terminologies; signed without the AWS SDK |
@@ -24,8 +24,13 @@ separately, without the others.
 A **message provider** (`MessageTranslatorInterface`, language models) gets the whole ICU message with its context
 and note, and answers with ICU in the forms of the target language. It sees the sentence as a whole — better
 grammar, consistent forms — and the translator checks the answer the way it checks an import: the same
-arguments and selectors, the plural forms of the language, the same markup. A message no provider of messages
+arguments and selectors, the plural forms of the language, the same markup, the names of your glossary. A message no provider of messages
 translated goes to the text providers, variant by variant.
+
+## Your words
+
+Names that no translation changes are kept with every provider, terms with those that can follow them: see
+[Glossary](/icu-i18n/glossary).
 
 ## Order
 

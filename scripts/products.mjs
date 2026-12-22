@@ -82,6 +82,7 @@ export const products = [
         { link: 'overview', text: 'How it works' },
         { link: 'formats', text: 'Choosing a format' },
         { link: 'providers', text: 'Translation providers' },
+        { link: 'glossary', text: 'Glossary' },
         { link: 'review', text: 'Machine translations and review' },
       ] },
       { text: 'Frameworks', items: [

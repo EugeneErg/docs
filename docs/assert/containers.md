@@ -12,18 +12,17 @@ foreach (Assert::parameters(Service::class) as $parameter) {
 }
 ```
 
-A `Parameter` for each parameter of the constructor in order, then for each public property set after it. It is read by what `hydrate()` itself builds with, so the two cannot disagree.
+A `Parameter` for each parameter of the constructor in order. It is read by what `hydrate()` itself builds with, so the two cannot disagree.
 
 | | |
 |---|---|
-| `name` | of the parameter or the property |
+| `name` | of the parameter |
 | `key` | of its value in the data: `#[From]`, `#[Keys]`, or the name |
 | `classes` | the classes and interfaces the type names, each alone; empty for scalars |
 | `intersections` | those it names together: `[[Countable::class, Traversable::class]]` |
 | `union` | the type is of several, `null` apart: `Repo\|string` |
 | `nullable` | `null` passes |
 | `required` | there is no default |
-| `constructor` | `false` for a property set after the constructor |
 
 A constructor that takes any number of arguments (`...$handlers`) is a `LogicException`, as for `hydrate()`.
 

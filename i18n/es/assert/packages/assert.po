@@ -16,11 +16,6 @@ msgstr "eugene-erg/assert"
 msgid "Composable, reusable validation rules for PHP 8.3+."
 msgstr "Reglas de validación composables y reutilizables para PHP 8.3+."
 
-#. paragraph
-#, fuzzy
-msgid "<b>Documentation:</b> https://eugeneerg.github.io/assert-docs/: guides, every rule with its message, recipes."
-msgstr "<b>Documentación:</b> https://eugeneerg.github.io/assert-docs/: guías, cada regla con su mensaje, recetas."
-
 #. list item
 #, fuzzy
 msgid "<b>Chains for the common case.</b> <code>Assert::key('email')-&gt;isString()-&gt;regex('/@/')</code>, with <code>optional()</code>, <code>nullable()</code>, <code>length()</code> and <code>count()</code>."
@@ -328,16 +323,6 @@ msgstr "Estas son reglas ordinarias: se compilan y PHPStan reduce <code>assert($
 
 #. paragraph
 #, fuzzy
-msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. A public property outside the constructor is set after."
-msgstr "Verificado, luego construido: <code>Assert::hydrate()</code> crea el objeto de los datos que pasan los atributos. El constructor toma las claves por nombre; un arreglo se convierte en la clase de su propiedad (de una unión, la clase cuyos atributos pasa), un valor de una enumeración respaldada en su caso, una cadena de fecha en una fecha (en el formato de <code>#[DateFormat]</code>), un arreglo de una colección en la colección, los elementos de <code>#[Each(Line::class)]</code> en líneas. Una propiedad pública fuera del constructor se establece después."
-
-#. paragraph
-#, fuzzy
-msgid "Keys that are not the names of the properties: <code>#[From('user_name')]</code> on a property, or <code>#[Keys(KeyCase::Snake)]</code> on the class (<code>Kebab</code>, <code>Pascal</code> too); the checks, their messages, <code>hydrate()</code> and <code>extract()</code> all use the key. An enum with no values is written by the name of its case."
-msgstr "Claves que no son los nombres de las propiedades: <code>#[From('user_name')]</code> en una propiedad, o <code>#[Keys(KeyCase::Snake)]</code> en la clase (<code>Kebab</code>, <code>Pascal</code> también); las verificaciones, sus mensajes, <code>hydrate()</code> y <code>extract()</code> usan la clave. Una enumeración sin valores se escribe por el nombre de su caso."
-
-#. paragraph
-#, fuzzy
 msgid "And back: <code>Assert::extract($order)</code> gives the data <code>hydrate()</code> takes: the properties at their keys, objects inside as their data, a case as its value (or name), a date in the format of its attribute (RFC 3339 by default), a collection as an array, a file as it is."
 msgstr "Y de vuelta: <code>Assert::extract($order)</code> da los datos que <code>hydrate()</code> toma: las propiedades en sus claves, objetos internos como sus datos, un caso como su valor (o nombre), una fecha en el formato de su atributo (RFC 3339 por defecto), una colección como un arreglo, un archivo tal como está."
 
@@ -485,6 +470,153 @@ msgstr "Y reporta una lista cuyo PHPDoc nombra una clase que <code>#[Each]</code
 #, fuzzy
 msgid "Only classes data are read as are looked at: given to <code>Assert::hydrate()</code> or <code>Assert::attributes()</code>, marked by an attribute of Assert, or held by one of these. Name readers and attributes of your own in the config:"
 msgstr "Solo se leen las clases de datos que se miran: dadas a <code>Assert::hydrate()</code> o <code>Assert::attributes()</code>, marcadas por un atributo de Assert, o mantenidas por uno de estos. Nombra lectores y atributos propios en la configuración:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/assert/: guides, every rule with its message, recipes."
+msgstr "<b>Documentación:</b> https://eugeneerg.github.io/docs/assert/: guías, cada regla con su mensaje, recetas."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Changes:</b> each version is described in its <a href=\"https://github.com/EugeneErg/Assert/releases\">release</a>."
+msgstr "<b>Cambios:</b> cada versión se describe en su <a href=\"https://github.com/EugeneErg/Assert/releases\">lanzamiento</a>."
+
+#. list item
+#, fuzzy
+msgid "An object is checked once, however many properties hold it and even if it holds itself, a child that knows its parent. One that fails is told at each place, by its own fields; what fails inside it is told once and then named: <code>b.a must be valid: it is the same object as a.a</code>. <code>Assert::extract()</code> refuses an object that holds itself with a <code>LogicException</code>: no array can be made of it."
+msgstr "Un objeto se comprueba una vez, sin importar cuántas propiedades lo contengan ni si se contiene a sí mismo, un hijo que conoce a su padre. Uno que falla se indica en cada lugar, por sus propios campos; lo que falla dentro de él se indica una vez y luego se nombra: <code>b.a must be valid: it is the same object as a.a</code>. <code>Assert::extract()</code> rechaza un objeto que se contiene a sí mismo con una <code>LogicException</code>: no se puede hacer un array de él."
+
+#. list item
+#, fuzzy
+msgid "A class checked often, as for each row of a long list, is compiled by itself: see <a href=\"#compiling\">Compiling</a>."
+msgstr "Una clase que se comprueba a menudo, como para cada fila de una lista larga, se compila por sí sola: vea <a href=\"#compiling\">Compilación</a>."
+
+#. paragraph
+#, fuzzy
+msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. Nothing is set after the constructor: a public property it does not take is its own to fill, need not be told, and stays as the constructor made it when the data tell it, so <code>admin: true</code> in a request makes nobody an admin. A property left with no value, and data for a class with no constructor, are a <code>LogicException</code>: a mistake in the class. An array is checked by all the constructor takes, a private or a plain parameter too, and by the type of the parameter where the property has another. So data that do not fit are a <code>ValidationException</code>, not an error of PHP from the constructor."
+msgstr "Comprobado, luego construido: <code>Assert::hydrate()</code> crea el objeto de los datos que pasan los atributos. El constructor toma las claves por nombre; un array se convierte en la clase de su propiedad (de una unión, la clase cuyos atributos pasa), un valor de un enumerado con respaldo en su caso, una cadena de fecha en una fecha (en el formato de <code>#[DateFormat]</code>), un array de una colección en la colección, los elementos de <code>#[Each(Line::class)]</code> en líneas. Nada se establece después del constructor: una propiedad pública que no toma es suya para llenar, no necesita ser indicada, y se queda como el constructor la hizo cuando los datos lo indican, así que <code>admin: true</code> en una solicitud no hace a nadie administrador. Una propiedad dejada sin valor, y datos para una clase sin constructor, son una <code>LogicException</code>: un error en la clase. Un array es comprobado por todo lo que el constructor toma, un parámetro privado o simple también, y por el tipo del parámetro donde la propiedad tiene otro. Así que los datos que no encajan son una <code>ValidationException</code>, no un error de PHP del constructor."
+
+#. paragraph
+#, fuzzy
+msgid "Keys that are not the names of the properties: <code>#[From('user_name')]</code> on a property, or <code>#[Keys(KeyCase::Snake)]</code> on the class (<code>Kebab</code>, <code>Pascal</code> too); the checks, their messages, <code>hydrate()</code> and <code>extract()</code> all use the key. An object that is made already is checked by the names of its properties, and a date in it needs no format. An enum with no values is written by the name of its case."
+msgstr "Claves que no son los nombres de las propiedades: <code>#[From('user_name')]</code> en una propiedad, o <code>#[Keys(KeyCase::Snake)]</code> en la clase (<code>Kebab</code>, <code>Pascal</code> también); las comprobaciones, sus mensajes, <code>hydrate()</code> y <code>extract()</code> usan la clave. Un objeto que ya está hecho se comprueba por los nombres de sus propiedades, y una fecha en él no necesita formato. Un enumerado sin valores se escribe por el nombre de su caso."
+
+#. paragraph
+#, fuzzy
+msgid "A long list needs no call: <code>each()</code> compiles the rule of its elements in the process after 40 checks, about what compiling costs, and a class with attributes is compiled the same way. So a request with a few rows compiles nothing, a list of 1000 rows is checked about 6× faster and becomes objects about 4× faster, and a long-living worker compiles the classes it uses. There is nothing to set up, no files to write and none to clear. A rule with a callback or a rule class of your own is never compiled by itself: your code is called once for each value."
+msgstr "Una lista larga no necesita llamada: <code>each()</code> compila la regla de sus elementos en el proceso después de 40 comprobaciones, sobre lo que cuesta compilar, y una clase con atributos se compila de la misma manera. Así que una solicitud con pocas filas no compila nada, una lista de 1000 filas se comprueba unas 6× más rápido y se convierte en objetos unas 4× más rápido, y un trabajador de larga vida compila las clases que usa. No hay nada que configurar, no hay archivos que escribir ni ninguno que borrar. Una regla con una devolución de llamada o una clase de regla propia nunca se compila por sí sola: su código se llama una vez por cada valor."
+
+#. heading
+#, fuzzy
+msgid "Before the objects are made"
+msgstr "Antes de que se creen los objetos"
+
+#. paragraph
+#, fuzzy
+msgid "A container that puts services into the data asks two things of a class: what it takes, and whether what it is about to get fits, with nothing made yet."
+msgstr "Un contenedor que pone servicios en los datos pide dos cosas de una clase: lo que toma, y si lo que está a punto de obtener encaja, sin nada hecho aún."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Assert::parameters()</code> gives a <code>Parameter</code> for each parameter of the constructor, with <code>name</code>, <code>key</code>, <code>classes</code>, <code>intersections</code> (<code>A&amp;B</code>), <code>union</code>, <code>nullable</code> and <code>required</code>. It is read once, by what <code>hydrate()</code> itself builds with."
+msgstr "<code>Assert::parameters()</code> da un <code>Parameter</code> para cada parámetro del constructor, con <code>name</code>, <code>key</code>, <code>classes</code>, <code>intersections</code> (<code>A&amp;B</code>), <code>union</code>, <code>nullable</code> y <code>required</code>. Se lee una vez, por lo que <code>hydrate()</code> mismo construye con."
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Promise</code> stands in the data for an object that is not made yet, and <code>Assert::inspect()</code> checks such data:"
+msgstr "Una <code>Promise</code> ocupa el lugar en los datos de un objeto que aún no está hecho, y <code>Assert::inspect()</code> comprueba esos datos:"
+
+#. list item
+#, fuzzy
+msgid "<b>A promise fits</b> where an object of its class would: the class itself, a child, what implements the interface. Otherwise it is a violation as any: \"repo must be of type array|Repo, Clock given\"."
+msgstr "<b>Una promesa encaja</b> donde un objeto de su clase encajaría: la clase misma, una hija, lo que implementa la interfaz. De lo contrario es una violación como cualquier otra: \"repo must be of type array|Repo, Clock given\"."
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing is made</b>: neither the promised class nor a default like <code>= new Clock()</code>; no question of <code>known()</code> is asked. Callbacks and rule classes of your own do run where no promise is in their sight."
+msgstr "<b>No se hace nada</b>: ni la clase prometida ni un valor predeterminado como <code>= new Clock()</code>; no se pregunta nada de <code>known()</code>. Las devoluciones de llamada y las clases de regla propias sí se ejecutan donde no hay una promesa a la vista."
+
+#. list item
+#, fuzzy
+msgid "<b><code>unchecked</code></b> lists each rule that needs what is inside a promised object, and each question of <code>known()</code>. A rule that fails or holds without them is not there."
+msgstr "<b><code>unchecked</code></b> enumera cada regla que necesita lo que hay dentro de un objeto prometido, y cada pregunta de <code>known()</code>. Una regla que falla o se mantiene sin ellas no está allí."
+
+#. list item
+#, fuzzy
+msgid "Any other check takes a promise for the object it is, and <code>hydrate()</code> refuses one with a <code>LogicException</code>: it is a mistake of the code, not of the data."
+msgstr "Cualquier otra comprobación toma una promesa por el objeto que es, y <code>hydrate()</code> rechaza una con una <code>LogicException</code>: es un error del código, no de los datos."
+
+#. heading
+#, fuzzy
+msgid "What the data cannot tell"
+msgstr "Lo que los datos no pueden decir"
+
+#. paragraph
+#, fuzzy
+msgid "Whether a user exists or an email is taken, a database knows. <code>known()</code> takes a function that is given values and returns those it knows:"
+msgstr "Si un usuario existe o un correo está tomado, una base de datos lo sabe. <code>known()</code> toma una función que recibe valores y devuelve los que conoce:"
+
+#. list item
+#, fuzzy
+msgid "<b>It is asked once</b> about all the values of the data: a list of 1000 lines is one query, not 1000."
+msgstr "<b>Se pregunta una vez</b> sobre todos los valores de los datos: una lista de 1000 líneas es una consulta, no 1000."
+
+#. list item
+#, fuzzy
+msgid "<b>It is asked last</b>, only when the rest of the data holds: what is no int never reaches the database, and a list longer than its <code>#[Count]</code> allows neither."
+msgstr "<b>Se pregunta al final</b>, solo cuando el resto de los datos es válido: lo que no es un int nunca llega a la base de datos, y una lista más larga de lo que su <code>#[Count]</code> permite tampoco."
+
+#. list item
+#, fuzzy
+msgid "What else tells a value goes <code>with</code> it: <code>Assert::known(Assert::ref('slug'), $find, 'be taken', with: ['tenant' =&gt; Assert::ref('tenantId')])</code> gives arrays of <code>value</code> and <code>tenant</code>, and takes some of them back."
+msgstr "¿Qué más indica que un valor va <code>with</code>: <code>Assert::known(Assert::ref('slug'), $find, 'be taken', with: ['tenant' =&gt; Assert::ref('tenantId')])</code> devuelve arrays de <code>value</code> y <code>tenant</code>, y recibe algunos de ellos de vuelta."
+
+#. list item
+#, fuzzy
+msgid "<code>5</code> and <code>\"5\"</code> are one value; two strings are the same letter by letter, whatever the collation of the database."
+msgstr "<code>5</code> y <code>\"5\"</code> son un mismo valor; dos cadenas son iguales letra por letra, sea cual sea la intercalación de la base de datos."
+
+#. paragraph
+#, fuzzy
+msgid "As an attribute, for classes and <code>Assert::hydrate()</code>; where it stands among the others does not matter:"
+msgstr "Como atributo, para clases y <code>Assert::hydrate()</code>; donde se ubique entre los demás no importa:"
+
+#. paragraph
+#, fuzzy
+msgid "For a database, <code>Lookup\\Search</code> does the comparing, over a <code>Lookup\\Rows</code> of two queries; the adapters of <a href=\"https://github.com/EugeneErg/assert-laravel\">Laravel</a> and <a href=\"https://github.com/EugeneErg/assert-symfony\">Symfony</a> have <code>#[Exists]</code> and <code>#[Unique]</code> ready."
+msgstr "Para una base de datos, <code>Lookup\\Search</code> hace la comparación, sobre un <code>Lookup\\Rows</code> de dos consultas; los adaptadores de <a href=\"https://github.com/EugeneErg/assert-laravel\">Laravel</a> y <a href=\"https://github.com/EugeneErg/assert-symfony\">Symfony</a> tienen <code>#[Exists]</code> y <code>#[Unique]</code> listos."
+
+#. paragraph
+#, fuzzy
+msgid "The answer is true when it is given. Of two requests at the same moment both may find an email free: keep the unique index too."
+msgstr "La respuesta es verdadera cuando se da. De dos solicitudes al mismo momento, ambas pueden encontrar un correo libre: mantenga el índice único también."
+
+#. paragraph
+#, fuzzy
+msgid "A question is asked at once, for each value, where the answer is needed right away: in the condition of <code>when()</code>, before other rules of a chain, inside a rule class of your own and in <code>Compiled::closure()</code>."
+msgstr "Una pregunta se hace de inmediato, para cada valor, donde la respuesta se necesita de inmediato: en la condición de <code>when()</code>, antes de otras reglas de una cadena, dentro de una clase de regla propia y en <code>Compiled::closure()</code>."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licencia"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/Assert/blob/main/LICENSE\">MIT</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/Assert/blob/main/LICENSE\">MIT</a>"
+
+#, fuzzy
+#~ msgid "<b>Documentation:</b> https://eugeneerg.github.io/assert-docs/: guides, every rule with its message, recipes."
+#~ msgstr "<b>Documentación:</b> https://eugeneerg.github.io/assert-docs/: guías, cada regla con su mensaje, recetas."
+
+#, fuzzy
+#~ msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. A public property outside the constructor is set after."
+#~ msgstr "Verificado, luego construido: <code>Assert::hydrate()</code> crea el objeto de los datos que pasan los atributos. El constructor toma las claves por nombre; un arreglo se convierte en la clase de su propiedad (de una unión, la clase cuyos atributos pasa), un valor de una enumeración respaldada en su caso, una cadena de fecha en una fecha (en el formato de <code>#[DateFormat]</code>), un arreglo de una colección en la colección, los elementos de <code>#[Each(Line::class)]</code> en líneas. Una propiedad pública fuera del constructor se establece después."
+
+#, fuzzy
+#~ msgid "Keys that are not the names of the properties: <code>#[From('user_name')]</code> on a property, or <code>#[Keys(KeyCase::Snake)]</code> on the class (<code>Kebab</code>, <code>Pascal</code> too); the checks, their messages, <code>hydrate()</code> and <code>extract()</code> all use the key. An enum with no values is written by the name of its case."
+#~ msgstr "Claves que no son los nombres de las propiedades: <code>#[From('user_name')]</code> en una propiedad, o <code>#[Keys(KeyCase::Snake)]</code> en la clase (<code>Kebab</code>, <code>Pascal</code> también); las verificaciones, sus mensajes, <code>hydrate()</code> y <code>extract()</code> usan la clave. Una enumeración sin valores se escribe por el nombre de su caso."
 
 #, fuzzy
 #~ msgid "<code>new A\\Field('minQty')</code> is another property of the same object; <code>#[A\\Each(Line::class)]</code> checks each element by a class, <code>#[A\\Each(new A\\Email())]</code> by attributes."

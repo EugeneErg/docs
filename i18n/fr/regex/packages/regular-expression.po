@@ -226,11 +226,6 @@ msgstr "ReDoS"
 msgid "<code>ReDoS\\Detector</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
 msgstr "<code>ReDoS\\Detector</code> trouve les répétitions qui font que PCRE retourne en arrière sans fin, et prouve chacune avec une entrée :"
 
-#. paragraph
-#, fuzzy
-msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece it matches, many times, an ending that breaks the match — and PCRE itself runs them, with JIT off and the default backtrack limit. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
-msgstr "Chaque répétition qui peut durer longtemps est un suspect. Pour chacune, des entrées sont construites comme les entrées ReDoS le sont — du texte menant à la répétition, un morceau qu'elle correspond, plusieurs fois, une fin qui brise la correspondance — et PCRE lui-même les exécute, avec JIT désactivé et la limite de retour arrière par défaut. Une répétition n'est signalée que lorsque PCRE abandonne, donc ses propres optimisations (un caractère requis manquant, auto-possessification) ne lèvent jamais de fausse alerte. Une liste vide n'est pas une preuve de sécurité ; la recherche s'arrête après <code>find($regex, seconds: 5.0)</code>."
-
 #. heading
 #, fuzzy
 msgid "Linting and optimizing"
@@ -248,23 +243,8 @@ msgstr "<b>Erreurs</b> : un caractère de plusieurs octets dans une classe ou r�
 
 #. list item
 #, fuzzy
-msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since."
-msgstr "<b>Erreurs probables</b> : ancres qui lient une branche (<code>^a|b|c$</code>), intervalles à travers la ponctuation (<code>[A-z]</code>), mots dans une classe (<code>[jpg|png]</code>), <code>\\1</code> dans une classe (un caractère, pas une référence), <code>\\p{L}</code> sans <code>u</code> ; parties qui ne correspondent jamais — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> avant le groupe 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> à la fin ; une répétition paresseuse terminant le motif, une répétition de ce qui peut ne rien correspondre, une assertion répétée, <code>(.|\\n)</code>, une branche écrite deux fois, <code>{0}</code>, ReDoS ; un emoji ou une lettre accentuée de plusieurs caractères dans une classe (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> et <code>a{ 1, 3 }</code>, qui sont du texte avant PCRE2 10.43 et des répétitions depuis."
-
-#. list item
-#, fuzzy
 msgid "<b>Likely mistakes, by <a href=\"#comparing-patterns\">proof</a></b>, however far apart their reasons are: a pattern no string matches (<code>^(?=.*\\d)[a-z]+$</code>), a branch that changes nothing (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, where the class takes the <code>%</code> already), a group that is always empty (<code>^\\w+(\\d*)$</code>)."
 msgstr "<b>Erreurs probables, par <a href=\"#comparing-patterns\">preuve</a></b>, si éloignées que soient leurs raisons : un motif auquel aucune chaîne ne correspond (<code>^(?=.*\\d)[a-z]+$</code>), une branche qui ne change rien (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, où la classe prend déjà le <code>%</code>), un groupe toujours vide (<code>^\\w+(\\d*)$</code>)."
-
-#. list item
-#, fuzzy
-msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
-msgstr "<b>Notes</b> (<code>info</code>) : <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, un membre de classe présent deux fois, <code>[a-a]</code>, <code>{1}</code>, une classe à un seul membre, des modificateurs qui ne changent rien ou qui sont déjà là, un groupe répété qui ne garde que sa dernière répétition, un groupe qui ne capture rien, des caractères invisibles écrits tels quels, un lookaround qui ne change rien (<code>(?!a)b</code>), et <code>^…$</code> qui laisse passer un saut de ligne final (<code>\\z</code> ne le fait pas)."
-
-#. paragraph
-#, fuzzy
-msgid "41 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
-msgstr "41 règles en tout. Une règle ne dit quelque chose que lorsqu'elle en est sûre. Testées sur la suite de tests PCRE2 et sur 671 modèles de code réel : chaque partie dite ne jamais correspondre ne change rien lorsqu'elle est rendue <code>(*FAIL)</code>, et chaque simplification correspond à la même chose."
 
 #. paragraph
 #, fuzzy
@@ -368,11 +348,6 @@ msgstr "Ce qui n'a pas d'équivalent est refusé, tout à la fois, dans l'ordre 
 
 #. paragraph
 #, fuzzy
-msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
-msgstr "<code>IssueKind</code> est stable, pour décider ; <code>reason</code> est pour les gens. La récursion, les conditionnels, les verbes de retour arrière, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, les callouts, les réinitialisations de branche, les noms en double, une référence arrière sous <code>i</code> ou vers un groupe qui peut ne pas être défini, et les groupes atomiques, répétitions possessives ou références arrière à l'intérieur d'un lookbehind (ECMA-262 le lit à l'envers) sont refusés. Sans <code>u</code>, PCRE lit des octets, donc tout ce qui peut prendre un octet d'un caractère (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, un octet au-dessus de 0x7F) est refusé aussi : ajoutez <code>u</code>, ou passez <code>assumeUtf8: true</code> pour lire le modèle comme s'il l'avait. <code>modifiers: true</code> écrit les lettres sous <code>i</code> comme des groupes ES2025 <code>(?i:…)</code>."
-
-#. paragraph
-#, fuzzy
 msgid "The other way, a pattern from JavaScript or a JSON Schema, as <code>RegExp</code> takes it with its flags:"
 msgstr "Dans l'autre sens, un modèle de JavaScript ou d'un JSON Schema, tel que <code>RegExp</code> le prend avec ses drapeaux :"
 
@@ -401,16 +376,6 @@ msgstr "<code>vendor/bin/regex</code> le fait pour un modèle, sans analyseur :"
 msgid "<code>-</code> reads the pattern from the input. The exit code is 1 when <code>lint</code> finds an error or a likely mistake or <code>redos</code> a vulnerability or <code>compare</code> a difference, 2 for a pattern PCRE does not compile or a comparison that cannot be decided — for scripts and CI."
 msgstr "<code>-</code> lit le modèle depuis l'entrée. Le code de sortie est 1 quand <code>lint</code> trouve une erreur ou une erreur probable ou <code>redos</code> une vulnérabilité ou <code>compare</code> une différence, 2 pour un modèle que PCRE ne compile pas ou une comparaison qui ne peut pas être décidée — pour les scripts et la CI."
 
-#. paragraph
-#, fuzzy
-msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser: those of <code>preg_*</code> calls, of this library, of Laravel's routes and validation rules and of Symfony's <code>Regex</code> constraint and route requirements, written as string literals, their concatenations or class constants. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise."
-msgstr "<code>scan</code> vérifie les modèles d'une base de code entière, toujours sans analyseur : ceux des appels <code>preg_*</code>, de cette bibliothèque, des routes et règles de validation de Laravel et de la contrainte <code>Regex</code> et des exigences de route de Symfony, écrits comme littéraux de chaîne, leurs concaténations ou constantes de classe. Il lit le code avec <code>nikic/php-parser</code> 5, que PHPStan, Psalm et Rector apportent déjà : <code>composer require --dev nikic/php-parser</code> sinon."
-
-#. paragraph
-#, fuzzy
-msgid "It exits with 1 when it finds something and 2 when a file does not parse. A pattern only known at run time, or built from a variable, is not read: PHPStan and Psalm, which know the types, find more."
-msgstr "Il se termine avec 1 quand il trouve quelque chose et 2 quand un fichier ne se parse pas. Un modèle connu seulement à l'exécution, ou construit à partir d'une variable, n'est pas lu : PHPStan et Psalm, qui connaissent les types, en trouvent plus."
-
 #. heading
 #, fuzzy
 msgid "PHPStan"
@@ -425,11 +390,6 @@ msgstr "Le paquet a une extension PHPStan ; avec <code>phpstan/extension-install
 #, fuzzy
 msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one. A pattern built by <code>template()</code> of constants, its parts included, and <code>prefixed()</code> are known too."
 msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> et un paramètre de rappel <code>replace()</code> non typé reçoivent des types qui connaissent les groupes : <code>string</code> pour un groupe dans chaque correspondance, <code>string|null</code> pour un groupe optionnel. Un modèle construit par <code>template()</code> de constantes, ses parties incluses, et <code>prefixed()</code> sont connus aussi."
-
-#. list item
-#, fuzzy
-msgid "The patterns of <code>preg_*()</code> calls are checked too: likely mistakes, ReDoS, and the references of a replacement. Off with <code>parameters: regularExpression: {preg: false}</code>."
-msgstr "Les modèles des appels <code>preg_*()</code> sont vérifiés aussi : erreurs probables, ReDoS, et les références d'un remplacement. Désactivé avec <code>parameters: regularExpression: {preg: false}</code>."
 
 #. list item
 #, fuzzy
@@ -475,11 +435,6 @@ msgstr "Les frameworks n'ont pas besoin d'être installés avec ce paquet, ni ce
 #, fuzzy
 msgid "Psalm"
 msgstr "Psalm"
-
-#. paragraph
-#, fuzzy
-msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, <code>preg_*()</code> calls and their replacements, and the patterns of Laravel and Symfony."
-msgstr "Les mêmes vérifications s'exécutent dans Psalm : modèles qui ne compilent pas, ReDoS, ce que le linter trouve, appels <code>preg_*()</code> et leurs remplacements, et les modèles de Laravel et Symfony."
 
 #. paragraph
 #, fuzzy
@@ -620,3 +575,424 @@ msgstr "toujours <code>RegularExpressionException</code>"
 #, fuzzy
 msgid "Development"
 msgstr "Développement"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece that it and a repeat after it can share, many times, an ending that breaks the match — and PCRE itself runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "Toute répétition susceptible de durer longtemps est suspecte. Pour chacune, les entrées sont construites comme les entrées ReDoS — texte menant à la répétition, un fragment qu'elle et une répétition suivante peuvent partager, plusieurs fois, une fin qui rompt la correspondance — et PCRE les exécute, sans son JIT et avec la limite de retour arrière par défaut ; puis les plus longues avec le JIT. Une répétition n'est signalée que lorsque PCRE abandonne, de sorte que ses propres optimisations (caractère requis manquant, auto-possessification) ne déclenchent jamais de fausse alerte. Une liste vide n'est pas une preuve de sécurité ; la recherche s'arrête après <code>find($regex, seconds: 5.0)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The linter, <code>regex scan</code> and the analysers warn when a text of 1,000 bytes or less is enough. <code>^(.+)\\[(.+)\\]$</code> takes 1,500 and more, and is a note: PHP gives up on such a text in milliseconds, and <code>preg_match()</code> returns <code>false</code>."
+msgstr "Le linter, <code>regex scan</code> et les analyseurs avertissent lorsqu'un texte de 1 000 octets ou moins suffit. <code>^(.+)\\[(.+)\\]$</code> prend 1 500 et plus, et est une note : PHP abandonne sur un tel texte en millisecondes, et <code>preg_match()</code> retourne <code>false</code>."
+
+#. paragraph
+#, fuzzy
+msgid "On 10,403 patterns of 27 open-source projects, Symfony, Laravel, WordPress, Drupal and Moodle among them, it finds 612 that PCRE gives up on, 135 of them with 1,000 bytes or less."
+msgstr "Sur 10 403 motifs de 27 projets open-source, Symfony, Laravel, WordPress, Drupal et Moodle parmi eux, il en trouve 612 sur lesquels PCRE abandonne, 135 d'entre eux avec 1 000 octets ou moins."
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since; the dot of a host or an extension (<code>/www.example.com/</code>, <code>/.php$/</code>), numbers in a class (<code>[1-12]</code> is 1 or 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, where <code>\\b</code> is the backspace, <code>\\x{e9}</code> without <code>u</code>, a byte and not é."
+msgstr "<b>Erreurs probables</b> : ancres liant une branche (<code>^a|b|c$</code>), intervalles traversant la ponctuation (<code>[A-z]</code>), mots dans une classe (<code>[jpg|png]</code>), <code>\\1</code> dans une classe (un caractère, pas une référence), <code>\\p{L}</code> sans <code>u</code> ; parties qui ne correspondent jamais — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> avant le groupe 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> à la fin ; une répétition paresseuse terminant le motif, une répétition de ce qui peut ne rien correspondre, une assertion répétée, <code>(.|\\n)</code>, une branche écrite deux fois, <code>{0}</code>, ReDoS ; un emoji ou une lettre accentuée de plusieurs caractères dans une classe (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> et <code>a{ 1, 3 }</code>, qui sont du texte avant PCRE2 10.43 et des répétitions depuis ; le point d'un hôte ou d'une extension (<code>/www.example.com/</code>, <code>/.php$/</code>), nombres dans une classe (<code>[1-12]</code> est 1 ou 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, où <code>\\b</code> est la touche retour arrière, <code>\\x{e9}</code> sans <code>u</code>, un octet et non é."
+
+#. list item
+#, fuzzy
+msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), the end of a lookahead that repeats (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> and a lazy repeat that need not be, where proven, spaces in a row, and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+msgstr "<b>Notes</b> (<code>info</code>) : <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, membres d'une classe présents deux fois, <code>[a-a]</code>, <code>{1}</code>, une classe d'un seul membre, modificateurs qui ne changent rien ou déjà présents, un groupe répété ne conservant que sa dernière répétition, un groupe ne capturant rien, caractères invisibles écrits tels quels, une lookaround ne changeant rien (<code>(?!a)b</code>), la fin d'une lookahead qui se répète (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> et une répétition paresseuse qui n'en a pas besoin, là où prouvé, espaces à la suite, et <code>^…$</code> laissant passer un saut de ligne final (<code>\\z</code> ne le fait pas)."
+
+#. paragraph
+#, fuzzy
+msgid "50 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+msgstr "50 règles en tout. Une règle ne dit quelque chose que lorsqu'elle en est sûre. Testé sur la suite de tests PCRE2 et sur 671 motifs de code réel : chaque partie dite ne jamais correspondre ne change rien lorsqu'elle est rendue <code>(*FAIL)</code>, et chaque simplification correspond à la même chose."
+
+#. paragraph
+#, fuzzy
+msgid "A finding tells its place in the pattern too: <code>$finding-&gt;offset</code> and <code>$finding-&gt;length</code>, in characters, without the delimiters — null where a finding is of the pattern as a whole."
+msgstr "Un résultat indique aussi sa place dans le motif : <code>$finding-&gt;offset</code> et <code>$finding-&gt;length</code>, en caractères, sans les délimiteurs — null quand le résultat concerne le motif dans son ensemble."
+
+#. paragraph
+#, fuzzy
+msgid "A project that runs on several versions of PHP says so, and is told what of its patterns some of them refuse:"
+msgstr "Un projet qui fonctionne sur plusieurs versions de PHP le dit, et on lui indique quels de ses motifs certaines d'entre elles refusent :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php: '&gt;=8.1'</code> does it in PHPStan's <code>regularExpression</code> parameters, <code>&lt;php&gt;</code> in the Psalm plugin, <code>php</code> in the options of the language server, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> in code. Each version is judged by the PCRE2 it brings (<code>PhpRange::PCRE</code>: 10.39 in PHP 8.1, 10.44 in 8.4 and 8.5); a PHP built with the system's library has that one. The PHP that runs the check must take the pattern itself: run it on the newest."
+msgstr "<code>php: '&gt;=8.1'</code> le fait dans les paramètres <code>regularExpression</code> de PHPStan, <code>&lt;php&gt;</code> dans le plugin Psalm, <code>php</code> dans les options du serveur de langage, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> dans le code. Chaque version est jugée par le PCRE2 qu'elle apporte (<code>PhpRange::PCRE</code> : 10.39 dans PHP 8.1, 10.44 dans 8.4 et 8.5) ; un PHP compilé avec la bibliothèque du système a celle-ci. Le PHP qui exécute la vérification doit prendre le motif lui-même : exécutez-le sur la plus récente."
+
+#. paragraph
+#, fuzzy
+msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> to letters or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. <code>(?a:…)</code> and <code>(?r:…)</code> are refused too. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+msgstr "<code>IssueKind</code> est stable, pour décider ; <code>reason</code> est pour les gens. Récursion, conditionnelles, verbes de retour arrière, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, réinitialisations de branche, noms dupliqués, une référence arrière sous <code>i</code> vers des lettres ou vers un groupe qui peut ne pas être défini, et groupes atomiques, répétitions possessives ou références arrière à l'intérieur d'un lookbehind (ECMA-262 le lit à l'envers) sont refusés. <code>(?a:…)</code> et <code>(?r:…)</code> sont refusés aussi. Sans <code>u</code>, PCRE lit des octets, donc tout ce qui peut prendre un octet d'un caractère (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, un octet au-dessus de 0x7F) est refusé aussi : ajoutez <code>u</code>, ou passez <code>assumeUtf8: true</code> pour lire le motif comme s'il l'avait. <code>modifiers: true</code> écrit les lettres sous <code>i</code> comme des groupes ES2025 <code>(?i:…)</code>."
+
+#. heading
+#, fuzzy
+msgid "Python, Go, Rust and JavaScript"
+msgstr "Python, Go, Rust et JavaScript"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern written for the regular expressions of another language, matching the same strings at the same places:"
+msgstr "Un motif écrit pour les expressions régulières d'un autre langage, correspondant aux mêmes chaînes aux mêmes endroits :"
+
+#. paragraph
+#, fuzzy
+msgid "What the languages read otherwise is written out: <code>\\d</code> and <code>\\w</code> are Unicode in Python and Rust and ASCII in Go, <code>$</code> is the very end in Go and Rust, <code>(?i)</code> folds other letters, <code>\\B</code> does not match an empty string in Python before 3.14. What a language does not have is refused, all of it at once, with an <code>UntranslatableException</code> as for <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a>:"
+msgstr "Ce que les langues lisent autrement est écrit : <code>\\d</code> et <code>\\w</code> sont Unicode en Python et Rust et ASCII en Go, <code>$</code> est la toute fin en Go et Rust, <code>(?i)</code> plie d'autres lettres, <code>\\B</code> ne correspond pas à une chaîne vide en Python avant 3.14. Ce qu'une langue n'a pas est refusé, tout à la fois, avec une <code>UntranslatableException</code> comme pour <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a> :"
+
+#. list item
+#, fuzzy
+msgid "<b>Python</b> has nearly all of PCRE but recursion, verbs, <code>\\G</code> and <code>\\K</code>; a lookbehind of several widths becomes several, <code>(?(?=a)…|…)</code> two branches."
+msgstr "<b>Python</b> a presque tout de PCRE mais la récursion, les verbes, <code>\\G</code> et <code>\\K</code> ; un lookbehind de plusieurs largeurs devient plusieurs, <code>(?(?=a)…|…)</code> deux branches."
+
+#. list item
+#, fuzzy
+msgid "<b>Go</b> and <b>Rust</b> have no lookarounds and no backreferences. They have nothing atomic either: <code>a++b</code> is written <code>a+b</code> where that is <a href=\"#comparing-patterns\">proven</a> to match the same, and refused where it is not (<code>a++ab</code>). <code>$</code> without <code>D</code> is <code>\\n?\\z</code> at the end of a pattern, and the match takes the line break; <code>$notes</code> says so."
+msgstr "<b>Go</b> et <b>Rust</b> n'ont pas de lookarounds ni de références arrière. Ils n'ont rien d'atomique non plus : <code>a++b</code> s'écrit <code>a+b</code> là où cela est <a href=\"#comparing-patterns\">prouvé</a> pour correspondre à la même chose, et refusé là où ce n'est pas le cas (<code>a++ab</code>). <code>$</code> sans <code>D</code> est <code>\\n?\\z</code> à la fin d'un motif, et la correspondance prend le saut de ligne ; <code>$notes</code> le dit."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern without <code>u</code> that takes parts of characters, as <code>.</code> does, is read as one of characters, <code>\\d</code>, <code>\\w</code> and <code>\\s</code> staying ASCII; <code>$assumedUtf8</code> says so, and <code>new Transpiler(assumeUtf8: false)</code> refuses it."
+msgstr "Un motif sans <code>u</code> qui prend des parties de caractères, comme le fait <code>.</code>, est lu comme un motif de caractères, <code>\\d</code>, <code>\\w</code> et <code>\\s</code> restant ASCII ; <code>$assumedUtf8</code> le dit, et <code>new Transpiler(assumeUtf8: false)</code> le refuse."
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running the engines: <code>Transpile\\DifferentialTest</code> translates the patterns of both corpora and has Python, Go and Rust find each in the subjects of the PCRE2 test suite and in generated strings: the same matches, places and groups. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> does it from the command line."
+msgstr "Vérifié en faisant tourner les moteurs : <code>Transpile\\DifferentialTest</code> traduit les motifs des deux corpus et fait trouver par Python, Go et Rust chacun d'eux dans les sujets de la suite de tests PCRE2 et dans des chaînes générées : les mêmes correspondances, places et groupes. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> le fait depuis la ligne de commande."
+
+#. heading
+#, fuzzy
+msgid "Patterns from users"
+msgstr "Modèles des utilisateurs"
+
+#. paragraph
+#, fuzzy
+msgid "A filter in an admin panel, a rule of an alert: a pattern somebody typed may be mistaken, and may be made to keep the server busy. <code>Guard\\PatternGuard</code> takes it or says what is wrong:"
+msgstr "Un filtre dans un panneau d'administration, une règle d'alerte : un motif saisi par quelqu'un peut être erroné, et peut être amené à occuper le serveur. <code>Guard\\PatternGuard</code> le prend ou dit ce qui ne va pas :"
+
+#. paragraph
+#, fuzzy
+msgid "It refuses what PCRE does not compile, what is too long, modifiers not allowed, a pattern PCRE gives up on for a text of <code>textLength</code> bytes, 1,000 if not said, and, unless <code>advanced: true</code>, recursion, verbs, callouts, start options and <code>\\C</code>. The pattern it gives is matched without PCRE's JIT, <code>(*NO_JIT)</code>: errors in it let a pattern made for them write past PCRE's memory, one of them in every release before PCRE2 10.49, and PHP brings 10.44 or older (<code>jit: true</code> keeps the JIT). No check finds every slow pattern: match with <code>$regex-&gt;matches()</code>, which throws where PCRE gives up, and texts of a bounded length."
+msgstr "Il refuse ce que PCRE ne compile pas, ce qui est trop long, les modificateurs non autorisés, un motif sur lequel PCRE abandonne pour un texte de <code>textLength</code> octets, 1 000 si non précisé, et, sauf <code>advanced: true</code>, la récursivité, les verbes, les appels, les options de démarrage et <code>\\C</code>. Le motif qu'il donne est mis en correspondance sans le JIT de PCRE, <code>(*NO_JIT)</code> : les erreurs qu'il contient permettent à un motif conçu pour elles d'écrire au-delà de la mémoire de PCRE, l'une d'elles dans chaque version antérieure à PCRE2 10.49, et PHP apporte 10.44 ou plus ancien (<code>jit: true</code> conserve le JIT). Aucun contrôle ne trouve tous les motifs lents : faites correspondre avec <code>$regex-&gt;matches()</code>, qui lève une exception là où PCRE abandonne, et des textes de longueur bornée."
+
+#. paragraph
+#, fuzzy
+msgid "In a form, as a constraint of Symfony's validator or a rule of Laravel's:"
+msgstr "Dans un formulaire, comme contrainte du validateur de Symfony ou règle de Laravel :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise. The patterns are those given to"
+msgstr "<code>scan</code> vérifie les motifs d'une base de code entière, toujours sans analyseur. Il lit le code avec <code>nikic/php-parser</code> 5, que PHPStan, Psalm et Rector apportent déjà : <code>composer require --dev nikic/php-parser</code> sinon. Les motifs sont ceux donnés à"
+
+#. list item
+#, fuzzy
+msgid "<code>preg_*</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>, and this library;"
+msgstr "<code>preg_*</code>, <code>filter_var()</code> avec <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>, et cette bibliothèque ;"
+
+#. list item
+#, fuzzy
+msgid "composer/pcre, nette/utils, spatie/regex, the strings of Laravel (<code>Str</code>, <code>Str::of()</code>) and Symfony, Symfony's Finder;"
+msgstr "composer/pcre, nette/utils, spatie/regex, les chaînes de Laravel (<code>Str</code>, <code>Str::of()</code>) et Symfony, le Finder de Symfony ;"
+
+#. list item
+#, fuzzy
+msgid "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation and eugene-erg/assert;"
+msgstr "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation et eugene-erg/assert ;"
+
+#. list item
+#, fuzzy
+msgid "Laravel's routes and validation rules, Symfony's <code>Regex</code> constraint and route requirements;"
+msgstr "les routes et règles de validation de Laravel, la contrainte <code>Regex</code> de Symfony et les exigences de route ;"
+
+#. list item
+#, fuzzy
+msgid "calls of your own, named: <code>--call='App\\Str::matches#1'</code>, <code>#1</code> when the pattern is the second argument."
+msgstr "appels des vôtres, nommés : <code>--call='App\\Str::matches#1'</code>, <code>#1</code> quand le motif est le deuxième argument."
+
+#. table cell
+#, fuzzy
+msgid "for"
+msgstr "pour"
+
+#. table cell
+#, fuzzy
+msgid "people and scripts"
+msgstr "personnes et scripts"
+
+#. table cell
+#, fuzzy
+msgid "annotations of GitHub Actions"
+msgstr "annotations de GitHub Actions"
+
+#. table cell
+#, fuzzy
+msgid "GitHub's code scanning (<code>github/codeql-action/upload-sarif</code>) and other services that take SARIF 2.1.0"
+msgstr "l'analyse de code de GitHub (<code>github/codeql-action/upload-sarif</code>) et autres services prenant SARIF 2.1.0"
+
+#. table cell
+#, fuzzy
+msgid "Code Quality of GitLab: <code>artifacts: reports: codequality:</code>"
+msgstr "Code Quality de GitLab : <code>artifacts: reports: codequality:</code>"
+
+#. table cell
+#, fuzzy
+msgid "Jenkins, reviewdog, IDEs, test reports"
+msgstr "Jenkins, reviewdog, IDEs, rapports de tests"
+
+#. paragraph
+#, fuzzy
+msgid "In a project that has findings already, keep them and be told of the new ones only:"
+msgstr "Dans un projet qui a déjà des découvertes, gardez-les et soyez informé des nouvelles seulement :"
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 when it finds an error or a likely mistake, not for notes, and with 2 when a file does not parse."
+msgstr "Il se termine avec le code 1 lorsqu'il trouve une erreur ou une erreur probable, pas pour les notes, et avec 2 lorsqu'un fichier ne se parse pas."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read where it is written: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by <code>foreach</code>, and what is put together of these. The calls whose pattern is known only at run time are counted, and <code>--unread</code> lists them; in those <code>preg_quote($value)</code> without the delimiter, which a value with a <code>/</code> breaks, is still found (<code>quote.delimiter</code>). PHPStan and Psalm, which know the types, read more."
+msgstr "Un motif est lu là où il est écrit : dans l'appel, une constante de n'importe quel fichier scanné, une propriété privée jamais écrite, une variable écrite une fois, un tableau parcouru par <code>foreach</code>, et ce qui est assemblé de ces éléments. Les appels dont le motif n'est connu qu'à l'exécution sont comptés, et <code>--unread</code> les liste ; dans ceux-ci <code>preg_quote($value)</code> sans le délimiteur, qu'une valeur avec un <code>/</code> casse, est toujours trouvé (<code>quote.delimiter</code>). PHPStan et Psalm, qui connaissent les types, en lisent davantage."
+
+#. paragraph
+#, fuzzy
+msgid "A call that asks only whether a pattern matches is asked too whether it can say no: <code>preg_match('/[0-9]*/', $code)</code> matches every string (<code>test.always</code>, by proof), <code>preg_match('/^admin|root$/', $name)</code> takes <code>administrator</code>."
+msgstr "Un appel qui demande seulement si un motif correspond est aussi interrogé pour savoir s'il peut dire non : <code>preg_match('/[0-9]*/', $code)</code> correspond à chaque chaîne (<code>test.always</code>, par preuve), <code>preg_match('/^admin|root$/', $name)</code> prend <code>administrator</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A finding that is meant to be is left out by a comment on its line or the one above: <code>// @regex-ignore</code>, or <code>// @regex-ignore class.single, redos</code> for these codes only."
+msgstr "Une découverte qui est censée l'être est exclue par un commentaire sur sa ligne ou celle au-dessus : <code>// @regex-ignore</code>, ou <code>// @regex-ignore class.single, redos</code> pour ces codes seulement."
+
+#. heading
+#, fuzzy
+msgid "In the editor"
+msgstr "Dans l'éditeur"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lsp</code> is a language server: an editor that speaks the <a href=\"https://microsoft.github.io/language-server-protocol/\">Language Server Protocol</a> shows, as you write PHP,"
+msgstr "<code>vendor/bin/regex lsp</code> est un serveur de langage : un éditeur qui parle le <a href=\"https://microsoft.github.io/language-server-protocol/\">Language Server Protocol</a> affiche, pendant que vous écrivez du PHP,"
+
+#. list item
+#, fuzzy
+msgid "the findings of the <a href=\"#linting-and-optimizing\">linter</a> and <a href=\"#redos\">ReDoS</a> under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;"
+msgstr "les découvertes du <a href=\"#linting-and-optimizing\">linter</a> et de <a href=\"#redos\">ReDoS</a> sous les caractères mêmes dont elles parlent, les motifs qui ne se compilent pas, et les remplacements qui nomment un groupe que le motif n'a pas ;"
+
+#. list item
+#, fuzzy
+msgid "on hover, the pattern <a href=\"#explaining\">in words</a>, with strings it matches and strings it does not;"
+msgstr "au survol, le motif <a href=\"#explaining\">en mots</a>, avec des chaînes qu'il correspond et des chaînes qu'il ne correspond pas ;"
+
+#. list item
+#, fuzzy
+msgid "as quick fixes, the fixes of the linter, and \"Simplify\" where the shorter pattern is <a href=\"#comparing-patterns\">proven</a> to match the same;"
+msgstr "en tant que corrections rapides, les corrections du linter, et \"Simplifier\" là où le motif plus court est <a href=\"#comparing-patterns\">prouvé</a> pour correspondre à la même chose ;"
+
+#. list item
+#, fuzzy
+msgid "as you type, what may follow: escapes after <code>\\</code>, properties in <code>\\p{</code>, classes in <code>[:</code>, groups after <code>(?</code>, the names of the pattern's own groups in <code>\\k&lt;</code> and <code>(?&amp;</code>, modifiers after the closing delimiter, each with what it means."
+msgstr "pendant que vous tapez, ce qui peut suivre : les échappements après <code>\\</code>, les propriétés dans <code>\\p{</code>, les classes dans <code>[:</code>, les groupes après <code>(?</code>, les noms des propres groupes du motif dans <code>\\k&lt;</code> et <code>(?&amp;</code>, les modificateurs après le délimiteur de fermeture, chacun avec ce qu'il signifie."
+
+#. paragraph
+#, fuzzy
+msgid "It looks where <a href=\"#command-line\"><code>regex scan</code></a> does; <code>calls</code> in the options names calls of your own. Nothing leaves the machine. It needs <code>composer require --dev nikic/php-parser</code>."
+msgstr "Il regarde là où <a href=\"#command-line\"><code>regex scan</code></a> regarde ; <code>calls</code> dans les options nomme des appels des vôtres. Rien ne quitte la machine. Il a besoin de <code>composer require --dev nikic/php-parser</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<b>PhpStorm</b>: install the free plugin <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>, then add a language server with <b>+</b> in its settings: the command <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, and in <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> with the language id <code>php</code>."
+msgstr "<b>PhpStorm</b> : installez le plugin gratuit <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>, puis ajoutez un serveur de langage avec <b>+</b> dans ses paramètres : la commande <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, et dans <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> avec l'identifiant de langage <code>php</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The configurations below start the server of the project the editor was opened in."
+msgstr "Les configurations ci-dessous démarrent le serveur du projet dans lequel l'éditeur a été ouvert."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Neovim</b> 0.11 and later:"
+msgstr "<b>Neovim</b> 0.11 et versions ultérieures :"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Helix</b>, <code>.helix/languages.toml</code> — name the servers you have already as well:"
+msgstr "<b>Helix</b>, <code>.helix/languages.toml</code> — nommez aussi les serveurs que vous avez déjà :"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Sublime Text</b>, the settings of the package LSP:"
+msgstr "<b>Sublime Text</b>, les paramètres du paquet LSP :"
+
+#. paragraph
+#, fuzzy
+msgid "<b>VS Code</b> starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, takes the command <code>vendor/bin/regex lsp</code> for PHP files in its settings."
+msgstr "<b>VS Code</b> lance un serveur de langage uniquement depuis une extension, et il n'en existe pas encore pour celui-ci. Une extension qui lance n'importe quel serveur, comme <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, prend la commande <code>vendor/bin/regex lsp</code> pour les fichiers PHP dans ses paramètres."
+
+#. paragraph
+#, fuzzy
+msgid "The settings go in the initialization options; these are the defaults:"
+msgstr "Les paramètres vont dans les options d'initialisation ; voici les valeurs par défaut :"
+
+#. heading
+#, fuzzy
+msgid "For coding agents"
+msgstr "Pour les agents de codage"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex mcp</code> is a server of the <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: an agent that writes PHP asks it instead of guessing what a pattern does."
+msgstr "<code>vendor/bin/regex mcp</code> est un serveur du <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a> : un agent qui écrit PHP le consulte au lieu de deviner ce qu'un motif fait."
+
+#. table cell
+#, fuzzy
+msgid "Tool"
+msgstr "Outil"
+
+#. table cell
+#, fuzzy
+msgid "Answers"
+msgstr "Réponses"
+
+#. table cell
+#, fuzzy
+msgid "does PHP compile it, likely mistakes with fixes, strings that make PCRE give up"
+msgstr "si PHP le compile, erreurs probables avec corrections, chaînes qui font abandonner PCRE"
+
+#. table cell
+#, fuzzy
+msgid "what it matches in the strings given, with groups and offsets"
+msgstr "ce qu'il correspond dans les chaînes données, avec groupes et décalages"
+
+#. table cell
+#, fuzzy
+msgid "do two patterns match the same: <a href=\"#comparing-patterns\">proven</a>, or the shortest string that tells them apart"
+msgstr "deux motifs correspondent de la même manière : <a href=\"#comparing-patterns\">prouvé</a>, ou la chaîne la plus courte qui les distingue"
+
+#. table cell
+#, fuzzy
+msgid "strings it matches and near misses, for understanding it or for a test"
+msgstr "chaînes qu'il correspond et quasi-correspondances, pour le comprendre ou pour un test"
+
+#. table cell
+#, fuzzy
+msgid "the pattern in plain English"
+msgstr "le motif en anglais simple"
+
+#. table cell
+#, fuzzy
+msgid "the same pattern shorter"
+msgstr "le même motif plus court"
+
+#. table cell
+#, fuzzy
+msgid "a long pattern over lines, each in words"
+msgstr "un long motif sur plusieurs lignes, chacune en mots"
+
+#. table cell
+#, fuzzy
+msgid "the pattern <a href=\"#python-go-rust-and-javascript\">for JavaScript, Python, Go or Rust</a>"
+msgstr "le motif <a href=\"#python-go-rust-and-javascript\">pour JavaScript, Python, Go ou Rust</a>"
+
+#. table cell
+#, fuzzy
+msgid "a pattern of JavaScript, JSON Schema or OpenAPI for PHP"
+msgstr "un motif de JavaScript, JSON Schema ou OpenAPI pour PHP"
+
+#. paragraph
+#, fuzzy
+msgid "The tools read no files, change nothing and use no network. <b>Claude Code</b>, in the project:"
+msgstr "Les outils ne lisent aucun fichier, ne modifient rien et n'utilisent aucun réseau. <b>Claude Code</b>, dans le projet :"
+
+#. paragraph
+#, fuzzy
+msgid "Other clients (Cursor, Claude Desktop) take the same command in their configuration; one that does not start it in the project needs the full path:"
+msgstr "Autres clients (Cursor, Claude Desktop) prennent la même commande dans leur configuration ; celui qui ne le lance pas dans le projet a besoin du chemin complet :"
+
+#. paragraph
+#, fuzzy
+msgid "It speaks revision 2026-07-28 of the protocol and those with a handshake before it, over stdio."
+msgstr "Il parle la révision 2026-07-28 du protocole et celles avec une poignée de main avant elle, sur stdio."
+
+#. list item
+#, fuzzy
+msgid "The patterns given to <code>preg_*()</code> and to <a href=\"#command-line\">other libraries</a> are checked too: likely mistakes, ReDoS, the references of a replacement, <code>preg_quote()</code> without the delimiter. Calls of your own are named in <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code>; off with <code>preg: false</code>."
+msgstr "Les motifs transmis à <code>preg_*()</code> et à <a href=\"#command-line\">autres bibliothèques</a> sont également vérifiés : erreurs probables, ReDoS, les références d'un remplacement, <code>preg_quote()</code> sans le délimiteur. Vos propres appels sont nommés dans <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code> ; supprimez <code>preg: false</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, the patterns given to <code>preg_*()</code> and <a href=\"#command-line\">other libraries</a>, their replacements, and the patterns of Laravel and Symfony."
+msgstr "Les mêmes vérifications s'exécutent dans Psalm : motifs qui ne se compilent pas, ReDoS, ce que le linter trouve, les motifs donnés à <code>preg_*()</code> et <a href=\"#command-line\">autres bibliothèques</a>, leurs remplacements, et les motifs de Laravel et Symfony."
+
+#. heading
+#, fuzzy
+msgid "As a diagram"
+msgstr "En diagramme"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Diagram\\Diagram</code> draws a railroad diagram: a string matches when it goes from the left end to the right."
+msgstr "<code>Diagram\\Diagram</code> dessine un diagramme ferroviaire : une chaîne correspond lorsqu'elle va de l'extrémité gauche à l'extrémité droite."
+
+#. paragraph
+#, fuzzy
+msgid "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+msgstr "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+
+#. paragraph
+#, fuzzy
+msgid "One SVG file with no scripts, for a page, a README or a review; dark where the reader's system is. Every construct of PCRE2 has a shape; a box says in words what it takes when it is pointed at. A long pattern goes on in the next row, <code>new Diagram(width: 700)</code> sooner."
+msgstr "Un seul fichier SVG sans scripts, pour une page, un README ou une revue ; sombre là où le système du lecteur l'est. Chaque construction de PCRE2 a une forme ; une boîte dit en mots ce qu'elle prend lorsqu'on la pointe. Un long motif continue sur la ligne suivante, <code>new Diagram(width: 700)</code> plus tôt."
+
+#. heading
+#, fuzzy
+msgid "Laying a pattern out"
+msgstr "Mise en page d'un motif"
+
+#. paragraph
+#, fuzzy
+msgid "A long pattern over lines, with the <code>x</code> modifier, and in words beside it if asked:"
+msgstr "Un long motif sur plusieurs lignes, avec le modificateur <code>x</code>, et en mots à côté si demandé :"
+
+#. paragraph
+#, fuzzy
+msgid "What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them; <code>\\x41</code> and <code>(?P&lt;n&gt;</code> stay as they are written. <code>width: 60</code>, <code>indent: 4</code> and <code>margin: 0</code>, for a pattern inside code. On the command line <code>vendor/bin/regex format '/…/' --comments</code>; in an editor, an action on the pattern."
+msgstr "Ce qui est mis en page est relu et doit donner le même arbre de syntaxe, sinon le motif est rendu tel quel. Ses propres commentaires sont conservés, et aucun n'y est ajouté ; <code>\\x41</code> et <code>(?P&lt;n&gt;</code> restent tels qu'ils sont écrits. <code>width: 60</code>, <code>indent: 4</code> et <code>margin: 0</code>, pour un motif dans du code. En ligne de commande <code>vendor/bin/regex format '/…/' --comments</code> ; dans un éditeur, une action sur le motif."
+
+#, fuzzy
+#~ msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece it matches, many times, an ending that breaks the match — and PCRE itself runs them, with JIT off and the default backtrack limit. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
+#~ msgstr "Chaque répétition qui peut durer longtemps est un suspect. Pour chacune, des entrées sont construites comme les entrées ReDoS le sont — du texte menant à la répétition, un morceau qu'elle correspond, plusieurs fois, une fin qui brise la correspondance — et PCRE lui-même les exécute, avec JIT désactivé et la limite de retour arrière par défaut. Une répétition n'est signalée que lorsque PCRE abandonne, donc ses propres optimisations (un caractère requis manquant, auto-possessification) ne lèvent jamais de fausse alerte. Une liste vide n'est pas une preuve de sécurité ; la recherche s'arrête après <code>find($regex, seconds: 5.0)</code>."
+
+#, fuzzy
+#~ msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since."
+#~ msgstr "<b>Erreurs probables</b> : ancres qui lient une branche (<code>^a|b|c$</code>), intervalles à travers la ponctuation (<code>[A-z]</code>), mots dans une classe (<code>[jpg|png]</code>), <code>\\1</code> dans une classe (un caractère, pas une référence), <code>\\p{L}</code> sans <code>u</code> ; parties qui ne correspondent jamais — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> avant le groupe 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> à la fin ; une répétition paresseuse terminant le motif, une répétition de ce qui peut ne rien correspondre, une assertion répétée, <code>(.|\\n)</code>, une branche écrite deux fois, <code>{0}</code>, ReDoS ; un emoji ou une lettre accentuée de plusieurs caractères dans une classe (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> et <code>a{ 1, 3 }</code>, qui sont du texte avant PCRE2 10.43 et des répétitions depuis."
+
+#, fuzzy
+#~ msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+#~ msgstr "<b>Notes</b> (<code>info</code>) : <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, un membre de classe présent deux fois, <code>[a-a]</code>, <code>{1}</code>, une classe à un seul membre, des modificateurs qui ne changent rien ou qui sont déjà là, un groupe répété qui ne garde que sa dernière répétition, un groupe qui ne capture rien, des caractères invisibles écrits tels quels, un lookaround qui ne change rien (<code>(?!a)b</code>), et <code>^…$</code> qui laisse passer un saut de ligne final (<code>\\z</code> ne le fait pas)."
+
+#, fuzzy
+#~ msgid "41 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+#~ msgstr "41 règles en tout. Une règle ne dit quelque chose que lorsqu'elle en est sûre. Testées sur la suite de tests PCRE2 et sur 671 modèles de code réel : chaque partie dite ne jamais correspondre ne change rien lorsqu'elle est rendue <code>(*FAIL)</code>, et chaque simplification correspond à la même chose."
+
+#, fuzzy
+#~ msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+#~ msgstr "<code>IssueKind</code> est stable, pour décider ; <code>reason</code> est pour les gens. La récursion, les conditionnels, les verbes de retour arrière, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, les callouts, les réinitialisations de branche, les noms en double, une référence arrière sous <code>i</code> ou vers un groupe qui peut ne pas être défini, et les groupes atomiques, répétitions possessives ou références arrière à l'intérieur d'un lookbehind (ECMA-262 le lit à l'envers) sont refusés. Sans <code>u</code>, PCRE lit des octets, donc tout ce qui peut prendre un octet d'un caractère (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, un octet au-dessus de 0x7F) est refusé aussi : ajoutez <code>u</code>, ou passez <code>assumeUtf8: true</code> pour lire le modèle comme s'il l'avait. <code>modifiers: true</code> écrit les lettres sous <code>i</code> comme des groupes ES2025 <code>(?i:…)</code>."
+
+#, fuzzy
+#~ msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser: those of <code>preg_*</code> calls, of this library, of Laravel's routes and validation rules and of Symfony's <code>Regex</code> constraint and route requirements, written as string literals, their concatenations or class constants. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise."
+#~ msgstr "<code>scan</code> vérifie les modèles d'une base de code entière, toujours sans analyseur : ceux des appels <code>preg_*</code>, de cette bibliothèque, des routes et règles de validation de Laravel et de la contrainte <code>Regex</code> et des exigences de route de Symfony, écrits comme littéraux de chaîne, leurs concaténations ou constantes de classe. Il lit le code avec <code>nikic/php-parser</code> 5, que PHPStan, Psalm et Rector apportent déjà : <code>composer require --dev nikic/php-parser</code> sinon."
+
+#, fuzzy
+#~ msgid "It exits with 1 when it finds something and 2 when a file does not parse. A pattern only known at run time, or built from a variable, is not read: PHPStan and Psalm, which know the types, find more."
+#~ msgstr "Il se termine avec 1 quand il trouve quelque chose et 2 quand un fichier ne se parse pas. Un modèle connu seulement à l'exécution, ou construit à partir d'une variable, n'est pas lu : PHPStan et Psalm, qui connaissent les types, en trouvent plus."
+
+#, fuzzy
+#~ msgid "The patterns of <code>preg_*()</code> calls are checked too: likely mistakes, ReDoS, and the references of a replacement. Off with <code>parameters: regularExpression: {preg: false}</code>."
+#~ msgstr "Les modèles des appels <code>preg_*()</code> sont vérifiés aussi : erreurs probables, ReDoS, et les références d'un remplacement. Désactivé avec <code>parameters: regularExpression: {preg: false}</code>."
+
+#, fuzzy
+#~ msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, <code>preg_*()</code> calls and their replacements, and the patterns of Laravel and Symfony."
+#~ msgstr "Les mêmes vérifications s'exécutent dans Psalm : modèles qui ne compilent pas, ReDoS, ce que le linter trouve, appels <code>preg_*()</code> et leurs remplacements, et les modèles de Laravel et Symfony."

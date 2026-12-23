@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "dbal-icu-i18n-translator"
+msgstr "dbal-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Storage for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> on <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: the translation memory in MySQL, MariaDB, PostgreSQL or SQLite, in any PHP project. The Symfony bundle uses it; Laravel has its own Eloquent storage."
+msgstr "Storage for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> on <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: the translation memory in MySQL, MariaDB, PostgreSQL or SQLite, in any PHP project. The Symfony bundle uses it; Laravel has its own Eloquent storage."
+
+#. paragraph
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the project goes there too: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+msgstr "A <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the project goes there too: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+msgstr "需要 PHP 8.2+，<code>doctrine/dbal</code> 4.5+。"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "表"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "表"
+
+#. table cell
+#, fuzzy
+msgid "Holds"
+msgstr "保存"
+
+#. table cell
+#, fuzzy
+msgid "messages: one row per text, context and language"
+msgstr "messages：每条文本、上下文和语言一行"
+
+#. table cell
+#, fuzzy
+msgid "translations: one row per text and language, shared by every message that has it"
+msgstr "translations：每条文本和语言一行，由拥有该翻译的每条消息共享"
+
+#. table cell
+#, fuzzy
+msgid "which translation a message has for each variant and plural form, and whether a provider made it (<code>source_id</code>)"
+msgstr "消息对每个变体和复数形式的翻译，以及是否由提供者制作（<code>source_id</code>）"
+
+#. table cell
+#, fuzzy
+msgid "the key trees of files: a root per file, keys under it, messages at the leaves"
+msgstr "文件的键树：每个文件一个根，其下是键，叶子是消息"
+
+#. paragraph
+#, fuzzy
+msgid "Long texts — messages, translations and keys of files, which can be whole sentences — are found by their md5 hashes, so no index limit is hit. <code>new Tables('app_i18n_')</code> puts the tables under another prefix; pass it to <code>DbalStorage</code>."
+msgstr "长文本——消息、翻译和文件键，可能是整个句子——通过其 md5 哈希查找，因此不会触及索引限制。<code>new Tables('app_i18n_')</code> 将表置于另一个前缀下；将其传递给 <code>DbalStorage</code>。"
+
+#. heading
+#, fuzzy
+msgid "Creating the tables"
+msgstr "创建表"
+
+#. list item
+#, fuzzy
+msgid "<b>By itself:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> creates the missing tables and brings existing ones up to date; other tables are not looked at. <code>sql($connection)</code> returns the statements without running them."
+msgstr "<b>By itself:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> creates the missing tables and brings existing ones up to date; other tables are not looked at. <code>sql($connection)</code> returns the statements without running them."
+
+#. list item
+#, fuzzy
+msgid "<b>With your migrations:</b> <code>$storage-&gt;schema()-&gt;tables()</code> are DBAL <code>Table</code> objects and <code>addTo($schema)</code> returns your schema with them, for Doctrine Migrations or <code>doctrine:schema:update</code>."
+msgstr "<b>With your migrations:</b> <code>$storage-&gt;schema()-&gt;tables()</code> are DBAL <code>Table</code> objects and <code>addTo($schema)</code> returns your schema with them, for Doctrine Migrations or <code>doctrine:schema:update</code>."
+
+#. paragraph
+#, fuzzy
+msgid "On MySQL and MariaDB the tables are <code>utf8mb4</code> whatever the database's default: a <code>latin1</code> database would refuse or mangle every text outside it. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> gives other DBAL table options; other platforms ignore them."
+msgstr "On MySQL and MariaDB the tables are <code>utf8mb4</code> whatever the database's default: a <code>latin1</code> database would refuse or mangle every text outside it. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> gives other DBAL table options; other platforms ignore them."
+
+#. heading
+#, fuzzy
+msgid "Long lists"
+msgstr "长列表"
+
+#. paragraph
+#, fuzzy
+msgid "The translator reads and writes in lists, a file at a time. Lists longer than a database takes in one statement are split into several of up to 900 parameters. A message, translation or key that another process has created meanwhile is taken as it is instead of failing on the unique index."
+msgstr "翻译器按列表读写，一次处理一个文件。长于数据库单条语句可容纳的列表会被拆分为多个，每个最多 900 个参数。与此同时由其他进程创建的消息、翻译或键会按原样采用，而不会因唯一索引而失败。"
+
+#. heading
+#, fuzzy
+msgid "Deleting"
+msgstr "删除"
+
+#. paragraph
+#, fuzzy
+msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message. The translator itself never deletes messages: they are memory shared by every file."
+msgstr "删除会在代码中自行清理，而不仅仅通过外键（SQLite 仅在被告知时才强制执行外键）：删除的翻译不留链接，从其翻译的消息不再保留来源；删除的消息会使其文件键失去消息。翻译器本身从不删除消息：它们是每个文件共享的内存。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs them on SQLite, PostgreSQL 16, MySQL 8.4 and MariaDB 11."
+msgstr "CI 在 SQLite、PostgreSQL 16、MySQL 8.4 和 MariaDB 11 上运行它们。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "升级到 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "适用于 <code>eugene-erg/icu-i18n-translator</code> 5。表保持不变，<code>DbalStorage</code> 的使用也保持不变。仓库的方法是新接口的方法（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…），请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">升级到 5.x</a>。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "直到 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "直到 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "至 2027-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

@@ -1,0 +1,607 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugene-erg/assert"
+msgstr "eugene-erg/assert"
+
+#. paragraph
+#, fuzzy
+msgid "Composable, reusable validation rules for PHP 8.3+."
+msgstr "适用于 PHP 8.3+ 的可组合、可复用的验证规则。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/assert/: guides, every rule with its message, recipes."
+msgstr "<b>文档：</b> https://eugeneerg.github.io/docs/assert/：指南、每条规则及其消息、示例。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Changes:</b> each version is described in its <a href=\"https://github.com/EugeneErg/Assert/releases\">release</a>."
+msgstr "<b>变更：</b> 每个版本在其 <a href=\"https://github.com/EugeneErg/Assert/releases\">发行版</a> 中描述。"
+
+#. list item
+#, fuzzy
+msgid "<b>Chains for the common case.</b> <code>Assert::key('email')-&gt;isString()-&gt;regex('/@/')</code>, with <code>optional()</code>, <code>nullable()</code>, <code>length()</code> and <code>count()</code>."
+msgstr "<b>适用于常见情况的链。</b> <code>Assert::key('email')-&gt;isString()-&gt;regex('/@/')</code>，包含 <code>optional()</code>、<code>nullable()</code>、<code>length()</code> 和 <code>count()</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>One entry point for everything else.</b> <code>Assert::*</code> builds every rule. The first argument is the subject, and any argument can be a literal or a reference into the data."
+msgstr "<b>处理其他所有情况的单一入口。</b> <code>Assert::*</code> 构建每条规则。第一个参数是主体，任何参数都可以是字面量或指向数据的引用。"
+
+#. list item
+#, fuzzy
+msgid "<b>References between fields.</b> Compare <code>min</code> with <code>max</code>, or an item with a limit two levels up."
+msgstr "<b>字段间引用。</b> 比较 <code>min</code> 与 <code>max</code>，或一个项目与两层之上的限制。"
+
+#. list item
+#, fuzzy
+msgid "<b>Negation done once, correctly.</b> <code>not()</code> flips any rule, including <code>all</code>, <code>any</code>, <code>each</code> and <code>some</code> (by De Morgan's laws). Type preconditions are never negated: <code>not(lessThan(x, 5))</code> still rejects <code>null</code>."
+msgstr "<b>一次性正确取反。</b> <code>not()</code> 翻转任何规则，包括 <code>all</code>、<code>any</code>、<code>each</code> 和 <code>some</code>（根据德摩根定律）。类型前置条件永不被取反：<code>not(lessThan(x, 5))</code> 仍会拒绝 <code>null</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Structured violations.</b> Every failure carries <code>code</code>, <code>path</code>, <code>message</code>, <code>parameters</code> and <code>negated</code>, so you can localize it or return it from an API."
+msgstr "<b>结构化违规。</b> 每次失败都携带 <code>code</code>、<code>path</code>、<code>message</code>、<code>parameters</code> 和 <code>negated</code>，因此你可以对其本地化或从 API 返回。"
+
+#. paragraph
+#, fuzzy
+msgid "Each rule is an immutable object. Build it once and apply it to any number of values:"
+msgstr "每条规则都是不可变对象。构建一次，应用于任意数量的值："
+
+#. paragraph
+#, fuzzy
+msgid "An exception of your own, made of the violations only when the rule fails; PHPStan then expects it in <code>@throws</code> instead of <code>ValidationException</code>:"
+msgstr "你自己的异常，仅在规则失败时由违规组成；PHPStan 则期望它出现在 <code>@throws</code> 中，而非 <code>ValidationException</code>："
+
+#. heading
+#, fuzzy
+msgid "Chains"
+msgstr "链"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Assert::key(...$path)</code> starts a chain of rules about one key; <code>Assert::that($subject)</code> starts one about anything else. Every rule of <code>Assert</code> has a chain method without the subject argument, plus <code>notEmpty()</code>, <code>rule(Rule)</code> for any other rule, and <code>each(Rule)</code> / <code>some(Rule)</code> for elements."
+msgstr "<code>Assert::key(...$path)</code> 开始关于某个键的规则链；<code>Assert::that($subject)</code> 开始关于其他任何事物的规则链。<code>Assert</code> 的每条规则都有一个不带主体参数的链式方法，以及 <code>notEmpty()</code>、<code>rule(Rule)</code> 用于任何其他规则，以及 <code>each(Rule)</code> / <code>some(Rule)</code> 用于元素。"
+
+#. list item
+#, fuzzy
+msgid "<b>In order.</b> The rules run in order, and the chain stops at the first that fails: a number is not also reported as \"not matching the pattern\"."
+msgstr "<b>按顺序。</b> 规则按顺序运行，并在第一个失败时停止：一个数字不会同时被报告为“不匹配模式”。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>optional()</code>.</b> A missing key passes the whole chain."
+msgstr "<b><code>optional()</code>。</b> 缺失的键通过整个链。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>nullable()</code>.</b> A null value passes the whole chain."
+msgstr "<b><code>nullable()</code>。</b> 空值通过整个链。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>length()</code> / <code>byteLength()</code> / <code>count()</code> / <code>fileSize()</code>.</b> The next rules check the length (in characters or in bytes), the count or the size of a file in bytes instead of the value: <code>-&gt;isString()-&gt;length()-&gt;between(1, 100)</code>."
+msgstr "<b><code>length()</code> / <code>byteLength()</code> / <code>count()</code> / <code>fileSize()</code>.</b> 接下来的规则检查的是长度（字符数或字节数）、数量或文件的字节大小，而非其值：<code>-&gt;isString()-&gt;length()-&gt;between(1, 100)</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A chain is a rule: put it in <code>all()</code>, <code>each()</code>, <code>not()</code> or anywhere else."
+msgstr "链本身也是一条规则：将其放入 <code>all()</code>、<code>each()</code>、<code>not()</code> 或任何其他位置。"
+
+#. heading
+#, fuzzy
+msgid "Operands"
+msgstr "操作数"
+
+#. table cell
+#, fuzzy
+msgid "Expression"
+msgstr "表达式"
+
+#. table cell
+#, fuzzy
+msgid "Means"
+msgstr "含义"
+
+#. table cell
+#, fuzzy
+msgid "a literal"
+msgstr "字面量"
+
+#. table cell
+#, fuzzy
+msgid "the value being checked (inside <code>each</code>/<code>some</code>: the current element)"
+msgstr "被检查的值（在 <code>each</code>/<code>some</code> 中：当前元素）"
+
+#. table cell
+#, fuzzy
+msgid "<code>$value['a']['b']</code>; works with arrays, <code>ArrayAccess</code> and public properties"
+msgstr "<code>$value['a']['b']</code>；适用于数组、<code>ArrayAccess</code> 和公共属性"
+
+#. table cell
+#, fuzzy
+msgid "two levels up, then <code>['max']</code>"
+msgstr "向上两级，然后 <code>['max']</code>"
+
+#. table cell
+#, fuzzy
+msgid "number of characters in a string"
+msgstr "字符串中的字符数"
+
+#. table cell
+#, fuzzy
+msgid "number of bytes in a string, as <code>strlen()</code> counts them"
+msgstr "字符串中的字节数，如 <code>strlen()</code> 所计数"
+
+#. table cell
+#, fuzzy
+msgid "number of elements in an array or <code>Countable</code>"
+msgstr "数组或 <code>Countable</code> 中的元素数量"
+
+#. table cell
+#, fuzzy
+msgid "size of a file in bytes: an <code>SplFileInfo</code> (an uploaded file of Symfony or Laravel) or an uploaded file of PSR-7"
+msgstr "文件大小（字节）：一个 <code>SplFileInfo</code>（Symfony 或 Laravel 的上传文件）或 PSR-7 的上传文件"
+
+#. paragraph
+#, fuzzy
+msgid "A missing key resolves to <code>null</code>. Use <code>Assert::exists()</code> to require that the key is present."
+msgstr "缺失的键解析为 <code>null</code>。使用 <code>Assert::exists()</code> 要求键存在。"
+
+#. paragraph
+#, fuzzy
+msgid "Literals work too, so you can check values you already have:"
+msgstr "字面量也可用，因此你可以检查已有的值："
+
+#. heading
+#, fuzzy
+msgid "Rules"
+msgstr "规则"
+
+#. table cell
+#, fuzzy
+msgid "Group"
+msgstr "组"
+
+#. table cell
+#, fuzzy
+msgid "Logic"
+msgstr "逻辑"
+
+#. table cell
+#, fuzzy
+msgid "<code>all</code>, <code>any</code>, <code>not</code>, <code>each</code>, <code>some</code>, <code>eachKey</code> (<code>Assert::value()</code> is the key), <code>when</code>, <code>optional</code>"
+msgstr "<code>all</code>、<code>any</code>、<code>not</code>、<code>each</code>、<code>some</code>、<code>eachKey</code>（<code>Assert::value()</code> 是键）、<code>when</code>、<code>optional</code>"
+
+#. table cell
+#, fuzzy
+msgid "Presence"
+msgstr "存在性"
+
+#. table cell
+#, fuzzy
+msgid "Types"
+msgstr "类型"
+
+#. table cell
+#, fuzzy
+msgid "Classes"
+msgstr "类"
+
+#. table cell
+#, fuzzy
+msgid "<code>isA</code>, <code>isSubclassOf</code> (class names are accepted only with <code>allowString: true</code>)"
+msgstr "<code>isA</code>、<code>isSubclassOf</code>（仅在 <code>allowString: true</code> 时接受类名）"
+
+#. table cell
+#, fuzzy
+msgid "Values"
+msgstr "值"
+
+#. table cell
+#, fuzzy
+msgid "<code>equal</code> (strict by default), <code>in</code>, <code>empty</code>, <code>callback</code>"
+msgstr "<code>equal</code>（默认严格）、<code>in</code>、<code>empty</code>、<code>callback</code>"
+
+#. table cell
+#, fuzzy
+msgid "Comparison"
+msgstr "对比"
+
+#. table cell
+#, fuzzy
+msgid "Numbers"
+msgstr "数字"
+
+#. table cell
+#, fuzzy
+msgid "<code>positive</code>, <code>negative</code> (the same rules as <code>greaterThan($x, 0)</code>, <code>lessThan($x, 0)</code>), <code>multipleOf($x, $divisor)</code>"
+msgstr "<code>positive</code>、<code>negative</code>（与 <code>greaterThan($x, 0)</code>、<code>lessThan($x, 0)</code> 相同的规则）、<code>multipleOf($x, $divisor)</code>"
+
+#. table cell
+#, fuzzy
+msgid "Strings"
+msgstr "字符串"
+
+#. table cell
+#, fuzzy
+msgid "Arrays"
+msgstr "数组"
+
+#. table cell
+#, fuzzy
+msgid "<code>unique</code> (no two items <code>===</code>)"
+msgstr "<code>unique</code>（没有两个项目 <code>===</code>）"
+
+#. table cell
+#, fuzzy
+msgid "Files"
+msgstr "文件"
+
+#. table cell
+#, fuzzy
+msgid "<code>mimeType($x, ['image/*'])</code> (by the content, with ext-fileinfo), <code>extension($x, ['jpg', 'png'])</code> (of the name it was sent with: an uploaded file of PSR-7 tells it, one of a framework by <code>FileNames</code>, which eugene-erg/assert-symfony and eugene-erg/assert-laravel fill); the size is the operand <code>fileSize($x)</code>"
+msgstr "<code>mimeType($x, ['image/*'])</code>（按内容，使用 ext-fileinfo），<code>extension($x, ['jpg', 'png'])</code>（按发送时的名称：PSR-7 上传文件会告知，框架之一通过 <code>FileNames</code> 告知，eugene-erg/assert-symfony 和 eugene-erg/assert-laravel 填充）；大小是操作数 <code>fileSize($x)</code>"
+
+#. table cell
+#, fuzzy
+msgid "Codes"
+msgstr "代码"
+
+#. table cell
+#, fuzzy
+msgid "<code>countryCode</code> (ISO 3166-1 alpha-2), <code>currencyCode</code> (ISO 4217), <code>languageCode</code> (ISO 639-1), <code>iban</code>, <code>luhn</code>, <code>isbn($x, type: null\\|10\\|13)</code>"
+msgstr "<code>countryCode</code>（ISO 3166-1 alpha-2）、<code>currencyCode</code>（ISO 4217）、<code>languageCode</code>（ISO 639-1）、<code>iban</code>、<code>luhn</code>、<code>isbn($x, type: null\\|10\\|13)</code>"
+
+#. table cell
+#, fuzzy
+msgid "Formats"
+msgstr "格式"
+
+#. paragraph
+#, fuzzy
+msgid "The formats of JSON Schema (<code>ip</code>, <code>hostname</code>, <code>uri</code>, <code>uriReference</code>, <code>date</code>, <code>dateTime</code>, <code>time</code>, <code>duration</code>, <code>jsonPointer</code>, <code>uuid</code>, <code>email</code>) are tested against the official <a href=\"https://github.com/json-schema-org/JSON-Schema-Test-Suite\">JSON-Schema-Test-Suite</a> (draft 2020-12). Two known differences: <code>hostname</code> does not decode punycode labels (<code>xn--...</code>), and <code>email</code> follows PHP's <code>filter_var()</code>, which rejects quoted local parts, IP domains without brackets and one-label domains."
+msgstr "JSON Schema 的格式（<code>ip</code>、<code>hostname</code>、<code>uri</code>、<code>uriReference</code>、<code>date</code>、<code>dateTime</code>、<code>time</code>、<code>duration</code>、<code>jsonPointer</code>、<code>uuid</code>、<code>email</code>）根据官方 <a href=\"https://github.com/json-schema-org/JSON-Schema-Test-Suite\">JSON-Schema-Test-Suite</a>（草案 2020-12）进行测试。两个已知差异：<code>hostname</code> 不解码 Punycode 标签（<code>xn--...</code>），<code>email</code> 遵循 PHP 的 <code>filter_var()</code>，后者拒绝带引号的本地部分、无括号的 IP 域名和单标签域名。"
+
+#. paragraph
+#, fuzzy
+msgid "Comparison is strict about kinds. Numbers compare with numbers, strings with strings, and dates with dates. <code>\"10\"</code> is never compared with <code>9</code> silently: you get a violation with code <code>invalid</code> instead."
+msgstr "比较对类型非常严格。数字与数字比较，字符串与字符串比较，日期与日期比较。<code>\"10\"</code> 永远不会静默地与 <code>9</code> 比较：你会得到代码为 <code>invalid</code> 的违规。"
+
+#. paragraph
+#, fuzzy
+msgid "Type names follow <code>get_debug_type()</code>: <code>int</code>, <code>float</code>, <code>string</code>, <code>bool</code>, <code>array</code>, <code>null</code>, <code>object</code>, <code>iterable</code>, <code>callable</code>, <code>numeric</code>, <code>scalar</code>, <code>mixed</code>, or any class, interface or enum."
+msgstr "类型名称遵循 <code>get_debug_type()</code>：<code>int</code>、<code>float</code>、<code>string</code>、<code>bool</code>、<code>array</code>、<code>null</code>、<code>object</code>、<code>iterable</code>、<code>callable</code>、<code>numeric</code>、<code>scalar</code>、<code>mixed</code>，或任何类、接口或枚举。"
+
+#. heading
+#, fuzzy
+msgid "Conditions"
+msgstr "条件"
+
+#. paragraph
+#, fuzzy
+msgid "The condition only chooses a branch: its own failures are not reported. Under <code>not()</code>, the chosen branch is negated. Without an <code>else</code> branch, a failed condition is reported instead, so <code>not(optional(...))</code> on a missing key gives \"age must exist\"."
+msgstr "条件仅选择一个分支：其自身的失败不被报告。在 <code>not()</code> 下，所选分支被取反。没有 <code>else</code> 分支时，失败的条件会被报告，因此对缺失键的 <code>not(optional(...))</code> 会给出 \"age must exist\"。"
+
+#. heading
+#, fuzzy
+msgid "Attributes"
+msgstr "特性"
+
+#. paragraph
+#, fuzzy
+msgid "Rules can live on a class: one attribute per rule, named as the facade's method."
+msgstr "规则可以放在类上：每条规则一个属性，命名为门面的方法。"
+
+#. list item
+#, fuzzy
+msgid "The type of a property is a rule too: <code>string</code>, <code>int</code>, <code>float</code> (an int passes), <code>bool</code>, <code>array</code>; <code>?string</code> takes null; an enum takes its case or, if backed, its value; another class is checked by its own attributes, a class that holds itself included. A class of PHP other than a date (<code>SplFileInfo</code>, an uploaded file) or an interface comes as the object itself: anything else is a violation, not a <code>TypeError</code> of the constructor."
+msgstr "属性的类型也是一条规则：<code>string</code>、<code>int</code>、<code>float</code>（int 可通过）、<code>bool</code>、<code>array</code>；<code>?string</code> 接受 null；枚举接受其 case，或如果是有值枚举则接受其值；另一个类由其自身属性检查，包括自引用类。PHP 中的其他类（非日期，如 <code>SplFileInfo</code>、上传文件）或接口作为对象本身：其他任何情况都是违规，而非构造函数的 <code>TypeError</code>。"
+
+#. list item
+#, fuzzy
+msgid "A property without a default must be there: \"id must exist\". A key an array lacks takes the default of its property, as the object would."
+msgstr "没有默认值的属性必须存在：“id must exist”。数组中缺失的键采用其属性的默认值，如同对象一样。"
+
+#. list item
+#, fuzzy
+msgid "<code>new A\\Field('minQty')</code> is another property of the same object; <code>#[A\\Each(Line::class)]</code> checks each element by a class (an enum or a date too), <code>#[A\\Each(new A\\Email())]</code> by attributes."
+msgstr "<code>new A\\Field('minQty')</code> 是同一对象的另一个属性；<code>#[A\\Each(Line::class)]</code> 按类检查每个元素（枚举或日期也可），<code>#[A\\Each(new A\\Email())]</code> 按属性检查。"
+
+#. list item
+#, fuzzy
+msgid "<code>A\\Length</code>, <code>A\\Count</code>, <code>A\\NotBlank</code>, <code>A\\NotEmpty</code>, <code>A\\Type</code> (for elements: <code>#[A\\Each(new A\\Type('string'))]</code>) add to the rules of the facade. An attribute of your own extends <code>A\\Constraint</code>."
+msgstr "<code>A\\Length</code>、<code>A\\Count</code>、<code>A\\NotBlank</code>、<code>A\\NotEmpty</code>、<code>A\\Type</code>（用于元素：<code>#[A\\Each(new A\\Type('string'))]</code>）添加到门面的规则中。你自己的属性扩展 <code>A\\Constraint</code>。"
+
+#. list item
+#, fuzzy
+msgid "A collection of <a href=\"https://github.com/EugeneErg/collections\">eugeneerg/collections</a> (<code>public Users $members</code>, where <code>Users extends ImmutableList&lt;User&gt;</code>) is checked by the types it declares: each element of an array, and each key of a map. The types are as strict as the collection's: <code>1</code> is not a float there. A key of a class is not checked: data holds only what a key is made from."
+msgstr "<a href=\"https://github.com/EugeneErg/collections\">eugeneerg/collections</a> 的集合（<code>public Users $members</code>，其中 <code>Users extends ImmutableList&lt;User&gt;</code>）按其声明的类型检查：数组的每个元素，映射的每个键。类型与集合一样严格：<code>1</code> 不是 float。类的键不被检查：数据仅持有键所构成的内容。"
+
+#. list item
+#, fuzzy
+msgid "A date (<code>DateTimeImmutable</code>, <code>DateTimeInterface</code>) comes as an object or a string of JSON Schema's <code>date-time</code> or <code>date</code>; with <code>#[Date]</code>, <code>#[DateTime]</code> or <code>#[DateFormat]</code> the attribute tells its format."
+msgstr "日期（<code>DateTimeImmutable</code>、<code>DateTimeInterface</code>）作为对象或 JSON Schema 的 <code>date-time</code> 或 <code>date</code> 字符串；使用 <code>#[Date]</code>、<code>#[DateTime]</code> 或 <code>#[DateFormat]</code> 时，属性告知其格式。"
+
+#. list item
+#, fuzzy
+msgid "An object is checked once, however many properties hold it and even if it holds itself, a child that knows its parent. One that fails is told at each place, by its own fields; what fails inside it is told once and then named: <code>b.a must be valid: it is the same object as a.a</code>. <code>Assert::extract()</code> refuses an object that holds itself with a <code>LogicException</code>: no array can be made of it."
+msgstr "对象只被检查一次，无论有多少个属性持有它，甚至如果它持有自身，一个了解其父级的子级。失败一次会在每个位置被告知，由其自身字段；其内部失败被告知一次，然后被命名：<code>b.a must be valid: it is the same object as a.a</code>。<code>Assert::extract()</code> 拒绝自引用对象并抛出 <code>LogicException</code>：无法将其制成数组。"
+
+#. list item
+#, fuzzy
+msgid "These are ordinary rules: they compile, and PHPStan narrows <code>assert($data)</code> to <code>array|Order</code>."
+msgstr "这些是普通规则：它们会被编译，PHPStan 将 <code>assert($data)</code> 缩小为 <code>array|Order</code>。"
+
+#. list item
+#, fuzzy
+msgid "A class checked often, as for each row of a long list, is compiled by itself: see <a href=\"#compiling\">Compiling</a>."
+msgstr "经常被检查的类，如长列表的每一行，会自行编译：参见 <a href=\"#compiling\">Compiling</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "Checked, then built: <code>Assert::hydrate()</code> makes the object of the data that passes the attributes. The constructor takes the keys by name; an array becomes the class of its property (of a union, the class whose attributes it passes), a value of a backed enum its case, a date string a date (in the format of <code>#[DateFormat]</code>), an array of a collection the collection, the elements of <code>#[Each(Line::class)]</code> lines. Nothing is set after the constructor: a public property it does not take is its own to fill, need not be told, and stays as the constructor made it when the data tell it, so <code>admin: true</code> in a request makes nobody an admin. A property left with no value, and data for a class with no constructor, are a <code>LogicException</code>: a mistake in the class. An array is checked by all the constructor takes, a private or a plain parameter too, and by the type of the parameter where the property has another. So data that do not fit are a <code>ValidationException</code>, not an error of PHP from the constructor."
+msgstr "先检查，再构建：<code>Assert::hydrate()</code> 根据通过属性的数据创建对象。构造函数按名称获取键；数组成为其属性的类（对于联合类型，成为其属性通过的类），有值枚举的值成为其 case，日期字符串成为日期（按 <code>#[DateFormat]</code> 的格式），数组中的集合成为集合，<code>#[Each(Line::class)]</code> 的元素成为行。构造函数之后不再设置任何内容：它不接受的公共属性由其自身填充，无需告知，并在数据告知时保持构造函数的状态，因此请求中的 <code>admin: true</code> 不会让任何人成为管理员。未赋值的属性，以及没有构造函数的类的数据，是 <code>LogicException</code>：类的错误。数组由构造函数接受的所有内容检查，包括私有或普通参数，以及参数的类型（当属性有另一种类型时）。因此不匹配的数据是 <code>ValidationException</code>，而非构造函数的 PHP 错误。"
+
+#. paragraph
+#, fuzzy
+msgid "Keys that are not the names of the properties: <code>#[From('user_name')]</code> on a property, or <code>#[Keys(KeyCase::Snake)]</code> on the class (<code>Kebab</code>, <code>Pascal</code> too); the checks, their messages, <code>hydrate()</code> and <code>extract()</code> all use the key. An object that is made already is checked by the names of its properties, and a date in it needs no format. An enum with no values is written by the name of its case."
+msgstr "不是属性名称的键：属性上的 <code>#[From('user_name')]</code>，或类上的 <code>#[Keys(KeyCase::Snake)]</code>（<code>Kebab</code>、<code>Pascal</code> 也可）；检查、其消息、<code>hydrate()</code> 和 <code>extract()</code> 均使用该键。已创建的对象按其属性名称检查，其中的日期无需格式。无值的枚举按其 case 名称编写。"
+
+#. paragraph
+#, fuzzy
+msgid "A key of no property is let by, so an API you read may add fields. For data your own clients send, <code>extra: false</code> reports it, and a typo in an optional key does not pass unseen:"
+msgstr "无属性的键会被忽略，因此你读取的 API 可能会添加字段。对于你自己的客户端发送的数据，<code>extra: false</code> 会报告它，可选键中的拼写错误也不会被忽略："
+
+#. paragraph
+#, fuzzy
+msgid "A class inside tells it for itself. An object given instead of an array is not checked for it."
+msgstr "内部类会自行说明。给出对象而非数组时，不会对其进行此检查。"
+
+#. paragraph
+#, fuzzy
+msgid "And back: <code>Assert::extract($order)</code> gives the data <code>hydrate()</code> takes: the properties at their keys, objects inside as their data, a case as its value (or name), a date in the format of its attribute (RFC 3339 by default), a collection as an array, a file as it is."
+msgstr "反之：<code>Assert::extract($order)</code> 提供 <code>hydrate()</code> 接受的数据：属性在其键处，内部对象作为其数据，case 作为其值（或名称），日期按其属性的格式（默认 RFC 3339），集合作为数组，文件按原样。"
+
+#. heading
+#, fuzzy
+msgid "Violation codes"
+msgstr "违规代码"
+
+#. list item
+#, fuzzy
+msgid "<b>Rule name</b> (<code>lessThan</code>, <code>between</code>, <code>exists</code>, <code>type</code>, …): the rule did not hold. <code>negated</code> is <code>true</code> when it was checked through <code>not()</code>."
+msgstr "<b>规则名称</b>（<code>lessThan</code>、<code>between</code>、<code>exists</code>、<code>type</code> 等）：规则未成立。<code>negated</code> 为 <code>true</code> 表示通过 <code>not()</code> 检查。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>invalid</code>:</b> an operand cannot be checked by the rule at all (wrong type, unknown class, broken pattern). Negation does not apply here."
+msgstr "<b><code>invalid</code>：</b> 操作数无法被规则检查（类型错误、未知类、损坏的模式）。否定不适用于此。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>any</code>:</b> none of the alternatives held. The failed alternatives are listed in <code>alternatives</code>."
+msgstr "<b><code>any</code>：</b> 无任何替代方案成立。失败的替代方案列在 <code>alternatives</code> 中。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>some</code>:</b> an iterable had no elements to satisfy <code>some</code> (or <code>not(each)</code>)."
+msgstr "<b><code>some</code>：</b> 可迭代对象没有元素满足 <code>some</code>（或 <code>not(each)</code>）。"
+
+#. heading
+#, fuzzy
+msgid "Messages in other languages"
+msgstr "其他语言的消息"
+
+#. paragraph
+#, fuzzy
+msgid "Every violation keeps its message as an English template and its arguments:"
+msgstr "每个违规都保留其作为英文模板的消息及其参数："
+
+#. paragraph
+#, fuzzy
+msgid "A translation translates the template once, whatever the values. <code>DictionaryFormatter</code> takes translations written by hand:"
+msgstr "翻译一次模板，无论值如何。<code>DictionaryFormatter</code> 接受手写翻译："
+
+#. paragraph
+#, fuzzy
+msgid "Paths such as <code>items[1].qty</code> can get names, written in English and translated like templates:"
+msgstr "如 <code>items[1].qty</code> 的路径可以命名，用英文编写并像模板一样翻译："
+
+#. paragraph
+#, fuzzy
+msgid "A pattern means little to the person who typed the value. With eugene-erg/regular-expression installed (it is suggested, not required), a template of <code>regex()</code> may say <code>{example}</code>: the simplest string the pattern matches."
+msgstr "模式对输入值的人来说意义不大。安装 eugene-erg/regular-expression（建议，非必需）后，<code>regex()</code> 的模板可以说 <code>{example}</code>：模式匹配的最简单字符串。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>{example}</code> is empty where there is none: the library not installed, the rule negated, a pattern nothing matches. The English template stays <code>match {pattern}</code>; an example is yours to choose, since \"AAA-0000\" passes a pattern of codes of currencies and is none."
+msgstr "<code>{example}</code> 在没有匹配项时为空：库未安装、规则被否定，或模式无匹配项。英文模板保持 <code>match {pattern}</code>；示例由你选择，因为 \"AAA-0000\" 通过货币代码模式且无匹配项。"
+
+#. paragraph
+#, fuzzy
+msgid "For machine translation into any language, extend <code>Messages\\TemplateFormatter</code> and translate the template in <code>translate()</code>; eugene-erg/assert-icu-i18n-translator does it with eugene-erg/icu-i18n-translator."
+msgstr "如需机器翻译成任何语言，请扩展 <code>Messages\\TemplateFormatter</code> 并翻译 <code>translate()</code> 中的模板；eugene-erg/assert-icu-i18n-translator 通过 eugene-erg/icu-i18n-translator 实现了这一点。"
+
+#. heading
+#, fuzzy
+msgid "PHPStan"
+msgstr "PHPStan"
+
+#. paragraph
+#, fuzzy
+msgid "With <a href=\"https://github.com/phpstan/extension-installer\">phpstan/extension-installer</a>, PHPStan learns what a value is after a rule about it has passed; without it, add <code>vendor/eugene-erg/assert/extension.neon</code> to the <code>includes</code> of your config."
+msgstr "使用 <a href=\"https://github.com/phpstan/extension-installer\">phpstan/extension-installer</a>，PHPStan 会在规则通过后得知值的类型；否则，请将 <code>vendor/eugene-erg/assert/extension.neon</code> 添加到配置的 <code>includes</code> 中。"
+
+#. paragraph
+#, fuzzy
+msgid "Types (<code>isString()</code>, <code>type('int|string')</code>, <code>instanceOf()</code>), strict <code>equal()</code> and <code>in()</code> with literals, <code>notEmpty()</code>, and comparisons of integers with literal integers narrow. Rules about data passed to <code>assert($data)</code> narrow nothing: they are about the data, not about a variable."
+msgstr "类型（<code>isString()</code>、<code>type('int|string')</code>、<code>instanceOf()</code>）、严格的 <code>equal()</code> 和带字面量的 <code>in()</code>、<code>notEmpty()</code>，以及整数与字面量整数的比较会进行缩小。传递给 <code>assert($data)</code> 的数据规则不会缩小任何内容：它们是关于数据，而不是关于变量。"
+
+#. paragraph
+#, fuzzy
+msgid "And it reports a list whose PHPDoc names a class that <code>#[Each]</code> does not (<code>assert.unnamedElements</code>). Assert reads attributes, not PHPDoc, so the elements would stay arrays where the code expects objects:"
+msgstr "当 PHPDoc 指定的类不被 <code>#[Each]</code> 包含时，它会报告一个列表（<code>assert.unnamedElements</code>）。Assert 读取属性而非 PHPDoc，因此元素在代码期望对象的地方将保持为数组："
+
+#. paragraph
+#, fuzzy
+msgid "Only classes data are read as are looked at: given to <code>Assert::hydrate()</code> or <code>Assert::attributes()</code>, marked by an attribute of Assert, or held by one of these. Name readers and attributes of your own in the config:"
+msgstr "只有在查看时才读取类数据：传递给 <code>Assert::hydrate()</code> 或 <code>Assert::attributes()</code>，由 Assert 属性标记，或由其中一个持有。在配置中命名你自己的读取器和属性："
+
+#. heading
+#, fuzzy
+msgid "Compiling"
+msgstr "编译"
+
+#. paragraph
+#, fuzzy
+msgid "A rule used many times can be compiled: its check is written once as plain PHP code that reads the data directly."
+msgstr "多次使用的规则可以编译：其检查作为直接读取数据的普通 PHP 代码编写一次。"
+
+#. paragraph
+#, fuzzy
+msgid "The code only answers whether the data pass; when they fail, the rule itself collects the violations, so messages never differ. Callbacks are called as they are; rule classes of your own still work: the code calls them as objects. Compiling takes longer than one check, so keep the compiled rule, as you keep the rule."
+msgstr "代码只回答数据是否通过；当失败时，规则本身收集违规，因此消息永不相同。回调按原样调用；你自己的规则类仍然有效：代码将它们作为对象调用。编译比一次检查耗时更长，因此请保留编译后的规则，如同保留规则一样。"
+
+#. paragraph
+#, fuzzy
+msgid "A long list needs no call: <code>each()</code> compiles the rule of its elements in the process after 40 checks, about what compiling costs, and a class with attributes is compiled the same way. So a request with a few rows compiles nothing, a list of 1000 rows is checked about 6× faster and becomes objects about 4× faster, and a long-living worker compiles the classes it uses. There is nothing to set up, no files to write and none to clear. A rule with a callback or a rule class of your own is never compiled by itself: your code is called once for each value."
+msgstr "长列表无需调用：<code>each()</code> 在处理过程中在 40 次检查后编译其元素的规则，大约相当于编译的成本，带有属性的类也以同样的方式编译。因此，少量行的请求不编译任何内容，1000 行的列表检查速度快约 6 倍，转换为对象的速度快约 4 倍，长期运行的工作进程会编译其使用的类。无需设置，无需写入文件，也无需清除文件。带有回调或你自己的规则类的规则永远不会自行编译：你的代码对每个值调用一次。"
+
+#. paragraph
+#, fuzzy
+msgid "The code is pruned as it is written: a check made already on the same path is not made again, and a length, a count or a proven int needs no number guard before a comparison."
+msgstr "代码在编写时即被精简：同一路径上已进行的检查不会重复，长度、计数或已证明的整数在比较前不需要数字保护。"
+
+#. paragraph
+#, fuzzy
+msgid "For a hot path, the check as a plain function: no object is made for data that pass."
+msgstr "对于热路径，检查作为普通函数：通过的数据不会创建对象。"
+
+#. heading
+#, fuzzy
+msgid "Before the objects are made"
+msgstr "在对象创建之前"
+
+#. paragraph
+#, fuzzy
+msgid "A container that puts services into the data asks two things of a class: what it takes, and whether what it is about to get fits, with nothing made yet."
+msgstr "将服务放入数据的容器要求类做两件事：它需要什么，以及即将获取的内容是否符合，且在创建任何内容之前。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Assert::parameters()</code> gives a <code>Parameter</code> for each parameter of the constructor, with <code>name</code>, <code>key</code>, <code>classes</code>, <code>intersections</code> (<code>A&amp;B</code>), <code>union</code>, <code>nullable</code> and <code>required</code>. It is read once, by what <code>hydrate()</code> itself builds with."
+msgstr "<code>Assert::parameters()</code> 为构造函数的每个参数提供 <code>Parameter</code>，包含 <code>name</code>、<code>key</code>、<code>classes</code>、<code>intersections</code> (<code>A&amp;B</code>)、<code>union</code>、<code>nullable</code> 和 <code>required</code>。它被读取一次，由 <code>hydrate()</code> 自身构建。"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>Promise</code> stands in the data for an object that is not made yet, and <code>Assert::inspect()</code> checks such data:"
+msgstr "<code>Promise</code> 在数据中代表尚未创建的对象，<code>Assert::inspect()</code> 检查此类数据："
+
+#. list item
+#, fuzzy
+msgid "<b>A promise fits</b> where an object of its class would: the class itself, a child, what implements the interface. Otherwise it is a violation as any: \"repo must be of type array|Repo, Clock given\"."
+msgstr "<b>承诺匹配</b> 其类的对象所在的位置：该类本身、子类、实现接口的内容。否则，它就是任何违规一样：\"repo must be of type array|Repo, Clock given\"。"
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing is made</b>: neither the promised class nor a default like <code>= new Clock()</code>; no question of <code>known()</code> is asked. Callbacks and rule classes of your own do run where no promise is in their sight."
+msgstr "<b>不创建任何内容</b>：既不创建承诺的类，也不创建像 <code>= new Clock()</code> 这样的默认值；不询问 <code>known()</code>。回调和你自己的规则类在没有承诺在其视野中时会运行。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>unchecked</code></b> lists each rule that needs what is inside a promised object, and each question of <code>known()</code>. A rule that fails or holds without them is not there."
+msgstr "<b><code>unchecked</code></b> 列出每个需要承诺对象内部内容的规则，以及每个 <code>known()</code> 问题。失败或无需它们即可成立的规则不在其中。"
+
+#. list item
+#, fuzzy
+msgid "Any other check takes a promise for the object it is, and <code>hydrate()</code> refuses one with a <code>LogicException</code>: it is a mistake of the code, not of the data."
+msgstr "任何其他检查将承诺视为其对象，<code>hydrate()</code> 会带 <code>LogicException</code> 拒绝它：这是代码错误，而非数据错误。"
+
+#. heading
+#, fuzzy
+msgid "What the data cannot tell"
+msgstr "数据无法告诉你的事"
+
+#. paragraph
+#, fuzzy
+msgid "Whether a user exists or an email is taken, a database knows. <code>known()</code> takes a function that is given values and returns those it knows:"
+msgstr "用户是否存在或电子邮件是否已被占用，数据库知道。<code>known()</code> 接受一个函数，该函数接收值并返回已知的值："
+
+#. list item
+#, fuzzy
+msgid "<b>It is asked once</b> about all the values of the data: a list of 1000 lines is one query, not 1000."
+msgstr "<b>只询问一次</b> 关于数据中所有值：1000 行的列表是一次查询，而不是 1000 次。"
+
+#. list item
+#, fuzzy
+msgid "<b>It is asked last</b>, only when the rest of the data holds: what is no int never reaches the database, and a list longer than its <code>#[Count]</code> allows neither."
+msgstr "<b>最后询问</b>，仅在数据其余部分成立时：不是整数的永远不会到达数据库，且超过其 <code>#[Count]</code> 允许的列表也不会。"
+
+#. list item
+#, fuzzy
+msgid "What else tells a value goes <code>with</code> it: <code>Assert::known(Assert::ref('slug'), $find, 'be taken', with: ['tenant' =&gt; Assert::ref('tenantId')])</code> gives arrays of <code>value</code> and <code>tenant</code>, and takes some of them back."
+msgstr "关于值的其他描述通过 <code>with</code> 实现：<code>Assert::known(Assert::ref('slug'), $find, 'be taken', with: ['tenant' =&gt; Assert::ref('tenantId')])</code> 提供 <code>value</code> 和 <code>tenant</code> 的数组，并从中取回部分内容。"
+
+#. list item
+#, fuzzy
+msgid "<code>5</code> and <code>\"5\"</code> are one value; two strings are the same letter by letter, whatever the collation of the database."
+msgstr "<code>5</code> 和 <code>\"5\"</code> 是同一个值；两个字符串逐字母相同，无论数据库的排序规则如何。"
+
+#. paragraph
+#, fuzzy
+msgid "As an attribute, for classes and <code>Assert::hydrate()</code>; where it stands among the others does not matter:"
+msgstr "作为属性，用于类和 <code>Assert::hydrate()</code>；它在其他属性中的位置不重要："
+
+#. paragraph
+#, fuzzy
+msgid "For a database, <code>Lookup\\Search</code> does the comparing, over a <code>Lookup\\Rows</code> of two queries; the adapters of <a href=\"https://github.com/EugeneErg/assert-laravel\">Laravel</a> and <a href=\"https://github.com/EugeneErg/assert-symfony\">Symfony</a> have <code>#[Exists]</code> and <code>#[Unique]</code> ready."
+msgstr "对于数据库，<code>Lookup\\Search</code> 通过两个查询的 <code>Lookup\\Rows</code> 进行比较；<a href=\"https://github.com/EugeneErg/assert-laravel\">Laravel</a> 和 <a href=\"https://github.com/EugeneErg/assert-symfony\">Symfony</a> 的适配器已准备好 <code>#[Exists]</code> 和 <code>#[Unique]</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The answer is true when it is given. Of two requests at the same moment both may find an email free: keep the unique index too."
+msgstr "答案在给定时为真。在同一时刻的两个请求中，两者都可能发现电子邮件可用：也要保留唯一索引。"
+
+#. paragraph
+#, fuzzy
+msgid "A question is asked at once, for each value, where the answer is needed right away: in the condition of <code>when()</code>, before other rules of a chain, inside a rule class of your own and in <code>Compiled::closure()</code>."
+msgstr "问题会立即询问，针对每个值，在需要立即得到答案的地方：在 <code>when()</code> 的条件中，在链式规则之前，在你自己的规则类中，以及在 <code>Compiled::closure()</code> 中。"
+
+#. heading
+#, fuzzy
+msgid "Custom rules"
+msgstr "自定义规则"
+
+#. paragraph
+#, fuzzy
+msgid "Extend <code>EugeneErg\\Assert\\Rule</code> and implement <code>check(Context $context, bool $negated): list&lt;Violation&gt;</code>. For a simple predicate, <code>Assert::callback($subject, fn (mixed $v): bool =&gt; ..., 'be a prime number')</code> is usually enough."
+msgstr "扩展 <code>EugeneErg\\Assert\\Rule</code> 并实现 <code>check(Context $context, bool $negated): list&lt;Violation&gt;</code>。对于简单的谓词，<code>Assert::callback($subject, fn (mixed $v): bool =&gt; ..., 'be a prime number')</code> 通常就足够了。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. paragraph
+#, fuzzy
+msgid "The codebase is kept at 100% line coverage and 100% mutation score (MSI)."
+msgstr "代码库保持 100% 行覆盖率和 100% 突变分数（MSI）。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/Assert/blob/main/LICENSE\">MIT</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/Assert/blob/main/LICENSE\">MIT</a>"

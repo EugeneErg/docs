@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "laravel-syntax-icu-i18n-translator"
+msgstr "laravel-syntax-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel message syntax for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: <code>:name</code> placeholders and <code>a|b</code> plurals with <code>{0}</code> and <code>[2,19]</code> conditions, turned into ICU MessageFormat for translation and written back as Laravel lines."
+msgstr "Laravel 消息语法用于 <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>：<code>:name</code> 占位符和带有 <code>{0}</code> 和 <code>[2,19]</code> 条件的 <code>a|b</code> 复数形式，转换为 ICU MessageFormat 以供翻译，并写回为 Laravel 行。"
+
+#. paragraph
+#, fuzzy
+msgid "It is a syntax, not a file format: give it to a file formatter."
+msgstr "这是一种语法，而非文件格式：将其交给文件格式化程序。"
+
+#. paragraph
+#, fuzzy
+msgid "Requires <code>ext-intl</code>."
+msgstr "需要 <code>ext-intl</code>。"
+
+#. heading
+#, fuzzy
+msgid "Placeholders"
+msgstr "占位符"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "ICU"
+msgstr "ICU"
+
+#. table cell
+#, fuzzy
+msgid "<code>{Name}</code>, <code>{NAME}</code>: Laravel fills each with its own case, so they stay separate variables"
+msgstr "<code>{Name}</code>，<code>{NAME}</code>：Laravel 为每个填充其自身大小写，因此它们保持为独立变量"
+
+#. table cell
+#, fuzzy
+msgid "<code>:count</code> in a plural form"
+msgstr "复数形式中的 <code>:count</code>"
+
+#. table cell
+#, fuzzy
+msgid "text, quoted in ICU"
+msgstr "ICU 中引用的文本"
+
+#. paragraph
+#, fuzzy
+msgid "A placeholder is <code>:</code> followed by a letter or <code>_</code>, then letters, digits and <code>_</code>: <code>10:30</code> is text. Laravel itself replaces only the keys it is given, so <code>Note:important</code> is read as a placeholder here and stays <code>Note:important</code> at runtime unless an <code>important</code> key is passed."
+msgstr "占位符是 <code>:</code> 后跟一个字母或 <code>_</code>，然后是字母、数字和 <code>_</code>：<code>10:30</code> 是文本。Laravel 本身只替换它给定的键，因此 <code>Note:important</code> 此处被读作占位符，并在运行时保持为 <code>Note:important</code>，除非传递了 <code>important</code> 键。"
+
+#. heading
+#, fuzzy
+msgid "Plurals"
+msgstr "复数"
+
+#. paragraph
+#, fuzzy
+msgid "A line with <code>|</code> is a plural over <code>:count</code>, as <code>trans_choice()</code> reads it. The conversion asks Laravel rather than imitating it: Laravel's own <code>MessageSelector</code> says what each number shows, php-intl says which CLDR category each number is in. The ICU message then shows <b>the same text for every whole number</b>:"
+msgstr "带有 <code>|</code> 的行是对 <code>:count</code> 的复数形式，如 <code>trans_choice()</code> 所读取的。转换询问 Laravel 而非模仿它：Laravel 自身的 <code>MessageSelector</code> 说明每个数字显示什么，php-intl 说明每个数字属于哪个 CLDR 类别。ICU 消息随后为每个整数显示 <b>相同的文本</b>："
+
+#. list item
+#, fuzzy
+msgid "the text most numbers of a category get becomes that category (<code>one</code>, <code>few</code>, <code>many</code>, …);"
+msgstr "类别中大多数数字获得的文本成为该类别（<code>one</code>、<code>few</code>、<code>many</code>、…）；"
+
+#. list item
+#, fuzzy
+msgid "numbers that get something else become <code>=N</code>. <code>[2,19]</code> is listed number by number, as ICU has no ranges;"
+msgstr "获得其他内容的数字成为 <code>=N</code>。<code>[2,19]</code> 逐个数字列出，因为 ICU 没有范围；"
+
+#. list item
+#, fuzzy
+msgid "<code>[20,*]</code> and the plain forms become the categories, as they cover numbers without end."
+msgstr "<code>[20,*]</code> 和普通形式成为类别，因为它们涵盖无穷无尽的数字。"
+
+#. paragraph
+#, fuzzy
+msgid "Back to Laravel, there is one form per Laravel plural index, followed by <code>{N}</code> and <code>[a,b]</code> conditions for the numbers that differ, consecutive numbers merged into ranges. When every form is the same text, the line is written as people write it: <code>{0} None|[1,*] :count items</code>. Every line is checked against <code>MessageSelector</code> before it is returned, and refused if any number would show something else."
+msgstr "返回 Laravel 时，每个 Laravel 复数索引有一个形式，后跟 <code>{N}</code> 和 <code>[a,b]</code> 条件，用于不同的数字，连续数字合并为范围。当每个形式都是相同文本时，该行按人们书写的方式写入：<code>{0} None|[1,*] :count items</code>。每行在返回前都会针对 <code>MessageSelector</code> 进行检查，如果任何数字会显示其他内容，则会被拒绝。"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel's quirks are kept, not fixed. In <code>{0} No apples|:count apple|:count apples</code> (en) the number 1 shows <code> No apples</code>, because conditions keep their place in the form list; the ICU message says so too."
+msgstr "Laravel 的特性被保留，而非修复。在 <code>{0} No apples|:count apple|:count apples</code> (en) 中，数字 1 显示 <code> No apples</code>，因为条件在形式列表中保持其位置；ICU 消息也如此说明。"
+
+#. paragraph
+#, fuzzy
+msgid "Limits, to keep messages readable and the check fast:"
+msgstr "限制，以保持消息可读且检查快速："
+
+#. list item
+#, fuzzy
+msgid "at most 1000 exact numbers (<code>=N</code>) per message;"
+msgstr "每条消息最多 1000 个精确数字（<code>=N</code>）；"
+
+#. list item
+#, fuzzy
+msgid "condition bounds up to 100 000."
+msgstr "条件边界最高 100 000。"
+
+#. paragraph
+#, fuzzy
+msgid "Notes:"
+msgstr "备注："
+
+#. list item
+#, fuzzy
+msgid "Whole numbers are compared from 0 to 1099 (past the largest bound plus 200, if it is higher) and at a few large numbers. Laravel rules repeat every 10 or 100, so this covers them."
+msgstr "整数从 0 到 1099 进行比较（超过最大边界加 200，如果更高），并在少数大数字上进行比较。Laravel 规则每 10 或 100 重复一次，因此这涵盖了它们。"
+
+#. list item
+#, fuzzy
+msgid "Fractions: where no whole number is <code>other</code> (ru, pl, uk…), ICU <code>other</code> gets the form of large numbers. Laravel has no fraction rules, so <code>other</code> is dropped on the way back."
+msgstr "分数：在没有整数为 <code>other</code> 的地方（ru, pl, uk…），ICU <code>other</code> 获得大数字的形式。Laravel 没有分数规则，因此 <code>other</code> 在返回时被丢弃。"
+
+#. list item
+#, fuzzy
+msgid "<code>#</code> shows the number as the locale writes it (<code>10,000</code>), Laravel shows <code>10000</code>. This matters only while the message is in ICU: the line written back has <code>:count</code> again."
+msgstr "<code>#</code> 按区域设置显示数字（<code>10,000</code>），Laravel 显示 <code>10000</code>。这仅在消息为 ICU 时才重要：写回的行再次具有 <code>:count</code>。"
+
+#. list item
+#, fuzzy
+msgid "Spaces at the ends of a form are not part of it. Laravel trims a form chosen by a condition, but not one it falls back to: <code>{1} :count file|[2,*] :count files</code> shows \" 0 files\" for 0. Both ways the text is taken without them, so such a line comes back from a translation as <code>{1} :count file|[2,*] :count files</code>, not as an error."
+msgstr "表单两端的空格不是表单的一部分。Laravel 修剪由条件选择的表单，但不修剪其回退到的表单：<code>{1} :count file|[2,*] :count files</code> 对于 0 显示 \" 0 files\"。两种方式都不带空格获取文本，因此这样的行从翻译返回为 <code>{1} :count file|[2,*] :count files</code>，而不是错误。"
+
+#. list item
+#, fuzzy
+msgid "The locale goes to Laravel as it is: <code>MessageSelector</code> knows <code>pt_BR</code> but not <code>pt-BR</code>. Use the locale strings your application uses."
+msgstr "区域设置按原样传递给 Laravel：<code>MessageSelector</code> 知道 <code>pt_BR</code> 但不知道 <code>pt-BR</code>。使用您的应用程序使用的区域设置字符串。"
+
+#. heading
+#, fuzzy
+msgid "What has no Laravel form"
+msgstr "没有 Laravel 形式的内容"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fromIcu()</code> throws <code>LaravelSyntaxException</code> (a <code>TranslatorExceptionInterface</code>) for:"
+msgstr "<code>fromIcu()</code> 对以下内容抛出 <code>LaravelSyntaxException</code>（一个 <code>TranslatorExceptionInterface</code>）："
+
+#. list item
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, several plurals in one message, a plural inside a plural;"
+msgstr "<code>select</code>、<code>selectordinal</code>、一条消息中的多个复数形式、复数内嵌套复数；"
+
+#. list item
+#, fuzzy
+msgid "a plural over a variable other than <code>count</code> (trans_choice fills <code>:count</code>), or with <code>offset</code>;"
+msgstr "对 <code>count</code> 以外变量的复数形式（trans_choice 填充 <code>:count</code>），或带有 <code>offset</code>；"
+
+#. list item
+#, fuzzy
+msgid "dates, times and formatted numbers (<code>{n, number, percent}</code>); a plain <code>{n, number}</code> becomes <code>:n</code>;"
+msgstr "日期、时间和格式化数字（<code>{n, number, percent}</code>）；普通 <code>{n, number}</code> 变为 <code>:n</code>；"
+
+#. list item
+#, fuzzy
+msgid "<code>|</code> in text: Laravel would split the line on it;"
+msgstr "文本中的 <code>|</code>：Laravel 会按它拆分行；"
+
+#. list item
+#, fuzzy
+msgid "a plural form that starts like a condition (<code>[1] …</code>)."
+msgstr "以条件开头的复数形式（<code>[1] …</code>）。"
+
+#. paragraph
+#, fuzzy
+msgid "Text around a plural is moved into each form: <code>You have {count, plural, one {# apple} other {# apples}}</code> becomes <code>You have :count apple|You have :count apples</code>."
+msgstr "复数周围的文本被移入每个形式：<code>You have {count, plural, one {# apple} other {# apples}}</code> 变为 <code>You have :count apple|You have :count apples</code>。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. paragraph
+#, fuzzy
+msgid "The tests compare both directions with Laravel's <code>MessageSelector</code> and php-intl's <code>MessageFormatter</code> for every number from 0 to 999."
+msgstr "测试使用 Laravel 的 <code>MessageSelector</code> 和 php-intl 的 <code>MessageFormatter</code> 比较两个方向，针对 0 到 999 的每个数字。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "至 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "直到 2028-12-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"

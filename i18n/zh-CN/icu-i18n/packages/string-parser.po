@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "string-parser"
+msgstr "string-parser"
+
+#. paragraph
+#, fuzzy
+msgid "Splits a string into a tree of named regions described by a small grammar: each region starts and ends at a regular expression and may contain other regions."
+msgstr "将字符串拆分为由小语法描述的命名区域树：每个区域在正则表达式处开始和结束，并可包含其他区域。"
+
+#. quote
+#, fuzzy
+msgid "<b>Superseded by <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>.</b> This package gets no new features. The ecosystem no longer uses it: since 3.0 <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> parses with peg-parser, and so does the PO formatter. A region becomes a <code>Peg::node()</code> between its start and end patterns; unlike this package, peg-parser also says where and why a string does not match."
+msgstr "<b>已被 <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a> 取代。</b> 此包不再添加新功能。生态系统不再使用它：自 3.0 起，<a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> 使用 peg-parser 进行解析，PO 格式化程序也是如此。区域在其开始和结束模式之间变为 <code>Peg::node()</code>；与本包不同，peg-parser 还会说明字符串不匹配的位置和原因。"
+
+#. paragraph
+#, fuzzy
+msgid "The subject is read character by character (UTF-8). At every character the children of the current region are tried first, then its end pattern. Patterns are PCRE without delimiters, matched with the <code>u</code> and <code>s</code> flags."
+msgstr "主体按字符（UTF-8）逐个读取。在每个字符处，先尝试当前区域的子区域，再尝试其结束模式。模式为不带分隔符的 PCRE，使用 <code>u</code> 和 <code>s</code> 标志匹配。"
+
+#. heading
+#, fuzzy
+msgid "Grammar"
+msgstr "语法"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Root</code> is the outer region, <code>Item</code> a region inside another; their options:"
+msgstr "<code>Root</code> 是外部区域，<code>Item</code> 是另一个区域内的区域；其选项："
+
+#. table cell
+#, fuzzy
+msgid "Option"
+msgstr "选项"
+
+#. table cell
+#, fuzzy
+msgid "Default"
+msgstr "默认"
+
+#. table cell
+#, fuzzy
+msgid "Meaning"
+msgstr "含义"
+
+#. table cell
+#, fuzzy
+msgid "(Root: <code>null</code>, from the start)"
+msgstr "(Root: <code>null</code>，从开始处)"
+
+#. table cell
+#, fuzzy
+msgid "where the region begins"
+msgstr "区域开始的位置"
+
+#. table cell
+#, fuzzy
+msgid "(Root: <code>null</code>, to the end)"
+msgstr "(Root: <code>null</code>，到结束处)"
+
+#. table cell
+#, fuzzy
+msgid "where it ends"
+msgstr "区域结束的位置"
+
+#. table cell
+#, fuzzy
+msgid "the start is the beginning of the region's text instead of being skipped"
+msgstr "开始处为区域文本的开头，而非被跳过"
+
+#. table cell
+#, fuzzy
+msgid "Item <code>true</code>, Root <code>false</code>"
+msgstr "Item <code>true</code>，Root <code>false</code>"
+
+#. table cell
+#, fuzzy
+msgid "the end is consumed and kept as the last value of the region"
+msgstr "结束被消耗并保留为区域的最后一个值"
+
+#. table cell
+#, fuzzy
+msgid "<code>false</code> leaves the text of the region out; <code>null</code> (Item) puts its values into the parent"
+msgstr "<code>false</code> 将区域文本排除在外；<code>null</code> (Item) 将其值放入父区域"
+
+#. table cell
+#, fuzzy
+msgid "removed from every value: <b>whitespace is left out by default</b>"
+msgstr "从每个值中移除：<b>默认情况下留出空白</b>"
+
+#. table cell
+#, fuzzy
+msgid "a value matching it throws <code>ParseException</code>"
+msgstr "匹配它的值会抛出 <code>ParseException</code>"
+
+#. table cell
+#, fuzzy
+msgid "regions that can start inside, by name"
+msgstr "可在内部开始的区域，按名称"
+
+#. heading
+#, fuzzy
+msgid "Things to know"
+msgstr "需知事项"
+
+#. list item
+#, fuzzy
+msgid "<b>Whitespace is removed by default</b> (<code>exclude: '\\s'</code>). For text, pass <code>exclude: null</code>."
+msgstr "<b>默认情况下移除空白</b> (<code>exclude: '\\s'</code>)。对于文本，请传递 <code>exclude: null</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>includeEnd: false</code> does not consume the end</b>: the parent reads it again, as text or as the start of another region. <code>a(b)c</code> with a <code>(</code>…<code>)</code> region that excludes its end gives <code>a</code>, <code>group(b)</code>, <code>)c</code>."
+msgstr "<b><code>includeEnd: false</code> 不消耗结束</b>：父区域会再次读取它，作为文本或另一个区域的开始。<code>a(b)c</code> 配合一个排除其结束的 <code>(</code>…<code>)</code> 区域，结果为 <code>a</code>、<code>group(b)</code>、<code>)c</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b>: a quoted string with <code>\\\"</code> ends at <code>(?&lt;!\\\\)(?:\\\\\\\\)*\"</code>, a quote after an even number of backslashes. <code>(?&lt;!\\\\)\"</code> alone does not end <code>\"C:\\\\\"</code>. The backslashes before the closing quote are in the end value, so join the values to get the text."
+msgstr "<b>转义</b>：带 <code>\\\"</code> 的引号字符串在 <code>(?&lt;!\\\\)(?:\\\\\\\\)*\"</code> 处结束，即在偶数个反斜杠后的引号处结束。<code>(?&lt;!\\\\)\"</code> 单独使用不会结束 <code>\"C:\\\\\"</code>。结束引号前的反斜杠位于结束值中，因此需连接各值以获取文本。"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "错误"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ParseException</code> (a <code>LogicException</code>) says where: <code>lineNumber</code>, <code>column</code> (from 1, in characters) and <code>offset</code> (from 0). An unclosed region is reported where it was opened:"
+msgstr "<code>ParseException</code> (一个 <code>LogicException</code>) 会说明位置：<code>lineNumber</code>、<code>column</code> (从 1 开始，按字符计) 和 <code>offset</code> (从 0 开始)。未关闭的区域会在其打开处报告："
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"

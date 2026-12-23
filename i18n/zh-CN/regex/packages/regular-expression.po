@@ -1,0 +1,962 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "regular-expression"
+msgstr "正则表达式"
+
+#. paragraph
+#, fuzzy
+msgid "Random strings from PCRE patterns, for tests: strings a pattern matches, of the length you ask for, and strings it does not match — near misses that find the bugs in validation. It reads the whole PCRE2 syntax PHP uses (lookarounds, backreferences, recursion, conditionals, verbs) and finds a string for every pattern of the PCRE2 test suite that has one. Around it, patterns as objects: matching, replacing and splitting with exceptions instead of <code>preg_*</code>'s silent <code>false</code> and <code>null</code>, and the syntax tree of a pattern."
+msgstr "来自 PCRE 模式的随机字符串，用于测试：模式匹配的字符串，按您要求的长度，以及不匹配的字符串——能发现验证漏洞的近似匹配。它读取 PHP 使用的完整 PCRE2 语法（环视、反向引用、递归、条件分支、动词），并为 PCRE2 测试套件中每个有匹配项的模式找到一个字符串。围绕它，将模式作为对象：使用异常而非 <code>preg_*</code> 静默返回的 <code>false</code> 和 <code>null</code> 进行匹配、替换和分割，以及模式的语法树。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/regex/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
+msgstr "<b>文档：</b> https://eugeneerg.github.io/docs/regex/ — 指南、食谱以及与 composer/pcre、spatie/regex、T-Regx、PHPRegex 和 ReverseRegex 的比较。"
+
+#. paragraph
+#, fuzzy
+msgid "The pattern is the object, the tools take it: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Each is a class of its own, with what it can be given — rules, passes, a random source — and none is a method of the pattern."
+msgstr "模式即对象，工具接收它：<code>StringGenerator</code>、<code>Lint\\Linter</code>、<code>Optimize\\Optimizer</code>、<code>ReDoS\\Detector</code>、<code>Explain\\Explainer</code>、<code>Pcre\\Requirements</code>。每个都是独立的类，拥有它可接受的内容——规则、通行证、随机源——且没有一个是模式的方法。"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "生成字符串"
+
+#. paragraph
+#, fuzzy
+msgid "A string the whole pattern matches: the tree is walked with random choices (a branch, a repeat count, a character of a class), backreferences repeat what their group made, subroutine calls and recursion make the group again, conditionals follow their condition. Characters come from printable ASCII first, then from the rest of Latin-1 or Unicode when a class (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) allows none of those."
+msgstr "整个模式匹配的字符串：语法树随机选择进行遍历（一个分支、一个重复次数、一个类中的字符），反向引用重复其组生成的内容，子程序调用和递归重新生成该组，条件分支遵循其条件。字符首先来自可打印 ASCII，然后来自 Latin-1 或 Unicode 的其余部分，当一个类（<code>\\p{Linear_B}</code>、<code>[^\\x00-\\x7f]</code>）不允许这些字符时。"
+
+#. paragraph
+#, fuzzy
+msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>Generation\\NoStringFoundException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
+msgstr "环视、<code>\\b</code>、<code>^</code> 和 <code>$</code> 在其位置处被检查，违反其中一个的序列会被重新生成；正向后行视也可能将其文本写在先前内容的末尾之上，因此 <code>(?&gt;.*)(?&lt;=abcd)</code> 或 <code>([ab])...(?&lt;=\\1)z</code> 会立即匹配。一个带有末尾锚点且后面必须有更多文本的分支（<code>(\\s|$)</code> 在 <code>\\w+</code> 之前）不会被选取。<code>(*ACCEPT)</code> 结束它所在的子程序调用或匹配。每个字符串在返回前都会与整个模式进行匹配。一个没有字符串作为整体匹配的模式（<code>a^b</code>、<code>(?&lt;=a)b</code>、无限递归）在 <code>attempts</code> 次尝试后抛出 <code>Generation\\NoStringFoundException</code>，而一个长度超过 <code>maxLength</code> 的模式会立即抛出。在 PCRE2 测试套件中，每个套件中某个主题作为整体匹配的 1 378 个模式都能找到一个字符串。"
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "用于搜索的模式"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern made to search a text may match no string as a whole: <code>(And|Or)(?=[A-Z])</code> wants a letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in, as <code>preg_match()</code> searches — the lookaheads at its end and the lookbehinds at its start made into text around the match:"
+msgstr "一个用于搜索文本的模式可能不匹配任何字符串作为整体：<code>(And|Or)(?=[A-Z])</code> 要求匹配后有一个字母。<code>generateContaining()</code> 生成一个模式能在其中找到匹配的字符串，如同 <code>preg_match()</code> 搜索一样——末尾的环视和开头的后行视被转换为匹配周围的文本："
+
+#. heading
+#, fuzzy
+msgid "With Faker"
+msgstr "使用 Faker"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$faker-&gt;seed()</code> makes the strings repeat. <code>fakerphp/faker</code> is not a dependency: install it yourself."
+msgstr "<code>$faker-&gt;seed()</code> 使字符串可重复。<code>fakerphp/faker</code> 不是依赖项：请自行安装。"
+
+#. heading
+#, fuzzy
+msgid "The simplest string, for people to read"
+msgstr "最简单的字符串，供人阅读"
+
+#. paragraph
+#, fuzzy
+msgid "The first branch, the fewest repeats, the plainest character of each class — a small letter, a capital, a digit, other printable ASCII — and the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed and any character. No randomness: a pattern gives the same string every time and in every 3.x release, held by a test over 671 real patterns. For examples in documentation and in messages. A pattern that cannot match throws <code>Generation\\NoStringFoundException</code>."
+msgstr "第一个分支、最少的重复、每个类中最普通的字符——小写字母、大写字母、数字、其他可打印 ASCII——以及按原样写出的大小写。当环视或反向引用拒绝该字符串时，搜索会使用固定种子和任何字符继续。无随机性：模式每次都给出相同的字符串，并在每个 3.x 版本中保持一致，由针对 671 个真实模式的测试保证。用于文档和消息中的示例。无法匹配的模式会抛出 <code>Generation\\NoStringFoundException</code>。"
+
+#. heading
+#, fuzzy
+msgid "Length, several strings, strings that do not match"
+msgstr "长度、多个字符串、不匹配的字符串"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points in UTF mode, bytes otherwise. With a length the walk aims at it: a length is picked between the bounds, and branches and repeat counts are picked so the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups, so <code>/(..)\\1/</code> is known to make only 4 characters and asking it for 3 throws at once. On the PCRE2 test suite, every length a pattern was seen to make was hit."
+msgstr "长度以字符计：UTF 模式下为码点，否则为字节。指定长度时，遍历会瞄准它：在边界之间选取一个长度，并选择分支和重复次数，使各部分加起来等于它。子程序调用和反向引用按其组的长度计算，因此 <code>/(..)\\1/</code> 已知只生成 4 个字符，要求 3 个字符会立即抛出。在 PCRE2 测试套件中，模式曾生成的每个长度都能命中。"
+
+#. paragraph
+#, fuzzy
+msgid "A non-matching string is most often a matching one with a character taken out, put in, changed or moved — a near miss, the kind that finds bugs in validation — and sometimes a random one, made from characters of the pattern and printable ASCII. A pattern that matches every string (<code>/.*/s</code>) throws after <code>attempts</code> tries."
+msgstr "不匹配的字符串通常是一个匹配的字符串，其中一个字符被移除、插入、更改或移动——一种近似匹配，能发现验证漏洞的那种——有时是一个随机字符串，由模式中的字符和可打印 ASCII 生成。一个匹配每个字符串的模式（<code>/.*/s</code>）在 <code>attempts</code> 次尝试后抛出。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> returns different strings; when <code>attempts</code> strings in a row repeat ones already found (<code>/a|b/</code> has only two), it throws and says how many it found."
+msgstr "<code>generateMany()</code> 返回不同的字符串；当连续 <code>attempts</code> 个字符串重复已找到的字符串时（<code>/a|b/</code> 只有两个），它会抛出并说明找到了多少个。"
+
+#. heading
+#, fuzzy
+msgid "Checked against PCRE"
+msgstr "针对 PCRE 检查"
+
+#. paragraph
+#, fuzzy
+msgid "<code>PcreConformanceTest</code> reads the 3 000+ patterns of the PCRE2 test suite (see <code>tests/Fixtures</code>) as normal and as extended patterns, and checks every one the installed PCRE compiles against PCRE itself: the groups are PCRE's; the pattern written back compiles, reads back to itself and matches each of the suite's 6 600 subjects exactly as the original; every match is within the computed lengths."
+msgstr "<code>PcreConformanceTest</code> 读取 PCRE2 测试套件中的 3000 多个模式（见 <code>tests/Fixtures</code>），作为普通模式和扩展模式，并检查已安装的 PCRE 编译的每个模式与 PCRE 本身：组是 PCRE 的；模式写回后能编译，读回自身，并与套件的 6600 个主题完全像原始模式一样匹配；每个匹配都在计算的长度范围内。"
+
+#. paragraph
+#, fuzzy
+msgid "The grammar is a PEG grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>."
+msgstr "语法是 <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a> 的 PEG 语法。"
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "匹配和替换"
+
+#. list item
+#, fuzzy
+msgid "A match holds only the groups that took part in it: an optional group that did not is missing (<code>group()</code> gives null, <code>has()</code> false), not <code>''</code>. <code>capture()</code> gives a group's text with its offset in bytes."
+msgstr "匹配仅保留参与的组：未参与的可选组缺失（<code>group()</code> 返回 null，<code>has()</code> 返回 false），而不是 <code>''</code>。<code>capture()</code> 返回组的文本及其字节偏移量。"
+
+#. list item
+#, fuzzy
+msgid "Every <code>preg_*</code> error — the backtrack limit, broken UTF-8 — throws <code>RegularExpressionException</code>; it is never taken for \"no match\"."
+msgstr "每个 <code>preg_*</code> 错误——回溯限制、损坏的 UTF-8——都会抛出 <code>RegularExpressionException</code>；它永远不会用于“无匹配”。"
+
+#. list item
+#, fuzzy
+msgid "An invalid pattern or modifier throws <code>InvalidPatternException</code> (a <code>RegularExpressionException</code>) when the object is created."
+msgstr "无效的模式或修饰符在创建对象时抛出 <code>InvalidPatternException</code>（一个 <code>RegularExpressionException</code>）。"
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::literal('a.b')</code> is a pattern that matches exactly that text; <code>quote()</code> gives the escaped text."
+msgstr "<code>RegularExpression::literal('a.b')</code> 是一个完全匹配该文本的模式；<code>quote()</code> 返回转义后的文本。"
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code> puts values from users into a pattern as plain text — escaped for every mode, the <code>x</code> modifier and character classes included; a list of values matches any one of them. A placeholder without a value, or a value without a placeholder, throws."
+msgstr "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code> 将用户值作为纯文本放入模式——针对每种模式、<code>x</code> 修饰符和字符类进行转义；值列表匹配其中任意一个。没有值的占位符，或没有占位符的值，会抛出异常。"
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies several patterns one after another, with one replacement for all or one each (strings and callbacks mixed)."
+msgstr "<code>RegularExpressions</code> 依次应用多个模式，对所有模式使用一个替换，或每个模式一个替换（字符串和回调混合）。"
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "由模式组成的模式"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Gluing patterns as strings breaks them without a word — <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over or is lost, two <code>(?&lt;h&gt;…)</code> do not compile; here each part keeps its meaning:"
+msgstr "传递给 <code>template()</code> 的 <code>RegularExpression</code> 作为模式的一部分插入，而非文本。将模式作为字符串拼接会在不发出警告的情况下破坏它们——第二个的 <code>\\1</code> 指向第一个的组，<code>i</code> 会溢出或丢失，两个 <code>(?&lt;h&gt;…)</code> 无法编译；在这里，每个部分都保留其含义："
+
+#. list item
+#, fuzzy
+msgid "A part is grouped where it needs to be, so <code>{{part}}+</code> repeats it whole and <code>a|b</code> stays apart. Its options (<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>) hold inside it only, and the template's do not reach in."
+msgstr "一个部分需要时会被分组，因此 <code>{{part}}+</code> 会完整重复它，而 <code>a|b</code> 保持分离。其选项（<code>i</code>、<code>m</code>、<code>s</code>、<code>x</code>、<code>n</code>、<code>U</code>）仅在其内部有效，模板的选项不会影响到内部。"
+
+#. list item
+#, fuzzy
+msgid "Group numbers move to where the groups now stand — in the parts, and in the template after them: the date's groups are 2–4 now, and a number in the template is a group of the template. Names stay; refer to a group of a part by its name."
+msgstr "组号会移动到组现在所在的位置——在各部分中，以及在模板中它们之后：日期的组现在是 2–4，模板中的一个数字是模板的一个组。名称保留；按名称引用部分的组。"
+
+#. list item
+#, fuzzy
+msgid "It throws, rather than build something else: a part in a character class or <code>(?|…)</code>, a part that calls the whole pattern with <code>(?R)</code> or has start options such as <code>(*UTF)</code>, a part that disagrees with the template on <code>u</code>, <code>D</code> or <code>A</code>, a group name given twice (unless the template has <code>J</code>)."
+msgstr "它会抛出异常，而不是构建其他东西：字符类或 <code>(?|…)</code> 中的部分，使用 <code>(?R)</code> 调用整个模式或具有 <code>(*UTF)</code> 等启动选项的部分，部分在 <code>u</code>、<code>D</code> 或 <code>A</code> 上与模板不一致的部分，给出两次的组名（除非模板有 <code>J</code>）。"
+
+#. list item
+#, fuzzy
+msgid "Anchors stay as written: a validator <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code> inside the template. The linter points out an anchor that can no longer match where it stands."
+msgstr "锚点按原样保留：验证器 <code>/^\\d{4}$/</code> 在模板中保留其 <code>^</code> 和 <code>$</code>。linter 会指出不再能在其位置匹配的锚点。"
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text: <code>['x' =&gt; [$date, 'today']]</code> is one of them."
+msgstr "列表可以混合部分和文本：<code>['x' =&gt; [$date, 'today']]</code> 是其中之一。"
+
+#. list item
+#, fuzzy
+msgid "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> and <code>(*THEN)</code> hang on PCRE's start-of-match optimizations, which what stands before a part changes: <code>/a?(?=b(*COMMIT)c|)d/</code> finds <code>d</code> in <code>bd</code>, and with <code>(*NO_START_OPT)</code> nothing."
+msgstr "<code>(*COMMIT)</code>、<code>(*PRUNE)</code>、<code>(*SKIP)</code> 和 <code>(*THEN)</code> 依赖于 PCRE 的开始匹配优化，而位于部分之前的内容会改变这些优化：<code>/a?(?=b(*COMMIT)c|)d/</code> 在 <code>bd</code> 中找到 <code>d</code>，而使用 <code>(*NO_START_OPT)</code> 时则找不到。"
+
+#. list item
+#, fuzzy
+msgid "PHPStan and Psalm know the groups of a template made of constants, parts given as variables included."
+msgstr "PHPStan 和 Psalm 了解由常量组成的模板的组，包括作为变量给出的部分。"
+
+#. paragraph
+#, fuzzy
+msgid "The pattern, modifiers and delimiter are kept apart: <code>new RegularExpression('a/b', 'i')</code> is written as <code>/a\\/b/i</code> — the delimiter is escaped where the pattern has it unescaped. <code>fromPattern()</code> reads one written with any delimiter, <code>{…}</code> and the other mirrored pairs too."
+msgstr "模式、修饰符和分隔符被分开保存：<code>new RegularExpression('a/b', 'i')</code> 写为 <code>/a\\/b/i</code>——分隔符在模式中未转义的地方会被转义。<code>fromPattern()</code> 读取使用任何分隔符写出的模式，<code>{…}</code> 和其他镜像成对的分隔符也是如此。"
+
+#. heading
+#, fuzzy
+msgid "The syntax tree"
+msgstr "语法树"
+
+#. paragraph
+#, fuzzy
+msgid "To read or rewrite the tree, <code>Syntax\\Walker</code> visits its nodes and <code>Syntax\\Transformer</code> rebuilds it, each node with its <code>Syntax\\Context</code>: the nodes around it and its neighbours, the options in effect (<code>(?i)</code> and <code>(?i:…)</code> counted, as PCRE2 does), whether it is inside a lookaround or a repeat, and whether it ends the match."
+msgstr "要读取或重写语法树，<code>Syntax\\Walker</code> 访问其节点，<code>Syntax\\Transformer</code> 重建它，每个节点都有其 <code>Syntax\\Context</code>：周围的节点和邻居，生效的选项（<code>(?i)</code> 和 <code>(?i:…)</code> 被计算，如同 PCRE2 所做），它是否在环视或重复内部，以及它是否结束匹配。"
+
+#. paragraph
+#, fuzzy
+msgid "The linter and the optimizer are built on them."
+msgstr "linter 和优化器是基于它们构建的。"
+
+#. paragraph
+#, fuzzy
+msgid "The tree knows where the parser found each node: an offset and a length in characters of the pattern without its delimiters (code points when the pattern is UTF-8), the same in bytes, and the text written there. A node built later, by a <code>Transformer</code> callable or by hand, has no position; the nodes the callable keeps keep theirs."
+msgstr "语法树知道解析器找到每个节点的位置：不含分隔符的模式中的字符偏移量和长度（UTF-8 模式下为码点），相同的字节偏移量和长度，以及写在那里的文本。由 <code>Transformer</code> 可调用对象或手动构建的后期节点没有位置；可调用对象保留的节点保留其位置。"
+
+#. paragraph
+#, fuzzy
+msgid "A recursive pattern, with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code>, can be made a parser that gives the tree of a subject, which PCRE cannot: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>."
+msgstr "递归模式，使用 <code>(?(DEFINE)…)</code>、<code>(?&amp;name)</code> 或 <code>(?R)</code>，可以被制成一个解析器，它能给出主题的语法树，而 PCRE 无法做到：<a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>。"
+
+#. heading
+#, fuzzy
+msgid "ReDoS"
+msgstr "ReDoS"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReDoS\\Detector</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
+msgstr "<code>ReDoS\\Detector</code> 找到导致 PCRE 无限回溯的重复，并用一个输入证明每一个："
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece that it and a repeat after it can share, many times, an ending that breaks the match — and PCRE itself runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "每个可能运行很长时间的重复都是嫌疑对象。为每个构建输入，方式与构建 ReDoS 输入相同——导致重复的文本，它和后面一个重复可以共享的片段，重复多次，一个破坏匹配的结尾——然后由 PCRE 本身运行它们，不启用 JIT 并使用默认回溯限制；然后用 JIT 运行更长的输入。只有当 PCRE 放弃时，重复才会被报告，因此其自身的优化（缺少必需字符、自动占有化）永远不会引发误报。空列表并非安全的证明；搜索在 <code>find($regex, seconds: 5.0)</code> 后停止。"
+
+#. paragraph
+#, fuzzy
+msgid "The linter, <code>regex scan</code> and the analysers warn when a text of 1,000 bytes or less is enough. <code>^(.+)\\[(.+)\\]$</code> takes 1,500 and more, and is a note: PHP gives up on such a text in milliseconds, and <code>preg_match()</code> returns <code>false</code>."
+msgstr "linter、<code>regex scan</code> 和分析器会在 1,000 字节或更少的文本就足够时发出警告。<code>^(.+)\\[(.+)\\]$</code> 需要 1,500 字节或更多，这是一个提示：PHP 在毫秒内会放弃这样的文本，<code>preg_match()</code> 返回 <code>false</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "On 10,403 patterns of 27 open-source projects, Symfony, Laravel, WordPress, Drupal and Moodle among them, it finds 612 that PCRE gives up on, 135 of them with 1,000 bytes or less."
+msgstr "在 27 个开源项目的 10,403 个模式中，包括 Symfony、Laravel、WordPress、Drupal 和 Moodle，它发现 612 个 PCRE 放弃的模式，其中 135 个在 1,000 字节或更少。"
+
+#. heading
+#, fuzzy
+msgid "Linting and optimizing"
+msgstr "检查和优化"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Lint\\Linter</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
+msgstr "<code>Lint\\Linter</code> 找出模式中最可能是错误的部分，以及可以写得更简单的部分："
+
+#. list item
+#, fuzzy
+msgid "<b>Errors</b>: a character of several bytes in a class or repeated, without <code>u</code> — <code>[é]</code>, <code>é+</code>."
+msgstr "<b>错误</b>：类或重复中的多字节字符，没有 <code>u</code>——<code>[é]</code>、<code>é+</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since; the dot of a host or an extension (<code>/www.example.com/</code>, <code>/.php$/</code>), numbers in a class (<code>[1-12]</code> is 1 or 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, where <code>\\b</code> is the backspace, <code>\\x{e9}</code> without <code>u</code>, a byte and not é."
+msgstr "<b>可能的错误</b>：绑定一个分支的锚点（<code>^a|b|c$</code>）、跨越标点的范围（<code>[A-z]</code>）、字符类中的单词（<code>[jpg|png]</code>）、字符类中的 <code>\\1</code>（一个字符，而非引用）、没有 <code>u</code> 的 <code>\\p{L}</code>；永远不会匹配的部分 — <code>a^b</code>、<code>a$b</code>、<code>a\\bb</code>、组 1 之前的 <code>\\1</code>、<code>a*+a</code>、<code>(?=a)b</code>、末尾的 <code>(?:dog|dogs)</code>；以懒惰重复结尾的模式、重复可匹配空字符串的内容、重复的断言、<code>(.|\\n)</code>、写了两次的分支、<code>{0}</code>、ReDoS；字符类中由多个字符组成的表情符号或带重音字母（<code>[👨‍👩‍👧]</code>）、<code>a{,3}</code> 和 <code>a{ 1, 3 }</code>（在 PCRE2 10.43 之前是文本，之后是重复）；主机名或扩展名中的点（<code>/www.example.com/</code>、<code>/.php$/</code>）、字符类中的数字（<code>[1-12]</code> 是 1 或 2）、<code>\\d{1-3}</code>、<code>[\\s\\b]</code>（其中 <code>\\b</code> 是退格字符）、没有 <code>u</code> 的 <code>\\x{e9}</code>（是一个字节，而不是 é）。"
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes, by <a href=\"#comparing-patterns\">proof</a></b>, however far apart their reasons are: a pattern no string matches (<code>^(?=.*\\d)[a-z]+$</code>), a branch that changes nothing (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, where the class takes the <code>%</code> already), a group that is always empty (<code>^\\w+(\\d*)$</code>)."
+msgstr "<b>可能的错误，由 <a href=\"#comparing-patterns\">证明</a> 得出</b>，无论其原因相距多远：没有任何字符串能匹配的模式（<code>^(?=.*\\d)[a-z]+$</code>）、不改变任何内容的分支（<code>(?:[\\w%]|%[0-9A-F]{2})*</code>，其中字类已经包含了 <code>%</code>）、始终为空的组（<code>^\\w+(\\d*)$</code>）。"
+
+#. list item
+#, fuzzy
+msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), the end of a lookahead that repeats (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> and a lazy repeat that need not be, where proven, spaces in a row, and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+msgstr "<b>注释</b>（<code>info</code>）：<code>[0-9]</code> → <code>\\d</code>，<code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>，<code>(?:a|b)</code> → <code>[ab]</code>，<code>(?:ab)c</code> → <code>abc</code>，<code>(?:ab|)</code> → <code>(?:ab)?</code>，字类中出现两次的成员、<code>[a-a]</code>、<code>{1}</code>、只有一个成员的字类、不改变任何内容或已存在的修饰符、只保留最后一次重复的重复组、只捕获空内容的组、原样写出的不可见字符、不改变任何内容的环视（<code>(?!a)b</code>）、重复的环视末尾（<code>(?=.*\\d.*)</code>）、<code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> 以及在已证明的情况下不需要的懒惰重复、连续的空格，以及允许最终换行符通过的 <code>^…$</code>（<code>\\z</code> 不允许）。"
+
+#. paragraph
+#, fuzzy
+msgid "50 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+msgstr "共 50 条规则。规则只有在确定时才会报告。在 PCRE2 测试套件和来自真实代码的 671 个模式上进行了测试：每个被说永远不会匹配的部分，改为 <code>(*FAIL)</code> 后都不改变任何内容，每个简化都匹配相同的字符串。"
+
+#. paragraph
+#, fuzzy
+msgid "The rules are classes of <code>Lint\\Rules</code>, each reporting the codes its <code>codes()</code> lists. Leave codes out, or add a rule of your own — a <code>NodeRule</code> judges each node of the tree with its <code>Syntax\\Context</code>, a <code>PatternRule</code> the pattern as a whole:"
+msgstr "规则是 <code>Lint\\Rules</code> 的类，每个规则报告其 <code>codes()</code> 列出的代码。可以省略代码，或添加自己的规则 — <code>NodeRule</code> 使用其 <code>Syntax\\Context</code> 判断树中的每个节点，<code>PatternRule</code> 判断整个模式："
+
+#. paragraph
+#, fuzzy
+msgid "A finding tells its place in the pattern too: <code>$finding-&gt;offset</code> and <code>$finding-&gt;length</code>, in characters, without the delimiters — null where a finding is of the pattern as a whole."
+msgstr "发现还会告诉其在模式中的位置：<code>$finding-&gt;offset</code> 和 <code>$finding-&gt;length</code>，以字符为单位，不包括分隔符 — 如果发现的是整个模式，则为 null。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lint</code> and <code>scan</code> take <code>--without=class.single,redos</code>; the PHPStan extension and the Psalm plugin <code>lintWithout</code>."
+msgstr "<code>vendor/bin/regex lint</code> 和 <code>scan</code> 接受 <code>--without=class.single,redos</code>；PHPStan 扩展和 Psalm 插件使用 <code>lintWithout</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Optimize\\Optimizer</code> makes the simplifications:"
+msgstr "<code>Optimize\\Optimizer</code> 执行简化："
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite keeps what the pattern matches, groups and offsets included: it is <a href=\"#comparing-patterns\">proven</a> for every subject, and <code>$o-&gt;proven</code> says so. Where a pattern is beyond proof (a backreference, recursion), PCRE checks the rewrite on strings made from both patterns and their near misses. A rewrite that fails either is dropped."
+msgstr "每个重写都保留模式匹配的内容，包括组和偏移量：对于每个主体字符串都已 <a href=\"#comparing-patterns\">证明</a>，且 <code>$o-&gt;proven</code> 会说明这一点。对于无法证明的模式（反向引用、递归），PCRE 会在由两个模式及其近似字符串组成的字符串上检查重写。任何一次检查失败的重写都会被丢弃。"
+
+#. paragraph
+#, fuzzy
+msgid "The rewrites are passes of <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Leave some out, or add your own — a <code>NodePass</code> rewrites nodes from the leaves up with their <code>Syntax\\Context</code>, a <code>ModifierPass</code> the modifiers; a pass that changes what the pattern matches is dropped by the same check:"
+msgstr "重写是 <code>Optimize\\Passes</code> 的通道：<code>branches</code>、<code>characters</code>、<code>groups</code>、<code>quantifiers</code>、<code>lazy end</code>、<code>classes</code>、<code>digits</code>、<code>modifiers</code>。可以省略一些，或添加自己的 — <code>NodePass</code> 使用其 <code>Syntax\\Context</code> 从叶子向上重写节点，<code>ModifierPass</code> 重写修饰符；任何改变模式匹配内容的通道都会被相同的检查丢弃："
+
+#. paragraph
+#, fuzzy
+msgid "<code>same()</code> is about <code>$matches</code>: with <code>true</code>, <code>preg_match()</code> from any offset, <code>preg_match_all()</code>, <code>preg_replace()</code> and <code>preg_split()</code> give the same with either pattern, groups included. Both are followed over all subjects at once, in the order PCRE tries things, so <code>a|ab</code> and <code>ab|a</code> differ; lookarounds, atomic groups, possessive and lazy repeats, <code>\\b</code>, anchors and <code>$</code> before a last line break count."
+msgstr "<code>same()</code> 关乎 <code>$matches</code>：当为 <code>true</code> 时，<code>preg_match()</code>（从任何偏移量开始）、<code>preg_match_all()</code>、<code>preg_replace()</code> 和 <code>preg_split()</code> 对两个模式都会给出相同的结果，包括组。两者都会在所有主体字符串上按 PCRE 尝试事物的顺序逐一跟踪，因此 <code>a|ab</code> 和 <code>ab|a</code> 不同；环视、原子组、占有和懒惰重复、<code>\\b</code>、锚点以及最后一个换行符之前的 <code>$</code> 都会被计入。"
+
+#. list item
+#, fuzzy
+msgid "<code>holds</code> is <code>true</code>, <code>false</code> or <code>null</code>, unknown, with the <code>reason</code>: backreferences, recursion, conditions on groups, <code>\\X</code>, <code>\\K</code>, verbs such as <code>(*SKIP)</code>, groups captured in a lookaround, one pattern with <code>u</code> and one without, or more <code>steps</code> than given (200 000)."
+msgstr "<code>holds</code> 是 <code>true</code>、<code>false</code> 或 <code>null</code>，未知，带有 <code>reason</code>：回溯引用、递归、对组的条件、<code>\\X</code>、<code>\\K</code>、如 <code>(*SKIP)</code> 这样的动词、环视中捕获的组、一个带有 <code>u</code> 和一个不带有的模式，或比给定的更多 <code>steps</code>（200 000）。"
+
+#. list item
+#, fuzzy
+msgid "A <code>false</code> is confirmed by PCRE on the subject before it is given."
+msgstr "一个 <code>false</code> 在给出之前会先在主体字符串上由 PCRE 确认。"
+
+#. list item
+#, fuzzy
+msgid "The proof is of what the patterns mean for the characters of the PCRE in use; it does not say PCRE stays within <code>pcre.backtrack_limit</code>."
+msgstr "证明的是模式对所使用 PCRE 的字符的含义；它不说明 PCRE 会保持在 <code>pcre.backtrack_limit</code> 以内。"
+
+#. paragraph
+#, fuzzy
+msgid "The engine behind it is checked against PCRE itself: on the PCRE2 test suite and 671 patterns from real code, what it matches, with all groups, is what <code>preg_match()</code> does."
+msgstr "其背后的引擎与 PCRE 本身进行了核对：在 PCRE2 测试套件和来自真实代码的 671 个模式上，它匹配的内容（包含所有组）与 <code>preg_match()</code> 所做的相同。"
+
+#. heading
+#, fuzzy
+msgid "PCRE versions"
+msgstr "PCRE 版本"
+
+#. paragraph
+#, fuzzy
+msgid "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>Pcre\\Requirements::of()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimum()</code> gives the oldest that reads the pattern:"
+msgstr "PHP 使用其构建时的 PCRE2：PHP 8.3 中为 10.42，PHP 8.4 中为更新版本，许多发行版中为系统版本（<code>PCRE_VERSION</code> 会说明是哪个）。<code>Pcre\\Requirements::of()</code> 列出模式使用的并非每个版本都有的语法，以及引入该语法的版本；<code>minimum()</code> 给出能读取该模式的最旧版本："
+
+#. paragraph
+#, fuzzy
+msgid "The versions come from PCRE2's ChangeLog, from 10.23 on. They are checked against PCRE2 10.42 itself on the PCRE2 test suite: every pattern 10.42 compiles needs nothing newer, and every one it rejects that a newer PCRE compiles needs something newer. <code>syntaxTree('10.42')</code> reads a pattern as a given version does."
+msgstr "版本来自 PCRE2 的 ChangeLog，从 10.23 开始。它们已与 PCRE2 10.42 本身在 PCRE2 测试套件上进行核对：10.42 编译的每个模式都不需要更新版本，而 10.42 拒绝但较新 PCRE 编译的每个模式都需要更新版本。<code>syntaxTree('10.42')</code> 按给定版本的方式读取模式。"
+
+#. paragraph
+#, fuzzy
+msgid "A project that runs on several versions of PHP says so, and is told what of its patterns some of them refuse:"
+msgstr "一个在多个 PHP 版本上运行的项目会说明这一点，并被告知其模式中哪些部分会被其中一些版本拒绝："
+
+#. paragraph
+#, fuzzy
+msgid "<code>php: '&gt;=8.1'</code> does it in PHPStan's <code>regularExpression</code> parameters, <code>&lt;php&gt;</code> in the Psalm plugin, <code>php</code> in the options of the language server, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> in code. Each version is judged by the PCRE2 it brings (<code>PhpRange::PCRE</code>: 10.39 in PHP 8.1, 10.44 in 8.4 and 8.5); a PHP built with the system's library has that one. The PHP that runs the check must take the pattern itself: run it on the newest."
+msgstr "<code>php: '&gt;=8.1'</code> 在 PHPStan 的 <code>regularExpression</code> 参数中完成此操作，Psalm 插件中的 <code>&lt;php&gt;</code>，语言服务器选项中的 <code>php</code>，以及代码中的 <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code>。每个版本由其带来的 PCRE2 进行评判（<code>PhpRange::PCRE</code>：PHP 8.1 中为 10.39，8.4 和 8.5 中为 10.44）；使用系统库构建的 PHP 则使用该库。运行检查的 PHP 必须能够读取模式本身：请在最新版本上运行。"
+
+#. heading
+#, fuzzy
+msgid "ECMAScript: JavaScript and JSON Schema"
+msgstr "ECMAScript：JavaScript 和 JSON Schema"
+
+#. paragraph
+#, fuzzy
+msgid "A PCRE pattern written in ECMA-262, matching the same strings — for a JSON Schema <code>pattern</code>, an OpenAPI document, a form checked in the browser:"
+msgstr "用 ECMA-262 编写的 PCRE 模式，匹配相同的字符串 — 用于 JSON Schema <code>pattern</code>、OpenAPI 文档或在浏览器中检查的表单："
+
+#. paragraph
+#, fuzzy
+msgid "What PCRE and ECMA-262 read differently is written out, so the translation needs no flag but <code>u</code>:"
+msgstr "PCRE 和 ECMA-262 读取不同的内容已被写出，因此翻译只需要 <code>u</code> 标志："
+
+#. list item
+#, fuzzy
+msgid "What a class, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> or a letter under <code>i</code> takes is asked of PCRE itself, character by character: PHP's <code>u</code> makes <code>\\d</code> and <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, where ECMA-262 has ASCII), <code>\\s</code> is the space PCRE counts, <code>i</code> gives the cases PCRE matches (<code>k</code> → <code>[Kk]</code> and the Kelvin sign U+212A)."
+msgstr "字类、<code>\\d</code>、<code>\\w</code>、<code>\\s</code>、<code>.</code> 或在 <code>i</code> 下的字母所匹配的内容，是逐个字符向 PCRE 本身询问的：PHP 的 <code>u</code> 使 <code>\\d</code> 和 <code>\\w</code> 成为 Unicode（<code>\\p{Nd}</code>、<code>[\\p{L}\\p{N}_]</code>，而 ECMA-262 为 ASCII），<code>\\s</code> 是 PCRE 计数的空格，<code>i</code> 给出 PCRE 匹配的大小写（<code>k</code> → <code>[Kk]</code> 和开尔文符号 U+212A）。"
+
+#. list item
+#, fuzzy
+msgid "<code>$</code> without <code>D</code> lets a final line break through: <code>(?=\\n?$)</code>; <code>m</code> makes <code>^</code> and <code>$</code> PCRE's, which end lines at <code>\\n</code> only. <code>\\b</code> with <code>u</code> is PCRE's Unicode word boundary."
+msgstr "没有 <code>D</code> 的 <code>$</code> 允许最终换行符通过：<code>(?=\\n?$)</code>；<code>m</code> 使 <code>^</code> 和 <code>$</code> 成为 PCRE 的，它们仅在 <code>\\n</code> 处结束行。带 <code>u</code> 的 <code>\\b</code> 是 PCRE 的 Unicode 单词边界。"
+
+#. list item
+#, fuzzy
+msgid "Possessive repeats and atomic groups become a lookahead and a backreference, <code>(?=(a+))\\1</code>, the groups after them renumbered; <code>\\R</code> stays atomic; <code>U</code> swaps greedy and lazy; <code>A</code> anchors; <code>(*FAIL)</code> is <code>(?!)</code>."
+msgstr "占有重复和原子组变为环视和反向引用，<code>(?=(a+))\\1</code>，其后的组重新编号；<code>\\R</code> 保持原子；<code>U</code> 交换贪婪和懒惰；<code>A</code> 锚定；<code>(*FAIL)</code> 是 <code>(?!)</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "What has no equivalent is refused, all of it at once, in the order of the pattern, with offsets in characters:"
+msgstr "没有等价物的内容会被拒绝，一次全部拒绝，按模式顺序，偏移量以字符计："
+
+#. paragraph
+#, fuzzy
+msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> to letters or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. <code>(?a:…)</code> and <code>(?r:…)</code> are refused too. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+msgstr "<code>IssueKind</code> 是稳定的，用于决策；<code>reason</code> 供人阅读。递归、条件、回溯动词、<code>\\G</code>、<code>\\K</code>、<code>\\X</code>、<code>\\C</code>、回调、分支重置、重复名称、在 <code>i</code> 下针对字母或可能未设置的组的反向引用，以及环视内的原子组、占有重复或反向引用（ECMA-262 从后向前读取）都会被拒绝。<code>(?a:…)</code> 和 <code>(?r:…)</code> 也会被拒绝。没有 <code>u</code> 时 PCRE 读取字节，因此任何可以取一个字符一个字节的内容（<code>.</code>、<code>[^a]</code>、<code>\\W</code>、高于 0x7F 的字节）也会被拒绝：添加 <code>u</code>，或传递 <code>assumeUtf8: true</code> 以假设模式具有它。<code>modifiers: true</code> 将 <code>i</code> 下的字母写为 ES2025 <code>(?i:…)</code> 组。"
+
+#. paragraph
+#, fuzzy
+msgid "The other way, a pattern from JavaScript or a JSON Schema, as <code>RegExp</code> takes it with its flags:"
+msgstr "另一种方式，来自 JavaScript 或 JSON Schema 的模式，如 <code>RegExp</code> 带其标志所接受的："
+
+#. paragraph
+#, fuzzy
+msgid "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> and <code>$</code> are written as ECMA-262 has them, <code>i</code> as the cases ECMA-262 matches (simple case folding with <code>u</code>, upper case without), and a backreference to a group not set matches nothing, as in JavaScript. A pattern <code>RegExp</code> refuses throws <code>InvalidPatternException</code>; what PCRE cannot do throws <code>UntranslatableException</code>, with the same <code>Issue</code>s: a backreference to a group in a repeat (ECMA-262 clears it at each round, PCRE keeps it), a lookbehind PCRE cannot take, <code>\\p{…}</code> PCRE does not know, a group name beyond ASCII, the set operations of <code>v</code>, Annex B syntax and, without <code>u</code>, what takes half a character beyond U+FFFF."
+msgstr "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> 和 <code>$</code> 按 ECMA-262 的方式写出，<code>i</code> 按 ECMA-262 匹配的大小写（带 <code>u</code> 时为简单大小写折叠，不带时为大写），以及对未设置组的反向引用不匹配任何内容，如 JavaScript 中一样。<code>RegExp</code> 拒绝的模式会抛出 <code>InvalidPatternException</code>；PCRE 无法完成的内容会抛出 <code>UntranslatableException</code>，带有相同的 <code>Issue</code>s：对重复中组的反向引用（ECMA-262 在每一轮清除它，PCRE 保留它）、PCRE 无法接受的环视、PCRE 不认识的 <code>\\p{…}</code>、超出 ASCII 的组名、<code>v</code> 的集合操作、Annex B 语法，以及没有 <code>u</code> 时，取高于 U+FFFF 字符一半字符的内容。"
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running both engines: <code>Ecma262\\DifferentialTest</code> translates the patterns of both corpora and has Node run each on the subjects of the PCRE2 test suite and on generated strings, each also with a line break, a letter beyond ASCII and a character beyond U+FFFF around it — 2 490 patterns and 200 000 subjects, with no difference. The other way, the same patterns read as ECMA-262 with and without <code>u</code>: 6 500 translated, 400 000 subjects, and every pattern <code>RegExp</code> refuses refused too; the only differences are characters of a newer Unicode version. Unicode properties written as <code>\\p{…}</code> use the engine's Unicode version, which may be newer than PCRE's."
+msgstr "通过运行两个引擎进行检查：<code>Ecma262\\DifferentialTest</code> 翻译两个语料库的模式，并让 Node 在 PCRE2 测试套件的主体字符串和生成的字符串上运行每个模式，每个模式还带有周围的换行符、非 ASCII 字母和高于 U+FFFF 的字符 — 共 2,490 个模式和 200,000 个主体字符串，没有差异。另一种方式，相同的模式按带和不带 <code>u</code> 的 ECMA-262 读取：6,500 个已翻译，400,000 个主体字符串，且每个 <code>RegExp</code> 拒绝的模式也都被拒绝；唯一的差异是较新 Unicode 版本的字符。写为 <code>\\p{…}</code> 的 Unicode 属性使用引擎的 Unicode 版本，该版本可能比 PCRE 的更新。"
+
+#. heading
+#, fuzzy
+msgid "Python, Go, Rust and JavaScript"
+msgstr "Python、Go、Rust 和 JavaScript"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern written for the regular expressions of another language, matching the same strings at the same places:"
+msgstr "为另一种语言的正则表达式编写的模式，在相同位置匹配相同的字符串："
+
+#. paragraph
+#, fuzzy
+msgid "What the languages read otherwise is written out: <code>\\d</code> and <code>\\w</code> are Unicode in Python and Rust and ASCII in Go, <code>$</code> is the very end in Go and Rust, <code>(?i)</code> folds other letters, <code>\\B</code> does not match an empty string in Python before 3.14. What a language does not have is refused, all of it at once, with an <code>UntranslatableException</code> as for <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a>:"
+msgstr "语言读取不同的内容已被写出：<code>\\d</code> 和 <code>\\w</code> 在 Python 和 Rust 中是 Unicode，在 Go 中是 ASCII，<code>$</code> 在 Go 和 Rust 中是绝对末尾，<code>(?i)</code> 折叠其他字母，<code>\\B</code> 在 Python 3.14 之前不匹配空字符串。语言不具备的内容会被拒绝，一次全部拒绝，并抛出如 <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a> 那样的 <code>UntranslatableException</code>："
+
+#. list item
+#, fuzzy
+msgid "<b>Python</b> has nearly all of PCRE but recursion, verbs, <code>\\G</code> and <code>\\K</code>; a lookbehind of several widths becomes several, <code>(?(?=a)…|…)</code> two branches."
+msgstr "<b>Python</b> 几乎拥有 PCRE 的所有功能，但不包括递归、动词、<code>\\G</code> 和 <code>\\K</code>；多宽度的环视变为多个环视，<code>(?(?=a)…|…)</code> 变为两个分支。"
+
+#. list item
+#, fuzzy
+msgid "<b>Go</b> and <b>Rust</b> have no lookarounds and no backreferences. They have nothing atomic either: <code>a++b</code> is written <code>a+b</code> where that is <a href=\"#comparing-patterns\">proven</a> to match the same, and refused where it is not (<code>a++ab</code>). <code>$</code> without <code>D</code> is <code>\\n?\\z</code> at the end of a pattern, and the match takes the line break; <code>$notes</code> says so."
+msgstr "<b>Go</b> 和 <b>Rust</b> 没有环视和反向引用。它们也没有任何原子内容：<code>a++b</code> 写为 <code>a+b</code>，在已 <a href=\"#comparing-patterns\">证明</a> 匹配相同的地方，否则被拒绝（如 <code>a++ab</code>）。没有 <code>D</code> 的 <code>$</code> 在模式末尾为 <code>\\n?\\z</code>，且匹配会包含换行符；<code>$notes</code> 会说明这一点。"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern without <code>u</code> that takes parts of characters, as <code>.</code> does, is read as one of characters, <code>\\d</code>, <code>\\w</code> and <code>\\s</code> staying ASCII; <code>$assumedUtf8</code> says so, and <code>new Transpiler(assumeUtf8: false)</code> refuses it."
+msgstr "不带 <code>u</code> 的模式，如果像 <code>.</code> 那样取字符的一部分，则被读作字符之一；<code>\\d</code>、<code>\\w</code> 和 <code>\\s</code> 保持为 ASCII；<code>$assumedUtf8</code> 说明这一点，而 <code>new Transpiler(assumeUtf8: false)</code> 会拒绝它。"
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running the engines: <code>Transpile\\DifferentialTest</code> translates the patterns of both corpora and has Python, Go and Rust find each in the subjects of the PCRE2 test suite and in generated strings: the same matches, places and groups. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> does it from the command line."
+msgstr "通过运行引擎进行检查：<code>Transpile\\DifferentialTest</code> 翻译两个语料库的模式，并让 Python、Go 和 Rust 在 PCRE2 测试套件的主题和生成的字符串中查找每个模式：相同的匹配、位置和组。<code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> 从命令行执行此操作。"
+
+#. heading
+#, fuzzy
+msgid "Patterns from users"
+msgstr "用户模式"
+
+#. paragraph
+#, fuzzy
+msgid "A filter in an admin panel, a rule of an alert: a pattern somebody typed may be mistaken, and may be made to keep the server busy. <code>Guard\\PatternGuard</code> takes it or says what is wrong:"
+msgstr "管理面板中的过滤器、警报规则：某人输入的模式可能是错误的，并可能被用来让服务器忙碌。<code>Guard\\PatternGuard</code> 接受它或说明问题所在："
+
+#. paragraph
+#, fuzzy
+msgid "It refuses what PCRE does not compile, what is too long, modifiers not allowed, a pattern PCRE gives up on for a text of <code>textLength</code> bytes, 1,000 if not said, and, unless <code>advanced: true</code>, recursion, verbs, callouts, start options and <code>\\C</code>. The pattern it gives is matched without PCRE's JIT, <code>(*NO_JIT)</code>: errors in it let a pattern made for them write past PCRE's memory, one of them in every release before PCRE2 10.49, and PHP brings 10.44 or older (<code>jit: true</code> keeps the JIT). No check finds every slow pattern: match with <code>$regex-&gt;matches()</code>, which throws where PCRE gives up, and texts of a bounded length."
+msgstr "它拒绝 PCRE 不编译的内容、过长的内容、不允许的修饰符、PCRE 对 <code>textLength</code> 字节文本放弃的模式（未说明时为 1,000 字节），以及，除非 <code>advanced: true</code>，否则拒绝递归、动词、回调、启动选项和 <code>\\C</code>。它给出的模式在未启用 PCRE JIT 的情况下匹配，<code>(*NO_JIT)</code>：其中的错误会让为其制作的模式越过 PCRE 的内存进行写入，在 PCRE2 10.49 之前的每个版本中都有一个此类错误，而 PHP 带有 10.44 或更早版本（<code>jit: true</code> 保留 JIT）。没有检查能找出每个慢模式：使用 <code>$regex-&gt;matches()</code> 进行匹配，在 PCRE 放弃时会抛出异常，以及对有界长度的文本进行匹配。"
+
+#. paragraph
+#, fuzzy
+msgid "In a form, as a constraint of Symfony's validator or a rule of Laravel's:"
+msgstr "在表单中，作为 Symfony 验证器的约束或 Laravel 的规则："
+
+#. heading
+#, fuzzy
+msgid "Command line"
+msgstr "命令行"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex</code> does it for one pattern, with no analyser:"
+msgstr "<code>vendor/bin/regex</code> 对单个模式执行此操作，无需分析器："
+
+#. paragraph
+#, fuzzy
+msgid "<code>-</code> reads the pattern from the input. The exit code is 1 when <code>lint</code> finds an error or a likely mistake or <code>redos</code> a vulnerability or <code>compare</code> a difference, 2 for a pattern PCRE does not compile or a comparison that cannot be decided — for scripts and CI."
+msgstr "<code>-</code> 从输入读取模式。当 <code>lint</code> 发现错误或可能的错误，<code>redos</code> 发现漏洞，或 <code>compare</code> 发现差异时，退出代码为 1；PCRE 无法编译模式或比较无法确定时为 2——用于脚本和 CI。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise. The patterns are those given to"
+msgstr "<code>scan</code> 检查整个代码库的模式，仍然无需分析器。它使用 <code>nikic/php-parser</code> 5 读取代码，PHPStan、Psalm 和 Rector 已经带有此包：否则使用 <code>composer require --dev nikic/php-parser</code>。检查的模式是传递给"
+
+#. list item
+#, fuzzy
+msgid "<code>preg_*</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>, and this library;"
+msgstr "<code>preg_*</code>、带有 <code>FILTER_VALIDATE_REGEXP</code> 的 <code>filter_var()</code>、<code>RegexIterator</code> 和本库；"
+
+#. list item
+#, fuzzy
+msgid "composer/pcre, nette/utils, spatie/regex, the strings of Laravel (<code>Str</code>, <code>Str::of()</code>) and Symfony, Symfony's Finder;"
+msgstr "composer/pcre、nette/utils、spatie/regex、Laravel 的字符串（<code>Str</code>、<code>Str::of()</code>）和 Symfony、Symfony 的 Finder；"
+
+#. list item
+#, fuzzy
+msgid "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation and eugene-erg/assert;"
+msgstr "PHPUnit、Pest、webmozart/assert、beberlei/assert、Respect\\Validation 和 eugene-erg/assert；"
+
+#. list item
+#, fuzzy
+msgid "Laravel's routes and validation rules, Symfony's <code>Regex</code> constraint and route requirements;"
+msgstr "Laravel 的路由和验证规则、Symfony 的 <code>Regex</code> 约束和路由要求；"
+
+#. list item
+#, fuzzy
+msgid "calls of your own, named: <code>--call='App\\Str::matches#1'</code>, <code>#1</code> when the pattern is the second argument."
+msgstr "你自己的调用，命名为：<code>--call='App\\Str::matches#1'</code>，<code>#1</code> 表示模式是第二个参数。"
+
+#. table cell
+#, fuzzy
+msgid "for"
+msgstr "用于"
+
+#. table cell
+#, fuzzy
+msgid "people and scripts"
+msgstr "人员和脚本"
+
+#. table cell
+#, fuzzy
+msgid "annotations of GitHub Actions"
+msgstr "GitHub Actions 的注解"
+
+#. table cell
+#, fuzzy
+msgid "GitHub's code scanning (<code>github/codeql-action/upload-sarif</code>) and other services that take SARIF 2.1.0"
+msgstr "GitHub 代码扫描（<code>github/codeql-action/upload-sarif</code>）和其他支持 SARIF 2.1.0 的服务"
+
+#. table cell
+#, fuzzy
+msgid "Code Quality of GitLab: <code>artifacts: reports: codequality:</code>"
+msgstr "GitLab 代码质量：<code>artifacts: reports: codequality:</code>"
+
+#. table cell
+#, fuzzy
+msgid "Jenkins, reviewdog, IDEs, test reports"
+msgstr "Jenkins、reviewdog、IDE、测试报告"
+
+#. paragraph
+#, fuzzy
+msgid "In a project that has findings already, keep them and be told of the new ones only:"
+msgstr "在已有发现的项目中，保留现有发现，仅告知新发现："
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 when it finds an error or a likely mistake, not for notes, and with 2 when a file does not parse."
+msgstr "发现错误或可能的错误时退出代码为 1，不针对提示；文件无法解析时退出代码为 2。"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read where it is written: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by <code>foreach</code>, and what is put together of these. Of <code>'/^' . preg_quote($name, '/') . '[A-z]/'</code> all is read but the name, which is shown as <code>…</code>: only what holds whatever it is is reported. The calls whose pattern is known only at run time are counted, and <code>--unread</code> lists them; in those <code>preg_quote($value)</code> without the delimiter, which a value with a <code>/</code> breaks, is still found (<code>quote.delimiter</code>). PHPStan and Psalm, which know the types, read more."
+msgstr "模式在其编写处被读取：在调用中、任何扫描文件的常量中、从未写入的私有属性中、仅写入一次的变量中、由 <code>foreach</code> 遍历的数组中，以及由这些组合而成的内容。对于 <code>'/^' . preg_quote($name, '/') . '[A-z]/'</code>，除名称外全部被读取，名称显示为 <code>…</code>：仅报告无论其值为何都成立的内容。模式仅在运行时才已知的调用会被计数，<code>--unread</code> 列出它们；在这些调用中，<code>preg_quote($value)</code>（未指定分隔符，值中包含 <code>/</code> 会导致中断）仍会被发现（<code>quote.delimiter</code>）。PHPStan 和 Psalm 了解类型，能读取更多内容。"
+
+#. paragraph
+#, fuzzy
+msgid "A call that asks only whether a pattern matches is asked too whether it can say no: <code>preg_match('/[0-9]*/', $code)</code> matches every string (<code>test.always</code>, by proof), <code>preg_match('/^admin|root$/', $name)</code> takes <code>administrator</code>."
+msgstr "一个仅询问模式是否匹配的调用，也会被问及是否能说“不”：<code>preg_match('/[0-9]*/', $code)</code> 匹配每个字符串（<code>test.always</code>，通过证明），<code>preg_match('/^admin|root$/', $name)</code> 接受 <code>administrator</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A finding that is meant to be is left out by a comment on its line or the one above: <code>// @regex-ignore</code>, or <code>// @regex-ignore class.single, redos</code> for these codes only."
+msgstr "故意保留的发现通过其所在行或上一行的注释被排除：<code>// @regex-ignore</code>，或 <code>// @regex-ignore class.single, redos</code> 仅针对这些代码。"
+
+#. heading
+#, fuzzy
+msgid "In the editor"
+msgstr "在编辑器中"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lsp</code> is a language server: an editor that speaks the <a href=\"https://microsoft.github.io/language-server-protocol/\">Language Server Protocol</a> shows, as you write PHP,"
+msgstr "<code>vendor/bin/regex lsp</code> 是一个语言服务器：支持 <a href=\"https://microsoft.github.io/language-server-protocol/\">语言服务器协议</a> 的编辑器在你编写 PHP 时显示，"
+
+#. list item
+#, fuzzy
+msgid "the findings of the <a href=\"#linting-and-optimizing\">linter</a> and <a href=\"#redos\">ReDoS</a> under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;"
+msgstr "<a href=\"#linting-and-optimizing\">linter</a> 和 <a href=\"#redos\">ReDoS</a> 的发现显示在相关字符下方，无法编译的模式，以及引用模式中不存在的组的替换；"
+
+#. list item
+#, fuzzy
+msgid "on hover, the pattern <a href=\"#explaining\">in words</a>, with strings it matches and strings it does not;"
+msgstr "悬停时，以文字说明模式 <a href=\"#explaining\">解释</a>，附带匹配和不匹配的字符串；"
+
+#. list item
+#, fuzzy
+msgid "as quick fixes, the fixes of the linter, and \"Simplify\" where the shorter pattern is <a href=\"#comparing-patterns\">proven</a> to match the same;"
+msgstr "作为快速修复，提供 linter 的修复，以及“简化”，当较短的模式 <a href=\"#comparing-patterns\">被证明</a> 匹配相同内容时；"
+
+#. list item
+#, fuzzy
+msgid "as you type, what may follow: escapes after <code>\\</code>, properties in <code>\\p{</code>, classes in <code>[:</code>, groups after <code>(?</code>, the names of the pattern's own groups in <code>\\k&lt;</code> and <code>(?&amp;</code>, modifiers after the closing delimiter, each with what it means."
+msgstr "在你输入时，显示可能的后续内容：<code>\\</code> 后的转义序列，<code>\\p{</code> 中的属性，<code>[:</code> 中的类，<code>(?</code> 后的组，模式自身组的名称在 <code>\\k&lt;</code> 和 <code>(?&amp;</code> 中，闭合分隔符后的修饰符，每个均附带其含义。"
+
+#. paragraph
+#, fuzzy
+msgid "It looks where <a href=\"#command-line\"><code>regex scan</code></a> does; <code>calls</code> in the options names calls of your own. Nothing leaves the machine. It needs <code>composer require --dev nikic/php-parser</code>."
+msgstr "它查看 <a href=\"#command-line\"><code>regex scan</code></a> 所查看的位置；选项中的 <code>calls</code> 命名你自己的调用。没有任何内容离开本机。它需要 <code>composer require --dev nikic/php-parser</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>PhpStorm</b>: install the free plugin <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>, then add a language server with <b>+</b> in its settings: the command <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, and in <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> with the language id <code>php</code>."
+msgstr "<b>PhpStorm</b>：安装免费插件 <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>，然后在设置中通过 <b>+</b> 添加语言服务器：命令 <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>，并在 <i>Mappings</i>、<i>File name patterns</i> 中，将 <code>*.php</code> 与语言 ID <code>php</code> 关联。"
+
+#. paragraph
+#, fuzzy
+msgid "The configurations below start the server of the project the editor was opened in."
+msgstr "下面的配置会启动编辑器打开的项目的服务器。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Neovim</b> 0.11 and later:"
+msgstr "<b>Neovim</b> 0.11 及更高版本："
+
+#. paragraph
+#, fuzzy
+msgid "<b>Helix</b>, <code>.helix/languages.toml</code> — name the servers you have already as well:"
+msgstr "<b>Helix</b>，<code>.helix/languages.toml</code> —— 也命名你已有的服务器："
+
+#. paragraph
+#, fuzzy
+msgid "<b>Sublime Text</b>, the settings of the package LSP:"
+msgstr "<b>Sublime Text</b>，LSP 包的设置："
+
+#. paragraph
+#, fuzzy
+msgid "<b>VS Code</b> starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, takes the command <code>vendor/bin/regex lsp</code> for PHP files in its settings."
+msgstr "<b>VS Code</b> 仅通过扩展启动语言服务器，目前尚无针对此工具的扩展。可启动任何服务器的扩展，例如 <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>，在其设置中为 PHP 文件采用命令 <code>vendor/bin/regex lsp</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The settings go in the initialization options; these are the defaults:"
+msgstr "设置放在初始化选项中；以下是默认值："
+
+#. heading
+#, fuzzy
+msgid "For coding agents"
+msgstr "面向编码代理"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex mcp</code> is a server of the <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: an agent that writes PHP asks it instead of guessing what a pattern does."
+msgstr "<code>vendor/bin/regex mcp</code> 是 <a href=\"https://modelcontextprotocol.io\">模型上下文协议</a> 的服务器：编写 PHP 的代理向其询问，而不是猜测模式的作用。"
+
+#. table cell
+#, fuzzy
+msgid "Tool"
+msgstr "工具"
+
+#. table cell
+#, fuzzy
+msgid "Answers"
+msgstr "回答"
+
+#. table cell
+#, fuzzy
+msgid "does PHP compile it, likely mistakes with fixes, strings that make PCRE give up"
+msgstr "PHP 是否能编译它，可能的错误及修复，导致 PCRE 放弃的字符串"
+
+#. table cell
+#, fuzzy
+msgid "what it matches in the strings given, with groups and offsets"
+msgstr "它在给定字符串中匹配的内容，包含组和偏移量"
+
+#. table cell
+#, fuzzy
+msgid "do two patterns match the same: <a href=\"#comparing-patterns\">proven</a>, or the shortest string that tells them apart"
+msgstr "两个模式是否匹配相同内容：<a href=\"#comparing-patterns\">被证明</a>，或能区分它们的最短字符串"
+
+#. table cell
+#, fuzzy
+msgid "strings it matches and near misses, for understanding it or for a test"
+msgstr "它匹配的字符串和近似匹配，用于理解或测试"
+
+#. table cell
+#, fuzzy
+msgid "the pattern in plain English"
+msgstr "用纯英文说明的模式"
+
+#. table cell
+#, fuzzy
+msgid "the same pattern shorter"
+msgstr "更短的相同模式"
+
+#. table cell
+#, fuzzy
+msgid "a long pattern over lines, each in words"
+msgstr "长模式按行拆分，每行用文字说明"
+
+#. table cell
+#, fuzzy
+msgid "the pattern <a href=\"#python-go-rust-and-javascript\">for JavaScript, Python, Go or Rust</a>"
+msgstr "模式 <a href=\"#python-go-rust-and-javascript\">用于 JavaScript、Python、Go 或 Rust</a>"
+
+#. table cell
+#, fuzzy
+msgid "a pattern of JavaScript, JSON Schema or OpenAPI for PHP"
+msgstr "适用于 PHP 的 JavaScript、JSON Schema 或 OpenAPI 模式"
+
+#. paragraph
+#, fuzzy
+msgid "The tools read no files, change nothing and use no network. <b>Claude Code</b>, in the project:"
+msgstr "工具不读取文件、不更改任何内容、不使用网络。<b>Claude Code</b>，在项目中："
+
+#. paragraph
+#, fuzzy
+msgid "Other clients (Cursor, Claude Desktop) take the same command in their configuration; one that does not start it in the project needs the full path:"
+msgstr "其他客户端（Cursor、Claude Desktop）在其配置中采用相同命令；未在项目中启动的客户端需要完整路径："
+
+#. paragraph
+#, fuzzy
+msgid "It speaks revision 2026-07-28 of the protocol and those with a handshake before it, over stdio."
+msgstr "它使用协议修订版 2026-07-28 及其之前的握手版本，通过 stdio 通信。"
+
+#. heading
+#, fuzzy
+msgid "PHPStan"
+msgstr "PHPStan"
+
+#. paragraph
+#, fuzzy
+msgid "The package has a PHPStan extension; with <code>phpstan/extension-installer</code> it is on by itself, otherwise include <code>vendor/eugene-erg/regular-expression/extension.neon</code>. For patterns written as constant strings:"
+msgstr "该包带有 PHPStan 扩展；使用 <code>phpstan/extension-installer</code> 时会自动启用，否则需包含 <code>vendor/eugene-erg/regular-expression/extension.neon</code>。对于作为常量字符串编写的模式："
+
+#. list item
+#, fuzzy
+msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one. A pattern built by <code>template()</code> of constants, its parts included, and <code>prefixed()</code> are known too."
+msgstr "<code>match()</code>、<code>matchAll()</code>、<code>group()</code>、<code>capture()</code>、<code>has()</code> 以及未类型化的 <code>replace()</code> 回调参数获得了解组的类型：每次匹配中存在的组为 <code>string</code>，可选组为 <code>string|null</code>。由常量构建的 <code>template()</code> 模式（包括其部分）和 <code>prefixed()</code> 也已知。"
+
+#. list item
+#, fuzzy
+msgid "The patterns given to <code>preg_*()</code> and to <a href=\"#command-line\">other libraries</a> are checked too: likely mistakes, ReDoS, the references of a replacement, <code>preg_quote()</code> without the delimiter. Calls of your own are named in <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code>; off with <code>preg: false</code>."
+msgstr "传递给 <code>preg_*()</code> 和 <a href=\"#command-line\">其他库</a> 的模式也会被检查：可能的错误、ReDoS、替换的引用、未带分隔符的 <code>preg_quote()</code>。你自己的调用在 <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code> 中命名；使用 <code>preg: false</code> 关闭。"
+
+#. list item
+#, fuzzy
+msgid "The ReDoS check runs the patterns through PCRE at analysis (1 s each at most). Switch it off or give it more time: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
+msgstr "ReDoS 检查在分析时将模式通过 PCRE 运行（每个最多 1 秒）。关闭它或给予更多时间：<code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>。"
+
+#. heading
+#, fuzzy
+msgid "Patterns of Laravel, Symfony and Assert"
+msgstr "Laravel、Symfony 和 Assert 的模式"
+
+#. paragraph
+#, fuzzy
+msgid "Frameworks and validation libraries keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
+msgstr "框架和验证库将模式保存在普通字符串中，没有任何内容告诉 PHPStan 它们是模式。扩展知道在哪里查找，并像检查自身模式一样检查它们——编译、lint、ReDoS："
+
+#. list item
+#, fuzzy
+msgid "Laravel: <code>where()</code> of a route, <code>Route::pattern()</code> and <code>patterns()</code>, <code>regex:</code> and <code>not_regex:</code> rules — split at <code>|</code> as Laravel splits a field's rules given as a string."
+msgstr "Laravel：路由的 <code>where()</code>、<code>Route::pattern()</code> 和 <code>patterns()</code>、<code>regex:</code> 和 <code>not_regex:</code> 规则——按 <code>|</code> 分割，如同 Laravel 分割以字符串形式给出的字段规则。"
+
+#. list item
+#, fuzzy
+msgid "Symfony: the <code>Regex</code> constraint (attribute or <code>new</code>), the <code>requirements</code> of a route attribute."
+msgstr "Symfony：<code>Regex</code> 约束（属性或 <code>new</code>）、路由属性的 <code>requirements</code>。"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, <code>regex()</code> in a rule chain, the <code>#[Regex]</code> attribute. A pattern that is not a constant string, such as <code>Assert::ref(…)</code>, is left alone."
+msgstr "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>：<code>Assert::regex()</code>、规则链中的 <code>regex()</code>、<code>#[Regex]</code> 属性。非常量字符串的模式，例如 <code>Assert::ref(…)</code>，将被忽略。"
+
+#. list item
+#, fuzzy
+msgid "A route's part is checked as the router compiles it: anchored, with <code>sDu</code>."
+msgstr "路由的部分在路由器编译时被检查：已锚定，带有 <code>sDu</code>。"
+
+#. list item
+#, fuzzy
+msgid "The frameworks need not be installed with this package, nor this package know their versions: their classes are known by name. Off with <code>parameters: regularExpression: {frameworks: false}</code>."
+msgstr "框架无需与此包一起安装，本包也无需了解其版本：其类按名称已知。使用 <code>parameters: regularExpression: {frameworks: false}</code> 关闭。"
+
+#. heading
+#, fuzzy
+msgid "Psalm"
+msgstr "Psalm"
+
+#. paragraph
+#, fuzzy
+msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, the patterns given to <code>preg_*()</code> and <a href=\"#command-line\">other libraries</a>, their replacements, and the patterns of Laravel and Symfony."
+msgstr "相同的检查在 Psalm 中运行：无法编译的模式、ReDoS、linter 发现的问题、传递给 <code>preg_*()</code> 和 <a href=\"#command-line\">其他库</a> 的模式、它们的替换，以及 Laravel 和 Symfony 的模式。"
+
+#. paragraph
+#, fuzzy
+msgid "or in <code>psalm.xml</code>, with the settings of the PHPStan extension, all optional:"
+msgstr "或在 <code>psalm.xml</code> 中，使用 PHPStan 扩展的设置，均为可选："
+
+#. paragraph
+#, fuzzy
+msgid "The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>, to suppress or set to <code>info</code> as any other."
+msgstr "问题为 <code>InvalidRegularExpression</code>、<code>RegularExpressionReDoS</code>、<code>RegularExpressionLint</code> 和 <code>UnknownRegularExpressionGroup</code>，可像其他问题一样抑制或设置为 <code>info</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The groups are typed as in PHPStan: for Psalm, <code>RegularExpression</code> and <code>MatchResult</code> take the pattern as a template, <code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>, which <code>match()</code> and <code>matchAll()</code> carry on, so <code>group('user')</code> is <code>string</code> and an optional group <code>string|null</code>. <code>RegularExpression</code> alone still means any pattern. The callback of <code>replace()</code> gets the same <code>MatchResult&lt;…&gt;</code>, whether its parameter is untyped or typed <code>MatchResult</code>."
+msgstr "组的类型与 PHPStan 中相同：对于 Psalm，<code>RegularExpression</code> 和 <code>MatchResult</code> 将模式作为模板，<code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>，由 <code>match()</code> 和 <code>matchAll()</code> 传递，因此 <code>group('user')</code> 为 <code>string</code>，可选组为 <code>string|null</code>。单独的 <code>RegularExpression</code> 仍表示任何模式。<code>replace()</code> 的回调获得相同的 <code>MatchResult&lt;…&gt;</code>，无论其参数是未类型化还是类型化为 <code>MatchResult</code>。"
+
+#. heading
+#, fuzzy
+msgid "Rector"
+msgstr "Rector"
+
+#. paragraph
+#, fuzzy
+msgid "Two Rector rules rewrite the patterns written in the code:"
+msgstr "两条 Rector 规则重写代码中编写的模式："
+
+#. list item
+#, fuzzy
+msgid "<code>OptimizeRegularExpressionRector</code> writes literal patterns as <code>optimize()</code> does — in <code>preg_*</code> calls, <code>RegularExpression::fromPattern()</code> and <code>new RegularExpression()</code>:"
+msgstr "<code>OptimizeRegularExpressionRector</code> 将字面量模式写为 <code>optimize()</code> 的方式——在 <code>preg_*</code> 调用、<code>RegularExpression::fromPattern()</code> 和 <code>new RegularExpression()</code> 中："
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite is one PCRE matches the same on; patterns built from variables or constants are left alone."
+msgstr "每次重写都是 PCRE 匹配相同内容的模式；由变量或常量构建的模式将被忽略。"
+
+#. list item
+#, fuzzy
+msgid "<code>LiteralPregToStringFunctionRector</code> takes the regular expression out of plain text: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>, <code>/…/i</code> on ASCII → <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>. Only where nothing can differ: no <code>u</code>, a replacement without <code>$</code> or <code>\\</code>, no limit, no flags."
+msgstr "<code>LiteralPregToStringFunctionRector</code> 从纯文本中提取正则表达式：<code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>，ASCII 上的 <code>/…/i</code> → <code>str_ireplace()</code>，<code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>。仅在没有差异的情况下：无 <code>u</code>，替换中无 <code>$</code> 或 <code>\\</code>，无限制，无标志。"
+
+#. heading
+#, fuzzy
+msgid "Explaining"
+msgstr "解释"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Explain\\Explainer</code> reads the pattern out in plain English, one part per line:"
+msgstr "<code>Explain\\Explainer</code> 用纯英文读出模式，每行一部分："
+
+#. paragraph
+#, fuzzy
+msgid "The tree is made of immutable nodes (<code>Syntax\\Nodes</code>): <code>Alternation</code> of <code>Sequence</code>s of <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (with <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (capturing with number and name, non-capturing with options, atomic, branch reset, lookarounds, script runs), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Each writes itself back with <code>__toString()</code> and knows its minimal and maximal length."
+msgstr "树由不可变节点（<code>Syntax\\Nodes</code>）组成：<code>Alternation</code> 由 <code>Sequence</code>s 的 <code>Literal</code>、<code>CharacterType</code>（<code>\\d</code>、<code>.</code>、<code>\\R</code> …）、<code>UnicodeProperty</code>、<code>CharacterClass</code>（带有 <code>Range</code>、<code>PosixClass</code>）、<code>Quantified</code>、<code>Group</code>（带编号和名称的捕获、带选项的非捕获、原子、分支重置、环视、脚本运行）、<code>Conditional</code>、<code>Backreference</code>、<code>Subroutine</code>、<code>Assertion</code>、<code>OptionSetting</code>、<code>Verb</code>、<code>Callout</code>。每个节点都能通过 <code>__toString()</code> 写回自身，并知道其最小和最大长度。"
+
+#. paragraph
+#, fuzzy
+msgid "It covers the PCRE2 syntax PHP uses: escapes in every form (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal or backreference by the PCRE rules), <code>\\Q…\\E</code>, classes with POSIX names, all quantifier forms, named groups in the three syntaxes, branch reset, relative references, recursion and subroutine calls, conditionals, verbs, callouts, start-of-pattern options, comments, and the <code>x</code>/<code>xx</code> modes — also switched on inside a pattern with <code>(?x)</code>. Relative references are resolved to numbers, <code>n</code> (no auto capture) is honoured in numbering."
+msgstr "它涵盖了 PHP 使用的 PCRE2 语法：各种形式的转义（<code>\\x{…}</code>、<code>\\o{…}</code>、<code>\\cX</code>、<code>\\N{U+…}</code>、八进制或按 PCRE 规则的反向引用）、<code>\\Q…\\E</code>、带 POSIX 名称的类、所有量词形式、三种语法的命名组、分支重置、相对引用、递归和子例程调用、条件、动词、回调、模式开头选项、注释，以及 <code>x</code>/<code>xx</code> 模式——也可在模式内部通过 <code>(?x)</code> 开启。相对引用会解析为数字，<code>n</code>（不自动捕获）在编号时会被遵守。"
+
+#. list item
+#, fuzzy
+msgid "The pattern written back is canonical: comments and extended-mode spaces are dropped, escapes are normalised (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), and it means the same in every mode. <code>normalize()</code> gives it back with the original delimiter and modifiers."
+msgstr "写回的模式是规范的：注释和扩展模式空格被删除，转义被规范化（<code>\\x41</code> → <code>A</code>、<code>a{0,}</code> → <code>a*</code>、<code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>），并且在所有模式下含义相同。<code>normalize()</code> 会以原始分隔符和修饰符将其返回。"
+
+#. list item
+#, fuzzy
+msgid "Lengths are in characters (bytes without <code>u</code>). Backreferences and recursion count as 0 to unlimited; <code>\\K</code> and <code>(*ACCEPT)</code> are not taken into account."
+msgstr "长度以字符计（没有 <code>u</code> 时为字节）。反向引用和递归计为 0 到无限；<code>\\K</code> 和 <code>(*ACCEPT)</code> 不予考虑。"
+
+#. list item
+#, fuzzy
+msgid "<code>{,3}</code> and spaces inside braces are quantifiers since PCRE2 10.43 and text before: the installed version decides, or pass one: <code>syntaxTree('10.43')</code>."
+msgstr "<code>{,3}</code> 和花括号内的空格自 PCRE2 10.43 起为量词，取决于前面的文本：由安装的版本决定，或传入一个：<code>syntaxTree('10.43')</code>。"
+
+#. heading
+#, fuzzy
+msgid "As a diagram"
+msgstr "作为图表"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Diagram\\Diagram</code> draws a railroad diagram: a string matches when it goes from the left end to the right."
+msgstr "<code>Diagram\\Diagram</code> 绘制铁路图：字符串匹配当且仅当它从左端到达右端。"
+
+#. paragraph
+#, fuzzy
+msgid "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+msgstr "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+
+#. paragraph
+#, fuzzy
+msgid "One SVG file with no scripts, for a page, a README or a review; dark where the reader's system is. Every construct of PCRE2 has a shape; a box says in words what it takes when it is pointed at. A long pattern goes on in the next row, <code>new Diagram(width: 700)</code> sooner."
+msgstr "一个无脚本的 SVG 文件，适用于页面、README 或评论；随读者系统深色/浅色显示。PCRE2 的每个构造都有形状；悬停时，方框会用文字说明其内容。长模式会换行到下一行，<code>new Diagram(width: 700)</code> 会更早换行。"
+
+#. heading
+#, fuzzy
+msgid "Laying a pattern out"
+msgstr "布局模式"
+
+#. paragraph
+#, fuzzy
+msgid "A long pattern over lines, with the <code>x</code> modifier, and in words beside it if asked:"
+msgstr "跨行的长模式，带 <code>x</code> 修饰符，并在旁边用文字说明（如需）："
+
+#. paragraph
+#, fuzzy
+msgid "What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them; <code>\\x41</code> and <code>(?P&lt;n&gt;</code> stay as they are written. <code>width: 60</code>, <code>indent: 4</code> and <code>margin: 0</code>, for a pattern inside code. On the command line <code>vendor/bin/regex format '/…/' --comments</code>; in an editor, an action on the pattern."
+msgstr "布局后的模式会被重新读取，必须生成相同的语法树，否则模式会原样返回。其自身注释会保留，且不会添加新注释；<code>\\x41</code> 和 <code>(?P&lt;n&gt;</code> 保持原样。<code>width: 60</code>、<code>indent: 4</code> 和 <code>margin: 0</code>，适用于代码中的模式。命令行上使用 <code>vendor/bin/regex format '/…/' --comments</code>；在编辑器中，对模式执行一个操作。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 2.x"
+msgstr "从 2.x 升级"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 takes the tools out of the pattern: each is a class that takes it. See <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a> for every method; in short:"
+msgstr "3.0 将工具从模式中移除：每个工具都是一个接收模式的类。有关每个方法，请参阅 <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a>；简而言之："
+
+#. table cell
+#, fuzzy
+msgid "2.x"
+msgstr "2.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>(new StringGenerator())-&gt;generate($re)</code> and the same names"
+msgstr "<code>(new StringGenerator())-&gt;generate($re)</code> 和相同的名称"
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 1.x"
+msgstr "从 1.x 升级"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+msgstr "<code>match()</code>、<code>matchOffsetCapture()</code> → array"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code> → <code>MatchResult</code> or null"
+msgstr "<code>match()</code> → <code>MatchResult</code> 或 null"
+
+#. table cell
+#, fuzzy
+msgid "<code>replace($subject, string\\|callable)</code> → string or array, <code>count:</code> by reference"
+msgstr "<code>replace($subject, string\\|callable)</code> → 字符串或数组，<code>count:</code> 按引用传递"
+
+#. table cell
+#, fuzzy
+msgid "plain arrays and strings"
+msgstr "普通数组和字符串"
+
+#. table cell
+#, fuzzy
+msgid "a <code>preg_*</code> error: <code>[]</code>, <code>null</code> or an exception"
+msgstr "一个 <code>preg_*</code> 错误：<code>[]</code>、<code>null</code> 或异常"
+
+#. table cell
+#, fuzzy
+msgid "always <code>RegularExpressionException</code>"
+msgstr "始终为 <code>RegularExpressionException</code>"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"

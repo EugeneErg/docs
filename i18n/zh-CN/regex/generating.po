@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "生成字符串"
+
+#. paragraph
+#, fuzzy
+msgid "The methods of <code>Generation\\StringGenerator</code>, each given the <code>RegularExpression</code>:"
+msgstr "<code>Generation\\StringGenerator</code> 的方法，每个都给定了 <code>RegularExpression</code>："
+
+#. table cell
+#, fuzzy
+msgid "Method"
+msgstr "方法"
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "给出"
+
+#. table cell
+#, fuzzy
+msgid "one string the whole pattern matches"
+msgstr "整个模式匹配的一个字符串"
+
+#. table cell
+#, fuzzy
+msgid "one string it does not match"
+msgstr "它不匹配的一个字符串"
+
+#. table cell
+#, fuzzy
+msgid "one string the pattern finds a match in, as <code>preg_match()</code> searches"
+msgstr "模式在其中找到匹配的一个字符串，如 <code>preg_match()</code> 所搜索的那样"
+
+#. table cell
+#, fuzzy
+msgid "<code>$count</code> different strings, matching or not"
+msgstr "<code>$count</code> 个不同的字符串，匹配或不匹配均可"
+
+#. table cell
+#, fuzzy
+msgid "the simplest matching string, the same every time: for people to read"
+msgstr "最简单的匹配字符串，每次都相同：供人阅读"
+
+#. paragraph
+#, fuzzy
+msgid "The generator's own settings are in its constructor (see <a href=\"#settings\">settings</a>). Every string is matched against the whole pattern by PCRE before it is returned; when none is found, <code>Generation\\NoStringFoundException</code> says why."
+msgstr "生成器的自身设置在其构造函数中（参见 <a href=\"#settings\">设置</a>）。每个字符串在返回前都会被 PCRE 针对整个模式匹配；当没有找到任何字符串时，<code>Generation\\NoStringFoundException</code> 会说明原因。"
+
+#. heading
+#, fuzzy
+msgid "The simplest string"
+msgstr "最简单的字符串"
+
+#. paragraph
+#, fuzzy
+msgid "For an example in documentation or in an error message, where a random string would change every run and read worse: the first branch, the fewest repeats, the plainest character of each class (a small letter, a capital, a digit, other printable ASCII, then a small letter beyond ASCII, the lowest), the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed. A test holds the string of each of 671 real patterns, so it does not change within 3.x. A pattern that cannot match (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>) throws <code>NoStringFoundException</code>."
+msgstr "用于文档或错误消息中的示例，其中随机字符串每次运行都会变化且阅读效果较差：第一个分支、重复最少、每个字符类中最普通的字符（小写字母、大写字母、数字、其他可打印 ASCII、然后是非 ASCII 小写字母、最小值），按原样写出大小写。当环视或反向引用拒绝该字符串时，搜索将继续使用固定种子。测试保留了 671 个真实模式中每个模式的字符串，因此在 3.x 版本中不会更改。无法匹配的模式（<code>[^\\s\\S]</code>、<code>a(?!a)a</code>）会抛出 <code>NoStringFoundException</code>。"
+
+#. heading
+#, fuzzy
+msgid "How a string is made"
+msgstr "字符串的生成方式"
+
+#. paragraph
+#, fuzzy
+msgid "The syntax tree of the pattern is walked with random choices: a branch of an alternation, a repeat count, a character from those a class allows. On the way:"
+msgstr "随机选择遍历模式的语法树：一个分支的选择、一个重复次数、一个类允许的字符。在此过程中："
+
+#. list item
+#, fuzzy
+msgid "<b>backreferences</b> repeat what their group made, <b>subroutine calls</b> and <b>recursion</b> make the group again, and a call like <code>(?1(2))</code> keeps the groups it returns;"
+msgstr "<b>反向引用</b> 重复其组生成的内容，<b>子程序调用</b> 和 <b>递归</b> 再次生成该组，而像 <code>(?1(2))</code> 这样的调用会保留其返回的组；"
+
+#. list item
+#, fuzzy
+msgid "<b>conditionals</b> follow their condition — a group set or not, recursion, the PCRE version;"
+msgstr "<b>条件分支</b> 遵循其条件——组是否已设置、递归、PCRE 版本；"
+
+#. list item
+#, fuzzy
+msgid "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a part that breaks one is made again; a positive lookbehind may write its text over what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> is met at once;"
+msgstr "<b>环视</b>、<code>\\b</code>、<code>^</code> 和 <code>$</code> 在其所在位置被检查，违反其中任一条件的部分会被重新生成；正向后行环视可能会将其文本写在前面文本之上，因此 <code>(?&gt;.*)(?&lt;=abcd)</code> 会立即匹配；"
+
+#. list item
+#, fuzzy
+msgid "a branch with an end anchor that more text must follow is not taken: <code>(?:\\d+(?:\\s|$)){30}\\w+</code> never picks <code>$</code> too early;"
+msgstr "带有结束锚点且后面必须有更多文本的分支不会被选取：<code>(?:\\d+(?:\\s|$)){30}\\w+</code> 永远不会过早选择 <code>$</code>；"
+
+#. list item
+#, fuzzy
+msgid "<b><code>(*ACCEPT)</code></b> ends the call or the match, <b><code>(*FAIL)</code></b> abandons the attempt; <b>scan substrings</b> <code>(*scs:…)</code> make their group fit."
+msgstr "<b><code>(*ACCEPT)</code></b> 结束调用或匹配，<b><code>(*FAIL)</code></b> 放弃尝试；<b>扫描子串</b> <code>(*scs:…)</code> 使其组匹配。"
+
+#. paragraph
+#, fuzzy
+msgid "Characters come from printable ASCII first, then from the rest of Latin-1 or, with the <code>u</code> modifier, Unicode, when a class (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) allows nothing simpler:"
+msgstr "字符首先来自可打印 ASCII，然后来自 Latin-1 的其余部分，或者在使用 <code>u</code> 修饰符时来自 Unicode，当字符类（<code>\\p{Cyrillic}</code>、<code>[^\\x00-\\x7f]</code>）不允许更简单的字符时："
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "长度"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points with the <code>u</code> modifier, bytes without. The generator does not make strings and throw away the wrong ones: it picks a length between the bounds, then branches and repeat counts so that the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups."
+msgstr "长度以字符为单位：使用 <code>u</code> 修饰符时为码点，否则为字节。生成器不会生成字符串然后丢弃错误的：它会在边界之间选择一个长度，然后选择分支和重复次数，使各部分加起来等于该长度。子程序调用和反向引用按其组的长度计算。"
+
+#. paragraph
+#, fuzzy
+msgid "A length the pattern cannot have is refused before any attempt:"
+msgstr "模式无法具有的长度会在任何尝试之前被拒绝："
+
+#. paragraph
+#, fuzzy
+msgid "When the lengths are only known roughly — <code>(?:ab)+</code> cannot have 3 characters, but its bounds are 2 to unlimited — the generator tries <code>attempts</code> times and then says it found nothing."
+msgstr "当长度仅大致已知时——<code>(?:ab)+</code> 不能有 3 个字符，但其边界是 2 到无限——生成器尝试 <code>attempts</code> 次，然后声明未找到任何内容。"
+
+#. heading
+#, fuzzy
+msgid "Near misses"
+msgstr "近似不匹配"
+
+#. paragraph
+#, fuzzy
+msgid "Three times in four, a non-matching string is a matching one with one change — sometimes two or three: a character taken out, put in, replaced, or two swapped. The characters put in come from the pattern itself and from printable ASCII, so <code>\\d</code> gets a letter and <code>-</code> goes missing. The rest are random strings. Without the <code>u</code> modifier no byte beyond ASCII is made up, so the strings stay valid UTF-8."
+msgstr "四分之三的时间，不匹配字符串是带有一个更改的匹配字符串——有时是两个或三个更改：移除一个字符、插入一个字符、替换一个字符，或者交换两个字符。插入的字符来自模式本身和可打印 ASCII，因此 <code>\\d</code> 会得到一个字母，而 <code>-</code> 会丢失。其余的是随机字符串。在没有 <code>u</code> 修饰符的情况下，不会生成超出 ASCII 的字节，因此字符串保持有效 UTF-8。"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern that matches every string, such as <code>/.*/s</code>, has no non-matching string: the generator throws after <code>attempts</code> tries."
+msgstr "匹配每个字符串的模式，例如 <code>/.*/s</code>，没有不匹配的字符串：生成器在 <code>attempts</code> 次尝试后抛出异常。"
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "用于搜索的模式"
+
+#. paragraph
+#, fuzzy
+msgid "Some patterns are written for <code>preg_match()</code> to find something inside a text, and no string matches them as a whole: <code>(And|Or)(?=[A-Z])</code> wants a capital letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in — a leading lookbehind and a trailing lookahead become text around the match:"
+msgstr "有些模式是为 <code>preg_match()</code> 在文本中查找内容而编写的，没有字符串能整体匹配它们：<code>(And|Or)(?=[A-Z])</code> 要求匹配后跟一个大写字母。<code>generateContaining()</code> 生成一个模式能在其中找到匹配的字符串——前导后行环视和后行环视变成匹配周围的文本："
+
+#. paragraph
+#, fuzzy
+msgid "Every string is checked with <code>preg_match()</code> before it is returned. The lengths count the whole string, the context included."
+msgstr "每个字符串在返回前都会用 <code>preg_match()</code> 检查。长度计算整个字符串，包括上下文。"
+
+#. heading
+#, fuzzy
+msgid "Many different strings"
+msgstr "许多不同的字符串"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> stops when <code>attempts</code> strings in a row repeat ones it already has, and says how many it found."
+msgstr "<code>generateMany()</code> 在连续 <code>attempts</code> 个字符串重复已有字符串时停止，并说明找到了多少个。"
+
+#. heading
+#, fuzzy
+msgid "Settings"
+msgstr "设置"
+
+#. paragraph
+#, fuzzy
+msgid "A length you ask for overrides <code>maxRepetition</code>: <code>generate(minLength: 200)</code> on <code>\\d+</code> makes 200 digits."
+msgstr "你请求的长度会覆盖 <code>maxRepetition</code>：在 <code>\\d+</code> 上使用 <code>generate(minLength: 200)</code> 会生成 200 个数字。"
+
+#. heading
+#, fuzzy
+msgid "Faker"
+msgstr "Faker"
+
+#. paragraph
+#, fuzzy
+msgid "The strings follow <code>$faker-&gt;seed()</code>, so seeded factories and tests stay repeatable. Unlike Faker's own <code>regexify()</code>, which covers classes and quantifiers, the provider takes any PCRE2 pattern."
+msgstr "字符串遵循 <code>$faker-&gt;seed()</code>，因此带种子的工厂和测试保持可重复。与 Faker 自身的 <code>regexify()</code> 不同，后者涵盖类和量词，提供程序接受任何 PCRE2 模式。"
+
+#. heading
+#, fuzzy
+msgid "How well it works"
+msgstr "工作效果如何"
+
+#. paragraph
+#, fuzzy
+msgid "On the PCRE2 test suite — every pattern that some subject of the suite matches as a whole, 1 378 of them — the generator finds a string for all of them, with each of the three seeds tried. With a length picked among those a pattern was seen to make, it hits the length in 677 cases of 678. The <a href=\"/regex/comparison\">comparison</a> runs the same patterns through other generators."
+msgstr "在 PCRE2 测试套件中——套件中某个主题整体匹配的每个模式，共 1 378 个——生成器为所有模式找到了字符串，尝试了三个种子中的每一个。在从模式被观察到生成的长度中选择一个长度时，它在 678 个案例中有 677 个命中长度。<a href=\"/regex/comparison\">比较</a> 通过其他生成器运行相同的模式。"

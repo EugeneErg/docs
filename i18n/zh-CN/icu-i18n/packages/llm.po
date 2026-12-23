@@ -1,0 +1,272 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "LLM ICU i18n Translator"
+msgstr "LLM ICU i18n Translator"
+
+#. paragraph
+#, fuzzy
+msgid "A translation provider for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> that works with any language model: a hosted API, a local server, or a command-line tool."
+msgstr "一个适用于任何语言模型的翻译提供程序（托管 API、本地服务器或命令行工具）：<a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>"
+
+#. paragraph
+#, fuzzy
+msgid "The library keeps two concerns apart:"
+msgstr "该库将两个关注点分离："
+
+#. list item
+#, fuzzy
+msgid "<b>the translation core</b> (<code>LlmTranslator</code>): prompts, batching, the answer format and its checks. Same for every model;"
+msgstr "<b>翻译核心</b>（<code>LlmTranslator</code>）：提示词、批处理、答案格式及其检查。对所有模型均相同；"
+
+#. list item
+#, fuzzy
+msgid "<b>the transport</b>: how to reach a model. Adding a model means writing a transport, nothing else."
+msgstr "<b>传输</b>：如何连接到模型。添加模型意味着编写一个传输，无需其他操作。"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "安装"
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>ext-intl</code>, <code>eugene-erg/icu-i18n-translator</code> ^4.0 and any PSR-18 HTTP client for HTTP transports."
+msgstr "需要 PHP 8.2+、<code>ext-intl</code>、<code>eugene-erg/icu-i18n-translator</code> ^4.0 以及任何用于 HTTP 传输的 PSR-18 HTTP 客户端。"
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "用法"
+
+#. heading
+#, fuzzy
+msgid "OpenAI and compatible servers"
+msgstr "OpenAI 和兼容服务器"
+
+#. paragraph
+#, fuzzy
+msgid "The same transport covers OpenAI, OpenRouter, DeepSeek, Mistral and local servers (Ollama, LM Studio, vLLM, llama.cpp server):"
+msgstr "同一传输涵盖 OpenAI、OpenRouter、DeepSeek、Mistral 和本地服务器（Ollama、LM Studio、vLLM、llama.cpp 服务器）："
+
+#. paragraph
+#, fuzzy
+msgid "A server without structured output (older Ollama, some llama.cpp builds) is used as a text model:"
+msgstr "没有结构化输出的服务器（旧版 Ollama、某些 llama.cpp 构建）被用作文本模型："
+
+#. paragraph
+#, fuzzy
+msgid "The schema goes into the prompt, and the answer is read as text: its JSON object is the first in it that is valid JSON and has the keys the schema requires — code fences and words around it are dropped, braces in those words too (a model that writes \"{{0}} stays as is\" before its object). A text the model gives no valid translation of fails with what was wrong and what the model answered."
+msgstr "架构进入提示词，答案作为文本读取：其中第一个有效 JSON 对象且具有架构所需的键即为答案——代码围栏和周围的词语被丢弃，这些词语中的大括号也被丢弃（模型写入 \"{{0}} 保持不变\" 之前的对象）。模型未给出有效翻译的文本会失败，并说明哪里出错以及模型回答了什么。"
+
+#. heading
+#, fuzzy
+msgid "Command-line tools"
+msgstr "命令行工具"
+
+#. paragraph
+#, fuzzy
+msgid "The tool reads the prompt from stdin and prints the answer. It is run without a shell, and it signs in on its own, so the library never sees credentials:"
+msgstr "该工具从 stdin 读取提示词并打印答案。它在没有 shell 的情况下运行，并自行登录，因此库永远不会看到凭据："
+
+#. heading
+#, fuzzy
+msgid "Options"
+msgstr "选项"
+
+#. paragraph
+#, fuzzy
+msgid "Put it into the translator alone or as one of the providers of a <code>ProviderChain</code>."
+msgstr "将其放入翻译器中，或作为 <code>ProviderChain</code> 的提供程序之一。"
+
+#. paragraph
+#, fuzzy
+msgid "Names that stay as they are and terms with a translation of their own are the <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the translator, not <code>instructions</code>: the model gets only the words each text has, and an answer that lost a name is not taken."
+msgstr "保持不变的名称和拥有自己翻译的术语是翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">术语表</a>，而不是 <code>instructions</code>：模型只获得每个文本的单词，丢失名称的答案不会被采纳。"
+
+#. heading
+#, fuzzy
+msgid "How a translation is checked"
+msgstr "翻译检查方式"
+
+#. list item
+#, fuzzy
+msgid "Variables become <code>{{0}}</code>, <code>{{1}}</code> and the model never sees ICU syntax, so it cannot break it."
+msgstr "变量变为 <code>{{0}}</code>、<code>{{1}}</code>，模型永远看不到 ICU 语法，因此无法破坏它。"
+
+#. list item
+#, fuzzy
+msgid "Texts travel as JSON with ids, so quotes, new lines and markup in a text are not confused with the instructions."
+msgstr "文本作为带有 ID 的 JSON 传输，因此文本中的引号、换行和标记不会与指令混淆。"
+
+#. list item
+#, fuzzy
+msgid "Every answer is checked: the same placeholders as many times as in the original, nothing empty, no unknown or duplicated ids. Spaces around the text are restored from the original."
+msgstr "每个答案都会被检查：与原文相同数量的占位符，没有空内容，没有未知或重复的 ID。文本周围的空格从原文恢复。"
+
+#. list item
+#, fuzzy
+msgid "A text that fails the check is asked again on its own, and the model is shown why its translation was not taken (\"the placeholders … were changed in …\"): a model mends a mistake it is shown. If it fails again, only that text goes to the next provider; a text no provider translates is left out of its file."
+msgstr "未通过检查的文本会单独重新询问，模型会被展示其翻译未被采纳的原因（“占位符 … 在 … 中被更改”）：模型会修正其被展示的错误。如果再次失败，只有该文本会转到下一个提供程序；没有提供程序翻译的文本会从其文件中省略。"
+
+#. list item
+#, fuzzy
+msgid "A network error is not retried by the translator: the HTTP client already retried rate limits and overloads (429, 5xx, 529, honouring <code>Retry-After</code>), see <code>RetryPolicy</code>. When it comes midway (a quota has run out), what the model translated is kept and the rest goes to the next provider."
+msgstr "翻译器不会重试网络错误：HTTP 客户端已重试了速率限制和过载（429、5xx、529，遵守 <code>Retry-After</code>），请参阅 <code>RetryPolicy</code>。当发生中途错误（配额已用完）时，模型已翻译的内容会被保留，其余部分转到下一个提供程序。"
+
+#. list item
+#, fuzzy
+msgid "Every text goes with what is known of it: its context, the note its file has for translators and up to five of its keys, and the terms of the glossary it has, to be put into the case and the number of the sentence."
+msgstr "每个文本都会附带已知信息：其上下文、文件为翻译人员提供的注释以及最多五个键，以及其拥有的术语表术语，以便放入句子的格式和数量中。"
+
+#. list item
+#, fuzzy
+msgid "A provider that failed after answering 200 (OpenRouter puts the error in the body, alone or beside a part of the answer) is a <code>TransportException</code> with its message, like a network error: not asked again text by text. An answer with no content says its finish reason; one cut off by the token limit — a reasoning model can spend it all on its reasoning and write nothing — says so."
+msgstr "在回答 200 后失败的提供程序（OpenRouter 将错误放在正文中，单独或与答案的一部分一起）是一个带有其消息的 <code>TransportException</code>，类似于网络错误：不会逐文本重新询问。没有内容的答案会说明其完成原因；被令牌限制截断的答案（推理模型可能将其全部用于推理而不写任何内容）也会说明。"
+
+#. list item
+#, fuzzy
+msgid "The call that fails says why: what was wrong with the answer, and what the model answered."
+msgstr "失败的调用会说明原因：答案哪里出错，以及模型回答了什么。"
+
+#. list item
+#, fuzzy
+msgid "Texts without letters (<code>{{0}} %</code>, <code>42</code>) are not sent at all."
+msgstr "没有字母的文本（<code>{{0}} %</code>、<code>42</code>）根本不会发送。"
+
+#. list item
+#, fuzzy
+msgid "A text that already contains <code>{{N}}</code> cannot be told from a variable and is refused (<code>UntranslatableTextException</code>)."
+msgstr "已包含 <code>{{N}}</code> 的文本无法与变量区分，因此会被拒绝（<code>UntranslatableTextException</code>）。"
+
+#. heading
+#, fuzzy
+msgid "Whole messages"
+msgstr "完整消息"
+
+#. paragraph
+#, fuzzy
+msgid "<code>LlmTranslator</code> is also a <code>MessageTranslatorInterface</code> provider: for files and <code>translateMessage()</code> the translator sends whole ICU messages, and the model writes every plural form and select branch at once, agreed with the target language. Russian gets <code>one</code>, <code>few</code>, <code>many</code> and <code>other</code> for an English <code>one</code>/<code>other</code>; the prompt lists the categories of the target language with sample numbers (CLDR, from php-intl), and the ordinal ones when a message uses <code>selectordinal</code>."
+msgstr "<code>LlmTranslator</code> 也是 <code>MessageTranslatorInterface</code> 提供程序：对于文件和 <code>translateMessage()</code>，翻译器发送完整的 ICU 消息，模型一次性写出每个复数形式和 select 分支，并与目标语言一致。俄语对英语的 <code>one</code>/<code>other</code> 获得 <code>one</code>、<code>few</code>、<code>many</code> 和 <code>other</code>；提示词列出目标语言的类别及示例数字（CLDR，来自 php-intl），如果消息使用 <code>selectordinal</code>，则列出序数类别。"
+
+#. list item
+#, fuzzy
+msgid "Messages travel as JSON with ids, their context and the note the file has for a translator (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, a String Catalog comment); the answer has a JSON Schema of its own."
+msgstr "消息作为带有 ID、上下文以及文件为翻译人员提供的注释（PO <code>#.</code>、XLIFF <code>&lt;note&gt;</code>、字符串目录注释）的 JSON 传输；答案有自己的 JSON Schema。"
+
+#. list item
+#, fuzzy
+msgid "The keys of a message go with it too, up to five (\"menu.open\", \"status.open\"): in PHP arrays and JSON they are all that says whether \"Open\" is a verb or a state. A key that is the text itself is not sent."
+msgstr "消息的键也随之附带，最多五个（“menu.open”、“status.open”）：在 PHP 数组和 JSON 中，它们是判断“Open”是动词还是状态的全部依据。键本身就是文本的不会发送。"
+
+#. list item
+#, fuzzy
+msgid "An answer that is not a valid ICU message, is empty or comes twice is left out; the missing ones are asked once more in one request."
+msgstr "不是有效 ICU 消息、为空或重复出现的答案会被省略；缺失的会在一次请求中再次询问。"
+
+#. list item
+#, fuzzy
+msgid "What is still missing is left to the translator: it checks every answer against the original (the same arguments and selectors, the plural forms of the language) and translates the rest variant by variant, as above."
+msgstr "仍缺失的内容留给翻译人员：它会将每个答案与原文（相同的参数和选择器、语言的复数形式）进行核对，并逐个变体翻译其余部分，如上所述。"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing to configure: registering <code>LlmTranslator</code> as a provider enables both paths."
+msgstr "无需配置：将 <code>LlmTranslator</code> 注册为提供程序即可启用两条路径。"
+
+#. heading
+#, fuzzy
+msgid "Trying it with a local model"
+msgstr "尝试本地模型"
+
+#. paragraph
+#, fuzzy
+msgid "Small models (under 3B parameters) translate poorly and lose placeholders more often; the checks catch that, but expect more retries. Placeholders survive in mid-size models too, but instructions such as the form of address are followed less reliably: in our run Claude Haiku mixed \"ты\" and the infinitive where Claude Sonnet did not. For production translations use a strong model."
+msgstr "小型模型（3B 参数以下）翻译质量差，且更容易丢失占位符；检查会捕捉这一点，但预期会有更多重试。中型模型中占位符也能保留，但诸如称呼形式等指令遵循得不够可靠：在我们的测试中，Claude Haiku 混用了“ты”和不定式，而 Claude Sonnet 则没有。对于生产环境翻译，请使用强大模型。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "升级到 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. Creating <code>LlmTranslator</code> stays as it is; called directly, it has one method for texts, <code>translate(TranslationRequest $request): TranslationResult</code>, instead of <code>translate()</code>, <code>translateBatch()</code> and <code>translateWithDetect()</code>."
+msgstr "适用于 <code>eugene-erg/icu-i18n-translator</code> 5。创建 <code>LlmTranslator</code> 保持不变；直接调用时，它有一个用于文本的方法 <code>translate(TranslationRequest $request): TranslationResult</code>，而不是 <code>translate()</code>、<code>translateBatch()</code> 和 <code>translateWithDetect()</code>。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "直到 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "直到 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-11-30"
+msgstr "至 2027-11-30"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

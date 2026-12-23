@@ -1,0 +1,352 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugene-erg/assert-open-api"
+msgstr "eugene-erg/assert-open-api"
+
+#. paragraph
+#, fuzzy
+msgid "Rules of <a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a> and OpenAPI schemas of <a href=\"https://github.com/EugeneErg/open-api\">eugene-erg/open-api</a>, one from the other: write the validation and get the documentation, or take the documentation and get the validation."
+msgstr "Rules of <a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a> and OpenAPI schemas of <a href=\"https://github.com/EugeneErg/open-api\">eugene-erg/open-api</a>, one from the other: write the validation and get the documentation, or take the documentation and get the validation."
+
+#. paragraph
+#, fuzzy
+msgid "The schema, put into a document of eugene-erg/open-api, comes out as OpenAPI 3.0 or 3.1:"
+msgstr "放入 eugene-erg/open-api 文档的模式，将输出为 OpenAPI 3.0 或 3.1："
+
+#. heading
+#, fuzzy
+msgid "What becomes what"
+msgstr "什么变成什么"
+
+#. table cell
+#, fuzzy
+msgid "Assert"
+msgstr "Assert"
+
+#. table cell
+#, fuzzy
+msgid "Schema"
+msgstr "模式"
+
+#. table cell
+#, fuzzy
+msgid "<code>type</code>; an array is an array or an object, decided by <code>each</code> or by its keys"
+msgstr "<code>type</code>；数组是数组或对象，由 <code>each</code> 或其键决定"
+
+#. table cell
+#, fuzzy
+msgid "the same on <code>length()</code> / <code>count()</code>"
+msgstr "与 <code>length()</code> / <code>count()</code> 相同"
+
+#. table cell
+#, fuzzy
+msgid "<code>equal</code> (strict), <code>in</code> (strict)"
+msgstr "<code>equal</code>（严格），<code>in</code>（严格）"
+
+#. table cell
+#, fuzzy
+msgid "<code>regex('/.../uD')</code>, <code>startsWith('a')</code>, <code>endsWith</code>, <code>contains</code>, <code>digits</code>, <code>alpha</code>, <code>alphanumeric</code> (ASCII), <code>slug</code>, <code>hexColor</code>, <code>ulid</code>, <code>semver</code>"
+msgstr "<code>regex('/.../uD')</code>，<code>startsWith('a')</code>，<code>endsWith</code>，<code>contains</code>，<code>digits</code>，<code>alpha</code>，<code>alphanumeric</code>（ASCII），<code>slug</code>，<code>hexColor</code>，<code>ulid</code>，<code>semver</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>pattern</code>; a second one goes into <code>allOf</code>"
+msgstr "<code>pattern</code>；第二个放入 <code>allOf</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>anyOf</code> of <code>ipv4</code> and <code>ipv6</code>"
+msgstr "<code>ipv4</code> 和 <code>ipv6</code> 的 <code>anyOf</code>"
+
+#. table cell
+#, fuzzy
+msgid "not required; nullable"
+msgstr "非必需；可为空"
+
+#. table cell
+#, fuzzy
+msgid "<code>propertyNames</code>; with it <code>each</code> is <code>additionalProperties</code>: a map"
+msgstr "<code>propertyNames</code>；有了它，<code>each</code> 就是 <code>additionalProperties</code>：一个映射"
+
+#. paragraph
+#, fuzzy
+msgid "A key is required when its rule fails on a missing key: <code>isString</code> makes it required, <code>type('string|null')</code> does not."
+msgstr "当其规则在缺失键上失败时，键即为必需：<code>isString</code> 使其必需，<code>type('string|null')</code> 则不使其必需。"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern of PCRE is written as one of ECMA-262, the language of <code>pattern</code> in JSON Schema, by <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a>: the same strings match on both sides. Flags go into the pattern (<code>i</code> writes out both cases, <code>x</code> drops spaces and comments), <code>$</code> without <code>D</code> keeps matching before a final newline as PHP does (<code>(?=\\n?$)</code>: add <code>D</code> if you did not mean it), and under <code>u</code> <code>\\d</code> and <code>\\w</code> are of every alphabet, as in PHP. What ECMA-262 cannot say — recursion, conditions, <code>\\G</code>, a pattern without <code>u</code> that reads bytes — leaves the rule out, with the constructs and where they are."
+msgstr "PCRE 模式写为 ECMA-262 的一种，即 JSON Schema 中 <code>pattern</code> 的语言，由 <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a> 提供：两侧匹配相同字符串。标志放入模式（<code>i</code> 同时匹配大小写，<code>x</code> 丢弃空格和注释），<code>$</code> 在没有 <code>D</code> 时保持与 PHP 一样在末尾换行前匹配（<code>(?=\\n?$)</code>：若非此意请加 <code>D</code>），且在 <code>u</code> 下 <code>\\d</code> 和 <code>\\w</code> 匹配所有字母表，如同 PHP。ECMA-262 无法表达的内容——递归、条件、<code>\\G</code>、没有 <code>u</code> 的按字节读取模式——会被排除在规则之外，并附上相关结构和位置。"
+
+#. paragraph
+#, fuzzy
+msgid "Asked for — <code>new SchemaExporter(examples: true)</code>, <code>new DocumentBuilder(..., examples: true)</code> — a string of a single pattern gets an example: the simplest string the pattern matches (<code>[A-Z]{3}-\\d{4}</code> → <code>AAA-0000</code>), the same in every run. Not when anything else of the string could reject it: a format, a second pattern, a length the example breaks. Off by default: an example in a published document is read as a promise of the API, and the author makes it."
+msgstr "当要求时——<code>new SchemaExporter(examples: true)</code>，<code>new DocumentBuilder(..., examples: true)</code>——单一模式的字符串会获得一个示例：模式匹配的最简单字符串（<code>[A-Z]{3}-\\d{4}</code> → <code>AAA-0000</code>），每次运行都相同。当字符串的其他任何内容可能拒绝它时则不适用：一个格式、第二个模式、示例破坏的长度。默认关闭：已发布文档中的示例被视为对 API 的承诺，由作者制作。"
+
+#. paragraph
+#, fuzzy
+msgid "A key of JSON is a string, and PHP makes a key of digits (<code>\"7\"</code>) an integer. So an integer key is <code>{\"pattern\": \"^(?:0|-?[1-9][0-9]*)$\"}</code>, and a string key leaves such keys out with <code>not</code>; a schema read back gives the same rule."
+msgstr "JSON 的键是字符串，而 PHP 将数字键（<code>\"7\"</code>）变为整数。因此整数键是 <code>{\"pattern\": \"^(?:0|-?[1-9][0-9]*)$\"}</code>，字符串键则用 <code>not</code> 排除此类键；读回的模式给出相同的规则。"
+
+#. heading
+#, fuzzy
+msgid "What stays out"
+msgstr "保留在外的内容"
+
+#. heading
+#, fuzzy
+msgid "Classes of attributes"
+msgstr "属性类"
+
+#. paragraph
+#, fuzzy
+msgid "A class checked by its attributes (<code>Assert::attributes(Order::class)</code>) becomes a component: the export lists the schemas of every class it meets in <code>$export-&gt;components</code>, by short name, and the schema refers to them by <code>$ref</code>. A class that holds itself (a tree) is a <code>$ref</code> to itself."
+msgstr "A class checked by its attributes (<code>Assert::attributes(Order::class)</code>) becomes a component: the export lists the schemas of every class it meets in <code>$export-&gt;components</code>, by short name, and the schema refers to them by <code>$ref</code>. A class that holds itself (a tree) is a <code>$ref</code> to itself."
+
+#. list item
+#, fuzzy
+msgid "A property with a default is not <code>required</code>: a request may leave it out."
+msgstr "带有默认值的属性不是 <code>required</code>：请求可以省略它。"
+
+#. list item
+#, fuzzy
+msgid "An enum is the values of its cases; <code>?Line</code> is <code>nullable</code> around the <code>$ref</code>."
+msgstr "枚举是其用例的值；<code>?Line</code> 是 <code>$ref</code> 周围的 <code>nullable</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>#[NotBlank]</code> is <code>pattern: \\S</code>."
+msgstr "<code>#[NotBlank]</code> 是 <code>pattern: \\S</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "JSON Schema has no word for some rules: a callback, a class, a loose comparison, a comparison of two fields, a pattern ECMA-262 has no equivalent for, letters of every alphabet (<code>alpha(unicode: true)</code>), check digits (<code>iban</code>, <code>luhn</code>, <code>isbn</code>), lists of codes (<code>countryCode</code>...), <code>json</code>, <code>timezone</code>, <code>lowercase</code>, <code>blank</code>. Such a rule is left out of the schema and listed in <code>$export-&gt;unexpressed</code> with its path and the reason:"
+msgstr "JSON Schema has no word for some rules: a callback, a class, a loose comparison, a comparison of two fields, a pattern ECMA-262 has no equivalent for, letters of every alphabet (<code>alpha(unicode: true)</code>), check digits (<code>iban</code>, <code>luhn</code>, <code>isbn</code>), lists of codes (<code>countryCode</code>...), <code>json</code>, <code>timezone</code>, <code>lowercase</code>, <code>blank</code>. Such a rule is left out of the schema and listed in <code>$export-&gt;unexpressed</code> with its path and the reason:"
+
+#. paragraph
+#, fuzzy
+msgid "A rule the schema does say can still be worth a second look: a pattern whose <code>$</code> lets a final newline in, or that may backtrack without end (ReDoS). It is in the schema, and listed in <code>$export-&gt;notes</code> (path, rule, message), found by the linter of eugene-erg/regular-expression."
+msgstr "A rule the schema does say can still be worth a second look: a pattern whose <code>$</code> lets a final newline in, or that may backtrack without end (ReDoS). It is in the schema, and listed in <code>$export-&gt;notes</code> (path, rule, message), found by the linter of eugene-erg/regular-expression."
+
+#. paragraph
+#, fuzzy
+msgid "The schema is then looser than the rule. A rule left out of <code>not</code> or of the condition of <code>when</code> would turn that around, so the whole <code>not</code> or <code>when</code> is left out instead."
+msgstr "模式随后比规则更宽松。留在 <code>not</code> 或 <code>when</code> 条件之外的规则会使其颠倒，因此整个 <code>not</code> 或 <code>when</code> 都被排除在外。"
+
+#. heading
+#, fuzzy
+msgid "From a schema to a rule"
+msgstr "从模式到规则"
+
+#. paragraph
+#, fuzzy
+msgid "Data are checked as <code>json_decode($json, true)</code> gives them, or as objects. A key that is not required is checked only when present; with <code>additionalProperties: false</code> other keys are reported. A keyword without a declared type checks only values of its type, as JSON Schema says: <code>{\"minLength\": 2}</code> lets <code>5</code> through."
+msgstr "数据按 <code>json_decode($json, true)</code> 给出的方式检查，或作为对象。非必需的键仅在存在时检查；使用 <code>additionalProperties: false</code> 时，其他键会被报告。没有声明类型的关键字仅检查其类型的值，如 JSON Schema 所说：<code>{\"minLength\": 2}</code> 允许 <code>5</code> 通过。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>propertyNames</code> is <code>eachKey</code> and <code>additionalProperties</code> with a schema, of an object without <code>properties</code>, is <code>each</code>: a map. A key of digits is an integer in PHP: the rules of strings in <code>propertyNames</code> skip it, and that is listed too, unless the schema leaves such keys out."
+msgstr "<code>propertyNames</code> 是 <code>eachKey</code>，没有 <code>properties</code> 的对象的带模式的 <code>additionalProperties</code> 是 <code>each</code>：一个映射。数字键在 PHP 中是整数：<code>propertyNames</code> 中的字符串规则跳过它，并且这也会被列出，除非模式排除此类键。"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>pattern</code> of ECMA-262 becomes one of PCRE read under the flag <code>u</code>, as validators read JSON Schema (<code>\\d</code> is <code>[0-9]</code>, as in JavaScript); one ECMA-262 refuses or PCRE has no equivalent for is listed in <code>$import-&gt;unexpressed</code>. Assert has no rule for some keywords: <code>prefixItems</code>, <code>patternProperties</code>, <code>additionalProperties</code> with a schema beside <code>properties</code>, <code>dependentRequired</code>, the formats <code>uri-template</code>, <code>iri</code>, <code>regex</code>, <code>int64</code> and the like... They are listed in <code>$import-&gt;unexpressed</code>, and the rule is then looser than the schema. <code>oneOf</code> is checked as <code>anyOf</code> and listed too. A schema that contains itself is checked down to the first repeat."
+msgstr "A <code>pattern</code> of ECMA-262 becomes one of PCRE read under the flag <code>u</code>, as validators read JSON Schema (<code>\\d</code> is <code>[0-9]</code>, as in JavaScript); one ECMA-262 refuses or PCRE has no equivalent for is listed in <code>$import-&gt;unexpressed</code>. Assert has no rule for some keywords: <code>prefixItems</code>, <code>patternProperties</code>, <code>additionalProperties</code> with a schema beside <code>properties</code>, <code>dependentRequired</code>, the formats <code>uri-template</code>, <code>iri</code>, <code>regex</code>, <code>int64</code> and the like... They are listed in <code>$import-&gt;unexpressed</code>, and the rule is then looser than the schema. <code>oneOf</code> is checked as <code>anyOf</code> and listed too. A schema that contains itself is checked down to the first repeat."
+
+#. heading
+#, fuzzy
+msgid "The rule as code"
+msgstr "规则作为代码"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RulePrinter</code> writes a rule as the calls of Assert that build it, ready to put into your code and edit:"
+msgstr "<code>RulePrinter</code> 将规则写为构建它的 Assert 调用，准备放入你的代码并编辑："
+
+#. paragraph
+#, fuzzy
+msgid "The code uses <code>Assert</code> by its short name: put <code>use EugeneErg\\Assert\\Assert;</code> above it. Any rule built with the facade prints, not only imported ones; a callback or a rule class of your own has no code, and printing it throws a <code>LogicException</code>."
+msgstr "代码使用 <code>Assert</code> 的短名称：在其上方放置 <code>use EugeneErg\\Assert\\Assert;</code>。任何用门面构建的规则都会打印，不仅仅是导入的规则；你自己的回调或规则类没有代码，打印它会抛出 <code>LogicException</code>。"
+
+#. heading
+#, fuzzy
+msgid "A class of rules for a whole document"
+msgstr "整个文档的规则类"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ClassPrinter</code> writes the rules of all schemas of a document as one class, a static method per schema; what a rule could not say is listed in the comment of its method. Call it from whatever runs your scripts, a Composer script or a console command:"
+msgstr "<code>ClassPrinter</code> 将文档中所有模式的规则写为一个类，每个模式一个静态方法；规则无法表达的内容列在其方法的注释中。从运行脚本的任何地方调用它，Composer 脚本或控制台命令："
+
+#. heading
+#, fuzzy
+msgid "Classes with attributes for a whole document"
+msgstr "整个文档的带属性的类"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DtoPrinter</code> writes each object schema as a class and each enum of strings as an enum, with the attributes of eugene-erg/assert that check them; an object inside a property becomes a class of its own (<code>Order</code> + <code>address</code> is <code>OrderAddress</code>). Keys become camelCase properties: when all keys share one case the class gets <code>#[A\\Keys(A\\KeyCase::Snake)]</code> (or <code>Kebab</code>, <code>Pascal</code>), otherwise a property whose key differs gets <code>#[A\\From('key')]</code>; <code>additionalProperties: false</code> is <code>extra: false</code> of the same attribute; a key with no letter first gets the prefix <code>value</code> (<code>2fa</code> is <code>$value2fa</code>). What an attribute cannot say is listed in the comment of the class."
+msgstr "<code>DtoPrinter</code> 将每个对象模式写为类，将每个字符串枚举写为枚举，并附带 eugene-erg/assert 检查它们的属性；属性中的对象成为其自己的类（<code>Order</code> + <code>address</code> 是 <code>OrderAddress</code>）。键成为 camelCase 属性：当所有键共享一种大小写时，类获得 <code>#[A\\Keys(A\\KeyCase::Snake)]</code>（或 <code>Kebab</code>、<code>Pascal</code>），否则，键不同的属性获得 <code>#[A\\From('key')]</code>；<code>additionalProperties: false</code> 是同一属性的 <code>extra: false</code>；首字母不是字母的键获得前缀 <code>value</code>（<code>2fa</code> 是 <code>$value2fa</code>）。属性无法表达的内容列在类的注释中。"
+
+#. paragraph
+#, fuzzy
+msgid "A key that may be missing is <code>null</code> when it is, unless the schema gives a default. <code>allOf</code> of one schema is that schema, and <code>anyOf</code> of a schema and <code>null</code> is that schema or <code>null</code>; other compositions are listed as not checked. A class written again overwrites the one before: keep what you add to it elsewhere."
+msgstr "可能缺失的键在缺失时为 <code>null</code>，除非模式给出默认值。一个模式的 <code>allOf</code> 就是该模式，模式和 <code>null</code> 的 <code>anyOf</code> 是该模式或 <code>null</code>；其他组合列为未检查。重写的类会覆盖之前的类：保留你在其他地方添加的内容。"
+
+#. heading
+#, fuzzy
+msgid "The classes of a whole document"
+msgstr "整个文档的类"
+
+#. paragraph
+#, fuzzy
+msgid "An export builds the schemas of one rule; a document needs the classes of all its operations, each built once, so that every use of a class is the same schema object and the document refers to it by <code>$ref</code>. <code>SchemaRegistry</code> builds them together, with the classes they hold:"
+msgstr "导出构建一个规则的模式；文档需要其所有操作的类，每个只构建一次，以便每个类的使用都是同一个模式对象，文档通过 <code>$ref</code> 引用它。<code>SchemaRegistry</code> 将它们一起构建，连同它们持有的类："
+
+#. paragraph
+#, fuzzy
+msgid "A schema is named by <code>#[SchemaName('LegacyOrder')]</code> on its class, else by the namer the registry is given, else by the short name of the class. Two classes of one name are an error that names both: a suffix would change as classes come and go, and break the clients generated from the document."
+msgstr "模式由类上的 <code>#[SchemaName('LegacyOrder')]</code> 命名，否则由注册表给定的命名器命名，否则由类的短名称命名。同名的两个类是一个错误，会命名两者：后缀会随着类的增减而改变，并破坏从文档生成的客户端。"
+
+#. heading
+#, fuzzy
+msgid "Routes of a framework"
+msgstr "框架的路由"
+
+#. paragraph
+#, fuzzy
+msgid "An adapter of a framework (eugene-erg/assert-symfony, eugene-erg/assert-laravel) describes each of its routes as a <code>Http\\RouteDescription</code> — what the document needs of the route, and nothing of the router:"
+msgstr "框架的适配器（eugene-erg/assert-symfony, eugene-erg/assert-laravel）将其每个路由描述为 <code>Http\\RouteDescription</code>——文档需要的路由内容，而与路由器无关："
+
+#. paragraph
+#, fuzzy
+msgid "The bridge turns the descriptions into the operations of a document. A description checks what it is given and refuses a template of the router, a method it does not know (<code>query</code> is of OpenAPI 3.2), a request class without <code>#[FromRequest]</code>, a field of the path the template has no variable for, a body with no media type to come in, and the same response twice. Responses of one status with bodies of different classes — a union of replies — are one response whose body is any of them (<code>anyOf</code>)."
+msgstr "桥将描述转换为文档的操作。描述检查其给定的内容，并拒绝路由器模板、它不知道的方法（<code>query</code> 是 OpenAPI 3.2 的）、没有 <code>#[FromRequest]</code> 的请求类、模板没有变量的路径字段、没有媒体类型的请求体，以及相同的响应两次。同一状态下具有不同类主体的响应——回复的并集——是一个响应，其主体是其中任何一个（<code>anyOf</code>）。"
+
+#. heading
+#, fuzzy
+msgid "The document of the routes"
+msgstr "路由的文档"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\DocumentBuilder</code> makes the document of the descriptions:"
+msgstr "<code>Http\\DocumentBuilder</code> 制作描述的文档："
+
+#. list item
+#, fuzzy
+msgid "<b>Parameters</b> are the fields of the request class with <code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> or <code>#[Cookie]</code>, with their names, styles and <code>explode</code> as the attributes say; <code>Accept</code>, <code>Content-Type</code> and <code>Authorization</code> are left to the content and the security, as the specification asks. A variable of the path the request class does not describe — a route without one, a model bound by the framework — is a required string, of the pattern the route requires (<code>^(?:\\d+)$</code>). A variable the class does describe keeps its schema, and the pattern the route requires stands beside it in <code>allOf</code>, as a part without a type: the router answers 404 to anything else. The <b>body</b> is the other fields, in each media type the route consumes; a field with <code>#[Body]</code> is the whole body. A request class all of whose fields are the body is a schema of its own and the body refers to it; any other request class is no schema at all — its body is the schema of its fields of the body alone, and <code>id</code> and <code>page</code> stay parameters."
+msgstr "<b>参数</b> 是带有 <code>#[Path]</code>、<code>#[Query]</code>、<code>#[Header]</code> 或 <code>#[Cookie]</code> 的请求类字段，附带其名称、样式和 <code>explode</code>，如属性所言；<code>Accept</code>、<code>Content-Type</code> 和 <code>Authorization</code> 留给内容和安全性，如规范所要求。请求类未描述的路径变量——没有变量的路由、由框架绑定的模型——是必需的字符串，模式为路由要求的模式（<code>^(?:\\d+)$</code>）。类描述的变量保留其模式，路由要求的模式与其并列在 <code>allOf</code> 中，作为无类型的一部分：路由器对其他任何内容回答 404。<b>主体</b> 是其他字段，在路由消耗的每个媒体类型中；带有 <code>#[Body]</code> 的字段是整个主体。所有字段都是主体的请求类是其自身的模式，主体引用它；任何其他请求类都不是模式——其主体是其主体字段的模式，<code>id</code> 和 <code>page</code> 保持为参数。"
+
+#. list item
+#, fuzzy
+msgid "<b>Responses</b> are the declared ones, a status with bodies of several classes being <code>anyOf</code> them — not <code>oneOf</code>: two classes may share their fields, and a body of both would then be valid by neither. A route that declares none has a <code>default</code> response that says so. Besides them, from <code>components.responses</code>: <code>400</code> (<code>BadRequest</code>) for a route with a body, <code>422</code> (<code>ValidationFailed</code>, the <code>Problem</code> of assert-http with its <code>errors</code>, or <code>LaravelValidationFailed</code> for <code>ErrorFormat::Laravel</code>, whose 400 is <code>LaravelBadRequest</code>, <code>{message}</code>) for a route with a request, <code>401</code> (<code>Unauthorized</code>) for a route with access and <code>403</code> (<code>Forbidden</code>) where it can refuse. The bodies of 401 and 403 are written by the framework, so they have none here."
+msgstr "<b>响应</b> 是声明的响应，具有多个类主体的状态是它们的 <code>anyOf</code>——不是 <code>oneOf</code>：两个类可能共享字段，同时符合两者的主体则两者都无效。未声明任何响应的路由有一个 <code>default</code> 响应，说明这一点。此外，来自 <code>components.responses</code>：<code>400</code>（<code>BadRequest</code>）用于带主体的路由，<code>422</code>（<code>ValidationFailed</code>，assert-http 的 <code>Problem</code> 及其 <code>errors</code>，或 <code>LaravelValidationFailed</code> 用于 <code>ErrorFormat::Laravel</code>，其 400 是 <code>LaravelBadRequest</code>，<code>{message}</code>）用于带请求的路由，<code>401</code>（<code>Unauthorized</code>）用于带访问的路由，<code>403</code>（<code>Forbidden</code>）用于可能拒绝的地方。401 和 403 的主体由框架编写，因此此处没有主体。"
+
+#. list item
+#, fuzzy
+msgid "<b>Files</b> — <code>SplFileInfo</code> (the uploaded files of Symfony and Laravel) and PSR-7's <code>UploadedFileInterface</code> — are strings of bytes: <code>format: binary</code> before 3.1, <code>contentMediaType: application/octet-stream</code> from it. A class of <code>#[OmitNulls]</code> (the <code>Problem</code> of assert-http) has no null in its schema: such a field is left out, not null."
+msgstr "<b>文件</b> —— <code>SplFileInfo</code>（Symfony 和 Laravel 的上传文件）和 PSR-7 的 <code>UploadedFileInterface</code> —— 是字节字符串：3.1 之前为 <code>format: binary</code>，从 3.1 开始为 <code>contentMediaType: application/octet-stream</code>。带有 <code>#[OmitNulls]</code> 的类（assert-http 的 <code>Problem</code>）在其模式中没有 null：此类字段被省略，而非为 null。"
+
+#. list item
+#, fuzzy
+msgid "<b>Security</b> is the alternatives of the access; an open route of a document that has schemes says <code>security: []</code>, or it would not differ from one whose security is not told. A role is written for a scheme of OAuth 2 or OpenID Connect as a scope, for another scheme from OpenAPI 3.1 on; before 3.1 the 403 alone says it."
+msgstr "<b>安全性</b> 是访问的替代方案；一个带有方案的文档的公开路由写为 <code>security: []</code>，否则它就与未说明安全性的文档无异。OAuth 2 或 OpenID Connect 方案的角色写为 scope，对于 OpenAPI 3.1 及更高版本的其他方案也是如此；在 3.1 之前，仅 403 即表明这一点。"
+
+#. list item
+#, fuzzy
+msgid "<b>A field is described by its PHPDoc</b>: the text over the property, else of its <code>@var</code>, else of its <code>@param</code> over the constructor. <code>/** Of whole kilograms. */ public int $weight</code> is <code>\"description\": \"Of whole kilograms.\"</code> of the field, of the parameter for a field of the path, the query, the headers or the cookies, and of the body for a field of <code>#[Body]</code>. The PHPDoc of the class stays out: it speaks to those who work on the class. What a reader of the API should not see belongs in a comment <code>//</code>, not in the PHPDoc of a field."
+msgstr "<b>字段由其 PHPDoc 描述</b>：属性上方的文本，否则是其 <code>@var</code>，否则是构造函数上方的 <code>@param</code>。<code>/** Of whole kilograms. */ public int $weight</code> 是字段的 <code>\"description\": \"Of whole kilograms.\"</code>，对于路径、查询、头部或 Cookie 中的字段，则是参数的描述；对于 <code>#[Body]</code> 中的字段，则是请求体的描述。类的 PHPDoc 不在此列：它面向处理该类的开发人员。API 读者不应看到的内容应放在 <code>//</code> 注释中，而不应放在字段的 PHPDoc 中。"
+
+#. list item
+#, fuzzy
+msgid "<b>The default of a field</b> of the class is its <code>default</code>: <code>public int $page = 1</code> is <code>\"default\": 1</code>, a case of an enum its value, a list or a map what is in it. <code>null</code> is not written, as <code>nullable</code> says it already, nor an object, nor a value the type or the <code>#[In]</code> of the field refuses."
+msgstr "<b>字段的默认值</b> 是其 <code>default</code>：<code>public int $page = 1</code> 是 <code>\"default\": 1</code>，枚举的情况是其值，列表或映射则是其中的内容。<code>null</code> 不会被写出，因为 <code>nullable</code> 已表明这一点，对象、或字段类型或 <code>#[In]</code> 拒绝的值也不会被写出。"
+
+#. list item
+#, fuzzy
+msgid "<b>A response is written as <code>Output</code> writes it</b>: a field of <code>#[Header]</code> of its class is a header of the response, required unless the field may be null, one of <code>#[Cookie]</code> is named in <code>Set-Cookie</code>, one of <code>#[Body]</code> is the whole body, and the rest are the body, which a class of headers alone has not:"
+msgstr "<b>响应由 <code>Output</code> 编写的方式写出</b>：其类中 <code>#[Header]</code> 字段是响应头，除非该字段可为 null，否则为必填；<code>#[Cookie]</code> 字段在 <code>Set-Cookie</code> 中命名；<code>#[Body]</code> 字段是整个请求体，其余字段则是请求体（仅包含头部的类没有请求体）："
+
+#. list item
+#, fuzzy
+msgid "<b>summary</b> and <b>description</b> are the route's, which an adapter takes from the PHPDoc of the action: its first line and the rest."
+msgstr "<b>summary</b> 和 <b>description</b> 是路由的，适配器从操作的 PHPDoc 中获取：第一行和其余部分。"
+
+#. list item
+#, fuzzy
+msgid "<b>The operationId</b> is the name of the route; when one name makes several operations, the method is added to it, and a number when that is not enough (<code>twice.get.1</code>, <code>twice.get.2</code>)."
+msgstr "<b>operationId</b> 是路由的名称；当一个名称对应多个操作时，会在名称后添加方法，若仍不足以区分，则添加数字（<code>twice.get.1</code>、<code>twice.get.2</code>）。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\Docblock::of($action)</code> gives the summary and the description of an operation from the PHPDoc of its action: the first paragraph and the paragraphs after it, up to the first tag; the adapters put them in <code>RouteDescription</code>."
+msgstr "<code>Http\\Docblock::of($action)</code> 从操作的 PHPDoc 中获取操作的摘要和描述：第一段及其后的段落，直到第一个标签；适配器将它们放入 <code>RouteDescription</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The commands of the adapters keep the document in a file of the repository: <code>Http\\DocumentFile</code> writes it, JSON or YAML by its name, and tells whether it is current, for a CI that refuses a document left behind the code; <code>Http\\SecuritySchemes::of()</code> makes the security schemes of a configuration (<code>['bearer' =&gt; ['type' =&gt; 'bearer', 'format' =&gt; 'JWT']]</code>, also <code>basic</code>, <code>apiKey</code> with <code>name</code> and <code>in</code>, <code>openIdConnect</code> with <code>url</code>; another kind as an object)."
+msgstr "适配器的命令将文档保存在仓库的文件中：<code>Http\\DocumentFile</code> 将其写入，根据文件名为 JSON 或 YAML，并告知其是否为最新，以便 CI 拒绝落后于代码的文档；<code>Http\\SecuritySchemes::of()</code> 生成配置的安全方案（<code>['bearer' =&gt; ['type' =&gt; 'bearer', 'format' =&gt; 'JWT']]</code>，也包括 <code>basic</code>、带有 <code>name</code> 和 <code>in</code> 的 <code>apiKey</code>、带有 <code>url</code> 的 <code>openIdConnect</code>；另一种类型作为对象）。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$document-&gt;classes</code> tells the class of each schema of <code>components.schemas</code>, by its name."
+msgstr "<code>$document-&gt;classes</code> 按名称告知 <code>components.schemas</code> 中每个架构的类。"
+
+#. heading
+#, fuzzy
+msgid "Into an older document"
+msgstr "合并旧文档"
+
+#. paragraph
+#, fuzzy
+msgid "A project that moves to the routes bit by bit keeps the operations not yet moved in its old document: <code>Http\\DocumentMerger</code> lays the routes into it."
+msgstr "逐步迁移到路由的项目将尚未迁移的操作保留在旧文档中：<code>Http\\DocumentMerger</code> 将路由合并到其中。"
+
+#. list item
+#, fuzzy
+msgid "<b>An operation of the routes replaces the base's</b> of the same method and path, the names of the variables aside: <code>/orders/{id}</code> of the routes is <code>/orders/{order}</code> of the base, and stands there, its variable named as the base names it, while the other methods of the base stay (a warning says so). What the path of the base says of all its operations — its <code>parameters</code>, its <code>servers</code> — and the global <code>security</code> of the base go down into each operation the base keeps, as they belong to the base alone."
+msgstr "<b>路由中的操作替换基础文档中相同方法和路径的操作</b>，变量名称除外：路由中的 <code>/orders/{id}</code> 是基础文档中的 <code>/orders/{order}</code>，并保留在那里，其变量按基础文档的命名，而基础文档的其他方法保持不变（警告会说明这一点）。基础文档路径对其所有操作的说明——其 <code>parameters</code>、其 <code>servers</code>——以及基础文档的全局 <code>security</code> 会下沉到基础文档保留的每个操作中，因为它们仅属于基础文档。"
+
+#. list item
+#, fuzzy
+msgid "<b>A component of the base stays as long as what the base keeps needs it</b>: by <code>$ref</code>, a security requirement, <code>discriminator.mapping</code> and <code>defaultMapping</code>, links, callbacks and webhooks, and what that needs in turn. One no operation named before stays too. One only the replaced operations needed goes."
+msgstr "<b>基础文档的组件只要被保留的操作需要，就会保留</b>：通过 <code>$ref</code>、安全要求、<code>discriminator.mapping</code> 和 <code>defaultMapping</code>、链接、回调和 Webhook，以及这些内容本身所需的内容。之前命名的操作也会保留。仅被替换操作需要的组件会被移除。"
+
+#. list item
+#, fuzzy
+msgid "<b>A component of both</b> stays once when they are the same; otherwise the merge stops and names the operations of the base that hold it and the class of the routes, so that the class is named otherwise with <code>#[SchemaName]</code>, or those operations move too."
+msgstr "<b>两者共有的组件</b> 如果相同则只保留一份；否则合并停止，并列出持有该组件的基础文档操作和路由类，以便该类可通过 <code>#[SchemaName]</code> 重命名，或者这些操作也一起移动。"
+
+#. list item
+#, fuzzy
+msgid "<code>openapi</code> and <code>info</code> are the routes'; the servers are theirs and then the base's, the tags the base's and then the routes' it lacks. Everything else of the base stays as it was."
+msgstr "<code>openapi</code> 和 <code>info</code> 属于路由；服务器先是路由的，然后是基础文档的；标签先是基础文档的，然后是路由中缺少的。基础文档的其他内容保持不变。"
+
+#. list item
+#, fuzzy
+msgid "<b>It refuses</b> a base of another version of OpenAPI, or of a dialect of JSON Schema of its own, an <code>operationId</code> of the routes the base keeps, and a result that is no document; <code>MergeException::$place</code> tells where."
+msgstr "<b>它会拒绝</b> 另一版本 OpenAPI 的基础文档，或其自身的 JSON Schema 方言，路由中基础文档保留的 <code>operationId</code>，以及非文档的结果；<code>MergeException::$place</code> 告诉位置。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/assert-open-api/blob/main/LICENSE\">MIT</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/assert-open-api/blob/main/LICENSE\">MIT</a>"

@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "HTTP"
+msgstr "HTTP"
+
+#. paragraph
+#, fuzzy
+msgid "A request is not one array. The identifier is in the path, the page number in the query, a key in a header, the rest in the body, and everything but JSON arrives as text. <code>eugene-erg/assert-http</code> lets one class describe all of it. The class says where each field is and what it must be; you get an object, or errors that say where the wrong value was."
+msgstr "请求不是一个数组。标识符在路径中，页码在查询字符串中，键在请求头中，其余部分在请求体中，而非 JSON 的内容则作为文本到达。<code>eugene-erg/assert-http</code> 允许一个类描述所有这些内容。该类说明每个字段的位置及其必须满足的条件；你会得到一个对象，或者指出错误值位置的错误。"
+
+#. paragraph
+#, fuzzy
+msgid "It works with PSR-7 and knows no framework. <a href=\"./laravel#a-request-as-an-argument\">Laravel</a> and <a href=\"./symfony#a-request-as-an-argument\">Symfony</a> read the same classes from their own requests."
+msgstr "它支持 PSR-7，且不依赖任何框架。<a href=\"./laravel#a-request-as-an-argument\">Laravel</a> 和 <a href=\"./symfony#a-request-as-an-argument\">Symfony</a> 从各自的请求中读取相同的类。"
+
+#. heading
+#, fuzzy
+msgid "A request as a class"
+msgstr "作为类的请求"
+
+#. list item
+#, fuzzy
+msgid "<code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> and <code>#[Cookie]</code> take the name of the field, or the name you give."
+msgstr "<code>#[Path]</code>、<code>#[Query]</code>、<code>#[Header]</code> 和 <code>#[Cookie]</code> 接受字段名称，或你指定的名称。"
+
+#. list item
+#, fuzzy
+msgid "A field with none of them is a key of the body. <code>#[Body]</code> takes the whole body: a list, a text."
+msgstr "没有这些注解的字段是请求体的一个键。<code>#[Body]</code> 获取整个请求体：一个列表或一段文本。"
+
+#. list item
+#, fuzzy
+msgid "Everything Assert has for <a href=\"./classes\">classes</a> works: nested classes, enums, dates, comparisons of fields."
+msgstr "Assert 为 <a href=\"./classes\">类</a> 提供的所有功能均可用：嵌套类、枚举、日期、字段比较等。"
+
+#. heading
+#, fuzzy
+msgid "Text becomes types"
+msgstr "文本转为类型"
+
+#. paragraph
+#, fuzzy
+msgid "The path, the query, the headers, the cookies and forms carry only text. The type of the field decides what the text is: <code>\"7\"</code> is an int for an <code>int</code>, <code>\"true\"</code> and <code>\"1\"</code> are true for a <code>bool</code>, and <code>\"007\"</code> stays <code>\"007\"</code> for a <code>string</code>. Text that is not of the type stays text, so the rules can tell about it. JSON has types of its own and is taken as it is."
+msgstr "路径、查询字符串、请求头、Cookie 和表单仅携带文本。字段的类型决定文本的含义：<code>\"7\"</code> 对于 <code>int</code> 是整数，<code>\"true\"</code> 和 <code>\"1\"</code> 对于 <code>bool</code> 是真，而 <code>\"007\"</code> 对于 <code>string</code> 保持为 <code>\"007\"</code>。不符合类型的文本仍保持为文本，以便规则能够指出问题。JSON 拥有自己的类型，并按原样读取。"
+
+#. paragraph
+#, fuzzy
+msgid "For a list, name the type of its elements: <code>#[Query] #[A\\Each(new A\\Type('int'))] public array $ids</code>."
+msgstr "对于列表，请指定其元素的类型：<code>#[Query] #[A\\Each(new A\\Type('int'))] public array $ids</code>。"
+
+#. heading
+#, fuzzy
+msgid "Errors say where"
+msgstr "错误指出位置"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>PUT /orders/x?notify=maybe</code> with a wrong key and a zero quantity, <code>hydrate()</code> throws one exception with all of it:"
+msgstr "对于带有错误键和零数量的 <code>PUT /orders/x?notify=maybe</code>，<code>hydrate()</code> 抛出一个包含所有问题的异常："
+
+#. heading
+#, fuzzy
+msgid "As an answer"
+msgstr "作为响应"
+
+#. paragraph
+#, fuzzy
+msgid "A client needs this as data. The second argument of <code>hydrate()</code> gets a <code>Problem</code> (RFC 9457) made of the same violations. Put it into an exception of yours and write it where you handle exceptions:"
+msgstr "客户端需要将其作为数据。<code>hydrate()</code> 的第二个参数接收一个 <code>Problem</code>（RFC 9457），由相同的违规项组成。将其放入你自己的异常中，并在异常处理位置写入："
+
+#. paragraph
+#, fuzzy
+msgid "Of the request above, two of its four errors shown:"
+msgstr "上述请求中，四个错误中有两个显示如下："
+
+#. paragraph
+#, fuzzy
+msgid "A form can find its field by <code>in</code> and <code>pointer</code>, without parsing messages. The packages of Laravel and Symfony do all of this themselves."
+msgstr "表单可以通过 <code>in</code> 和 <code>pointer</code> 找到其字段，无需解析消息。Laravel 和 Symfony 的包会自行完成所有这些操作。"
+
+#. paragraph
+#, fuzzy
+msgid "A body that cannot be read at all, such as broken JSON, throws <code>UnreadableInput</code> before any rule runs: a 400, not a 422."
+msgstr "无法读取的请求体（例如损坏的 JSON）会在任何规则运行前抛出 <code>UnreadableInput</code>：返回 400，而非 422。"
+
+#. heading
+#, fuzzy
+msgid "Lists and objects in a URL"
+msgstr "URL 中的列表和对象"
+
+#. paragraph
+#, fuzzy
+msgid "There are several ways to write a list in a query, and OpenAPI has a name for each. The attributes use the same names and the same defaults:"
+msgstr "在查询字符串中编写列表有多种方式，OpenAPI 为每种方式命名。属性使用相同的名称和相同的默认值："
+
+#. table cell
+#, fuzzy
+msgid "Attribute"
+msgstr "属性"
+
+#. table cell
+#, fuzzy
+msgid "<code>id=3&amp;id=4&amp;id=5</code>, and <code>id[]=3&amp;id[]=4</code>"
+msgstr "<code>id=3&amp;id=4&amp;id=5</code>，以及 <code>id[]=3&amp;id[]=4</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A filter like <code>?filter[status]=paid&amp;filter[city]=Riga</code> is <code>#[Query(style: Style::DeepObject)]</code> over a field whose type is a class. The whole table, with the styles of a path, is in the <a href=\"/assert/packages/http#the-styles-of-openapi\">readme</a>."
+msgstr "像 <code>?filter[status]=paid&amp;filter[city]=Riga</code> 这样的过滤器是 <code>#[Query(style: Style::DeepObject)]</code>，作用于类型为类的字段。完整表格（包含路径的样式）在 <a href=\"/assert/packages/http#the-styles-of-openapi\">readme</a> 中。"
+
+#. heading
+#, fuzzy
+msgid "Calling an API"
+msgstr "调用 API"
+
+#. paragraph
+#, fuzzy
+msgid "The same attributes work in the other direction: they write an object into a request, each field in its place."
+msgstr "相同的属性也可用于相反方向：将对象写入请求，每个字段放在其位置。"
+
+#. paragraph
+#, fuzzy
+msgid "Then check what came back. An API that changed its answer fails here, with the name of the field, and not three calls later:"
+msgstr "然后检查返回的内容。如果 API 改变了其响应，会在此处失败，并指出字段名称，而不是在三次调用之后："
+
+#. paragraph
+#, fuzzy
+msgid "The status is not looked at: decide by it first which class the answer should be."
+msgstr "不检查状态码：先根据它决定响应应使用哪个类。"
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "文件"
+
+#. paragraph
+#, fuzzy
+msgid "A file of a form is a field with the rules of files:"
+msgstr "表单中的文件是一个带有文件规则的字段："
+
+#. paragraph
+#, fuzzy
+msgid "To send files, give the writer <code>new Multipart()</code> in place of JSON."
+msgstr "要发送文件，请将 <code>new Multipart()</code> 传给 writer，代替 JSON。"
+
+#. heading
+#, fuzzy
+msgid "Other formats"
+msgstr "其他格式"
+
+#. paragraph
+#, fuzzy
+msgid "JSON and forms are read by the <code>Content-Type</code> of the request. Another format is a class with a <code>Decoder</code>, and an <code>Encoder</code> to write it too:"
+msgstr "JSON 和表单由请求的 <code>Content-Type</code> 读取。另一种格式是带有 <code>Decoder</code> 的类，以及用于写入的 <code>Encoder</code>："
+
+#. paragraph
+#, fuzzy
+msgid "A field may also hold a format inside the body, such as a JSON string in a form: <code>#[Decoded(Json::class)]</code>. The <a href=\"/assert/packages/http#bodies-and-formats-of-your-own\">readme</a> shows both."
+msgstr "字段也可以在请求体内持有格式，例如表单中的 JSON 字符串：<code>#[Decoded(Json::class)]</code>。<a href=\"/assert/packages/http#bodies-and-formats-of-your-own\">readme</a> 展示了两者。"
+
+#. heading
+#, fuzzy
+msgid "What a controller answers"
+msgstr "控制器的响应"
+
+#. paragraph
+#, fuzzy
+msgid "The package also has the words with which a controller says what it takes and answers: <code>#[FromRequest]</code>, <code>#[Status]</code>, <code>#[Responds]</code> and <code>FailureException</code>. They do nothing alone. <a href=\"./laravel\">Laravel</a> and <a href=\"./symfony\">Symfony</a> run them, and <a href=\"./open-api#a-document-of-the-routes\">OpenAPI</a> writes the document from them, so a controller is not tied to either."
+msgstr "该包还提供了控制器用来声明其接收和响应内容的关键字：<code>#[FromRequest]</code>、<code>#[Status]</code>、<code>#[Responds]</code> 和 <code>FailureException</code>。它们单独使用无效。<a href=\"./laravel\">Laravel</a> 和 <a href=\"./symfony\">Symfony</a> 会运行它们，而 <a href=\"./open-api#a-document-of-the-routes\">OpenAPI</a> 会从它们生成文档，因此控制器不绑定于任何一个框架。"
+
+#. heading
+#, fuzzy
+msgid "When you do not need it"
+msgstr "当你不需要它时"
+
+#. list item
+#, fuzzy
+msgid "The data is only the body, already decoded: <code>Assert::hydrate(Order::class, $data)</code> is enough."
+msgstr "数据仅为已解码的请求体：<code>Assert::hydrate(Order::class, $data)</code> 即可。"
+
+#. list item
+#, fuzzy
+msgid "Data from a queue, a file or a console command: they have no path and no headers."
+msgstr "来自队列、文件或控制台命令的数据：它们没有路径和请求头。"
+
+#. list item
+#, fuzzy
+msgid "You want the errors of Laravel's form requests and nothing else: <a href=\"./laravel#a-form-request\"><code>ValidatesWithAssert</code></a> works without it."
+msgstr "你想要 Laravel 表单请求的错误，且不需要其他内容：<a href=\"./laravel#a-form-request\"><code>ValidatesWithAssert</code></a> 无需它即可工作。"

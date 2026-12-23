@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "symfony-icu-i18n-translator"
+msgstr "symfony-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "A Symfony bundle for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: the translator as a service, its memory in your database through Doctrine DBAL, providers and formats by tags, and <code>bin/console icu-i18n:sync</code>, which translates <code>translations/</code> into every language you configure."
+msgstr "一个 Symfony 包，用于 <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>：将翻译器作为服务，其内存存储在通过 Doctrine DBAL 的数据库中，提供者和格式按标签划分，以及 <code>bin/console icu-i18n:sync</code>，它将 <code>translations/</code> 翻译成您配置的每种语言。"
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, Symfony 6.4, 7 or 8 and DoctrineBundle. Register the bundle in <code>config/bundles.php</code> if Flex does not:"
+msgstr "需要 PHP 8.2+、Symfony 6.4、7 或 8 以及 DoctrineBundle。如果 Flex 未注册，请在 <code>config/bundles.php</code> 中注册该包："
+
+#. heading
+#, fuzzy
+msgid "Providers"
+msgstr "提供者"
+
+#. paragraph
+#, fuzzy
+msgid "Every service that implements <code>TranslatorInterface</code> (texts) or <code>MessageTranslatorInterface</code> (whole messages: language models) is a provider; they are tried by tag priority. For example, Claude and the free Google endpoint:"
+msgstr "每个实现 <code>TranslatorInterface</code>（文本）或 <code>MessageTranslatorInterface</code>（整条消息：语言模型）的服务都是提供者；它们按标签优先级尝试。例如，Claude 和免费的 Google 端点："
+
+#. heading
+#, fuzzy
+msgid "Formats"
+msgstr "格式"
+
+#. paragraph
+#, fuzzy
+msgid "<code>yaml</code> and <code>xlf</code> are registered, for Symfony's ICU files (<code>messages+intl-icu.en.yaml</code>, <code>….xlf</code>). Add others with the <code>icu_i18n.formatter</code> tag and a <code>format</code> name:"
+msgstr "<code>yaml</code> 和 <code>xlf</code> 已注册，用于 Symfony 的 ICU 文件（<code>messages+intl-icu.en.yaml</code>、<code>….xlf</code>）。使用 <code>icu_i18n.formatter</code> 标签和 <code>format</code> 名称添加其他格式："
+
+#. paragraph
+#, fuzzy
+msgid "or, for a formatter of your own, with the <code>#[AsIcuFormatter('name')]</code> attribute on its class."
+msgstr "或者，对于您自己的格式化程序，在其类上使用 <code>#[AsIcuFormatter('name')]</code> 属性。"
+
+#. heading
+#, fuzzy
+msgid "Configuration"
+msgstr "配置"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is a path with <code>{locale}</code>, <code>{path}</code> (folders included) and other placeholders such as <code>{domain}</code>; see <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">sync-icu-i18n-translator</a>."
+msgstr "模式是带有 <code>{locale}</code>、<code>{path}</code>（包含文件夹）和其他占位符（如 <code>{domain}</code>）的路径；请参阅 <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">sync-icu-i18n-translator</a>。"
+
+#. heading
+#, fuzzy
+msgid "Translating translations/"
+msgstr "翻译 translations/"
+
+#. paragraph
+#, fuzzy
+msgid "A missing file is created. An existing one is read first: what a person changed there becomes theirs and is never sent to a provider again, and only missing texts are translated. XLIFF files are written over themselves (notes, states and layout stay) and mark machine translations <code>needs-review-translation</code>; clear the mark in your XLIFF editor to approve a text. YAML has no such mark: review its machine translations before you commit."
+msgstr "缺失的文件会被创建。现有文件会先被读取：人员在其中所做的更改归其所有，且永远不会再次发送给提供者，仅翻译缺失的文本。XLIFF 文件会覆盖自身（注释、状态和布局保持不变），并将机器翻译标记为 <code>needs-review-translation</code>；在 XLIFF 编辑器中清除该标记以批准文本。YAML 没有此类标记：在提交前请先审查其机器翻译。"
+
+#. paragraph
+#, fuzzy
+msgid "A translation that cannot be written, or that no provider made, is left out of its file and listed; the command then exits with 1, so CI sees it. The next sync asks for it again."
+msgstr "无法写入的翻译，或没有提供商制作的翻译，会被排除在文件之外并列出；命令随后以 1 退出，以便 CI 发现。下次同步会再次请求它。"
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "上下文"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Save\" of a document and \"Save\" of money. Say what a message is about by its domain and key:"
+msgstr "一条文本可能需要两种翻译：文档的“保存”和金钱的“保存”。通过其域和键说明消息的内容："
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits counts. For patterns of your own, <code>keys: '{domain}.'</code> says what stands before the keys. The messages that got a new context are translated again on the next sync; those a person wrote stay. Patterns no message has are named: a typo, perhaps."
+msgstr "<code>*</code> 是键的任意部分（包括点），且第一个匹配的模式生效。对于您自己的模式，<code>keys: '{domain}.'</code> 说明键前的内容。获得新上下文的消息将在下次同步时重新翻译；人员编写的消息保持不变。没有消息的模式会被命名：可能是拼写错误。"
+
+#. heading
+#, fuzzy
+msgid "Glossary"
+msgstr "术语表"
+
+#. paragraph
+#, fuzzy
+msgid "Names no translation changes, and words with a translation of their own:"
+msgstr "不随翻译更改的名称，以及有其自身翻译的词语："
+
+#. list item
+#, fuzzy
+msgid "Names are guaranteed with every provider: they go as placeholders and come back as they were."
+msgstr "每个提供商都保证名称不变：它们作为占位符传递，并原样返回。"
+
+#. list item
+#, fuzzy
+msgid "Terms are given to the providers that can follow them: language models, in the case and the number the sentence needs. DeepL, Google Cloud Advanced and Amazon take a glossary you made in their service, see their packages."
+msgstr "术语会提供给能够遵循它们的提供商：语言模型，按句子所需的格式和数量。DeepL、Google Cloud Advanced 和 Amazon 采用您在其服务中创建的术语表，请参阅其软件包。"
+
+#. list item
+#, fuzzy
+msgid "What is translated already does not change by itself. Have the messages of a word translated again, but for what people wrote:"
+msgstr "已翻译的内容不会自行更改。重新翻译某个词的消息，但仅针对人所写的内容："
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">Glossary</a> of the translator."
+msgstr "请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">术语表</a>。"
+
+#. heading
+#, fuzzy
+msgid "In code"
+msgstr "在代码中"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CatalogSync</code> (the work behind <code>icu-i18n:sync</code>) and <code>DbalStorage</code> are services too."
+msgstr "<code>CatalogSync</code>（<code>icu-i18n:sync</code> 背后的工作）和 <code>DbalStorage</code> 也是服务。"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "表"
+
+#. paragraph
+#, fuzzy
+msgid "<code>bin/console icu-i18n:install</code> creates the tables or brings them up to date, touching no other table; <code>--dump-sql</code> prints the statements instead, for a Doctrine migration of yours."
+msgstr "<code>bin/console icu-i18n:install</code> 创建表或将其更新至最新，且不触及其他表；<code>--dump-sql</code> 打印语句，供您的 Doctrine 迁移使用。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "升级到 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5: a sync of 400 keys makes tens of queries instead of thousands. The tables stay as they are."
+msgstr "对于 <code>eugene-erg/icu-i18n-translator</code> 5：同步 400 个键会产生几十个查询，而不是成千上万个。表保持原样。"
+
+#. list item
+#, fuzzy
+msgid "Update the providers and formats together with this package: <code>composer update \"eugene-erg/*\" -W</code>."
+msgstr "随本包一起更新提供商和格式：<code>composer update \"eugene-erg/*\" -W</code>。"
+
+#. list item
+#, fuzzy
+msgid "A provider of your own has one method for texts, see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "您自己的提供商有一个用于文本的方法，请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">升级到 5.x</a>。"
+
+#. list item
+#, fuzzy
+msgid "The sync now says which translations were left out and fails: before, they were missing without a word."
+msgstr "同步现在会指出哪些翻译被遗漏并失败：之前，它们会无声地缺失。"
+
+#. list item
+#, fuzzy
+msgid "<code>CatalogSync::sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "<code>CatalogSync::sync()</code> 返回一个 <code>SyncResult</code>：其返回内容在 <code>files</code> 中。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "直到 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "直到 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "至 2027-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

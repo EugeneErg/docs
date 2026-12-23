@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "OpenAPI"
+msgstr "OpenAPI"
+
+#. paragraph
+#, fuzzy
+msgid "The rules already say what the document has to say: which fields there are, their types, their limits. <code>eugene-erg/assert-open-api</code> writes one from the other, in both directions."
+msgstr "规则已经说明了文档要表达的内容：有哪些字段、它们的类型、它们的限制。<code>eugene-erg/assert-open-api</code> 从其中一个生成另一个，双向皆可。"
+
+#. paragraph
+#, fuzzy
+msgid "Which direction you need depends on what comes first:"
+msgstr "你需要哪个方向，取决于先有什么："
+
+#. list item
+#, fuzzy
+msgid "<b>The code is first.</b> You write classes and controllers; the document is made of them. Start with <a href=\"#a-document-of-the-routes\">a document of the routes</a>, or with <a href=\"#one-schema\">one schema</a> if your framework has no package here."
+msgstr "<b>代码在前。</b> 你编写类和控制器；文档由它们生成。先从 <a href=\"#a-document-of-the-routes\">路由文档</a> 开始，或者如果你的框架没有此包，则从 <a href=\"#one-schema\">一个架构</a> 开始。"
+
+#. list item
+#, fuzzy
+msgid "<b>The document is first.</b> Somebody gives you <code>openapi.json</code>; the classes and the rules are made of it. Go to <a href=\"#from-a-document-to-the-code\">From a document to the code</a>."
+msgstr "<b>文档在前。</b> 有人给你 <code>openapi.json</code>；类和规则由它生成。转到 <a href=\"#from-a-document-to-the-code\">从文档到代码</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "It stands on <a href=\"/open-api/\">eugene-erg/open-api</a>, whose objects the schemas are, and on <a href=\"/regex/\">eugene-erg/regular-expression</a>, which rewrites PHP patterns as JavaScript ones, as JSON Schema wants."
+msgstr "它基于 <a href=\"/open-api/\">eugene-erg/open-api</a>，其对象即为架构，并基于 <a href=\"/regex/\">eugene-erg/regular-expression</a>，后者将 PHP 模式重写为 JavaScript 模式，正如 JSON Schema 所要求的。"
+
+#. heading
+#, fuzzy
+msgid "A document of the routes"
+msgstr "路由文档"
+
+#. paragraph
+#, fuzzy
+msgid "In <a href=\"./laravel\">Laravel</a> and <a href=\"./symfony\">Symfony</a>, with <code>eugene-erg/assert-http</code> installed too, a controller already says everything:"
+msgstr "在 <a href=\"./laravel\">Laravel</a> 和 <a href=\"./symfony\">Symfony</a> 中，若已安装 <code>eugene-erg/assert-http</code>，控制器已说明了一切："
+
+#. paragraph
+#, fuzzy
+msgid "One command writes the document:"
+msgstr "一条命令生成文档："
+
+#. paragraph
+#, fuzzy
+msgid "Of the class above it makes, among the rest:"
+msgstr "对于上述类，它生成（除其他外）："
+
+#. paragraph
+#, fuzzy
+msgid "The 400 and the 422 that the framework package answers with are added by themselves. There are no annotations to keep in step with the code, because there is nothing beside the code."
+msgstr "框架包响应的 400 和 422 会自动添加。无需保持与代码同步的注解，因为除了代码之外别无他物。"
+
+#. heading
+#, fuzzy
+msgid "What is taken from a route"
+msgstr "从路由中提取的内容"
+
+#. list item
+#, fuzzy
+msgid "Optional variables at the end of a route become one path each, all with the same name: <code>/blog/{page}</code> and <code>/blog</code>."
+msgstr "路由末尾的可选变量各自成为一个路径，名称相同：<code>/blog/{page}</code> 和 <code>/blog</code>。"
+
+#. list item
+#, fuzzy
+msgid "The variable patterns become the requirements."
+msgstr "变量模式成为要求。"
+
+#. list item
+#, fuzzy
+msgid "A route answering GET does not get a separate HEAD."
+msgstr "响应 GET 的路由不会单独获得 HEAD。"
+
+#. list item
+#, fuzzy
+msgid "A route answering any method is left out, with a warning."
+msgstr "响应任何方法的路由会被忽略，并发出警告。"
+
+#. list item
+#, fuzzy
+msgid "The request class is the controller argument marked <code>#[FromRequest]</code>. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files."
+msgstr "请求类是标记为 <code>#[FromRequest]</code> 的控制器参数。其主体以读取器消耗的格式读取，或在接收文件时作为 multipart/form-data 读取。"
+
+#. list item
+#, fuzzy
+msgid "The responses are the <code>#[Responds]</code> of the controller, or its return type with <code>#[Status]</code>."
+msgstr "响应是控制器的 <code>#[Responds]</code>，或带有 <code>#[Status]</code> 的返回类型。"
+
+#. list item
+#, fuzzy
+msgid "Each status of the failures in its <code>@throws</code> is a <code>Problem</code> response."
+msgstr "其 <code>@throws</code> 中的每个失败状态都是一个 <code>Problem</code> 响应。"
+
+#. list item
+#, fuzzy
+msgid "Access in Symfony comes from <code>access_control</code> in <code>security.yaml</code> and from <code>#[IsGranted]</code>. Any role of the rule lets a caller in, and every role of <code>#[IsGranted]</code> is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of <code>servers</code>. OpenAPI cannot say who calls from where, so a rule only for your internal network is written in words into the description of the operation, and the command warns. A rule that differs by host, scheme, method or path for one route is an error."
+msgstr "Symfony 中的访问来自 <code>security.yaml</code> 中的 <code>access_control</code> 和 <code>#[IsGranted]</code>。规则中的任何角色都允许调用者进入，而 <code>#[IsGranted]</code> 中的每个角色都额外需要。规则是你的 API 调用者遇到的规则：即来自公共地址到 <code>servers</code> 主机的请求的规则。OpenAPI 无法说明谁从何处调用，因此仅针对内部网络的规则会以文字写入操作的描述中，并且命令会发出警告。按主机、方案、方法或路径对单个路由不同的规则是一个错误。"
+
+#. list item
+#, fuzzy
+msgid "Access in Laravel comes from <code>auth</code>, <code>auth.basic</code> and <code>can</code>, wherever the route gets them: on the route, from its controller (<code>HasMiddleware</code>, or <code>middleware()</code> in the constructor), from a middleware group, or through an alias, including your own <code>Authenticate</code> class."
+msgstr "Laravel 中的访问来自 <code>auth</code>、<code>auth.basic</code> 和 <code>can</code>，无论路由在何处获取它们：在路由上、来自其控制器（<code>HasMiddleware</code> 或构造函数中的 <code>middleware()</code>）、来自中间件组，或通过别名，包括你自己的 <code>Authenticate</code> 类。"
+
+#. list item
+#, fuzzy
+msgid "If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open."
+msgstr "如果路由被关闭但未为其防火墙或守卫提供安全方案，则描述它是一个错误，而非警告。路由永远不会被描述为开放。"
+
+#. list item
+#, fuzzy
+msgid "The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description."
+msgstr "操作的摘要和描述来自其控制器或闭包的 PHPDoc。第一段是摘要；之后直到第一个标签之前的段落是描述。"
+
+#. paragraph
+#, fuzzy
+msgid "What could not be described is in the warnings of the command."
+msgstr "无法描述的内容在命令的警告中。"
+
+#. heading
+#, fuzzy
+msgid "The document in the repository"
+msgstr "仓库中的文档"
+
+#. paragraph
+#, fuzzy
+msgid "The settings of the command, the security schemes among them, come from the configuration: <code>assert.openapi</code> in <code>config/packages/assert.yaml</code> for Symfony, in <code>config/assert.php</code> for Laravel."
+msgstr "命令的设置（包括安全方案）来自配置：Symfony 中的 <code>config/packages/assert.yaml</code> 中的 <code>assert.openapi</code>，Laravel 中的 <code>config/assert.php</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Commit the file, so every change of the API shows in review as a diff of the document. In CI, <code>--check</code> writes nothing and fails while the file lags behind the code:"
+msgstr "提交文件，以便 API 的每个变更在审查中都显示为文档的 diff。在 CI 中，<code>--check</code> 不写入任何内容，并在文档落后于代码时失败："
+
+#. paragraph
+#, fuzzy
+msgid "The servers of the API go in <code>servers</code>, as a list of URLs, or of a URL with a description each."
+msgstr "API 的服务器放在 <code>servers</code> 中，作为 URL 列表，或每个带描述的 URL。"
+
+#. paragraph
+#, fuzzy
+msgid "With <code>examples: true</code> (<code>'examples' =&gt; true</code> in Laravel) the document gets an example for each string with a pattern: the simplest string the pattern matches, by <a href=\"/regex/\">eugene-erg/regular-expression</a>. It is off by default, because readers take an example as a promise: \"AAA-0000\" passes a pattern of currency codes and is not one. A string with a format, an enumeration or a second pattern gets no example, and neither does one whose example would break its length."
+msgstr "使用 <code>examples: true</code>（Laravel 中为 <code>'examples' =&gt; true</code>）时，文档会为每个带模式的字符串添加一个示例：该模式匹配的最简单字符串，由 <a href=\"/regex/\">eugene-erg/regular-expression</a> 提供。默认情况下此功能处于关闭状态，因为读者会将示例视为承诺：“AAA-0000”能通过货币代码模式，但并非货币代码。带格式、枚举或第二个模式的字符串不会获得示例，其示例若会破坏长度限制的字符串也不会。"
+
+#. paragraph
+#, fuzzy
+msgid "The command also warns about patterns worth a second look, such as a pattern open to ReDoS or a <code>$</code> without <code>D</code>; <code>--check</code> does not fail on them."
+msgstr "命令还会警告值得再看一眼的模式，例如易受 ReDoS 攻击的模式或没有 <code>D</code> 的 <code>$</code>；<code>--check</code> 不会因它们失败。"
+
+#. paragraph
+#, fuzzy
+msgid "It also prints the rules the document cannot express, such as <code>iban</code>."
+msgstr "它还会打印文档无法表达的规则，例如 <code>iban</code>。"
+
+#. heading
+#, fuzzy
+msgid "Moving an application over gradually"
+msgstr "逐步迁移应用程序"
+
+#. paragraph
+#, fuzzy
+msgid "An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:"
+msgstr "应用程序很少一次性迁移到 Assert。其旧控制器通常已由另一工具（NelmioApiDocBundle、Scramble、L5-Swagger）或手动描述，且 API 仍需要一份文档。将该文档作为基础："
+
+#. paragraph
+#, fuzzy
+msgid "The routes of Assert are laid into the base:"
+msgstr "Assert 的路由被合并到基础中："
+
+#. list item
+#, fuzzy
+msgid "An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named."
+msgstr "路由描述的操作会替换基础中相同方法和路径的操作，无论其变量如何命名。"
+
+#. list item
+#, fuzzy
+msgid "Everything else in the base stays as it is."
+msgstr "基础中的其他内容保持不变。"
+
+#. list item
+#, fuzzy
+msgid "Schemas that only the replaced operations needed are removed."
+msgstr "仅被替换操作需要的架构会被移除。"
+
+#. list item
+#, fuzzy
+msgid "The command prints how many it replaced; <code>-v</code> lists them."
+msgstr "命令会打印替换了多少个；<code>-v</code> 会列出它们。"
+
+#. paragraph
+#, fuzzy
+msgid "Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option."
+msgstr "你迁移的每个控制器都会从旧描述转为与代码一致的描述。当基础中不再有内容时，移除该选项。"
+
+#. paragraph
+#, fuzzy
+msgid "Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml."
+msgstr "冲突会停止命令并给出位置和解决方法。例如，基础仍使用与你的某个架构同名的另一个架构，或是另一个 OpenAPI 版本。基础必须是单独的文件，绝不能是生成的文档；否则你删除的路由会留在其中。YAML 格式的基础需要 ext-yaml 或 symfony/yaml。"
+
+#. heading
+#, fuzzy
+msgid "One schema"
+msgstr "一个架构"
+
+#. paragraph
+#, fuzzy
+msgid "Without a framework, or for a part of a document you build yourself with <a href=\"/open-api/\">eugene-erg/open-api</a>:"
+msgstr "在没有框架时，或为使用 <a href=\"/open-api/\">eugene-erg/open-api</a> 自行构建的文档部分："
+
+#. paragraph
+#, fuzzy
+msgid "A rule built in code is exported the same way; its schema is <code>$export-&gt;schema</code>."
+msgstr "在代码中构建的规则以相同方式导出；其架构为 <code>$export-&gt;schema</code>。"
+
+#. heading
+#, fuzzy
+msgid "What a schema cannot say"
+msgstr "架构无法表达的内容"
+
+#. paragraph
+#, fuzzy
+msgid "JSON Schema has no word for a comparison of two fields, a check digit or a callback. Such a rule is not dropped silently. It is listed, with the place and the reason:"
+msgstr "JSON Schema 没有用于两个字段比较、校验码或回调的术语。此类规则不会被静默丢弃。它会被列出，附带位置和原因："
+
+#. paragraph
+#, fuzzy
+msgid "The document is then looser than the code, never stricter: a client that follows the document may still get a 422, but is not told that right data is wrong. Tell such rules in words, in the PHPDoc of the field: it becomes the <code>description</code>."
+msgstr "文档随后会比代码更宽松，而非更严格：遵循文档的客户端仍可能收到 422，但不会被告知正确数据是错误的。请在字段的 PHPDoc 中用文字说明此类规则：它将成为 <code>description</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The table of what becomes what is in the <a href=\"/assert/packages/open-api#what-becomes-what\">readme</a>."
+msgstr "什么变成什么的表格在 <a href=\"/assert/packages/open-api#what-becomes-what\">readme</a> 中。"
+
+#. heading
+#, fuzzy
+msgid "From a document to the code"
+msgstr "从文档到代码"
+
+#. heading
+#, fuzzy
+msgid "Classes"
+msgstr "类"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DtoPrinter</code> writes a class for each object of the document, with the attributes that check it:"
+msgstr "<code>DtoPrinter</code> 为文档中的每个对象编写一个类，带有检查它的属性："
+
+#. paragraph
+#, fuzzy
+msgid "Together with <a href=\"./http#calling-an-api\">HTTP</a> it is a typed client of the API. Run it again when the document changes; the files are written anew, so keep your own code out of them."
+msgstr "连同 <a href=\"./http#calling-an-api\">HTTP</a>，它是 API 的类型化客户端。文档变更时再次运行；文件会被重新写入，因此请将你自己的代码放在它们之外。"
+
+#. heading
+#, fuzzy
+msgid "Rules"
+msgstr "规则"
+
+#. paragraph
+#, fuzzy
+msgid "To check data without generating anything, turn a schema into a rule:"
+msgstr "要在不生成任何内容的情况下检查数据，将架构转换为规则："
+
+#. paragraph
+#, fuzzy
+msgid "This suits <a href=\"./testing#tests-of-the-contract\">tests of the contract</a>: the answer of your API is checked against the document you publish. <code>ClassPrinter</code> writes the rules of a whole document as one PHP class, if you want to read or edit them."
+msgstr "这适用于 <a href=\"./testing#tests-of-the-contract\">契约测试</a>：你的 API 响应会根据你发布的文档进行检查。<code>ClassPrinter</code> 将整个文档的规则编写为一个 PHP 类，如果你想阅读或编辑它们。"

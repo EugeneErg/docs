@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "peg-parser"
+msgstr "peg-parser"
+
+#. paragraph
+#, fuzzy
+msgid "Parsing expression grammars (<a href=\"https://en.wikipedia.org/wiki/Parsing_expression_grammar\">PEG</a>) for PHP. A grammar is a set of named rules built from a few expressions; the parser turns a string into a tree of named nodes and tokens, or says where and why it does not match. It is the parser of <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a>."
+msgstr "用于 PHP 的解析表达式语法（<a href=\"https://en.wikipedia.org/wiki/Parsing_expression_grammar\">PEG</a>）。语法是由少量表达式构建的一组命名规则；解析器将字符串转换为命名节点和标记的树，或指出不匹配的位置和原因。它是 <a href=\"https://github.com/EugeneErg/icu-message-format-parser\">eugene-erg/icu-message-format-parser</a> 的解析器。"
+
+#. heading
+#, fuzzy
+msgid "Expressions"
+msgstr "表达式"
+
+#. table cell
+#, fuzzy
+msgid "PEG"
+msgstr "PEG"
+
+#. table cell
+#, fuzzy
+msgid "Matches"
+msgstr "匹配"
+
+#. table cell
+#, fuzzy
+msgid "<code>literal('ab')</code>, or just <code>'ab'</code>"
+msgstr "<code>literal('ab')</code>，或仅 <code>'ab'</code>"
+
+#. table cell
+#, fuzzy
+msgid "exactly this text"
+msgstr "完全匹配此文本"
+
+#. table cell
+#, fuzzy
+msgid "a PCRE pattern at the current place (anchored with <code>\\G</code>, flag <code>u</code> always on)"
+msgstr "当前位置的 PCRE 模式（使用 <code>\\G</code> 锚定，标志 <code>u</code> 始终开启）"
+
+#. table cell
+#, fuzzy
+msgid "one character"
+msgstr "一个字符"
+
+#. table cell
+#, fuzzy
+msgid "a, then b"
+msgstr "先 a，后 b"
+
+#. table cell
+#, fuzzy
+msgid "the first that matches: <b>ordered</b>, no ambiguity"
+msgstr "第一个匹配的：<b>有序</b>，无歧义"
+
+#. table cell
+#, fuzzy
+msgid "as many as possible (greedy, no backtracking into it)"
+msgstr "尽可能多（贪婪，不回溯）"
+
+#. table cell
+#, fuzzy
+msgid "from 2 to 5 times"
+msgstr "2 到 5 次"
+
+#. table cell
+#, fuzzy
+msgid "checks what follows without consuming it"
+msgstr "检查后面的内容而不消耗它"
+
+#. table cell
+#, fuzzy
+msgid "the end of the subject"
+msgstr "主体的末尾"
+
+#. table cell
+#, fuzzy
+msgid "nothing, always matches"
+msgstr "无，始终匹配"
+
+#. table cell
+#, fuzzy
+msgid "a rule of the grammar, so rules can be recursive"
+msgstr "语法中的一条规则，因此规则可以是递归的"
+
+#. paragraph
+#, fuzzy
+msgid "Wherever an expression is expected, a string is a literal; several expressions in <code>many()</code>, <code>optional()</code>, <code>node()</code> and the like are a sequence."
+msgstr "在任何期望表达式的地方，字符串即为字面量；<code>many()</code>、<code>optional()</code>、<code>node()</code> 等中的多个表达式构成一个序列。"
+
+#. heading
+#, fuzzy
+msgid "The tree"
+msgstr "树"
+
+#. paragraph
+#, fuzzy
+msgid "Only two expressions produce output, everything else is syntax:"
+msgstr "只有两个表达式会产生输出，其余均为语法："
+
+#. list item
+#, fuzzy
+msgid "<code>Peg::node('name', …)</code> — a <code>Node</code> with the nodes and tokens found inside, the matched <code>text</code> and <code>offset</code>; <code>get('name')</code> and <code>all('name')</code> find children."
+msgstr "<code>Peg::node('name', …)</code> — 一个带有内部节点和标记、匹配的 <code>text</code> 和 <code>offset</code> 的 <code>Node</code>；<code>get('name')</code> 和 <code>all('name')</code> 用于查找子节点。"
+
+#. list item
+#, fuzzy
+msgid "<code>Peg::token('name', expression, value: null)</code> — a <code>Token</code> with the matched text, or <code>value</code> if given (<code>Peg::token('quote', \"''\", \"'\")</code>). For a pattern, its named groups are in <code>$token-&gt;groups</code>: <code>Peg::token('range', Peg::pattern('\\{(?&lt;from&gt;\\d+),(?&lt;to&gt;\\d+)\\}'))</code>."
+msgstr "<code>Peg::token('name', expression, value: null)</code> — 匹配文本的 <code>Token</code>，或 <code>value</code>（如果给出）（<code>Peg::token('quote', \"''\", \"'\")</code>）。对于模式，其命名组在 <code>$token-&gt;groups</code> 中：<code>Peg::token('range', Peg::pattern('\\{(?&lt;from&gt;\\d+),(?&lt;to&gt;\\d+)\\}'))</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>parse()</code> returns a <code>Node</code> named after the start rule. The whole subject must match. <code>matches()</code> only says whether it does."
+msgstr "<code>parse()</code> 返回一个以起始规则命名的 <code>Node</code>。整个主体必须匹配。<code>matches()</code> 仅判断是否匹配。"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "错误"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ParseException</code> (a <code>LogicException</code>) points at the furthest place the parser reached and lists what it expected there:"
+msgstr "<code>ParseException</code>（一个 <code>LogicException</code>）指向解析器到达的最远位置，并列出其期望的内容："
+
+#. paragraph
+#, fuzzy
+msgid "It has <code>lineNumber</code>, <code>column</code> (from 1, in characters), <code>offset</code> (from 0, in characters), <code>byteOffset</code> and <code>expected</code>. Name an expression for errors with <code>Peg::expected('an option key', …)</code>: then the description is reported instead of the patterns inside it."
+msgstr "它具有 <code>lineNumber</code>、<code>column</code>（从 1 开始，按字符计）、<code>offset</code>（从 0 开始，按字符计）、<code>byteOffset</code> 和 <code>expected</code>。使用 <code>Peg::expected('an option key', …)</code> 为表达式命名以用于错误：然后将报告描述，而不是其中的模式。"
+
+#. paragraph
+#, fuzzy
+msgid "Mistakes in the grammar are <code>GrammarException</code>, thrown at once: a pattern that does not compile, an unknown rule, an empty literal, left recursion (<code>e = e \"+\" a</code>), and a pattern that hits a PCRE limit while matching — it is never taken for \"does not match\"."
+msgstr "语法中的错误是 <code>GrammarException</code>，会立即抛出：无法编译的模式、未知规则、空字面量、左递归（<code>e = e \"+\" a</code>）以及匹配时触及 PCRE 限制的模式——它永远不会被视为“不匹配”。"
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "速度"
+
+#. paragraph
+#, fuzzy
+msgid "Every pattern is one <code>preg_match()</code> at an offset, so a long run of text is read in one step: the parse is linear in the length of the subject. A million characters of text and arguments take a few hundred milliseconds, plain text alone a few milliseconds."
+msgstr "每个模式都是在偏移量处的一次 <code>preg_match()</code>，因此长文本一次性读取：解析时间与主体长度成线性关系。一百万字符的文本和参数需要几百毫秒，纯文本仅需几毫秒。"
+
+#. list item
+#, fuzzy
+msgid "<b>Write long runs with possessive quantifiers</b>: <code>[^'{]*+(?:'(?!\\{)[^'{]*+)*+</code> rather than <code>(?:[^'{]|'(?!\\{))+</code>. The second repeats a group per character and runs out of the PCRE JIT stack on long input (you get a <code>GrammarException</code>, not a wrong result)."
+msgstr "<b>使用占有量词编写长文本</b>：<code>[^'{]*+(?:'(?!\\{)[^'{]*+)*+</code> 而非 <code>(?:[^'{]|'(?!\\{))+</code>。第二个会按字符重复组，在长输入上耗尽 PCRE JIT 栈（你会得到 <code>GrammarException</code>，而非错误结果）。"
+
+#. list item
+#, fuzzy
+msgid "<code>choice()</code> backtracks: an alternative that fails late is matched again by the next one. When a grammar backtracks a lot, <code>new Grammar(…, memoize: true)</code> remembers every rule result by offset (packrat parsing): linear time on any grammar, at the cost of memory."
+msgstr "<code>choice()</code> 会回溯：失败较晚的备选会被下一个重新匹配。当语法大量回溯时，<code>new Grammar(…, memoize: true)</code> 会按偏移量记住每个规则结果（包解析）：任何语法均为线性时间，代价是内存。"
+
+#. heading
+#, fuzzy
+msgid "A grammar from a recursive pattern"
+msgstr "来自递归模式的语法"
+
+#. paragraph
+#, fuzzy
+msgid "A grammar already written as a PCRE pattern, with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code>, need not be written again: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a> turns it into a <code>Grammar</code> whose named groups are the nodes of the tree, and finds where it and PCRE read a subject differently."
+msgstr "已作为 PCRE 模式编写的语法，带有 <code>(?(DEFINE)…)</code>、<code>(?&amp;name)</code> 或 <code>(?R)</code>，无需重新编写：<a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a> 将其转换为 <code>Grammar</code>，其命名组为树的节点，并找出它与 PCRE 读取主体的不同之处。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"

@@ -1,0 +1,312 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "sync-icu-i18n-translator"
+msgstr "sync-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Keeps a folder of translation files in step with its source language, through <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: every file of the source language is given to the translator, and the file of every other language is written — a new one from the translator, an existing one over itself, so what a person wrote there is kept and only what is missing is translated."
+msgstr "使翻译文件夹与其源语言保持同步，通过 <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>：源语言的每个文件都交给翻译人员，而每种其他语言的文件都会被写入——由翻译人员生成新文件，或覆盖现有文件，这样人写的内容会被保留，只有缺失的部分会被翻译。"
+
+#. paragraph
+#, fuzzy
+msgid "It knows nothing of frameworks: a layout is a list of path templates. The Laravel and Symfony packages are built on it."
+msgstr "它对框架一无所知：布局是路径模板列表。Laravel 和 Symfony 包是基于它构建的。"
+
+#. heading
+#, fuzzy
+msgid "Patterns"
+msgstr "模式"
+
+#. paragraph
+#, fuzzy
+msgid "A template is a path relative to the folder, with placeholders:"
+msgstr "模板是相对于文件夹的路径，带有占位符："
+
+#. table cell
+#, fuzzy
+msgid "Placeholder"
+msgstr "占位符"
+
+#. table cell
+#, fuzzy
+msgid "Matches"
+msgstr "匹配"
+
+#. table cell
+#, fuzzy
+msgid "the language; every template has it once"
+msgstr "语言；每个模板中它只出现一次"
+
+#. table cell
+#, fuzzy
+msgid "any part of a path, folders included: <code>admin/users</code>"
+msgstr "路径的任何部分，包括文件夹：<code>admin/users</code>"
+
+#. table cell
+#, fuzzy
+msgid "any other, e.g. <code>{domain}</code>"
+msgstr "任何其他部分，例如 <code>{domain}</code>"
+
+#. table cell
+#, fuzzy
+msgid "one part of a file or folder name, without <code>/</code>"
+msgstr "文件或文件夹名称的一部分，不含 <code>/</code>"
+
+#. paragraph
+#, fuzzy
+msgid "The second argument is the name of the formatter in the translator (<code>formatters: ['php' =&gt; …]</code>). The third is the name the translator keeps the file under — the same for every language, so it has every placeholder of the template but <code>{locale}</code>. By default it is the template with <code>*</code> for the locale (<code>translations/messages+intl-icu.*.yaml</code>). Keep it stable: the translator keeps the keys of a file under its name."
+msgstr "第二个参数是翻译器中的格式化程序名称（<code>formatters: ['php' =&gt; …]</code>）。第三个参数是翻译器保存文件的名称——对所有语言都相同，因此它包含模板的所有占位符，但 <code>{locale}</code> 除外。默认情况下，它是将 <code>*</code> 用于语言的模板（<code>translations/messages+intl-icu.*.yaml</code>）。保持稳定：翻译器会在文件名下保留文件的键。"
+
+#. paragraph
+#, fuzzy
+msgid "Only the folder before the first placeholder is scanned (<code>lang/</code>, <code>translations/</code>). A file that matches several patterns belongs to the first."
+msgstr "仅扫描第一个占位符之前的文件夹（<code>lang/</code>、<code>translations/</code>）。匹配多个模式的文件属于第一个匹配的模式。"
+
+#. heading
+#, fuzzy
+msgid "A source of its own"
+msgstr "独立的源文件"
+
+#. paragraph
+#, fuzzy
+msgid "When the source language has a file of its own, not where the template puts the others — a gettext <code>.pot</code> beside the <code>.po</code> files — the fourth argument is its template, with the placeholders of the template but <code>{locale}</code>:"
+msgstr "当源语言有自己的文件，不在模板放置其他文件的位置——例如与 <code>.po</code> 文件并存的 gettext <code>.pot</code> 文件——第四个参数是其模板，包含模板的占位符，但 <code>{locale}</code> 除外："
+
+#. paragraph
+#, fuzzy
+msgid "The source file is read and never written; the files of the other languages are written from it. A new file is written over it, as <code>msginit</code> makes a <code>.po</code> of a <code>.pot</code>: the references, notes for translators and flags of the template stay, in its layout (a format that cannot write over a file writes it anew). A file already there is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the references, notes and flags are taken anew from the template, the translator's comments and the header of the file stay (<code>updateFileFromTemplate()</code>; a format without templates is written over the file alone)."
+msgstr "源文件被读取但从不写入；其他语言的文件是从它写入的。新文件会覆盖它，就像 <code>msginit</code> 从 <code>.pot</code> 生成 <code>.po</code> 一样：模板的引用、翻译人员注释和标志会保留，并按其布局（无法覆盖文件的格式会重新写入）。已存在的文件会与其同步，就像 <code>msgmerge</code> 从 <code>.pot</code> 更新 <code>.po</code> 一样：引用、注释和标志会重新从模板获取，翻译人员的注释和文件头会保留（<code>updateFileFromTemplate()</code>；没有模板的格式仅会覆盖文件本身）。"
+
+#. heading
+#, fuzzy
+msgid "A source in another format"
+msgstr "另一种格式的源文件"
+
+#. paragraph
+#, fuzzy
+msgid "Documents are translated as po4a translates them: the source page is read into its texts, a person corrects the translations in a catalog (PO), and the page in a language is the source page with its texts translated. The source is in its own format (<code>sourceFormat</code>), the catalog is the pattern's, and the page is a derived file written over the source (<code>overSource</code>, <code>updateFile()</code> over the source file):"
+msgstr "文档的翻译方式与 po4a 翻译文档相同：将源页面读取为文本，由人在目录（PO）中修正翻译，某种语言的页面就是源页面并将其文本翻译。源文件采用其自身格式（<code>sourceFormat</code>），目录采用模式的格式，页面是写入源文件的派生文件（<code>overSource</code>，<code>updateFile()</code> 覆盖源文件）："
+
+#. paragraph
+#, fuzzy
+msgid "The texts are translated as the source format reads them, before the catalog is written: the markup of that format (inline code of Markdown) is kept from providers, while the catalog's format may have none. The source is not a template of the catalog: a new catalog is written anew, an existing one over itself (<code>updateFile()</code>), and a <code>DerivedFiles</code> gets no template."
+msgstr "文本在目录写入前按源格式读取进行翻译：该格式的标记（Markdown 的行内代码）会从提供程序中保留，而目录的格式可能没有标记。源文件不是目录的模板：新目录会重新写入，现有目录会覆盖自身（<code>updateFile()</code>），而 <code>DerivedFiles</code> 不会获取模板。"
+
+#. heading
+#, fuzzy
+msgid "Derived files"
+msgstr "派生文件"
+
+#. paragraph
+#, fuzzy
+msgid "A file made from another one for a program to read — a gettext <code>.mo</code> beside its <code>.po</code>, WordPress's <code>.l10n.php</code> — is a <code>DerivedFile</code> of the pattern, with the placeholders of its template:"
+msgstr "为程序读取而从另一个文件生成的文件——例如与 <code>.po</code> 并存的 gettext <code>.mo</code>，或 WordPress 的 <code>.l10n.php</code>——是模式的 <code>DerivedFile</code>，带有其模板的占位符："
+
+#. paragraph
+#, fuzzy
+msgid "It is written anew from the translator after its file in every language, and never read back: a compiled format may not say which texts a person checked, so reading it would take machine texts for theirs. An edit of it is replaced on the next sync; edit its file instead."
+msgstr "它在每种语言的文件之后由翻译器重新写入，且从不读回：编译格式可能无法说明哪些文本是人工核对的，因此读取它会将机器文本误认为是人工文本。对它的编辑会在下次同步时被替换；请编辑其源文件。"
+
+#. paragraph
+#, fuzzy
+msgid "Files made from one file as many as it holds — WordPress's JSON translations of scripts, one per script the texts of a <code>.po</code> come from — are made by a <code>DerivedFiles</code> among the derived files. After the file is written in a language, <code>files()</code> gets its path, what it holds and the template of the pattern (<code>null</code> without one) and gives the files by their paths relative to the folder:"
+msgstr "从一个文件生成与其包含的数量一样多的文件——例如 WordPress 脚本的 JSON 翻译，每个脚本对应一个，脚本的文本来自 <code>.po</code>——由派生文件中的 <code>DerivedFiles</code> 生成。在某语言的文件写入后，<code>files()</code> 获取其路径、内容和模式的模板（没有模板时为 <code>null</code>），并按相对于文件夹的路径返回这些文件："
+
+#. paragraph
+#, fuzzy
+msgid "They are written like a <code>DerivedFile</code>: anew, never read back. A path outside the folder is an error. A dry run plans them from the file as it is, so none for a file that is not there yet. A file no longer made (a script that is gone) stays: a sync does not delete files."
+msgstr "它们像 <code>DerivedFile</code> 一样写入：重新写入，从不读回。路径在文件夹外是错误。干运行会根据文件当前状态规划它们，因此不存在的文件不会生成。不再生成的文件（已删除的脚本）会保留：同步不会删除文件。"
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "上下文"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Open\" of a menu and \"Open\" of an order. PHP arrays, JSON and YAML have no place to say it; the sync takes it by keys:"
+msgstr "一段文本可能需要两种翻译：菜单中的“Open”和订单中的“Open”。PHP 数组、JSON 和 YAML 没有地方来表达这一点；同步通过键来处理："
+
+#. paragraph
+#, fuzzy
+msgid "<code>keys</code> of a pattern is what stands before the keys of its files. <code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. Patterns no message has come back in <code>SyncResult::$unusedContexts</code>: a typo, perhaps."
+msgstr "模式的 <code>keys</code> 是文件键前面的部分。<code>*</code> 表示键的任何部分，包括点，第一个匹配的模式生效。没有消息返回的模式会出现在 <code>SyncResult::$unusedContexts</code> 中：可能是拼写错误。"
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again: a translation a provider made without it is not taken back from the file. With a translator that remembers nothing between runs, nothing tells who made that text, and it is kept: delete its line from the translated files once."
+msgstr "获得新上下文的消息会被重新翻译：提供程序在没有上下文时制作的翻译不会从文件中取回。使用一个不在运行间记忆任何内容的翻译器，无法知道是谁制作了该文本，因此它会被保留：请一次性从翻译文件中删除其行。"
+
+#. heading
+#, fuzzy
+msgid "What a sync does"
+msgstr "同步的操作"
+
+#. paragraph
+#, fuzzy
+msgid "For each file of the source language:"
+msgstr "对于源语言的每个文件："
+
+#. list item
+#, fuzzy
+msgid "the file is given to the translator (<code>addFile()</code>): its messages are what the translator keeps for the name;"
+msgstr "文件交给翻译器（<code>addFile()</code>）：其消息是翻译器为名称保留的内容；"
+
+#. list item
+#, fuzzy
+msgid "for each language:"
+msgstr "对于每种语言："
+
+#. list item
+#, fuzzy
+msgid "<b>no file yet:</b> it is written from the translator (<code>getFile()</code>), missing texts translated first;"
+msgstr "<b>尚无文件：</b> 它由翻译器写入（<code>getFile()</code>），缺失文本优先翻译；"
+
+#. list item
+#, fuzzy
+msgid "<b>a file:</b> what a person changed in it is read in first (<code>importTranslations()</code> with <code>ImportMode::Changes</code>), so it becomes theirs and is never sent to a provider; then the file is written over itself (<code>updateFile()</code>): comments, order and layout stay. With a template of its own (a <code>.pot</code>), it is brought up to date with it instead (<code>updateFileFromTemplate()</code>), as <code>msgmerge</code> does. A format that cannot write over a file is written anew, its texts kept."
+msgstr "<b>已有文件：</b> 首先读入人在其中的更改（<code>importTranslations()</code> 使用 <code>ImportMode::Changes</code>），因此它变成其所有内容，且永远不会发送给提供程序；然后文件覆盖自身（<code>updateFile()</code>）：注释、顺序和布局保留。如果有其自身模板（<code>.pot</code>），则会与其同步更新（<code>updateFileFromTemplate()</code>），就像 <code>msgmerge</code> 所做的那样。无法覆盖文件的格式会重新写入，其文本保留。"
+
+#. paragraph
+#, fuzzy
+msgid "The result, a <code>SyncResult</code>, has <code>files</code>. Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+msgstr "结果，<code>SyncResult</code>，具有 <code>files</code>。每个 <code>SyncedFile</code> 说明其 <code>path</code>、其 <code>action</code>（<code>Created</code>、<code>Updated</code>、<code>Unchanged</code>）和 <code>machineKeys</code>：键（用点连接）的文本由提供程序制作，尚未由人批准——在提交前请审查。"
+
+#. paragraph
+#, fuzzy
+msgid "A translation the format cannot write (a provider put <code>|</code> into a Laravel line, say) does not stop the sync: it is left out of its file, as if it were not translated yet, the rest of the file is written, and it is listed in <code>unwritten</code> (<code>UnwrittenMessage</code>: <code>key()</code>, <code>locale</code>, <code>reason</code>). The next sync asks again. A tool should report them and fail, so CI sees it."
+msgstr "格式无法写入的翻译（例如提供程序将 <code>|</code> 放入 Laravel 行中）不会停止同步：它会被排除在文件之外，仿佛尚未翻译，文件的其余部分会被写入，并列在 <code>unwritten</code> 中（<code>UnwrittenMessage</code>：<code>key()</code>、<code>locale</code>、<code>reason</code>）。下次同步会再次询问。工具应报告它们并失败，以便 CI 发现。"
+
+#. paragraph
+#, fuzzy
+msgid "Messages of a source file that cannot be taken (broken markup in an XLIFF) are in <code>SyncResult::$skipped</code>, by file and key, with the reason: what was stored for them before stays."
+msgstr "源文件中无法获取的消息（XLIFF 中的损坏标记）位于 <code>SyncResult::$skipped</code> 中，按文件和键，并带有原因：之前存储的内容保持不变。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>sync($source, $locales, dryRun: true)</code> only says which files would be created or updated: nothing is read into the translator and nothing is written."
+msgstr "<code>sync($source, $locales, dryRun: true)</code> 仅说明哪些文件会被创建或更新：没有任何内容读入翻译器，也没有任何内容写入。"
+
+#. paragraph
+#, fuzzy
+msgid "A command prints it with <code>SyncReport</code>, so none forgets what was left out:"
+msgstr "命令使用 <code>SyncReport</code> 打印它，以免有人忘记遗漏了什么："
+
+#. paragraph
+#, fuzzy
+msgid "Errors are a <code>SyncException</code> naming the file or the pattern: no files of the source language, a file that cannot be read or written, a format the translator has no formatter for."
+msgstr "错误是 <code>SyncException</code>，指明文件或模式：没有源语言文件，无法读取或写入的文件，翻译器没有格式化程序的格式。"
+
+#. heading
+#, fuzzy
+msgid "Translating again"
+msgstr "重新翻译"
+
+#. paragraph
+#, fuzzy
+msgid "A changed <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> changes nothing that is translated already. <code>retranslate</code> has the machine translations of the messages with some words in their source text made again:"
+msgstr "更改 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">术语表</a> 不会改变已翻译的内容。<code>retranslate</code> 会重新制作包含源文本中某些词语的消息的机器翻译："
+
+#. list item
+#, fuzzy
+msgid "Words are whole and in any case. What people wrote stays."
+msgstr "词语是完整的，不区分大小写。人写的内容保持不变。"
+
+#. list item
+#, fuzzy
+msgid "The providers are asked before any file is written. What none of them translates keeps its old translation, and when they are down, everything does."
+msgstr "在任何文件写入前，提供程序会被询问。没有任何提供程序翻译的内容保留其旧翻译，当它们不可用时，所有内容都保留旧翻译。"
+
+#. list item
+#, fuzzy
+msgid "Who made a text is what the translator remembers between runs: with an empty storage every text of the files is a person's, and nothing is translated again."
+msgstr "谁制作了文本是翻译器在运行间记住的内容：使用空存储时，文件中的每个文本都被视为人写的，不会重新翻译。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "升级到 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. <code>sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "适用于 <code>eugene-erg/icu-i18n-translator</code> 5。<code>sync()</code> 返回 <code>SyncResult</code>：返回的内容位于其 <code>files</code> 中。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "直到 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "直到 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "至 2027-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

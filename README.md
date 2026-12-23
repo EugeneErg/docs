@@ -29,6 +29,11 @@ npm run structure                             # check every product against STRU
 Before publishing, CI also runs every PHP example of the OpenAPI pages against the released package:
 `php scripts/check-open-api-examples.php path/to/vendor/autoload.php`.
 
+How the packages build on each other is never written by hand: `scripts/fetch-relations.mjs` (`npm run relations`)
+reads the `composer.json` of every package, for the panel of each package page and the map (`docs/map.md`). The build
+fails when a package requires one of ours that `products.mjs` does not list, so a new package cannot be forgotten.
+Libraries without a section yet are in `unlisted` there.
+
 ## Translations
 
 The site is translated with the [ICU i18n translator](https://github.com/EugeneErg/ICU-i18n-translator) itself — a

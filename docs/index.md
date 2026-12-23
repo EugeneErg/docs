@@ -3,8 +3,12 @@ layout: home
 
 hero:
   name: EugeneErg docs
-  text: PHP libraries, documented the same way
-  tagline: Every product here has the same sections in the same order — why it exists and when not to use it, how it compares, how to start, the guide, recipes and its packages.
+  text: PHP libraries that work alone and together
+  tagline: Validation, typed collections, translation, OpenAPI, regular expressions and Telegram bots. Take one, or join them with the packages in between.
+  actions:
+    - theme: brand
+      text: How they fit together
+      link: /map
 ---
 
 <ProductList />

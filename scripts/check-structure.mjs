@@ -1,7 +1,7 @@
 // Checks that every product follows STRUCTURE.md: the fixed pages exist and carry their fixed headings, every page
 // is in the sidebar and every sidebar entry has a page. Runs before every build; a product that drifts fails it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { products } from './products.mjs';
+import { packagesOf, products } from './products.mjs';
 
 const root = new URL('../docs/', import.meta.url);
 const errors = [];
@@ -74,6 +74,19 @@ for (const product of products) {
   for (const file of readdirSync(dir)) {
     if (file.endsWith('.md') && !pages.has(file.slice(0, -3))) {
       errors.push(`${product.slug}: ${file} is in no sidebar group of scripts/products.mjs`);
+    }
+  }
+
+  // a package around the core is told of in the guide, not only in its readme
+  const guide = [...pages].filter((page) => existsSync(new URL(`${page}.md`, dir))).map(read).join('\n');
+
+  for (const pkg of packagesOf(product)) {
+    if (pkg.repo !== product.repo && !guide.includes(pkg.name) && !new RegExp(`packages/${pkg.slug}(?![\\w-])`).test(guide)) {
+      errors.push(`${product.slug}: no page of the guide tells of ${pkg.name}`);
+    }
+
+    if (pkg.guide && !pages.has(pkg.guide)) {
+      errors.push(`${product.slug}: the guide page "${pkg.guide}" of ${pkg.name} does not exist`);
     }
   }
 

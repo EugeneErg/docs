@@ -3,11 +3,11 @@
 // It is the source of the catalog of the theme in every language (i18n/{language}/theme.xlf), from which
 // bin/translate.php writes docs/.vitepress/locales/{language}.json; config.mts reads the file of each language.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { products } from './products.mjs';
+import { packagesOf, products, unlisted } from './products.mjs';
 
 const words = {
   description: 'Documentation of the PHP libraries of Eugene Erg: validation, collections, i18n, OpenAPI, regular expressions, Telegram bots.',
-  nav: { products: 'Products' },
+  nav: { products: 'Products', map: 'How they fit together' },
   sidebar: {
     introduction: 'Introduction',
     why: 'Why this library',
@@ -23,6 +23,26 @@ const words = {
     groups: Object.fromEntries(product.guide.map((group) => [group.text, group.text])),
     pages: Object.fromEntries([...product.guide.flatMap((group) => group.items), ...product.extras].map((item) => [item.link, item.text])),
   }])),
+  // the relations of the packages: the map and the panel of a package (PackageMap.vue, PackageRelations.vue)
+  relations: {
+    requires: 'Built on',
+    nothing: 'None of our packages',
+    usedBy: 'Used by',
+    worksWith: 'Works with, if installed',
+    installs: 'Composer also installs',
+    php: 'PHP',
+    extensions: 'Packages that extend it',
+    packages: 'Packages',
+    frameworks: 'Frameworks',
+    noSection: 'on GitHub',
+    early: 'no release yet',
+    filter: 'Filter by name or purpose',
+    noMatch: 'No package matches.',
+    foundation: 'The foundation',
+    guide: 'What it is for',
+    openMap: 'The whole map',
+  },
+  summaries: Object.fromEntries([...products.flatMap(packagesOf), ...unlisted].map((pkg) => [pkg.name, pkg.summary])),
   footer: { license: 'MIT licensed' },
   machine: {
     notice: 'This page was translated by machine and is not checked by a person yet.',

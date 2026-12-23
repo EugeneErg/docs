@@ -38,7 +38,22 @@ A message is ICU MessageFormat:
 | Words of your own | the [glossary](/icu-i18n/glossary): names that stay, terms |
 | Translation files kept in step | [`sync`](/icu-i18n/packages/sync): any layout, any format |
 | File formats | [JSON](/icu-i18n/packages/json), [PHP arrays](/icu-i18n/packages/php-array), [YAML](/icu-i18n/packages/yaml), [PO](/icu-i18n/packages/po), [XLIFF](/icu-i18n/packages/xliff), [String Catalogs](/icu-i18n/packages/xcstrings), [Android](/icu-i18n/packages/android) — see [Choosing a format](/icu-i18n/formats) |
+| Documentation in other languages | [Markdown](/icu-i18n/packages/markdown): the page is translated text by text, its code and markup stay; this site is made with it |
+| Validation errors in the language of the user | [the bridge to Assert](/icu-i18n/packages/assert) |
 | Another message syntax | [Laravel `:name` and `a\|b`](/icu-i18n/packages/laravel-syntax) |
+
+## The parsers, on their own
+
+The translator reads messages with parsers that know nothing about translation. Use them alone to check or rewrite
+messages in your own tool:
+
+- [`icu-message-format-parser`](/icu-i18n/packages/icu-message-format-parser): an ICU message as a tree, its variants
+  as plain sentences, and the message put back together.
+- [`printf-format-parser`](/icu-i18n/packages/printf-format-parser): the printf formats of C, Java and Objective-C, and
+  the same format in ICU.
+- [`peg-parser`](/icu-i18n/packages/peg-parser): what both are built on. Describe a grammar of your own and get a tree,
+  or an error with its line and column.
+- [`string-parser`](/icu-i18n/packages/string-parser) came before `peg-parser`; take the newer one for new code.
 
 Every package has its own repository, version and readme; the [package pages](/icu-i18n/packages/) of this site are those
 readmes.

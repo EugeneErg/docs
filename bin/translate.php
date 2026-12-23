@@ -208,6 +208,7 @@ if (!is_file($root . '/docs/.vitepress/locales/en.json') || $products === []) {
 
 $sync = new CatalogSync($translator, $root . '/', [
     $pages('docs/index.md', 'index'),
+    $pages('docs/map.md', 'map'),
     ...array_merge(...array_map(static fn (string $product): array => [
         $pages("docs/{$product}/{page}.md", "{$product}/{page}"),
         $pages("docs/{$product}/packages/{page}.md", "{$product}/packages/{page}"),

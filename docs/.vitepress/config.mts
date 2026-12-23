@@ -12,9 +12,11 @@ const languages: string[] = JSON.parse(readFileSync(new URL('../../i18n/language
 // from their catalogs by bin/translate.php
 type Words = {
   description: string
-  nav: Record<'products', string>
+  nav: Record<'products' | 'map', string>
   sidebar: Record<'introduction' | 'why' | 'comparison' | 'gettingStarted' | 'practice' | 'recipes' | 'packages' | 'allPackages', string>
   products: Record<string, { tagline: string, groups: Record<string, string>, pages: Record<string, string> }>
+  relations: Record<string, string>
+  summaries: Record<string, string>
   footer: Record<'license', string>
   machine: Record<'notice' | 'original' | 'correct', string>
   language: Record<'ready' | 'browser' | 'other' | 'placeholder' | 'translate', string>
@@ -76,7 +78,7 @@ function sidebar(product: Product, t: Words, prefix: string): DefaultTheme.Sideb
 }
 
 // the theme of a language: its links lead to its pages
-function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words['machine'], languageMenu: Words['language'], taglines: Record<string, string> } {
+function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words['machine'], languageMenu: Words['language'], relations: Words['relations'], summaries: Words['summaries'], taglines: Record<string, string> } {
   return {
     nav: [
       {
@@ -87,6 +89,7 @@ function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words
           activeMatch: `^${prefix}/${product.slug}/`,
         })),
       },
+      { text: t.nav.map, link: `${prefix}/map` },
     ],
     sidebar: Object.fromEntries(products.map((product) => [`${prefix}/${product.slug}/`, sidebar(product, t, prefix)])),
     footer: { message: t.footer.license },
@@ -99,6 +102,8 @@ function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words
     },
     machine: t.machine,
     languageMenu: t.language,
+    relations: t.relations,
+    summaries: t.summaries,
     // the home page lists the products with their taglines in the language
     taglines: Object.fromEntries(products.map((product) => [product.slug, t.products[product.slug]?.tagline ?? product.tagline])),
     outline: { label: t.labels.outline },

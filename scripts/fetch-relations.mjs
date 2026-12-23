@@ -1,0 +1,68 @@
+// Writes docs/.vitepress/relations.json: which of our packages each package requires, suggests and is used by, read
+// from its composer.json, so the site never states a relation the packages do not have. READMES_FROM=<dir> takes
+// the files from local clones (<dir>/<repo>) instead, as for the readmes.
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { owner, packagesOf, products, unlisted } from './products.mjs';
+
+const local = process.env.READMES_FROM;
+const ours = (name) => /^eugene-?erg\//.test(name);
+const frameworks = { laravel: 'Laravel', symfony: 'Symfony', codeigniter: 'CodeIgniter', yii: 'Yii', wordpress: 'WordPress', phpunit: 'PHPUnit' };
+
+async function composer(repo, branch = 'main') {
+  if (local) {
+    return JSON.parse(await readFile(join(local, repo, 'composer.json'), 'utf8'));
+  }
+
+  const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/composer.json`;
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`${url}: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+// a package listed by several products has a page in each; the first is its own
+const packages = {};
+
+for (const product of products) {
+  for (const pkg of packagesOf(product)) {
+    const core = pkg.repo === product.repo;
+    packages[pkg.name] ??= { repo: pkg.repo, branch: pkg.branch, title: core ? product.name : null, core: core ? product.slug : null, pages: {} };
+    packages[pkg.name].pages[product.slug] = pkg.slug;
+  }
+}
+
+for (const pkg of unlisted) {
+  packages[pkg.name] = { repo: pkg.repo, branch: pkg.branch, title: pkg.title ?? null, core: pkg.core ? '' : null, early: pkg.early ?? false, pages: {} };
+}
+
+await Promise.all(Object.entries(packages).map(async ([name, pkg]) => {
+  const { require = {}, suggest = {} } = await composer(pkg.repo, pkg.branch);
+  pkg.php = require.php ?? null;
+  pkg.requires = Object.keys(require).filter(ours).sort();
+  pkg.suggests = Object.keys(suggest).filter(ours).sort();
+  pkg.framework = Object.entries(frameworks).find(([key]) => name.split('/')[1].split('-').includes(key))?.[1] ?? null;
+  delete pkg.branch;
+}));
+
+const missing = Object.entries(packages).flatMap(([name, pkg]) =>
+  [...pkg.requires, ...pkg.suggests].filter((other) => !packages[other]).map((other) => `${name} needs ${other}, which scripts/products.mjs does not list`));
+
+if (missing.length > 0) {
+  console.error(missing.map((error) => `✗ ${error}`).join('\n'));
+  process.exit(1);
+}
+
+for (const pkg of Object.values(packages)) {
+  pkg.usedBy = [];
+}
+
+for (const name of Object.keys(packages).sort()) {
+  packages[name].requires.forEach((other) => packages[other].usedBy.push(name));
+}
+
+await writeFile(new URL('../docs/.vitepress/relations.json', import.meta.url), JSON.stringify(packages, null, 1) + '\n');
+console.log(`The relations of ${Object.keys(packages).length} packages written to docs/.vitepress/relations.json.`);

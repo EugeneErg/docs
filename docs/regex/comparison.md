@@ -116,10 +116,10 @@ The patterns given to `preg_*()` and other calls in 27 open-source projects, Sym
 
 | | This library | PHPRegex |
 |---|---:|---:|
-| Reported with an input | 600 | 683 |
-| PCRE gives up on the input | **600** | 503 |
+| Reported with an input | 612 | 683 |
+| PCRE gives up on the input | **612** | 502 |
 
-490 patterns are in both. PHPRegex, its repository on 22 December 2026, reads the pattern alone here, as it does unless told otherwise; its inputs were tried with up to 4,096 repeats, and some of the others can need more. The scripts are in [benchmarks/redos](https://github.com/EugeneErg/RegularExpression/tree/main/benchmarks/redos).
+500 patterns are in both. PHPRegex, its repository on 22 December 2026, reads the pattern alone here, as it does unless told otherwise; its inputs were tried with up to 4,096 repeats, and some of the others can need more. The scripts are in [benchmarks/redos](https://github.com/EugeneErg/RegularExpression/tree/main/benchmarks/redos).
 
 PHPRegex has more rules about what a pattern costs and what PCRE's JIT does with it. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
 

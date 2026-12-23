@@ -11,6 +11,8 @@ https://eugeneerg.github.io/docs/
 | OpenAPI — OpenAPI documents as PHP objects | [`docs/open-api`](docs/open-api) |
 | Regular expression — strings from PCRE patterns | [`docs/regex`](docs/regex) |
 | Telegram Bot API client — a typed client for bots | [`docs/telegram`](docs/telegram) |
+| Auths — sign-in without a framework | [`docs/auths`](docs/auths) |
+| Dialogs — scripted dialogs in messengers | [`docs/dialogs`](docs/dialogs) |
 
 Every product follows the same structure: [STRUCTURE.md](STRUCTURE.md). The products, their sidebars and their
 packages are listed once, in [`scripts/products.mjs`](scripts/products.mjs).

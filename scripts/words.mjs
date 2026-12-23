@@ -6,7 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { packagesOf, products, unlisted } from './products.mjs';
 
 const words = {
-  description: 'Documentation of the PHP libraries of Eugene Erg: validation, collections, i18n, OpenAPI, regular expressions, Telegram bots.',
+  description: 'Documentation of the PHP libraries of Eugene Erg: validation, collections, i18n, OpenAPI, regular expressions, Telegram bots, sign-in, dialogs.',
   nav: { products: 'Products', map: 'How they fit together' },
   sidebar: {
     introduction: 'Introduction',

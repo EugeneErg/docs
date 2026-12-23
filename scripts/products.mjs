@@ -272,6 +272,51 @@ export const products = [
       ] },
     ],
   },
+  {
+    slug: 'auths',
+    name: 'Auths',
+    tagline: 'Sign-in for PHP 8.3+, without a framework',
+    repo: 'auths',
+    guide: [
+      { text: 'Ways to sign in', items: [
+        { link: 'codes', text: 'A code by email or SMS' },
+        { link: 'oauth', text: 'OAuth and OpenID Connect' },
+        { link: 'bots', text: 'A message to a bot' },
+        { link: 'passwords', text: 'A password' },
+      ] },
+      { text: 'Around them', items: [
+        { link: 'identities', text: 'Proofs and users' },
+        { link: 'storage', text: 'Storage' },
+        { link: 'privacy', text: 'Who has an account is a secret' },
+      ] },
+    ],
+    extras: [],
+    packages: [
+      { title: 'Core', packages: [
+        { slug: 'auths', repo: 'auths', name: 'eugene-erg/auths', summary: 'Proves that a person owns an address, by a code, OAuth or a messenger, and checks passwords; users and sessions stay yours.' },
+      ] },
+    ],
+  },
+  {
+    slug: 'dialogs',
+    name: 'Dialogs',
+    tagline: 'Scripted dialogs in messengers, for PHP 8.3+',
+    repo: 'dialogs',
+    guide: [
+      { text: 'Guide', items: [
+        { link: 'scenarios', text: 'Scenarios and steps' },
+        { link: 'routing', text: 'Where a message goes' },
+        { link: 'channels', text: 'Channels and delivery' },
+        { link: 'storage', text: 'Storage' },
+      ] },
+    ],
+    extras: [{ link: 'https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in', text: 'Example bot' }],
+    packages: [
+      { title: 'Core', packages: [
+        { slug: 'dialogs', repo: 'dialogs', name: 'eugene-erg/dialogs', summary: 'Scripted dialogs with people in messengers: scenarios of typed steps, replies to earlier questions, no message lost.' },
+      ] },
+    ],
+  },
 ];
 
 // Libraries with no section on the site yet. The map (docs/map.md) shows them with a link to GitHub; one that
@@ -284,6 +329,7 @@ export const unlisted = [
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, early: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
   { repo: 'framework', name: 'eugene-erg/framework', early: true, summary: 'A PHP framework assembled from these libraries; for now, the storage of sync in PostgreSQL.' },
+  { repo: 'router', name: 'eugene-erg/router', title: 'Router', core: true, summary: 'Routes for PSR-7 and PSR-15: nobody forgets to say who may open an address, and the order of the routes does not matter.' },
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },
 ];
 

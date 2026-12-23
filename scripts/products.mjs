@@ -259,8 +259,8 @@ export const products = [
 // gets a section moves to `products`. `core` marks a library that stands on its own, as the core of a product does;
 // `early` one that has no release yet.
 export const unlisted = [
-  { repo: 'Preparer', name: 'eugeneerg/preparer', title: 'Preparer', core: true, summary: 'A typed SQL query builder for PostgreSQL and MySQL: aliases, subqueries and correlation worked out by the compiler.' },
-  { repo: 'preparer-assert', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
+  { repo: 'Preparer', branch: 'master', name: 'eugeneerg/preparer', title: 'Preparer', core: true, summary: 'A typed SQL query builder for PostgreSQL and MySQL: aliases, subqueries and correlation worked out by the compiler.' },
+  { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, early: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
   { repo: 'framework', name: 'eugene-erg/framework', early: true, summary: 'A PHP framework assembled from these libraries; for now, the storage of sync in PostgreSQL.' },

@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "l10n-php-formatter-icu-i18n-translator"
+msgstr "l10n-php-formatter-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "WordPress <code>.l10n.php</code> files for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: the PHP arrays WordPress 6.5+ loads before a MO file, as <code>wp i18n make-php</code> writes them. Plural forms, contexts and printf placeholders are handled as in <a href=\"https://github.com/EugeneErg/po-formatter-icu-i18n-translator\">PO files</a>, whose formatter this one builds on."
+msgstr "WordPress <code>.l10n.php</code> 文件，用于 <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>：即 WordPress 6.5+ 在加载 MO 文件前加载的 PHP 数组，由 <code>wp i18n make-php</code> 生成。复数形式、上下文和 printf 占位符的处理方式与 <a href=\"https://github.com/EugeneErg/po-formatter-icu-i18n-translator\">PO 文件</a> 相同，本格式化器基于该 PO 格式化器构建。"
+
+#. heading
+#, fuzzy
+msgid "Keep the PO file as the one that is edited"
+msgstr "将 PO 文件作为被编辑的文件保留"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>.l10n.php</code> file is what a PO file holds without its comments and flags, and less:"
+msgstr "<code>.l10n.php</code> 文件是 PO 文件中除注释和标志外的内容，且更少："
+
+#. list item
+#, fuzzy
+msgid "It cannot say which translations wait for a person (<code>fuzzy</code> in PO). <b>Written</b>, machine translations are included by default, so a site shows them at once; pass <code>new L10nPhpFormatter(machine: false)</code> to write only the checked ones. <b>Read</b>, every translation is taken as a person's."
+msgstr "它无法说明哪些翻译正在等待人工处理（PO 中的 <code>fuzzy</code>）。<b>写入</b>时，机器翻译默认包含在内，因此网站会立即显示它们；传递 <code>new L10nPhpFormatter(machine: false)</code> 仅写入已检查的翻译。<b>读取</b>时，每条翻译均视为人工翻译。"
+
+#. list item
+#, fuzzy
+msgid "It keeps no plural text: WordPress looks a plural up by its singular. <b>Read</b>, a plural has its singular as its plural text too."
+msgstr "它不保留复数文本：WordPress 通过单数形式查找复数形式。<b>读取</b>时，复数形式的复数文本即为其单数形式。"
+
+#. paragraph
+#, fuzzy
+msgid "So edit the PO file and make this one from it. With <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">eugene-erg/sync-icu-i18n-translator</a> it is a derived file: written anew after its PO file, never read back."
+msgstr "因此请编辑 PO 文件，并由此生成此文件。借助 <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\">eugene-erg/sync-icu-i18n-translator</a>，它是一个派生文件：在其 PO 文件之后重新生成，永远不会被读回。"
+
+#. heading
+#, fuzzy
+msgid "The file"
+msgstr "文件"
+
+#. list item
+#, fuzzy
+msgid "A context is joined to its text by EOT (<code>\\x04</code>), the plural forms by NUL, as WordPress does."
+msgstr "上下文通过 EOT（<code>\\x04</code>）与其文本连接，复数形式通过 NUL 连接，如同 WordPress 所做。"
+
+#. list item
+#, fuzzy
+msgid "The headers are the translation's own, <code>language</code> and <code>plural-forms</code>, from the PO formatter; WordPress takes the plural forms from them. Other headers stay in the PO file."
+msgstr "标题是翻译自身的，即来自 PO 格式化器的 <code>language</code> 和 <code>plural-forms</code>；WordPress 从中获取复数形式。其他标题保留在 PO 文件中。"
+
+#. list item
+#, fuzzy
+msgid "The file keeps no <code>php-format</code> flag: a text read back is printf when it has a printf conversion (<code>%s</code>, <code>%1$d</code>…)."
+msgstr "文件不保留 <code>php-format</code> 标志：读回的文本若包含 printf 转换（如 <code>%s</code>、<code>%1$d</code>…），则视为 printf 文本。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>A file is read without running it.</b> Running a translation file would run whatever code it holds, so the file is tokenized and only <code>&lt;?php return …;</code> with arrays (<code>[]</code> or <code>array()</code>), strings, whole numbers and <code>.</code> between strings is taken — what <code>var_export</code> and WP-CLI write. Anything else — a call, a variable, a constant, code after the return — throws <code>L10nPhpException</code> (<code>TranslatorExceptionInterface</code>), as does an array without <code>messages</code> or a header or message that is not a text."
+msgstr "<b>文件在不执行的情况下读取。</b> 执行翻译文件将运行其中包含的任何代码，因此对文件进行标记化，仅接受 <code>&lt;?php return …;</code> 及其包含数组（<code>[]</code> 或 <code>array()</code>）、字符串、整数以及字符串间 <code>.</code> 的内容——即 <code>var_export</code> 和 WP-CLI 写入的内容。任何其他内容——调用、变量、常量、return 之后的代码——均会抛出 <code>L10nPhpException</code>（<code>TranslatorExceptionInterface</code>），缺少 <code>messages</code> 的数组或非文本的标题/消息亦然。"
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "测试"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "至 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "直到 2028-12-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "OpenAPI 3.2"
+msgstr "OpenAPI 3.2"
+
+#. paragraph
+#, fuzzy
+msgid "3.2 keeps the schemas of 3.1 — the same JSON Schema 2020-12 — and adds what lies around them. A document becomes 3.2 by its version:"
+msgstr "3.2 保留 3.1 的架构——即相同的 JSON Schema 2020-12——并添加围绕它们的内容。文档通过其版本成为 3.2："
+
+#. paragraph
+#, fuzzy
+msgid "Everything on this page is refused, with its place, in a document of an earlier version. <code>Version::V321</code> is 3.2 as well, and documents of 3.2.0 and 3.2.1 refer to each other freely: the patch version \"SHOULD NOT be considered by tooling\"."
+msgstr "本页上的所有内容都会被拒绝，连同其位置，在较早版本的文档中。<code>Version::V321</code> 也是 3.2，且 3.2.0 和 3.2.1 的文档可以相互自由引用：修订版本 \"SHOULD NOT be considered by tooling\"。"
+
+#. heading
+#, fuzzy
+msgid "QUERY and other methods"
+msgstr "QUERY 和其他方法"
+
+#. paragraph
+#, fuzzy
+msgid "<code>query</code> is a field of its own, like <code>get</code>; any other method goes into <code>additionalOperations</code>, under the name it is sent with:"
+msgstr "<code>query</code> 是一个独立的字段，如同 <code>get</code>；任何其他方法都放入 <code>additionalOperations</code>，使用其发送时的名称："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Operations</code> refuses the methods that have a field of their own, in any capitalization — <code>new Paths\\Operations(Post: …)</code> points at <code>post</code> — and anything that is not an HTTP token. A <code>Link</code> reaches these operations as it reaches the others, and the path template is checked against them too."
+msgstr "<code>Operations</code> 拒绝那些拥有独立字段的方法，无论大小写——<code>new Paths\\Operations(Post: …)</code> 指向 <code>post</code>——以及任何不是 HTTP 令牌的内容。<code>Link</code> 访问这些操作的方式与访问其他操作相同，路径模板也会针对它们进行检查。"
+
+#. paragraph
+#, fuzzy
+msgid "A response may have a <code>summary</code>, and its <code>description</code> is no longer required."
+msgstr "响应可以包含 <code>summary</code>，且其 <code>description</code> 不再是必需的。"
+
+#. heading
+#, fuzzy
+msgid "The query string as a whole"
+msgstr "查询字符串整体"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>querystring</code> parameter is the entire query string as one value, described by <code>content</code>:"
+msgstr "<code>querystring</code> 参数是整个查询字符串作为一个值，由 <code>content</code> 描述："
+
+#. paragraph
+#, fuzzy
+msgid "There is at most one, it takes only a <code>ContentParameter</code>, and query parameters beside it — on the same operation or on its path — are refused: the query string is described either whole or by its parts."
+msgstr "最多只有一个，它仅接受 <code>ContentParameter</code>，而其旁边的查询参数——无论是在同一操作还是在其路径上——都会被拒绝：查询字符串要么整体描述，要么按其部分描述。"
+
+#. paragraph
+#, fuzzy
+msgid "Cookies have the <code>cookie</code> style of RFC 6265 (<code>n1=v1; n2=v2</code>, no percent-encoding), and <code>allowReserved</code> now applies to path parameters and form-style cookies as well:"
+msgstr "Cookie 使用 RFC 6265 的 <code>cookie</code> 样式（<code>n1=v1; n2=v2</code>，无百分比编码），且 <code>allowReserved</code> 现在也适用于路径参数和表单样式的 Cookie："
+
+#. heading
+#, fuzzy
+msgid "A tree of tags"
+msgstr "标签树"
+
+#. paragraph
+#, fuzzy
+msgid "Tags nest, which is what <code>x-tagGroups</code> and <code>x-displayName</code> used to do:"
+msgstr "标签可以嵌套，这正是 <code>x-tagGroups</code> 和 <code>x-displayName</code> 过去所做的："
+
+#. paragraph
+#, fuzzy
+msgid "The parent is passed as the object and written by name. The build requires a tag of that name in the tags of some document of the description; a cycle cannot be built from objects, and the reader refuses one in a document. <code>kind</code> is any string — the registry of the OpenAPI Initiative lists <code>nav</code>, <code>badge</code> and <code>audience</code>."
+msgstr "父级作为对象传递并按名称写入。构建要求描述中某个文档的标签中存在该名称的标签；对象无法构建循环，且读取器会拒绝文档中的循环。<code>kind</code> 可以是任何字符串——OpenAPI Initiative 的注册表列出了 <code>nav</code>、<code>badge</code> 和 <code>audience</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A server has a <code>name</code>, unique within its list: <code>new Servers\\Server('https://api.example.com', name: 'production')</code>."
+msgstr "服务器有一个 <code>name</code>，在其列表中唯一：<code>new Servers\\Server('https://api.example.com', name: 'production')</code>。"
+
+#. heading
+#, fuzzy
+msgid "Streams and multipart parts"
+msgstr "流和多部分部分"
+
+#. paragraph
+#, fuzzy
+msgid "<code>itemSchema</code> describes each item of a sequential media type — <code>application/jsonl</code>, <code>text/event-stream</code>, <code>multipart/mixed</code> — as the items stream in, while <code>schema</code> describes the content as a whole:"
+msgstr "<code>itemSchema</code> 描述顺序媒体类型——<code>application/jsonl</code>、<code>text/event-stream</code>、<code>multipart/mixed</code>——的每个项目，随着项目流式传入，而 <code>schema</code> 描述整体内容："
+
+#. paragraph
+#, fuzzy
+msgid "Multipart parts can be matched by position, the way <code>prefixItems</code> and <code>items</code> match array items, and encodings nest:"
+msgstr "多部分部分可以按位置匹配，就像 <code>prefixItems</code> 和 <code>items</code> 匹配数组项目一样，且编码可以嵌套："
+
+#. paragraph
+#, fuzzy
+msgid "<code>encoding</code> (by name) and <code>prefixEncoding</code>/<code>itemEncoding</code> (by position) exclude each other, and positional encoding is refused on content that is not multipart."
+msgstr "<code>encoding</code>（按名称）和 <code>prefixEncoding</code>/<code>itemEncoding</code>（按位置）互斥，且位置编码在非多部分内容上会被拒绝。"
+
+#. paragraph
+#, fuzzy
+msgid "A Media Type Object can be reused: register the <code>Content</code> in <code>components.mediaTypes</code>, and every other use of the same object is written as a <code>$ref</code>:"
+msgstr "媒体类型对象可以复用：在 <code>components.mediaTypes</code> 中注册 <code>Content</code>，然后对同一对象的每次其他使用都写为 <code>$ref</code>："
+
+#. heading
+#, fuzzy
+msgid "Security"
+msgstr "安全"
+
+#. paragraph
+#, fuzzy
+msgid "The OAuth 2.0 device authorization grant (RFC 8628) — a TV shows a code, a phone confirms it — is the fifth flow. Every <code>Flows::create…()</code> takes it as its last argument, and <code>createDeviceAuthorization()</code> makes a scheme of it alone:"
+msgstr "OAuth 2.0 设备授权许可（RFC 8628）——电视显示代码，手机确认它——是第五个流。每个 <code>Flows::create…()</code> 都将其作为最后一个参数，而 <code>createDeviceAuthorization()</code> 仅为其创建一个方案："
+
+#. paragraph
+#, fuzzy
+msgid "<code>oauth2MetadataUrl</code> points at the authorization server metadata (RFC 8414); <code>deprecated</code> exists on every scheme."
+msgstr "<code>oauth2MetadataUrl</code> 指向授权服务器元数据（RFC 8414）；<code>deprecated</code> 存在于每个方案中。"
+
+#. heading
+#, fuzzy
+msgid "Examples, discriminators, XML"
+msgstr "示例、判别符、XML"
+
+#. paragraph
+#, fuzzy
+msgid "An example can be given as data and as it is sent; <code>value</code> is deprecated for anything that is not JSON:"
+msgstr "示例可以作为数据和发送时的形式给出；<code>value</code> 对于非 JSON 内容已弃用："
+
+#. paragraph
+#, fuzzy
+msgid "<code>value</code> beside <code>dataValue</code> or <code>serializedValue</code>, and <code>serializedValue</code> beside <code>externalValue</code>, are refused."
+msgstr "<code>value</code> 与 <code>dataValue</code> 或 <code>serializedValue</code> 并存，以及 <code>serializedValue</code> 与 <code>externalValue</code> 并存，都会被拒绝。"
+
+#. paragraph
+#, fuzzy
+msgid "A discriminator gets a fallback for payloads without the property, or with a value nothing maps:"
+msgstr "判别符为没有该属性的负载，或没有任何映射匹配的值提供回退："
+
+#. paragraph
+#, fuzzy
+msgid "Like the mapping, <code>defaultMapping</code> has to be registered in <code>components.schemas</code>. When reading, both also accept schema names (<code>defaultMapping: OtherPet</code>), not only references."
+msgstr "与映射一样，<code>defaultMapping</code> 必须在 <code>components.schemas</code> 中注册。读取时，两者也接受架构名称（<code>defaultMapping: OtherPet</code>），而不仅仅是引用。"
+
+#. paragraph
+#, fuzzy
+msgid "The XML Object has <code>nodeType</code> — <code>element</code>, <code>attribute</code>, <code>text</code>, <code>cdata</code> or <code>none</code> — instead of the deprecated <code>attribute</code> and <code>wrapped</code>, and refuses them beside it:"
+msgstr "XML 对象具有 <code>nodeType</code>——<code>element</code>、<code>attribute</code>、<code>text</code>、<code>cdata</code> 或 <code>none</code>——取代已弃用的 <code>attribute</code> 和 <code>wrapped</code>，并拒绝它们与其并存："
+
+#. paragraph
+#, fuzzy
+msgid "A document may name its own URI:"
+msgstr "文档可以命名其自身 URI："
+
+#. paragraph
+#, fuzzy
+msgid "A reference into a document with <code>$self</code> is written with that URI, since a file name would be resolved against the <code>$self</code> of the referring document. The reader resolves every reference against the <code>$self</code> of the document it stands in and finds the target by its <code>$self</code> — <code>../common/types.json#/components/schemas/Id</code> reaches the document that calls itself <code>https://example.com/specs/common/types.json</code>, whatever its file is named."
+msgstr "指向带有 <code>$self</code> 的文档的引用使用该 URI 编写，因为文件名会相对于引用文档的 <code>$self</code> 进行解析。读取器将每个引用相对于其所在文档的 <code>$self</code> 进行解析，并通过其 <code>$self</code> 找到目标——<code>../common/types.json#/components/schemas/Id</code> 到达名为 <code>https://example.com/specs/common/types.json</code> 的文档，无论其文件名如何。"

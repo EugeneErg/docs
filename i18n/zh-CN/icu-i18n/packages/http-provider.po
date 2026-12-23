@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "http-provider-icu-i18n-translator"
+msgstr "http-provider-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "What the HTTP translation providers of <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> share, so a fix lands in one place: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">DeepL</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">Google Cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">Azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">Amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">LibreTranslate</a>. An application takes one of them; this package comes along. It is for writing a provider of your own."
+msgstr "HTTP 翻译提供程序（<a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>）共享的部分，以便修复一次生效到处生效：<a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">DeepL</a>、<a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">Google Cloud</a>、<a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">Azure</a>、<a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">Amazon</a>、<a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">LibreTranslate</a>。应用程序选用其中之一；本包随之附带。用于编写您自己的提供程序。"
+
+#. heading
+#, fuzzy
+msgid "The HTTP client"
+msgstr "HTTP 客户端"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\HttpJsonClient</code> sends through any <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> client and decodes the JSON answer: <code>post()</code> (JSON), <code>postRaw()</code> (a body the caller signs), <code>postForm()</code>, <code>get()</code>. A provider names it after its service, so its errors say whose they are:"
+msgstr "<code>Http\\HttpJsonClient</code> 通过任何 <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> 客户端发送并解码 JSON 响应：<code>post()</code>（JSON）、<code>postRaw()</code>（调用方签名的正文）、<code>postForm()</code>、<code>get()</code>。提供程序以其服务命名它，因此其错误表明是谁的错误："
+
+#. list item
+#, fuzzy
+msgid "Temporary errors are asked again (<code>Http\\RetryPolicy</code>): 408, 429, 5xx and 529, and the throttling errors Amazon answers with 400 (by the error type). Waits double each time, the server's <code>Retry-After</code> wins, at most 30 s; <code>RetryPolicy::none()</code> turns retries off."
+msgstr "临时错误会被重试（<code>Http\\RetryPolicy</code>）：408、429、5xx 和 529，以及 Amazon 以 400 返回的限流错误（按错误类型）。等待时间每次翻倍，服务器的 <code>Retry-After</code> 优先，最多 30 秒；<code>RetryPolicy::none()</code> 关闭重试。"
+
+#. list item
+#, fuzzy
+msgid "The message of an error answer is read in the shapes the services use (<code>Http\\ErrorAnswer</code>): Google and Azure <code>{\"error\": {\"message\"}}</code>, OAuth <code>{\"error\", \"error_description\"}</code>, LibreTranslate <code>{\"error\"}</code>, DeepL <code>{\"message\"}</code>, Amazon <code>{\"__type\", \"message\"}</code>. The type is kept in <code>TransportException::$errorType</code>."
+msgstr "错误响应的消息按服务使用的格式读取（<code>Http\\ErrorAnswer</code>）：Google 和 Azure <code>{\"error\": {\"message\"}}</code>，OAuth <code>{\"error\", \"error_description\"}</code>，LibreTranslate <code>{\"error\"}</code>，DeepL <code>{\"message\"}</code>，Amazon <code>{\"__type\", \"message\"}</code>。类型保存在 <code>TransportException::$errorType</code> 中。"
+
+#. list item
+#, fuzzy
+msgid "Headers never get into exceptions: keys, tokens and signatures stay out of logs."
+msgstr "标头永远不会进入异常：密钥、令牌和签名保留在日志之外。"
+
+#. heading
+#, fuzzy
+msgid "Placeholders"
+msgstr "占位符"
+
+#. paragraph
+#, fuzzy
+msgid "A text provider gets arguments (and markup tags) as variables; <code>Markup\\PlaceholderCodecInterface</code> turns them into markup the service leaves untranslated, and back:"
+msgstr "文本提供程序将参数（和标记标签）作为变量；<code>Markup\\PlaceholderCodecInterface</code> 将它们转换为服务不翻译的标记，并还原："
+
+#. table cell
+#, fuzzy
+msgid "Encodes <code>Hello, {0}!</code> as"
+msgstr "将 <code>Hello, {0}!</code> 编码为"
+
+#. table cell
+#, fuzzy
+msgid "For"
+msgstr "用于"
+
+#. table cell
+#, fuzzy
+msgid "Google, Azure, Amazon, LibreTranslate (<code>translate=\"no\"</code> in HTML)"
+msgstr "Google、Azure、Amazon、LibreTranslate（HTML 中的 <code>translate=\"no\"</code>）"
+
+#. table cell
+#, fuzzy
+msgid "DeepL (<code>tag_handling=xml</code>, <code>ignore_tags=x</code>)"
+msgstr "DeepL（<code>tag_handling=xml</code>、<code>ignore_tags=x</code>）"
+
+#. paragraph
+#, fuzzy
+msgid "The answer is read leniently: what the service did to the placeholders is checked by the translator, text by text, so one bad text of a request fails alone and goes to the next provider. The spaces around the source are kept, line breaks survive HTML, entities are decoded. <code>Markup\\Words::in($pattern)</code> tells whether a text has words at all; one of digits and punctuation is not worth a request."
+msgstr "响应被宽松读取：翻译器逐文本检查服务对占位符所做的操作，因此请求中一个错误的文本会单独失败并转到下一个提供程序。源文本周围的空格被保留，换行符在 HTML 中幸存，实体被解码。<code>Markup\\Words::in($pattern)</code> 指示文本是否包含单词；仅由数字和标点组成的文本不值得发送请求。"
+
+#. heading
+#, fuzzy
+msgid "Languages"
+msgstr "语言"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Languages\\LocaleMatcher</code> picks the closest code a service has for an ICU locale, case aside: by script (<code>sr_Latn</code> → <code>sr-Latn</code>), by region (<code>pt_PT</code> → <code>pt-PT</code>), else the language (<code>de_AT</code> → <code>de</code>), else a fallback of the service (<code>new LocaleMatcher(['en' =&gt; 'EN-US'])</code> for DeepL). Chinese is traditional in Hant or in Taiwan, Hong Kong and Macau (<code>zh-Hant</code>, else <code>zh-TW</code>), simplified otherwise (<code>zh-Hans</code>, <code>zh-CN</code>, <code>zh</code>). <code>LocaleMatcher::locale()</code> turns a code back into a locale."
+msgstr "<code>Languages\\LocaleMatcher</code> 为 ICU 区域设置选择服务拥有的最接近的代码，不区分大小写：按脚本（<code>sr_Latn</code> → <code>sr-Latn</code>）、按区域（<code>pt_PT</code> → <code>pt-PT</code>），否则按语言（<code>de_AT</code> → <code>de</code>），否则使用服务的回退（<code>new LocaleMatcher(['en' =&gt; 'EN-US'])</code> 用于 DeepL）。中文在 Hant 或台湾、香港和澳门中为繁体（<code>zh-Hant</code>，否则 <code>zh-TW</code>），否则为简体（<code>zh-Hans</code>、<code>zh-CN</code>、<code>zh</code>）。<code>LocaleMatcher::locale()</code> 将代码转换回区域设置。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Cache\\CachedValue</code> asks for a value (the language list) once per object, and once per TTL with a PSR-16 cache, so the processes of a web server share it."
+msgstr "<code>Cache\\CachedValue</code> 每个对象请求一次值（语言列表），并在带有 PSR-16 缓存的每个 TTL 内请求一次，以便 Web 服务器的进程共享它。"
+
+#. heading
+#, fuzzy
+msgid "Batches"
+msgstr "批处理"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Batch\\Chunks</code> splits texts into requests a service takes: at most so many texts and so much size, the keys kept."
+msgstr "<code>Batch\\Chunks</code> 将文本拆分为服务接受的请求：最多包含多少文本和多少大小，保留键。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Batch\\Requests</code> answers a <code>TranslationRequest</code> with it, so a provider only says how to send a list of texts:"
+msgstr "<code>Batch\\Requests</code> 用 <code>TranslationRequest</code> 回答它，因此提供程序只需说明如何发送文本列表："
+
+#. list item
+#, fuzzy
+msgid "Texts without words are not sent. With <code>contexts: true</code> (DeepL) texts of different contexts go in requests of their own."
+msgstr "不含单词的文本不发送。使用 <code>contexts: true</code>（DeepL）时，不同上下文的文本会放入各自的请求中。"
+
+#. list item
+#, fuzzy
+msgid "When the service fails midway (its quota has run out), what it translated is kept and the rest goes to the next provider; when it translated nothing, its exception is thrown."
+msgstr "当服务中途失败（其配额已用完）时，已翻译的内容被保留，其余部分转到下一个提供程序；当它未翻译任何内容时，会抛出其异常。"
+
+#. list item
+#, fuzzy
+msgid "A text missing in the answer fails alone."
+msgstr "答案中缺失的文本会单独失败。"
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "测试"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "至 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "直到 2028-12-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

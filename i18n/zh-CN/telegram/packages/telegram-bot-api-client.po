@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Telegram Bot API Client"
+msgstr "Telegram Bot API 客户端"
+
+#. paragraph
+#, fuzzy
+msgid "A typed PHP client for the Telegram Bot API with a domain model: the rules of the API live in the types, not in the docs."
+msgstr "一个带有领域模型的类型化 PHP Telegram Bot API 客户端：API 的规则存在于类型中，而非文档中。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/telegram/ covers messages, updates, chats, payments, inline mode, errors and the model."
+msgstr "<b>文档：</b> https://eugeneerg.github.io/docs/telegram/ 涵盖消息、更新、聊天、支付、内联模式、错误和模型。"
+
+#. list item
+#, fuzzy
+msgid "<b>Invariants in the types.</b> A button does exactly one thing; pay and game buttons can only come first; callback data is 1–64 bytes; a video note cannot be sent by URL (<code>FileId|LocalFile</code>); an album has 2–10 items and audio goes only with audio; text is either markup or entities, never both."
+msgstr "<b>类型中的不变量。</b> 一个按钮只执行一件操作；支付和游戏按钮只能排在第一位；回调数据为 1–64 字节；视频消息不能通过 URL 发送（<code>FileId|LocalFile</code>）；相册包含 2–10 个项目，音频只能与音频一起发送；文本要么是标记，要么是实体，不能同时存在。"
+
+#. list item
+#, fuzzy
+msgid "<b>A message is an envelope plus content.</b> <code>$message-&gt;content instanceof Text</code> guarantees text; every service event is a class of its own."
+msgstr "<b>消息是信封加内容。</b> <code>$message-&gt;content instanceof Text</code> 保证是文本；每个服务事件都是一个独立的类。"
+
+#. list item
+#, fuzzy
+msgid "<b>The whole Bot API.</b> All 194 methods and every field of Bot API 10.5. A coverage registry lists every field with its status, a test fails the build when Telegram adds one, and a daily workflow opens a pull request for each new API version."
+msgstr "<b>完整的 Bot API。</b> 包含 Bot API 10.5 的全部 194 个方法和每个字段。覆盖率注册表列出每个字段及其状态，当 Telegram 新增字段时测试会导致构建失败，且每日工作流会为每个新 API 版本创建拉取请求。"
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing is lost.</b> Whatever the model does not know yet arrives as <code>UnsupportedContent</code> or <code>UnsupportedUpdate</code> with its raw data."
+msgstr "<b>不丢失任何内容。</b> 模型尚未识别的内容会以 <code>UnsupportedContent</code> 或 <code>UnsupportedUpdate</code> 的形式到达，并附带其原始数据。"
+
+#. list item
+#, fuzzy
+msgid "<b>Short, but never ambiguous.</b> A primitive is accepted only where it has one meaning: an <code>int</code> recipient is a chat id, a string in a text is plain text, a string in a button is a URL or callback data. A username, a file, markup or a duration needs its value object."
+msgstr "<b>简洁，但绝不含糊。</b> 原始类型仅在只有一种含义时才被接受：<code>int</code> 接收者是聊天 ID，文本中的字符串是纯文本，按钮中的字符串是 URL 或回调数据。用户名、文件、标记或时长需要其值对象。"
+
+#. list item
+#, fuzzy
+msgid "<b>PSR:</b> HTTP on PSR-18/17/7 (any client; a built-in cURL one by default), PSR-3 logging, updates as PSR-14 events."
+msgstr "<b>PSR：</b> HTTP 遵循 PSR-18/17/7（任意客户端；默认内置 cURL 客户端），PSR-3 日志，更新作为 PSR-14 事件。"
+
+#. list item
+#, fuzzy
+msgid "<b>No hidden waiting:</b> nothing is retried unless you ask. With <code>maxAttempts</code> the client repeats only what is safe (a 429 after <code>retry_after</code>, 5xx and network errors for reading methods), so nothing is sent twice; <code>RequestNotSentException</code> tells you when your own retry is safe. The token never reaches logs or exceptions."
+msgstr "<b>无隐藏等待：</b> 除非你请求，否则不会重试。使用 <code>maxAttempts</code> 时，客户端仅重复安全的操作（429 在 <code>retry_after</code> 后，5xx 错误和读取方法的网络错误），因此不会发送两次；<code>RequestNotSentException</code> 告诉你何时可以安全地自行重试。令牌永远不会出现在日志或异常中。"
+
+#. list item
+#, fuzzy
+msgid "PHP 8.2+, PHPStan at max with strict rules, PHP CS Fixer, about 500 tests including end-to-end ones with real cURL and live ones against Telegram."
+msgstr "PHP 8.2+，PHPStan 最高级别并启用严格规则，PHP CS Fixer，约 500 个测试，包括使用真实 cURL 的端到端测试以及针对 Telegram 的实时测试。"
+
+#. heading
+#, fuzzy
+msgid "Install"
+msgstr "安装"
+
+#. paragraph
+#, fuzzy
+msgid "Needs <code>ext-json</code> and <code>ext-mbstring</code>. The built-in HTTP client needs <code>ext-curl</code>; otherwise any PSR-18 client works (Guzzle, Symfony HttpClient), found by <code>php-http/discovery</code>."
+msgstr "需要 <code>ext-json</code> 和 <code>ext-mbstring</code>。内置 HTTP 客户端需要 <code>ext-curl</code>；否则任何 PSR-18 客户端均可（Guzzle、Symfony HttpClient），由 <code>php-http/discovery</code> 查找。"
+
+#. heading
+#, fuzzy
+msgid "A first bot"
+msgstr "第一个机器人"
+
+#. paragraph
+#, fuzzy
+msgid "A complete example with commands, inline buttons, files and error handling is <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/examples/bot.php\"><code>examples/bot.php</code></a>."
+msgstr "一个包含命令、内联按钮、文件和错误处理的完整示例位于 <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/examples/bot.php\"><code>examples/bot.php</code></a>。"
+
+#. heading
+#, fuzzy
+msgid "Documentation"
+msgstr "文档"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://eugeneerg.github.io/docs/telegram/getting-started\">Guide</a>: messages, updates, chats and users, inline mode, payments, business accounts, bot settings, stickers"
+msgstr "<a href=\"https://eugeneerg.github.io/docs/telegram/getting-started\">指南</a>：消息、更新、聊天和用户、内联模式、支付、商业账户、机器人设置、贴纸"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://eugeneerg.github.io/docs/telegram/errors\">Errors and retries</a>"
+msgstr "<a href=\"https://eugeneerg.github.io/docs/telegram/errors\">错误和重试</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://eugeneerg.github.io/docs/telegram/model\">Model, architecture, public API</a>"
+msgstr "<a href=\"https://eugeneerg.github.io/docs/telegram/model\">模型、架构、公共 API</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\">Design decisions and rejected alternatives</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\">设计决策和被拒绝的替代方案</a>"
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">Changelog</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">变更日志</a>"
+
+#. heading
+#, fuzzy
+msgid "Versioning and compatibility"
+msgstr "版本控制和兼容性"
+
+#. paragraph
+#, fuzzy
+msgid "The project follows <a href=\"https://semver.org/\">semantic versioning</a>: a minor or patch release never breaks code that uses the public API."
+msgstr "该项目遵循 <a href=\"https://semver.org/\">语义化版本控制</a>：次要或补丁版本永远不会破坏使用公共 API 的代码。"
+
+#. list item
+#, fuzzy
+msgid "<b>Public:</b> <code>Telegram</code>, everything in <code>Domain</code> and <code>Application</code> that is not marked <code>@internal</code>, the exceptions in <code>Exception</code>, <code>Infrastructure\\Event</code>, <code>CurlHttpClient</code>, <code>WebhookReplyEncoder</code>, <code>SystemSleeper</code> and the <code>Testing</code> kit."
+msgstr "<b>公共：</b> <code>Telegram</code>，<code>Domain</code> 和 <code>Application</code> 中未标记为 <code>@internal</code> 的所有内容，<code>Exception</code> 中的异常，<code>Infrastructure\\Event</code>，<code>CurlHttpClient</code>，<code>WebhookReplyEncoder</code>，<code>SystemSleeper</code> 和 <code>Testing</code> 工具包。"
+
+#. list item
+#, fuzzy
+msgid "<b>Internal</b> (<code>@internal</code>, PHPStan and IDEs warn): the ports in <code>Application\\Port</code>, the constructors of the application classes (<code>Telegram</code> creates them), and Gateway, Mapping and Serialization. They may change in any release."
+msgstr "<b>内部</b>（<code>@internal</code>，PHPStan 和 IDE 会发出警告）：<code>Application\\Port</code> 中的端口，应用程序类的构造函数（由 <code>Telegram</code> 创建），以及 Gateway、Mapping 和 Serialization。它们可能在任何版本中更改。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Infrastructure\\Raw</code></b> mirrors the Bot API one to one and changes when Telegram changes it, in minor releases."
+msgstr "<b><code>Infrastructure\\Raw</code></b> 与 Bot API 一一对应，并在 Telegram 更改时随之更改，在次要版本中发布。"
+
+#. list item
+#, fuzzy
+msgid "<b>New Bot API versions</b> arrive in minor releases: new methods, new optional parameters at the end, new classes. Variants from a newer API than the library knows arrive as <code>Unknown*</code>, <code>UnsupportedContent</code> or <code>UnsupportedUpdate</code>, so an update from Telegram never breaks a running bot."
+msgstr "<b>新 Bot API 版本</b> 在次要版本中到达：新方法、末尾的新可选参数、新类。比库所知的更新 API 的变体将作为 <code>Unknown*</code>, <code>UnsupportedContent</code> 或 <code>UnsupportedUpdate</code> 到达，因此来自 Telegram 的更新永远不会破坏运行中的机器人。"
+
+#. paragraph
+#, fuzzy
+msgid "Every pull request is compared with the branch it goes into by <a href=\"https://github.com/Roave/BackwardCompatibilityCheck\">Roave BackwardCompatibilityCheck</a>; a break fails the build unless the pull request is labelled <code>breaking-change</code>, which means the next release is a major one, with an upgrade section in the <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">changelog</a>."
+msgstr "每个拉取请求都会通过 <a href=\"https://github.com/Roave/BackwardCompatibilityCheck\">Roave BackwardCompatibilityCheck</a> 与其合并的分支进行比较；如果发生破坏性更改，构建将失败，除非拉取请求被标记为 <code>breaking-change</code>，这意味着下一个版本是主版本，并在 <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/CHANGELOG.md\">变更日志</a> 中包含升级部分。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. paragraph
+#, fuzzy
+msgid "Every day the <code>Bot API updates</code> workflow downloads the latest specification. If it changed, the workflow opens a pull request with the regenerated Raw layer and a list of new methods and fields. CI does not start on such a pull request by itself: close and reopen it."
+msgstr "每天，<code>Bot API updates</code> 工作流会下载最新规范。如果发生了更改，工作流会打开一个拉取请求，包含重新生成的 Raw 层以及新方法和字段列表。CI 不会自动在这样的拉取请求上启动：请关闭并重新打开它。"
+
+#. paragraph
+#, fuzzy
+msgid "Tests against the real Telegram live in <code>tests/Live</code> and are not part of <code>composer check</code>. They need a test bot and a chat where it can write (for example, a private chat after <code>/start</code>):"
+msgstr "针对真实 Telegram 的测试位于 <code>tests/Live</code>，不属于 <code>composer check</code> 的一部分。它们需要一个测试机器人和一个可以写入的聊天（例如，在 <code>/start</code> 之后的私聊）："
+
+#. paragraph
+#, fuzzy
+msgid "Without the variables the tests are skipped. The optional <code>TELEGRAM_TEST_GROUP_ID</code>, the id or <code>@username</code> of a group where the bot is an administrator, enables the ephemeral message tests. On GitHub they come from the repository secrets and run in the <code>Live Telegram</code> workflow: by hand, after a merge to master and once a week. The tests delete the messages they send and restore the bot settings they change."
+msgstr "如果没有变量，测试将被跳过。可选的 <code>TELEGRAM_TEST_GROUP_ID</code>（机器人是管理员的群组的 ID 或 <code>@username</code>）启用临时消息测试。在 GitHub 上，它们来自仓库密钥并在 <code>Live Telegram</code> 工作流中运行：手动触发，在合并到 master 之后以及每周一次。测试会删除它们发送的消息，并恢复它们更改的机器人设置。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/LICENSE\">MIT</a>."
+msgstr "<a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/LICENSE\">MIT</a>。"

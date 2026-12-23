@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Names, maps and extensions"
+msgstr "名称、映射和扩展"
+
+#. heading
+#, fuzzy
+msgid "Maps take names as named arguments"
+msgstr "映射将名称作为命名参数"
+
+#. paragraph
+#, fuzzy
+msgid "Everything in a document that has a name — a schema in <code>components</code>, a property, a parameter, a media type, a path — is the key of a map, and maps take their keys as named arguments:"
+msgstr "文档中所有带有名称的内容 — <code>components</code> 中的架构、属性、参数、媒体类型、路径 — 都是映射的键，映射将其键作为命名参数："
+
+#. paragraph
+#, fuzzy
+msgid "A name that is not a PHP identifier — <code>application/json</code>, <code>/users/{id}</code>, <code>X-Request-Id</code>, <code>pets:read</code> — goes in by unpacking an array:"
+msgstr "不是 PHP 标识符的名称 — <code>application/json</code>、<code>/users/{id}</code>、<code>X-Request-Id</code>、<code>pets:read</code> — 通过解包数组传入："
+
+#. paragraph
+#, fuzzy
+msgid "PHP does not allow unpacking after named arguments, so a call is either all named or all unpacked."
+msgstr "PHP 不允许在命名参数后解包，因此调用要么全部使用命名参数，要么全部解包。"
+
+#. heading
+#, fuzzy
+msgid "<code>fromArray()</code> and the names '7' and '-1'"
+msgstr "<code>fromArray()</code> 和名称 '7' 与 '-1'"
+
+#. paragraph
+#, fuzzy
+msgid "Unpacking has one trap: PHP stores the key <code>'7'</code> or <code>'-1'</code> as an integer, and an integer key becomes a <i>positional</i> argument — the name would silently disappear. So every map refuses an item without a name, and every map has <code>fromArray()</code>, which takes any names at all:"
+msgstr "解包有一个陷阱：PHP 将键 <code>'7'</code> 或 <code>'-1'</code> 存储为整数，整数键会变成 <i>位置</i> 参数 — 名称会悄然消失。因此每个映射都拒绝没有名称的项，每个映射都有 <code>fromArray()</code>，它接受任何名称："
+
+#. paragraph
+#, fuzzy
+msgid "<code>fromArray()</code> is the usual choice for keys coming from data — the paths of a router, the media types of a controller."
+msgstr "<code>fromArray()</code> 是来自数据的键的常用选择 — 路由器的路径、控制器的媒体类型。"
+
+#. heading
+#, fuzzy
+msgid "Lists refuse names"
+msgstr "列表拒绝名称"
+
+#. paragraph
+#, fuzzy
+msgid "Lists — <code>Strings</code>, <code>Tags</code>, <code>Servers</code>, <code>Securities</code>, <code>allOf</code>, <code>oneOf</code> — are the other way round: a name would be lost when the list is written, so a named item is refused. <code>Untyped\\Schemas</code> serves both: as <code>components.schemas</code>, a <code>mapping</code> or <code>$defs</code> it needs names; as <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> or <code>prefixItems</code> it refuses them."
+msgstr "列表 — <code>Strings</code>、<code>Tags</code>、<code>Servers</code>、<code>Securities</code>、<code>allOf</code>、<code>oneOf</code> — 则相反：列表写入时名称会丢失，因此拒绝带名称的项。<code>Untyped\\Schemas</code> 两者皆可：作为 <code>components.schemas</code>、<code>mapping</code> 或 <code>$defs</code> 时需要名称；作为 <code>allOf</code>、<code>anyOf</code>、<code>oneOf</code> 或 <code>prefixItems</code> 时拒绝名称。"
+
+#. paragraph
+#, fuzzy
+msgid "The one map whose items may come without a name is an operation's parameter list: a parameter registered in <code>components.parameters</code> takes its name from the registration. See <a href=\"./parameters#shared-parameters\">Parameters</a>."
+msgstr "唯一允许项无名称的映射是操作的参数列表：在 <code>components.parameters</code> 中注册的参数从注册中获取其名称。参见 <a href=\"./parameters#shared-parameters\">参数</a>。"
+
+#. heading
+#, fuzzy
+msgid "Extensions"
+msgstr "扩展"
+
+#. paragraph
+#, fuzzy
+msgid "Almost every object has an <code>extensions</code> argument for the <code>x-</code> fields. The prefix is added by the package, so it is never written:"
+msgstr "几乎每个对象都有一个 <code>extensions</code> 参数用于 <code>x-</code> 字段。前缀由包添加，因此永远不需要手写："
+
+#. list item
+#, fuzzy
+msgid "A value is any JSON value; objects and lists are <code>Object\\OpenapiObject</code> and <code>Array\\OpenapiArray</code>, the same literals as in examples."
+msgstr "值可以是任何 JSON 值；对象和列表为 <code>Object\\OpenapiObject</code> 和 <code>Array\\OpenapiArray</code>，与示例中的字面量相同。"
+
+#. list item
+#, fuzzy
+msgid "The rule has no exceptions: <code>x-legacy</code> written by hand becomes <code>x-x-legacy</code>. That is legal — the specification asks only that the name start with <code>x-</code> — and it keeps one spelling for every field."
+msgstr "规则没有例外：手写的 <code>x-legacy</code> 会变成 <code>x-x-legacy</code>。这是合法的 — 规范只要求名称以 <code>x-</code> 开头 — 并且它为每个字段保持一种拼写。"
+
+#. list item
+#, fuzzy
+msgid "The <code>x-oai-</code> and <code>x-oas-</code> prefixes are reserved by the OpenAPI Initiative in 3.1. The package accepts them, since a document with them is legal, but your own extensions are better named otherwise."
+msgstr "<code>x-oai-</code> 和 <code>x-oas-</code> 前缀由 OpenAPI Initiative 在 3.1 中保留。包接受它们，因为带有它们的文档是合法的，但您自己的扩展最好使用其他名称。"
+
+#. paragraph
+#, fuzzy
+msgid "Three objects look like plain maps but have extensions of their own: the Paths Object, the Responses Object of an operation and the Callback Object. Theirs go into the second argument of <code>fromArray()</code>:"
+msgstr "三个对象看起来像普通映射，但有自己的扩展：路径对象、操作的响应对象和回调对象。它们的扩展放入 <code>fromArray()</code> 的第二个参数："
+
+#. paragraph
+#, fuzzy
+msgid "<code>webhooks</code> and the sections of <code>components</code> are declared by the specification as plain <code>Map[string, …]</code>: extensions there belong to the <code>Openapi</code> or <code>Components</code> object, and setting them on the map is refused. An <code>x-…</code> key in such a map is the name of an entry — in GitHub's description, <code>components.headers</code> really has a header called <code>x-common-marker-version</code> — and it is read as one."
+msgstr "<code>webhooks</code> 和 <code>components</code> 的节由规范声明为普通 <code>Map[string, …]</code>：其中的扩展属于 <code>Openapi</code> 或 <code>Components</code> 对象，在映射上设置它们会被拒绝。此类映射中的 <code>x-…</code> 键是条目的名称 — 在 GitHub 的描述中，<code>components.headers</code> 确实有一个名为 <code>x-common-marker-version</code> 的标头 — 它会被读作一个条目。"

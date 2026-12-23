@@ -1,0 +1,327 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/collections"
+msgstr "eugeneerg/collections"
+
+#. paragraph
+#, fuzzy
+msgid "<b>English</b> | <a href=\"https://github.com/EugeneErg/Collections/blob/main/README.ru.md\">Русский</a>"
+msgstr "<b>English</b> | <a href=\"https://github.com/EugeneErg/Collections/blob/main/README.ru.md\">Русский</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Immutable typed collections for PHP 8.2+. The element type is checked twice:"
+msgstr "适用于 PHP 8.2+ 的不可变类型集合。元素类型会被检查两次："
+
+#. list item
+#, fuzzy
+msgid "<b>at runtime</b>: <code>Users::of($order)</code> throws <code>InvalidElementType</code>;"
+msgstr "<b>运行时</b>：<code>Users::of($order)</code> 抛出 <code>InvalidElementType</code>；"
+
+#. list item
+#, fuzzy
+msgid "<b>statically</b>: PHPStan knows that <code>Users</code> holds <code>User</code> objects, and it checks the declared type against <code>@extends</code> on its own."
+msgstr "<b>静态</b>：PHPStan 知道 <code>Users</code> 保存 <code>User</code> 对象，并自行检查声明类型与 <code>@extends</code> 是否匹配。"
+
+#. paragraph
+#, fuzzy
+msgid "The main use case is domain collections such as <code>Users</code>, <code>OrderLines</code> or <code>Tags</code>, each with its own type and invariants."
+msgstr "主要用例是领域集合，例如 <code>Users</code>、<code>OrderLines</code> 或 <code>Tags</code>，每个都有自己的类型和不变量。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> <a href=\"https://eugeneerg.github.io/docs/collections/\">https://eugeneerg.github.io/docs/collections/</a> — guides, recipes and this reference."
+msgstr "<b>文档：</b> <a href=\"https://eugeneerg.github.io/docs/collections/\">https://eugeneerg.github.io/docs/collections/</a> — 指南、食谱和本参考。"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "安装"
+
+#. paragraph
+#, fuzzy
+msgid "It requires PHP 8.2+. If your project uses PHPStan, you need version 2.3.7 or newer. Older versions report false errors for the <code>TYPE</code> check, so Composer refuses to install the package next to them."
+msgstr "它需要 PHP 8.2+。如果您的项目使用 PHPStan，则需要 2.3.7 或更高版本。旧版本会对 <code>TYPE</code> 检查报告错误错误，因此 Composer 会拒绝将该包与它们一起安装。"
+
+#. heading
+#, fuzzy
+msgid "A domain list"
+msgstr "域列表"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TYPE</code> is a class, interface or enum name, or one of <code>'int'</code>, <code>'float'</code>, <code>'string'</code>, <code>'bool'</code> and <code>'null'</code>. For a union, use a non-empty list:"
+msgstr "<code>TYPE</code> 是类、接口或枚举名称，或 <code>'int'</code>、<code>'float'</code>、<code>'string'</code>、<code>'bool'</code> 和 <code>'null'</code> 之一。对于联合类型，使用非空列表："
+
+#. paragraph
+#, fuzzy
+msgid "With the library's PHPStan extension (see <a href=\"#static-analysis\">Static analysis</a>), PHPStan checks that <code>TYPE</code> matches <code>@extends</code>: <code>TYPE = Order::class</code> with <code>@extends ImmutableList&lt;User&gt;</code> is a <code>classConstant.phpDocType</code> error, and a class without <code>@extends</code> is a <code>missingType.generics</code> error. A subclass that forgets <code>TYPE</code> throws <code>InvalidTypeDeclaration</code> the first time it is created."
+msgstr "使用库的 PHPStan 扩展（参见 <a href=\"#static-analysis\">静态分析</a>），PHPStan 检查 <code>TYPE</code> 是否与 <code>@extends</code> 匹配：<code>TYPE = Order::class</code> 与 <code>@extends ImmutableList&lt;User&gt;</code> 是 <code>classConstant.phpDocType</code> 错误，没有 <code>@extends</code> 的类是 <code>missingType.generics</code> 错误。忘记 <code>TYPE</code> 的子类在首次创建时会抛出 <code>InvalidTypeDeclaration</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "For types that <code>TYPE</code> cannot express, override <code>elementType()</code>:"
+msgstr "对于 <code>TYPE</code> 无法表达的类型，重写 <code>elementType()</code>："
+
+#. heading
+#, fuzzy
+msgid "Invariants"
+msgstr "不变量"
+
+#. paragraph
+#, fuzzy
+msgid "<code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>slice()</code> and <code>remove()</code>, so no operation can produce a broken collection:"
+msgstr "<code>assertInvariants()</code> 会在每个新实例上运行，包括 <code>filter()</code>、<code>slice()</code> 和 <code>remove()</code> 的结果，因此没有任何操作可以生成损坏的集合："
+
+#. paragraph
+#, fuzzy
+msgid "Invariants may use the collection's own operations; see <a href=\"https://eugeneerg.github.io/docs/collections/domain-collections\">Domain collections</a>."
+msgstr "不变量可以使用集合的自身操作；参见 <a href=\"https://eugeneerg.github.io/docs/collections/domain-collections\">域集合</a>。"
+
+#. heading
+#, fuzzy
+msgid "Immutability"
+msgstr "不可变性"
+
+#. paragraph
+#, fuzzy
+msgid "The classes are <code>readonly</code>, and so are their subclasses. Every operation returns a new instance; there is no <code>ArrayAccess</code>. Operations check only what they add, and invariants run for every new instance. To build a collection in a loop, use <code>X::builder()</code>: it is O(n) where <code>append()</code> in a loop is O(n²). See <a href=\"https://eugeneerg.github.io/docs/collections/lists-sets-maps\">Lists, sets and maps</a>."
+msgstr "这些类是 <code>readonly</code>，其子类也是如此。每个操作都返回一个新实例；没有 <code>ArrayAccess</code>。操作仅检查它们添加的内容，不变量会在每个新实例上运行。要在循环中构建集合，请使用 <code>X::builder()</code>：它是 O(n)，而循环中的 <code>append()</code> 是 O(n²)。参见 <a href=\"https://eugeneerg.github.io/docs/collections/lists-sets-maps\">列表、集合和映射</a>。"
+
+#. heading
+#, fuzzy
+msgid "JSON, serialization and frameworks"
+msgstr "JSON、序列化和框架"
+
+#. paragraph
+#, fuzzy
+msgid "Collections implement <code>JsonSerializable</code>; <code>serialize()</code>/<code>unserialize()</code> work and check the data. To build collections from JSON, use <a href=\"https://github.com/CuyZ/Valinor\">Valinor</a> (works out of the box), <a href=\"https://github.com/EugeneErg/collections-symfony\">eugeneerg/collections-symfony</a> for Symfony Serializer, or <code>Hydrator</code> with any mapper; <code>CollectionShape</code> describes a collection class for your own bridge. See <a href=\"https://eugeneerg.github.io/docs/collections/json-and-frameworks\">JSON and frameworks</a>."
+msgstr "集合实现 <code>JsonSerializable</code>；<code>serialize()</code>/<code>unserialize()</code> 可用并检查数据。要从 JSON 构建集合，请使用 <a href=\"https://github.com/CuyZ/Valinor\">Valinor</a>（开箱即用），用于 Symfony Serializer 的 <a href=\"https://github.com/EugeneErg/collections-symfony\">eugeneerg/collections-symfony</a>，或与任何映射器一起使用 <code>Hydrator</code>；<code>CollectionShape</code> 为您自己的桥接描述集合类。参见 <a href=\"https://eugeneerg.github.io/docs/collections/json-and-frameworks\">JSON 和框架</a>。"
+
+#. heading
+#, fuzzy
+msgid "ImmutableList"
+msgstr "ImmutableList"
+
+#. table cell
+#, fuzzy
+msgid "Create"
+msgstr "创建"
+
+#. table cell
+#, fuzzy
+msgid "Read"
+msgstr "读取"
+
+#. table cell
+#, fuzzy
+msgid "Same class"
+msgstr "同类"
+
+#. table cell
+#, fuzzy
+msgid "Other type"
+msgstr "其他类型"
+
+#. paragraph
+#, fuzzy
+msgid "<code>sort()</code>, <code>sortBy()</code> keys, and <code>sortByKey()</code>/<code>sortByValue()</code> without a comparator use natural order (<code>&lt;=&gt;</code>). It is allowed only for scalars, <code>null</code>, dates and arrays of them; for enums and other objects <code>&lt;=&gt;</code> gives no meaningful order, so these methods throw <code>NotComparable</code>. Sort by a scalar key instead: <code>sortBy(fn(Status $s) =&gt; $s-&gt;value)</code>."
+msgstr "<code>sort()</code>、<code>sortBy()</code> 键，以及没有比较器的 <code>sortByKey()</code>/<code>sortByValue()</code> 使用自然顺序（<code>&lt;=&gt;</code>）。这仅允许用于标量、<code>null</code>、日期及其数组；对于枚举和其他对象，<code>&lt;=&gt;</code> 不会给出有意义的顺序，因此这些方法会抛出 <code>NotComparable</code>。请改为按标量键排序：<code>sortBy(fn(Status $s) =&gt; $s-&gt;value)</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Ready-made scalar lists: <code>IntList</code> and <code>FloatList</code> (<code>sum</code>, <code>average</code>, <code>min</code>, <code>max</code>), and <code>StringList</code> (<code>join</code>)."
+msgstr "现成的标量列表：<code>IntList</code> 和 <code>FloatList</code>（<code>sum</code>、<code>average</code>、<code>min</code>、<code>max</code>），以及 <code>StringList</code>（<code>join</code>）。"
+
+#. heading
+#, fuzzy
+msgid "ImmutableSet"
+msgstr "ImmutableSet"
+
+#. paragraph
+#, fuzzy
+msgid "Unique elements in order of first appearance. Adding an element that is already there changes nothing."
+msgstr "按首次出现顺序排列的唯一元素。添加已存在的元素不会有任何变化。"
+
+#. paragraph
+#, fuzzy
+msgid "Equality is the same as everywhere in the library: strict, and by <code>identity()</code> for objects that implement <code>Hashable</code>. Elements must be hashable: int, string, float, bool, null or objects, not arrays."
+msgstr "相等性与库中其他地方相同：严格相等，对于实现 <code>Hashable</code> 的对象则按 <code>identity()</code> 比较。元素必须可哈希：int、string、float、bool、null 或对象，不能是数组。"
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>of</code>, <code>fromIterable</code>, <code>empty</code>, <code>builder</code>, <code>contains</code>, <code>containsAll</code>, <code>containsAny</code>, <code>isSubsetOf</code>, <code>equals</code>, <code>with</code>, <code>without</code>, <code>union</code>, <code>intersect</code>, <code>diff</code>, <code>filter</code>, <code>reject</code>, <code>map</code> → <code>ImmutableSet&lt;U&gt;</code>, <code>mapInto</code>, <code>find</code>, <code>findOrNull</code>, <code>any</code>, <code>all</code>, <code>reduce</code>, <code>lazy</code>, <code>toList</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+msgstr "方法：<code>of</code>、<code>fromIterable</code>、<code>empty</code>、<code>builder</code>、<code>contains</code>、<code>containsAll</code>、<code>containsAny</code>、<code>isSubsetOf</code>、<code>equals</code>、<code>with</code>、<code>without</code>、<code>union</code>、<code>intersect</code>、<code>diff</code>、<code>filter</code>、<code>reject</code>、<code>map</code> → <code>ImmutableSet&lt;U&gt;</code>、<code>mapInto</code>、<code>find</code>、<code>findOrNull</code>、<code>any</code>、<code>all</code>、<code>reduce</code>、<code>lazy</code>、<code>toList</code>、<code>toArray</code>、<code>count</code>、<code>isEmpty</code>。"
+
+#. heading
+#, fuzzy
+msgid "ImmutableMap"
+msgstr "ImmutableMap"
+
+#. paragraph
+#, fuzzy
+msgid "Keys keep their exact type: <code>\"1\"</code>, <code>1</code>, <code>1.0</code> and <code>true</code> are four different keys, and an object can be a key."
+msgstr "键保留其精确类型：<code>\"1\"</code>、<code>1</code>、<code>1.0</code> 和 <code>true</code> 是四个不同的键，对象也可以是键。"
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by instance, and objects that implement <code>Hashable</code> are compared by <code>identity()</code>. The same rule applies in sets and in <code>contains()</code>, <code>indexOf()</code>, <code>unique()</code>, <code>uniqueBy()</code> and <code>equals()</code>."
+msgstr "对象按实例比较，实现 <code>Hashable</code> 的对象按 <code>identity()</code> 比较。相同规则适用于集合以及 <code>contains()</code>、<code>indexOf()</code>、<code>unique()</code>、<code>uniqueBy()</code> 和 <code>equals()</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>fromIterable</code>, <code>fromPairs</code>, <code>empty</code>, <code>builder</code>, <code>get</code>, <code>getOrNull</code>, <code>has</code>, <code>keys</code>, <code>values</code>, <code>pairs</code>, <code>with</code>, <code>withMerged</code>, <code>withAll</code>, <code>without</code>, <code>merge</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>mapInto</code>, <code>mapKeys</code>, <code>sortByKey</code>, <code>sortByValue</code>, <code>reduce</code>, <code>any</code>, <code>all</code>, <code>equals</code>, <code>toArray</code>."
+msgstr "方法：<code>fromIterable</code>、<code>fromPairs</code>、<code>empty</code>、<code>builder</code>、<code>get</code>、<code>getOrNull</code>、<code>has</code>、<code>keys</code>、<code>values</code>、<code>pairs</code>、<code>with</code>、<code>withMerged</code>、<code>withAll</code>、<code>without</code>、<code>merge</code>、<code>filter</code>、<code>reject</code>、<code>map</code>、<code>mapInto</code>、<code>mapKeys</code>、<code>sortByKey</code>、<code>sortByValue</code>、<code>reduce</code>、<code>any</code>、<code>all</code>、<code>equals</code>、<code>toArray</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>toArray()</code> and <code>json_encode()</code> throw <code>UnsupportedKey</code> when a key is not <code>int|string</code>, or when two keys merge into one array key (<code>1</code> and <code>\"1\"</code>)."
+msgstr "<code>toArray()</code> 和 <code>json_encode()</code> 在键不是 <code>int|string</code> 时，或当两个键合并为一个数组键（<code>1</code> 和 <code>\"1\"</code>）时抛出 <code>UnsupportedKey</code>。"
+
+#. heading
+#, fuzzy
+msgid "LazyList"
+msgstr "LazyList"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$users-&gt;lazy()</code> starts a chain that runs only when its result is read, one element at a time. It keeps no intermediate lists and stops as soon as the result is known:"
+msgstr "<code>$users-&gt;lazy()</code> 启动一个链，仅在读取其结果时才会运行，一次处理一个元素。它不保留任何中间列表，并在结果已知时立即停止："
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>from</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>flatMap</code>, <code>take</code>, <code>takeWhile</code>, <code>drop</code>, <code>first</code>, <code>firstOrNull</code>, <code>reduce</code>, <code>into</code>, <code>toList</code>, <code>toArray</code>. It checks no types until <code>into()</code>, and reading it again runs the chain again. A generator can be read once; pass a closure that makes a new one to read it again."
+msgstr "方法：<code>from</code>、<code>filter</code>、<code>reject</code>、<code>map</code>、<code>flatMap</code>、<code>take</code>、<code>takeWhile</code>、<code>drop</code>、<code>first</code>、<code>firstOrNull</code>、<code>reduce</code>、<code>into</code>、<code>toList</code>、<code>toArray</code>。它在 <code>into()</code> 之前不检查类型，再次读取它会再次运行链。生成器只能读取一次；传递一个创建新生成器的闭包以便再次读取。"
+
+#. heading
+#, fuzzy
+msgid "Exceptions"
+msgstr "异常"
+
+#. paragraph
+#, fuzzy
+msgid "All of them implement <code>EugeneErg\\Collections\\Exception\\CollectionException</code>:"
+msgstr "它们都实现 <code>EugeneErg\\Collections\\Exception\\CollectionException</code>："
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidElementType</code>: an element or key has the wrong type;"
+msgstr "<code>InvalidElementType</code>：元素或键类型错误；"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidTypeDeclaration</code>: <code>TYPE</code> is wrong (a programming error);"
+msgstr "<code>InvalidTypeDeclaration</code>：<code>TYPE</code> 错误（编程错误）；"
+
+#. list item
+#, fuzzy
+msgid "<code>ElementNotFound</code>: no such index or key, the collection is empty, or <code>find()</code> found no match;"
+msgstr "<code>ElementNotFound</code>：没有这样的索引或键，集合为空，或 <code>find()</code> 未找到匹配项；"
+
+#. list item
+#, fuzzy
+msgid "<code>UnsupportedKey</code>: the key cannot be used, or cannot be converted to an array key;"
+msgstr "<code>UnsupportedKey</code>：键无法使用，或无法转换为数组键；"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidSerializedData</code>: <code>unserialize()</code> got data that is not a serialized collection;"
+msgstr "<code>InvalidSerializedData</code>：<code>unserialize()</code> 获得的数据不是序列化的集合；"
+
+#. list item
+#, fuzzy
+msgid "<code>NotComparable</code>: natural order was requested for values that have none;"
+msgstr "<code>NotComparable</code>：请求了没有自然顺序的值的自然顺序；"
+
+#. list item
+#, fuzzy
+msgid "<code>UncheckedInstanceEscaped</code>: <code>assertInvariants()</code> kept a temporary of its own class;"
+msgstr "<code>UncheckedInstanceEscaped</code>：<code>assertInvariants()</code> 保留了其自身类的临时实例；"
+
+#. list item
+#, fuzzy
+msgid "<code>NotACollection</code>: <code>CollectionShape::of()</code> got a class that is not a collection;"
+msgstr "<code>NotACollection</code>：<code>CollectionShape::of()</code> 获得的类不是集合；"
+
+#. list item
+#, fuzzy
+msgid "<code>HydrationFailed</code>: <code>Hydrator</code> got data that is not iterable."
+msgstr "<code>HydrationFailed</code>：<code>Hydrator</code> 获得的数据不可迭代。"
+
+#. heading
+#, fuzzy
+msgid "Static analysis"
+msgstr "静态分析"
+
+#. paragraph
+#, fuzzy
+msgid "Generics work in PHPStan and Psalm. The PHPStan extension also checks <code>TYPE</code>, <code>KEY_TYPE</code> and <code>VALUE_TYPE</code> against <code>@extends</code>; include it by hand:"
+msgstr "泛型在 PHPStan 和 Psalm 中有效。PHPStan 扩展还会检查 <code>TYPE</code>、<code>KEY_TYPE</code> 和 <code>VALUE_TYPE</code> 是否与 <code>@extends</code> 匹配；手动包含它："
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"https://eugeneerg.github.io/docs/collections/static-analysis\">Static analysis</a>."
+msgstr "参见 <a href=\"https://eugeneerg.github.io/docs/collections/static-analysis\">静态分析</a>。"
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "版本控制"
+
+#. paragraph
+#, fuzzy
+msgid "The package follows <a href=\"https://semver.org/\">Semantic Versioning</a>; changes are listed in <a href=\"https://github.com/EugeneErg/Collections/blob/main/CHANGELOG.md\">CHANGELOG.md</a>."
+msgstr "该包遵循 <a href=\"https://semver.org/\">语义化版本控制</a>；更改列在 <a href=\"https://github.com/EugeneErg/Collections/blob/main/CHANGELOG.md\">CHANGELOG.md</a> 中。"
+
+#. paragraph
+#, fuzzy
+msgid "The public API, which does not break within a major version, is everything in the <code>EugeneErg\\Collections</code> namespace except:"
+msgstr "公共 API（在主版本中不会破坏）是 <code>EugeneErg\\Collections</code> 命名空间中的所有内容，除了："
+
+#. list item
+#, fuzzy
+msgid "the <code>EugeneErg\\Collections\\Internal</code> namespace;"
+msgstr "<code>EugeneErg\\Collections\\Internal</code> 命名空间；"
+
+#. list item
+#, fuzzy
+msgid "elements marked <code>@internal</code>, such as the builder constructors (get builders from <code>X::builder()</code>)."
+msgstr "标记为 <code>@internal</code> 的元素，例如构建器构造函数（从 <code>X::builder()</code> 获取构建器）。"
+
+#. paragraph
+#, fuzzy
+msgid "The extension points are part of the public API: the <code>TYPE</code>, <code>KEY_TYPE</code> and <code>VALUE_TYPE</code> constants, and the protected <code>elementType()</code>, <code>keyType()</code>, <code>valueType()</code> and <code>assertInvariants()</code> methods."
+msgstr "扩展点是公共 API 的一部分：<code>TYPE</code>、<code>KEY_TYPE</code> 和 <code>VALUE_TYPE</code> 常量，以及受保护的 <code>elementType()</code>、<code>keyType()</code>、<code>valueType()</code> 和 <code>assertInvariants()</code> 方法。"
+
+#. paragraph
+#, fuzzy
+msgid "Not covered: the wording of exception messages, and more precise PHPStan/Psalm types, which a minor version may add. The minimum PHP version is raised only in a major version."
+msgstr "不包括：异常消息的措辞，以及更精确的 PHPStan/Psalp 类型，次要版本可以添加这些类型。最低 PHP 版本仅在主版本中提高。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs the tests on PHP 8.2–8.5, including a run with the lowest dependencies, and measures coverage. Mutation testing with Infection must reach 100% MSI."
+msgstr "CI 在 PHP 8.2–8.5 上运行测试，包括使用最低依赖项的运行，并测量覆盖率。使用 Infection 进行的变异测试必须达到 100% MSI。"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>tests/PHPStan</code> test runs PHPStan on fixtures and compares its errors with the <code>// error: &lt;identifier&gt;</code> markers in them. This protects the <code>TYPE</code> ↔ <code>@extends</code> check and generics inference from regressions when PHPStan is upgraded."
+msgstr "<code>tests/PHPStan</code> 测试在固定装置上运行 PHPStan，并将其错误与其中的 <code>// error: &lt;identifier&gt;</code> 标记进行比较。这保护了 <code>TYPE</code> ↔ <code>@extends</code> 检查和泛型推断，防止在升级 PHPStan 时出现回归。"
+
+#. paragraph
+#, fuzzy
+msgid "The design and the decision log are in <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/concept.md\">docs/concept.md</a> and <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/decisions.md\">docs/decisions.md</a> (in Russian)."
+msgstr "设计和决策日志位于 <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/concept.md\">docs/concept.md</a> 和 <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/decisions.md\">docs/decisions.md</a>（俄语）。"

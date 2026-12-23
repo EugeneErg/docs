@@ -1,0 +1,622 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Laravel ICU i18n Translate"
+msgstr "Laravel ICU i18n Translate"
+
+#. paragraph
+#, fuzzy
+msgid "Your <code>lang/</code> folder in other languages, with one command:"
+msgstr "将您的 <code>lang/</code> 文件夹翻译成其他语言，只需一条命令："
+
+#. paragraph
+#, fuzzy
+msgid "The second package is Google Translate without a key: good for a first look. For production take <a href=\"#adding-an-external-aineural-translator\">DeepL, a language model or another provider</a>."
+msgstr "第二个包是无需密钥的 Google 翻译：适合初步了解。生产环境请使用 <a href=\"#adding-an-external-aineural-translator\">DeepL、语言模型或其他提供商</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Plurals of every language.</b> <code>:count apple|:count apples</code> becomes three forms in Russian: 1 яблоко, 2 яблока, 5 яблок."
+msgstr "<b>各语言的复数形式。</b> <code>:count apple|:count apples</code> 在俄语中变为三种形式：1 яблоко，2 яблока，5 яблок。"
+
+#. list item
+#, fuzzy
+msgid "<b>What people wrote is kept.</b> Correct a text in the file: the next run knows it is yours and never asks for it again. Only what is missing is translated, so you pay for each text once."
+msgstr "<b>保留人工编写的内容。</b> 在文件中修改文本：下次运行会知道这是您的内容，不会再询问。仅翻译缺失的内容，因此每段文本只需付费一次。"
+
+#. list item
+#, fuzzy
+msgid "<b>Your files stay your files.</b> <code>:name</code>, <code>a|b</code>, comments, the order of keys: as you wrote them."
+msgstr "<b>您的文件仍归您所有。</b> <code>:name</code>、<code>a|b</code>、注释、键的顺序：均按您编写的方式保留。"
+
+#. list item
+#, fuzzy
+msgid "<b>Your words.</b> Names that no translation changes and terms with a translation of their own: the <a href=\"#glossary\">glossary</a>."
+msgstr "<b>您的词汇。</b> 任何翻译都不会更改的名称以及拥有自身翻译的术语：<a href=\"#glossary\">术语表</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>CI knows.</b> A text that could not be translated or written is listed, and the command fails."
+msgstr "<b>CI 知晓。</b> 无法翻译或编写的文本会被列出，且命令会失败。"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel 12 and 13, PHP 8.2+. SQLite, MySQL, MariaDB, PostgreSQL. <a href=\"https://eugeneerg.github.io/docs/icu-i18n/laravel\">Documentation</a>."
+msgstr "Laravel 12 和 13，PHP 8.2+。SQLite、MySQL、MariaDB、PostgreSQL。<a href=\"https://eugeneerg.github.io/docs/icu-i18n/laravel\">文档</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "It is the Laravel part of <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: Eloquent storage, the container binding and the command."
+msgstr "它是 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a> 的 Laravel 部分：Eloquent 存储、容器绑定和命令。"
+
+#. heading
+#, fuzzy
+msgid "Requirements"
+msgstr "要求"
+
+#. list item
+#, fuzzy
+msgid "PHP 8.2+"
+msgstr "PHP 8.2+"
+
+#. list item
+#, fuzzy
+msgid "Laravel 12 or 13"
+msgstr "Laravel 12 或 13"
+
+#. list item
+#, fuzzy
+msgid "<code>php-intl</code> extension (for <code>MessageFormatter</code> and ICU support)"
+msgstr "<code>php-intl</code> 扩展（用于 <code>MessageFormatter</code> 和 ICU 支持）"
+
+#. list item
+#, fuzzy
+msgid "<code>php-mbstring</code> extension"
+msgstr "<code>php-mbstring</code> 扩展"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "安装"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel's package auto-discovery registers the <code>ServiceProvider</code> automatically. No entry in <code>config/app.php</code> is needed."
+msgstr "Laravel 的包自动发现会自动注册 <code>ServiceProvider</code>。无需在 <code>config/app.php</code> 中添加条目。"
+
+#. heading
+#, fuzzy
+msgid "Database Setup"
+msgstr "数据库设置"
+
+#. paragraph
+#, fuzzy
+msgid "Run the included migrations to create the four tables:"
+msgstr "运行包含的迁移以创建四个表："
+
+#. paragraph
+#, fuzzy
+msgid "The package loads its own migrations via <code>$this-&gt;loadMigrationsFrom(...)</code> in the service provider, so the migration files don't need to be published to your <code>database/migrations</code> folder."
+msgstr "该包通过服务提供者中的 <code>$this-&gt;loadMigrationsFrom(...)</code> 加载其自身的迁移，因此无需将迁移文件发布到您的 <code>database/migrations</code> 文件夹。"
+
+#. paragraph
+#, fuzzy
+msgid "To keep the translator's tables in a database of their own, name its connection before migrating:"
+msgstr "要将翻译表保存在独立的数据库中，请在迁移前命名其连接："
+
+#. paragraph
+#, fuzzy
+msgid "The migrations and the models use that connection."
+msgstr "迁移和模型使用该连接。"
+
+#. heading
+#, fuzzy
+msgid "Configuration"
+msgstr "配置"
+
+#. paragraph
+#, fuzzy
+msgid "The service provider binds <code>Translator</code> into the container, with two lists you can override in your own service provider:"
+msgstr "服务提供者将 <code>Translator</code> 绑定到容器中，包含两个您可以在自己的服务提供者中覆盖的列表："
+
+#. paragraph
+#, fuzzy
+msgid "<code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>) holds the settings of <code>i18n:sync</code> and the database connection."
+msgstr "<code>config/icu-i18n.php</code>（<code>php artisan vendor:publish --tag=icu-i18n-config</code>）保存 <code>i18n:sync</code> 的设置和数据库连接。"
+
+#. heading
+#, fuzzy
+msgid "Usage"
+msgstr "用法"
+
+#. heading
+#, fuzzy
+msgid "Translating lang/ with i18n:sync"
+msgstr "使用 i18n:sync 翻译 lang/"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php artisan i18n:sync</code> writes <code>lang/</code> in every configured language from its source language:"
+msgstr "<code>php artisan i18n:sync</code> 从源语言为每个配置的语言写入 <code>lang/</code>："
+
+#. list item
+#, fuzzy
+msgid "The source files are <code>lang/{source}/**/*.php</code> and <code>lang/{source}.json</code>; <code>lang/vendor/</code> is left alone."
+msgstr "源文件为 <code>lang/{source}/**/*.php</code> 和 <code>lang/{source}.json</code>；<code>lang/vendor/</code> 保持不变。"
+
+#. list item
+#, fuzzy
+msgid "A missing file is created. An existing one is read first: what a person wrote there is kept and never sent to a provider again; only missing texts are translated. The file is written over itself: comments, key order and layout stay, keys the source no longer has are removed (php-array and json formatters 1.2+; an older formatter writes the file anew, keeping its texts but not its comments and layout)."
+msgstr "缺失的文件会被创建。现有文件会先被读取：其中人工编写的内容会被保留，不会再次发送给提供商；仅翻译缺失的文本。文件会被覆盖：注释、键顺序和布局保持不变，源中不再拥有的键会被移除（php-array 和 json 格式化程序 1.2+；旧版格式化程序会重新写入文件，保留其文本但不保留注释和布局）。"
+
+#. list item
+#, fuzzy
+msgid "Every file says how many of its texts a provider made: PHP arrays have no place for a \"needs review\" mark, so review them before you commit. A text you correct in the file becomes manual on the next run; to approve texts as they are, import the file yourself: <code>importTranslations('php', 'lang/messages.php', $content, 'ru')</code>."
+msgstr "每个文件都会说明其有多少文本由提供商生成：PHP 数组没有“需审核”标记的位置，因此在提交前请先审核。您在文件中修改的文本在下次运行时会变为手动；若要按原样批准文本，请自行导入文件：<code>importTranslations('php', 'lang/messages.php', $content, 'ru')</code>。"
+
+#. list item
+#, fuzzy
+msgid "A translation that cannot be a Laravel line (a provider put <code>|</code> into it, say) does not stop the sync: it is left out of its file, so Laravel shows the source language for it, the rest is written, and the command lists it (<code>Not written: key of file — reason</code>) and exits with 1, so CI sees it. Write it into the file by hand: the next run keeps it."
+msgstr "无法作为 Laravel 行的翻译（例如提供商在其中放入了 <code>|</code>）不会阻止同步：它会被排除在文件之外，因此 Laravel 对其显示源语言，其余部分会被写入，且命令会列出它（<code>Not written: key of file — reason</code>）并以 1 退出，以便 CI 发现。请手动将其写入文件：下次运行会保留它。"
+
+#. list item
+#, fuzzy
+msgid "The command uses the formatters named in <code>icu-i18n.formats</code> (<code>php</code> and <code>json</code>), which are registered by default with the Laravel syntax. If you bind your own list, keep them in it:"
+msgstr "该命令使用 <code>icu-i18n.formats</code> 中命名的格式化程序（<code>php</code> 和 <code>json</code>），默认按 Laravel 语法注册。如果您绑定了自己的列表，请保留它们："
+
+#. paragraph
+#, fuzzy
+msgid "<code>--retranslate=checkout</code> has the machine translations of the messages with that word made again, see <a href=\"#glossary\">Glossary</a>."
+msgstr "<code>--retranslate=checkout</code> 会重新生成包含该单词的消息的机器翻译，请参见 <a href=\"#glossary\">术语表</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Open\" of a menu and \"Open\" of an order. Say what a message is about by its Laravel key in <code>config/icu-i18n.php</code>:"
+msgstr "一段文本可能需要两种翻译：菜单的“打开”和订单的“打开”。请在 <code>config/icu-i18n.php</code> 中通过其 Laravel 键说明消息的内容："
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits counts. The messages that got a new context are translated again on the next run; those a person wrote stay. The command names the patterns no message has: a typo, perhaps."
+msgstr "<code>*</code> 是键的任意部分（包括点），第一个匹配的模式生效。获得新上下文的消息会在下次运行时重新翻译；人工编写的消息保持不变。命令会命名没有消息的模式：可能是拼写错误。"
+
+#. paragraph
+#, fuzzy
+msgid "The command is a thin wrapper for scripts and CI; the work is done by <code>LangSync</code>, which code can call itself. It is <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> set up for <code>lang/</code>:"
+msgstr "该命令是脚本和 CI 的薄层封装；工作由 <code>LangSync</code> 完成，其代码可以自行调用。它是为 <code>lang/</code> 设置的 <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a>："
+
+#. paragraph
+#, fuzzy
+msgid "<code>SyncedFile</code>, <code>SyncAction</code> and <code>SyncException</code> are the sync package's (<code>EugeneErg\\SyncIcuI18nTranslator\\…</code>)."
+msgstr "<code>SyncedFile</code>、<code>SyncAction</code> 和 <code>SyncException</code> 是同步包（<code>EugeneErg\\SyncIcuI18nTranslator\\…</code>）的内容。"
+
+#. paragraph
+#, fuzzy
+msgid "Machine translations a person checked are approved in code, with the core's <code>$translator-&gt;approveMachineTranslations($groupId, 'ru')</code> (translator 4.2)."
+msgstr "人工检查过的机器翻译会在代码中批准，使用核心的 <code>$translator-&gt;approveMachineTranslations($groupId, 'ru')</code>（翻译器 4.2）。"
+
+#. heading
+#, fuzzy
+msgid "Glossary"
+msgstr "术语表"
+
+#. paragraph
+#, fuzzy
+msgid "Names no translation changes, and words with a translation of their own:"
+msgstr "不随翻译更改的名称，以及有其自身翻译的词语："
+
+#. list item
+#, fuzzy
+msgid "Names are guaranteed with every provider: they go as placeholders and come back as they were."
+msgstr "每个提供商都保证名称不变：它们作为占位符传递，并原样返回。"
+
+#. list item
+#, fuzzy
+msgid "Terms are given to the providers that can follow them: language models, in the case and the number the sentence needs. DeepL, Google Cloud Advanced and Amazon take a glossary you made in their service, see their packages."
+msgstr "术语会提供给能够遵循它们的提供商：语言模型，按句子所需的格式和数量。DeepL、Google Cloud Advanced 和 Amazon 采用您在其服务中创建的术语表，请参阅其软件包。"
+
+#. list item
+#, fuzzy
+msgid "What is translated already does not change by itself. Have the messages of a word translated again, but for what people wrote:"
+msgstr "已翻译的内容不会自行更改。重新翻译某个词的消息，但仅针对人所写的内容："
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">Glossary</a> of the translator."
+msgstr "请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">术语表</a>。"
+
+#. heading
+#, fuzzy
+msgid "Adding an external AI/neural translator"
+msgstr "添加外部 AI/神经翻译器"
+
+#. paragraph
+#, fuzzy
+msgid "Take a ready one (<a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>) or implement <code>TranslatorInterface</code>:"
+msgstr "选择一个现成的（<a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>、<a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>、<a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>、<a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>、<a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>）或实现 <code>TranslatorInterface</code>："
+
+#. paragraph
+#, fuzzy
+msgid "Then register it:"
+msgstr "然后注册它："
+
+#. paragraph
+#, fuzzy
+msgid "Language models translate whole ICU messages (<code>MessageTranslatorInterface</code>): take <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">eugene-erg/llm-icu-i18n-translator</a> or <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">eugene-erg/claude-icu-i18n-translator</a> and put the <code>LlmTranslator</code> in the same list, before the text translators."
+msgstr "语言模型翻译整个 ICU 消息（<code>MessageTranslatorInterface</code>）：选用 <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">eugene-erg/llm-icu-i18n-translator</a> 或 <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">eugene-erg/claude-icu-i18n-translator</a>，并将 <code>LlmTranslator</code> 放在同一列表中，位于文本翻译器之前。"
+
+#. paragraph
+#, fuzzy
+msgid "The rest works in code. Resolve the <code>Translator</code> from the container wherever you need it:"
+msgstr "其余部分在代码中工作。在需要的地方从容器中解析 <code>Translator</code>："
+
+#. heading
+#, fuzzy
+msgid "Translating plain text"
+msgstr "翻译纯文本"
+
+#. heading
+#, fuzzy
+msgid "Translating ICU messages"
+msgstr "翻译 ICU 消息"
+
+#. paragraph
+#, fuzzy
+msgid "ICU Message Format lets you embed pluralisation, date formatting, and conditional logic directly in your strings:"
+msgstr "ICU 消息格式允许您直接在字符串中嵌入复数形式、日期格式化和条件逻辑："
+
+#. paragraph
+#, fuzzy
+msgid "The translator understands which \"case\" applies for the given values, looks up or creates only the necessary database entries, and returns the formatted string."
+msgstr "翻译器理解给定值适用哪种“情况”，仅查找或创建必要的数据库条目，并返回格式化后的字符串。"
+
+#. heading
+#, fuzzy
+msgid "Working with files and formatters"
+msgstr "使用文件和格式化程序"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>Translator</code> can import and export translation files in any format you provide a formatter for:"
+msgstr "<code>Translator</code> 可以为您提供格式化程序的任何格式导入和导出翻译文件："
+
+#. paragraph
+#, fuzzy
+msgid "Ready formats are packages: JSON, PHP arrays (<code>lang/*/*.php</code>, parsed, never executed), YAML, Android <code>strings.xml</code>. See <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#3-choose-file-formats\">the core README</a> for the list and for writing your own <code>FormatterInterface</code>."
+msgstr "现成的格式是包：JSON、PHP 数组（<code>lang/*/*.php</code>，解析，从不执行）、YAML、Android <code>strings.xml</code>。有关列表和编写您自己的 <code>FormatterInterface</code>，请参见 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#3-choose-file-formats\">核心 README</a>。"
+
+#. heading
+#, fuzzy
+msgid "Managing translations manually"
+msgstr "手动管理翻译"
+
+#. paragraph
+#, fuzzy
+msgid "You can read, update, or delete translations without going through the external API:"
+msgstr "您可以在不经过外部 API 的情况下读取、更新或删除翻译："
+
+#. heading
+#, fuzzy
+msgid "With Laravel's own localisation, not instead of it"
+msgstr "与 Laravel 自身的本地化一起使用，而非替代"
+
+#. paragraph
+#, fuzzy
+msgid "Your application keeps reading <code>lang/</code> with <code>__()</code> and <code>trans_choice()</code>; this package writes those files, and needs its database only when it translates. You can also translate in code, at run time, messages that are in no file."
+msgstr "您的应用程序继续使用 <code>__()</code> 和 <code>trans_choice()</code> 读取 <code>lang/</code>；此包编写这些文件，仅在翻译时需要其数据库。您也可以在运行时在代码中翻译不在任何文件中的消息。"
+
+#. paragraph
+#, fuzzy
+msgid "Do without it when people translate everything by hand, or when a team of translators needs an editor with roles and discussion: then a platform such as Crowdin, Lokalise or Weblate fits better."
+msgstr "当所有人都手动翻译一切，或翻译团队需要具有角色和讨论的编辑器时，请不要使用它：此时 Crowdin、Lokalise 或 Weblate 等平台更合适。"
+
+#. heading
+#, fuzzy
+msgid "Architecture"
+msgstr "架构"
+
+#. heading
+#, fuzzy
+msgid "Database schema"
+msgstr "数据库架构"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "表"
+
+#. table cell
+#, fuzzy
+msgid "Purpose"
+msgstr "用途"
+
+#. table cell
+#, fuzzy
+msgid "One row per unique ICU pattern + context + source locale combination (unique <code>hash</code> + <code>locale</code>)"
+msgstr "每个唯一 ICU 模式 + 上下文 + 源语言组合一行（唯一 <code>hash</code> + <code>locale</code>）"
+
+#. table cell
+#, fuzzy
+msgid "One row per unique translated pattern per locale"
+msgstr "每个唯一翻译模式每个语言一行"
+
+#. table cell
+#, fuzzy
+msgid "Pivot: maps a group variant key to a translated pattern"
+msgstr "枢纽：将组变体键映射到翻译模式"
+
+#. table cell
+#, fuzzy
+msgid "Hierarchical key tree for file-based translation organisation; <code>note</code> keeps what a file explains about a message to a translator"
+msgstr "用于基于文件的翻译组织的分层键树；<code>note</code> 保存文件关于消息对翻译者的说明"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 6.x"
+msgstr "升级到 6.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5: a sync of 400 keys makes tens of queries instead of thousands. No migrations."
+msgstr "对于 <code>eugene-erg/icu-i18n-translator</code> 5：400 个键的同步执行几十个查询而不是数千个。无需迁移。"
+
+#. list item
+#, fuzzy
+msgid "Update the providers and formats together with this package: <code>composer update \"eugene-erg/*\" -W</code>."
+msgstr "随本包一起更新提供商和格式：<code>composer update \"eugene-erg/*\" -W</code>。"
+
+#. list item
+#, fuzzy
+msgid "A provider of your own has one method for texts, <code>translate(TranslationRequest $request): TranslationResult</code>, see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "您自己的提供商有一个用于文本的方法，<code>translate(TranslationRequest $request): TranslationResult</code>，请参见翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">升级到 5.x</a>。"
+
+#. list item
+#, fuzzy
+msgid "<code>LangSync::sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "<code>LangSync::sync()</code> 返回一个 <code>SyncResult</code>：它返回的内容在其 <code>files</code> 中。"
+
+#. list item
+#, fuzzy
+msgid "<code>icu-i18n.contexts</code> is new; a published config without it works."
+msgstr "<code>icu-i18n.contexts</code> 是新的；没有它的已发布配置也可用。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "升级到 5.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 5 lets a key be longer than 255 characters (a key of <code>lang/*.json</code> is a whole sentence) and runs on PostgreSQL, MySQL and MariaDB as on SQLite. Run the migrations:"
+msgstr "版本 5 允许键长于 255 个字符（<code>lang/*.json</code> 的键是一个完整句子），并在 PostgreSQL、MySQL 和 MariaDB 上像在 SQLite 上一样运行。运行迁移："
+
+#. list item
+#, fuzzy
+msgid "<code>icu_i18n_paths.value</code> becomes <code>TEXT</code>; keys are found by a new <code>value_hash</code> column (md5 of the key), unique per parent. Rolling the migration back fails while a key is longer than 255 characters."
+msgstr "<code>icu_i18n_paths.value</code> 变为 <code>TEXT</code>；键通过新的 <code>value_hash</code> 列（键的 md5）查找，每个父项唯一。回滚迁移在存在长于 255 个字符的键时会失败。"
+
+#. list item
+#, fuzzy
+msgid "<code>i18n:sync</code> runs on <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a>: <code>SyncedFile</code>, <code>SyncAction</code> and <code>SyncException</code> moved from <code>EugeneErg\\LaravelIcuI18nTranslate\\Sync</code> to <code>EugeneErg\\SyncIcuI18nTranslator</code>, and <code>LangSync::files()</code> returns its <code>CatalogFile</code>s; <code>LangFile</code> is gone. The files, their names in the translator and the output of the command stay the same."
+msgstr "<code>i18n:sync</code> 在 <a href=\"https://github.com/EugeneErg/sync-icu-i18n-translator\"><code>eugene-erg/sync-icu-i18n-translator</code></a> 上运行：<code>SyncedFile</code>、<code>SyncAction</code> 和 <code>SyncException</code> 从 <code>EugeneErg\\LaravelIcuI18nTranslate\\Sync</code> 移至 <code>EugeneErg\\SyncIcuI18nTranslator</code>，<code>LangSync::files()</code> 返回其 <code>CatalogFile</code>s；<code>LangFile</code> 已移除。文件、它们在翻译器中的名称以及命令的输出保持不变。"
+
+#. list item
+#, fuzzy
+msgid "Fixed: a fresh install on MySQL or MariaDB failed on the paths index (an expression index MySQL does not take in that form), and storing a translation link on PostgreSQL asked for an <code>id</code> column the links table does not have."
+msgstr "修复：在 MySQL 或 MariaDB 上的新安装因路径索引（MySQL 不采用该形式的表达式索引）而失败，且在 PostgreSQL 上存储翻译链接需要 links 表不存在的 <code>id</code> 列。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "升级到 4.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 4 uses the translator 4: a file can say more about a message than its text. A context (PO <code>msgctxt</code>) tells apart the same text, and a note for translators (PO <code>#.</code>, XLIFF <code>&lt;note&gt;</code>, a String Catalog comment) is kept with the key and given to language-model providers. Run the migrations:"
+msgstr "版本 4 使用翻译器 4：文件可以对消息说明得比其文本更多。上下文（PO <code>msgctxt</code>）区分相同文本，翻译者注释（PO <code>#.</code>，XLIFF <code>&lt;note&gt;</code>，字符串目录注释）与键一起保留并提供给语言模型提供商。运行迁移："
+
+#. list item
+#, fuzzy
+msgid "<code>icu_i18n_paths</code> gets a nullable <code>note</code> column."
+msgstr "<code>icu_i18n_paths</code> 获得一个可空的 <code>note</code> 列。"
+
+#. list item
+#, fuzzy
+msgid "Your own formatters wrap their messages in <code>Message</code>; see the core's <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-4x\">Upgrading to 4.x</a>."
+msgstr "您自己的格式化程序将其消息包装在 <code>Message</code> 中；请参见核心的 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-4x\">升级到 4.x</a>。"
+
+#. list item
+#, fuzzy
+msgid "Update the formatter packages together with this one: their versions for the translator 4 are json, php-array, yaml 1.1, xliff and xcstrings 1.2, po 1.1, android 2.2."
+msgstr "与本包一起更新格式化程序包：它们针对翻译器 4 的版本为 json、php-array、yaml 1.1、xliff 和 xcstrings 1.2、po 1.1、android 2.2。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 3.x"
+msgstr "升级到 3.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 3 uses the translator 3: formats get a <code>TranslationFile</code> (a file can hold several languages, as XLIFF and PO do) and parse messages with a <code>MessageSyntaxInterface</code>. There are no new migrations."
+msgstr "版本 3 使用翻译器 3：格式获得一个 <code>TranslationFile</code>（一个文件可以包含多种语言，如 XLIFF 和 PO 所做的那样），并使用 <code>MessageSyntaxInterface</code> 解析消息。没有新的迁移。"
+
+#. list item
+#, fuzzy
+msgid "<code>addFile(..., asTranslation: true)</code> is now <code>importTranslations($format, $name, $content, $locale)</code>."
+msgstr "<code>addFile(..., asTranslation: true)</code> 现在为 <code>importTranslations($format, $name, $content, $locale)</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>getFile($format, $name, ...$locales)</code>: the locale is positional, <code>locale:</code> is no longer a named argument."
+msgstr "<code>getFile($format, $name, ...$locales)</code>：语言环境是位置参数，<code>locale:</code> 不再是命名参数。"
+
+#. list item
+#, fuzzy
+msgid "Your own formatters implement the new <code>FormatterInterface</code>; see the core's <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-3x\">Upgrading to 3.x</a>."
+msgstr "您自己的格式化程序实现新的 <code>FormatterInterface</code>；请参见核心的 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator#upgrading-to-3x\">升级到 3.x</a>。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "升级到 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "Version 2 uses <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\"><code>eugene-erg/icu-i18n-translator</code> 2</a> (plural form slots, translation import, machine/manual translations, batch translation, locale normalization). Run the migrations:"
+msgstr "版本 2 使用 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\"><code>eugene-erg/icu-i18n-translator</code> 2</a>（复数形式槽、翻译导入、机器/手动翻译、批量翻译、语言环境标准化）。运行迁移："
+
+#. list item
+#, fuzzy
+msgid "<code>locale</code> columns grow to 35 characters: ICU spellings such as <code>zh_Hant_TW</code> or <code>sr_Latn_RS</code> did not fit into 8."
+msgstr "<code>locale</code> 列增长到 35 个字符：ICU 拼写如 <code>zh_Hant_TW</code> 或 <code>sr_Latn_RS</code> 不适合 8 个字符。"
+
+#. list item
+#, fuzzy
+msgid "A group is unique per text, context <b>and locale</b>: the same text may be a message in several source languages (before, the second one failed on the unique index)."
+msgstr "组在文本、上下文 <b>和语言环境</b> 下是唯一的：相同文本可以是多个源语言中的消息（之前，第二个会在唯一索引上失败）。"
+
+#. list item
+#, fuzzy
+msgid "Stored locales are rewritten to the spelling the translator uses now (<code>en-US</code> → <code>en_US</code>, <code>EN</code> → <code>en</code>). Rows that become duplicates are merged into the oldest one; when both merged groups have a translation for the same key and language, the one of the oldest group is kept."
+msgstr "存储的语言环境被重写为翻译器当前使用的拼写（<code>en-US</code> → <code>en_US</code>，<code>EN</code> → <code>en</code>）。变成重复的行会合并到最旧的行中；当两个合并的组对同一键和语言都有翻译时，保留最旧组的翻译。"
+
+#. paragraph
+#, fuzzy
+msgid "No code changes are needed in your application unless you implemented the translator interfaces yourself: <code>ReadTranslateRepositoryInterface</code> has a new method <code>groupLinksByKey()</code> (implemented here), and <code>Translator::addFile()</code> now returns an <code>ImportResult</code>."
+msgstr "除非您自己实现了翻译器接口，否则您的应用程序不需要代码更改：<code>ReadTranslateRepositoryInterface</code> 有新方法 <code>groupLinksByKey()</code>（此处已实现），且 <code>Translator::addFile()</code> 现在返回 <code>ImportResult</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Also fixed in this version: <code>getFiles()</code> listed every path instead of the files only, and <code>getGroups()</code>/<code>getFiles()</code> pages had no stable order."
+msgstr "此版本还修复了：<code>getFiles()</code> 列出了每个路径而不是仅列出文件，且 <code>getGroups()</code>/<code>getFiles()</code> 页面没有稳定顺序。"
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "测试"
+
+#. paragraph
+#, fuzzy
+msgid "The package ships with a feature test suite that covers the repositories, the migrations and <code>i18n:sync</code> against an SQLite in-memory database using Orchestra Testbench; CI runs it on PostgreSQL, MySQL and MariaDB too."
+msgstr "该包附带功能测试套件，用于测试仓库、迁移以及针对使用 Orchestra Testbench 的 SQLite 内存数据库的 <code>i18n:sync</code>；CI 还在 PostgreSQL、MySQL 和 MariaDB 上运行它。"
+
+#. paragraph
+#, fuzzy
+msgid "The database a server URL names is wiped by the tests. To add your own tests, extend <code>Tests\\Feature\\RepositoryTestCase</code>, which configures the database and runs the package migrations."
+msgstr "服务器 URL 所指向的数据库会被测试擦除。要添加自己的测试，请扩展 <code>Tests\\Feature\\RepositoryTestCase</code>，它会配置数据库并运行包迁移。"
+
+#. heading
+#, fuzzy
+msgid "Contributing"
+msgstr "贡献指南"
+
+#. list item
+#, fuzzy
+msgid "Fork the repository."
+msgstr "Fork 仓库。"
+
+#. list item
+#, fuzzy
+msgid "Create a feature branch."
+msgstr "创建功能分支。"
+
+#. list item
+#, fuzzy
+msgid "Fix a bug or add a feature."
+msgstr "修复 bug 或添加功能。"
+
+#. list item
+#, fuzzy
+msgid "Add tests that cover the change."
+msgstr "添加覆盖更改的测试。"
+
+#. list item
+#, fuzzy
+msgid "Run <code>./vendor/bin/phpunit</code> and <code>./vendor/bin/phpstan analyse</code> — both must pass."
+msgstr "运行 <code>./vendor/bin/phpunit</code> 和 <code>./vendor/bin/phpstan analyse</code> — 两者都必须通过。"
+
+#. list item
+#, fuzzy
+msgid "Open a pull request."
+msgstr "打开拉取请求。"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "6.x — LTS"
+msgstr "6.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 7.0"
+msgstr "直到 7.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "直到 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "5.x"
+msgstr "5.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "至 2027-12-02"
+
+#. table cell
+#, fuzzy
+msgid "4.x"
+msgstr "4.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-02"
+msgstr "直到 2027-06-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT, see <a href=\"https://github.com/EugeneErg/laravel-icu-i18n-translate/blob/main/LICENSE\">LICENSE</a>."
+msgstr "MIT，请参阅 <a href=\"https://github.com/EugeneErg/laravel-icu-i18n-translate/blob/main/LICENSE\">LICENSE</a>。"

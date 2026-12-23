@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "匹配和替换"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpression</code> wraps <code>preg_*</code> with two differences: results are objects, and every error is an exception."
+msgstr "<code>RegularExpression</code> 包装了 <code>preg_*</code>，有两点不同：结果是对象，且每个错误都是异常。"
+
+#. heading
+#, fuzzy
+msgid "Making a pattern"
+msgstr "创建模式"
+
+#. paragraph
+#, fuzzy
+msgid "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> and <code>closeDelimiter</code> are public read-only properties, <code>(string) $pattern</code> is the pattern as <code>preg_*</code> take it. The delimiter is escaped where the pattern has it unescaped, so <code>'a/b'</code> and <code>'a\\/b'</code> both work."
+msgstr "<code>pattern</code>、<code>modifiers</code>、<code>openDelimiter</code> 和 <code>closeDelimiter</code> 是公共只读属性，<code>(string) $pattern</code> 是 <code>preg_*</code> 接受的模式字符串。在模式中未转义的分隔符会被转义，因此 <code>'a/b'</code> 和 <code>'a\\/b'</code> 都可用。"
+
+#. heading
+#, fuzzy
+msgid "Values in a pattern"
+msgstr "模式中的值"
+
+#. paragraph
+#, fuzzy
+msgid "Text from users or settings goes into a pattern through <code>template()</code>, never by joining strings:"
+msgstr "用户文本或设置通过 <code>template()</code> 放入模式，而非拼接字符串："
+
+#. paragraph
+#, fuzzy
+msgid "An empty list matches nothing (<code>(*FAIL)</code>). A placeholder with no value, or a value with no placeholder, throws. <code>\\{{</code> is a literal <code>{{</code>. Whitespace is escaped as well, so the values stay literal under the <code>x</code> modifier — <code>RegularExpression::quote()</code> does the same for one text, and <code>literal()</code> uses it."
+msgstr "空列表不匹配任何内容（<code>(*FAIL)</code>）。没有值的占位符，或没有占位符的值，会抛出异常。<code>\\{{</code> 是字面量 <code>{{</code>。空格也会被转义，因此在 <code>x</code> 修饰符下值保持字面量——<code>RegularExpression::quote()</code> 对单个文本做同样的事，<code>literal()</code> 使用它。"
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "由模式组成的模式"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over the rest or is lost, two <code>(?&lt;h&gt;…)</code> do not compile. Here each part keeps its meaning:"
+msgstr "传给 <code>template()</code> 的 <code>RegularExpression</code> 作为模式的一部分插入，而非文本。直接拼接字符串，模式会在无声中出错：第二个的 <code>\\1</code> 指向第一个的分组，<code>i</code> 会泄漏到其余部分或丢失，两个 <code>(?&lt;h&gt;…)</code> 无法编译。这样每个部分都保留其含义："
+
+#. list item
+#, fuzzy
+msgid "<b>Groups.</b> Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. A number in the template is a group of the template; a group of a part is referred to by its name."
+msgstr "<b>分组。</b> 数字会移动到各部分及其后模板中分组现在所在的位置，由语法树完成，而非对文本的正则：<code>\\1</code>、<code>(?1)</code>、<code>(?(1)…)</code>、<code>(?(R1)…)</code>。模板中的数字是模板的分组；对某部分的分组引用使用其名称。"
+
+#. list item
+#, fuzzy
+msgid "<b>Options.</b> A part's <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (<code>{{part}}+</code> repeats it whole), branches — and goes in bare otherwise."
+msgstr "<b>选项。</b> 部分的 <code>i</code>、<code>m</code>、<code>s</code>、<code>x</code>、<code>n</code>、<code>U</code> 仅在其内部生效，模板的选项不会影响其内部。部分会按需分组——对于选项，量词（如 <code>{{part}}+</code> 重复整个部分）、分支——否则原样插入。"
+
+#. list item
+#, fuzzy
+msgid "<b>What throws</b> rather than builds something else: a part in a character class, <code>\\Q…\\E</code> or <code>(?|…)</code>; a part calling the whole pattern with <code>(?R)</code> or with start options such as <code>(*UTF)</code>; a part and a template that disagree on <code>u</code>, <code>D</code> or <code>A</code>; a group name given twice, unless the template has <code>J</code>."
+msgstr "<b>会抛出异常而非构建其他内容的情况：</b> 部分位于字符类中、<code>\\Q…\\E</code> 或 <code>(?|…)</code>；部分使用 <code>(?R)</code> 调用整个模式，或使用 <code>(*UTF)</code> 等起始选项；部分与模板在 <code>u</code>、<code>D</code> 或 <code>A</code> 上不一致；组名出现两次，除非模板有 <code>J</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Anchors</b> stay as written: <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code>, and the linter points out one that can no longer match where it stands."
+msgstr "<b>锚点</b> 保持原样：<code>/^\\d{4}$/</code> 保留其 <code>^</code> 和 <code>$</code>，且 linter 会指出在当前位置已无法匹配的锚点。"
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants."
+msgstr "列表可以混合部分和文本，PHPStan 和 Psalm 能了解由常量组成的模板的分组。"
+
+#. heading
+#, fuzzy
+msgid "Matching"
+msgstr "匹配"
+
+#. paragraph
+#, fuzzy
+msgid "A group that took no part in the match is missing, not <code>''</code>: <code>(a)?b</code> on <code>\"b\"</code> has no group 1, while <code>(a*)b</code> has group 1 equal to <code>''</code>."
+msgstr "未参与匹配的组是缺失的，而非 <code>''</code>：<code>(a)?b</code> 在 <code>\"b\"</code> 上没有组 1，而 <code>(a*)b</code> 的组 1 等于 <code>''</code>。"
+
+#. heading
+#, fuzzy
+msgid "Replacing"
+msgstr "替换"
+
+#. paragraph
+#, fuzzy
+msgid "One method for strings and arrays (keys kept), with a replacement string — <code>$1</code>, <code>${name}</code> — or a callback that gets a <code>MatchResult</code> with offsets. The return type follows the subject."
+msgstr "一种方法用于字符串和数组（保留键），使用替换字符串——<code>$1</code>、<code>${name}</code>——或接收带偏移量的 <code>MatchResult</code> 的回调。返回类型随主体而定。"
+
+#. heading
+#, fuzzy
+msgid "Filtering and splitting"
+msgstr "过滤和拆分"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "错误"
+
+#. paragraph
+#, fuzzy
+msgid "<code>preg_*</code> reports a failure — the backtrack or recursion limit, broken UTF-8 in a <code>u</code> pattern — by returning <code>false</code> or <code>null</code>, which code easily reads as \"no match\". Here every method throws <code>RegularExpressionException</code> with PCRE's message and error code:"
+msgstr "<code>preg_*</code> 通过返回 <code>false</code> 或 <code>null</code> 报告失败——回溯或递归限制、<code>u</code> 模式中的损坏 UTF-8——代码容易将其读作“无匹配”。这里每个方法都会抛出带有 PCRE 消息和错误代码的 <code>RegularExpressionException</code>："
+
+#. heading
+#, fuzzy
+msgid "Several patterns"
+msgstr "多个模式"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies patterns one after another, each to what the ones before it made, as <code>preg_replace()</code> does with an array of patterns:"
+msgstr "<code>RegularExpressions</code> 依次应用模式，每个模式作用于前一个模式的结果，如同 <code>preg_replace()</code> 处理模式数组一样："
+
+#. paragraph
+#, fuzzy
+msgid "Replacements may be strings and callbacks mixed, one for each pattern."
+msgstr "替换可以是字符串和回调的混合，每个模式对应一个。"

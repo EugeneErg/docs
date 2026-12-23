@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "消息"
+
+#. paragraph
+#, fuzzy
+msgid "A reply to a received message keeps its forum topic and business connection by itself:"
+msgstr "对收到的消息的回复会自动保留其论坛话题和业务连接："
+
+#. paragraph
+#, fuzzy
+msgid "Edit, delete and forward by the message itself or by its address, <code>ChatMessage</code>; <code>editText()</code> also takes a <code>RichMessage</code>. Inline messages are addressed by <code>InlineMessageId</code>; Telegram does not return the message then, and the return type says so:"
+msgstr "通过消息本身或其地址进行编辑、删除和转发，即 <code>ChatMessage</code>；<code>editText()</code> 也接受 <code>RichMessage</code>。内联消息通过 <code>InlineMessageId</code> 寻址；Telegram 不会返回该消息，返回类型也说明了这一点："
+
+#. paragraph
+#, fuzzy
+msgid "Any file of a message can be downloaded — a document, a photo of the size you need, a voice note, a sticker — without digging down to its <code>FileId</code>:"
+msgstr "可以下载消息中的任何文件——文档、所需尺寸的照片、语音消息、贴纸——而无需深入其 <code>FileId</code>："
+
+#. heading
+#, fuzzy
+msgid "Streaming drafts"
+msgstr "流式草稿"
+
+#. paragraph
+#, fuzzy
+msgid "While an answer is being generated (by an LLM, say), a private chat can show it as an animated draft. A draft is a 30-second preview, so <code>finish()</code> sends the real message and closes the stream:"
+msgstr "在生成答案（例如由 LLM 生成）时，私聊可以将其显示为动画草稿。草稿是 30 秒的预览，因此 <code>finish()</code> 发送真实消息并关闭流："
+
+#. paragraph
+#, fuzzy
+msgid "With <code>canStop: true</code> the user gets a stop button. Pressing it arrives as a <code>MessageGenerationStopped</code> event, and <code>$stream-&gt;isStoppedBy($event-&gt;stop)</code> tells which stream it belongs to. <code>keepOnStop</code> without <code>canStop</code> makes no sense and is rejected with an exception."
+msgstr "使用 <code>canStop: true</code> 时，用户会获得一个停止按钮。按下它会作为 <code>MessageGenerationStopped</code> 事件到达，而 <code>$stream-&gt;isStoppedBy($event-&gt;stop)</code> 会告诉它属于哪个流。没有 <code>canStop</code> 的 <code>keepOnStop</code> 没有意义，并会被抛出异常拒绝。"
+
+#. paragraph
+#, fuzzy
+msgid "The stop event is an ordinary update: with single-threaded long polling it is handled only after the current handler has finished generating. To really interrupt generation, handle updates apart from generation (webhooks, a queue, workers) and pass a cancellation signal to the generator by <code>draftId</code>."
+msgstr "停止事件是一个普通的更新：在单线程长轮询中，它仅在当前处理程序完成生成后才会被处理。要真正中断生成，请将更新与生成分开处理（webhook、队列、工作进程），并通过 <code>draftId</code> 将取消信号传递给生成器。"
+
+#. heading
+#, fuzzy
+msgid "Rich messages"
+msgstr "富消息"
+
+#. paragraph
+#, fuzzy
+msgid "Headings, lists, tables and embedded media are described with Telegram's rich markup (HTML or Markdown; these are dialects of their own, not the <code>parse_mode</code> of ordinary messages). They are sent like any other content:"
+msgstr "标题、列表、表格和嵌入式媒体使用 Telegram 的富标记（HTML 或 Markdown；这些是它们自己的方言，而非普通消息的 <code>parse_mode</code>）来描述。它们像发送任何其他内容一样发送："
+
+#. paragraph
+#, fuzzy
+msgid "Media are referenced as <code>tg://photo?id=…</code>, <code>tg://video?id=…</code>, <code>tg://document?id=…</code> and <code>tg://audio?id=…</code>. A caption on the media itself is forbidden (Telegram would silently drop it): write the text in the markup. In a draft (<code>$stream-&gt;show(RichMessage …)</code>) only files already on Telegram servers (<code>FileId</code>) are allowed."
+msgstr "媒体引用为 <code>tg://photo?id=…</code>、<code>tg://video?id=…</code>、<code>tg://document?id=…</code> 和 <code>tg://audio?id=…</code>。媒体本身上的标题被禁止（Telegram 会静默丢弃它）：请在标记中编写文本。在草稿中（<code>$stream-&gt;show(RichMessage …)</code>），只允许使用 Telegram 服务器上已有的文件（<code>FileId</code>）。"
+
+#. paragraph
+#, fuzzy
+msgid "A received rich message arrives as <code>RichContent</code>: a tree of blocks (<code>Paragraph</code>, <code>Heading</code>, <code>ListBlock</code>, <code>Table</code>, <code>Quotation</code>, <code>Gallery</code>, <code>Details</code>, <code>MapBlock</code>, <code>ButtonRow</code>, <code>MediaBlock</code>…) with formatted text (<code>Styled</code>, <code>Linked</code>, <code>UserMention</code>, <code>FormattedDate</code>…). Any text has <code>plainText()</code>:"
+msgstr "收到的富消息作为 <code>RichContent</code> 到达：一个块树（<code>Paragraph</code>、<code>Heading</code>、<code>ListBlock</code>、<code>Table</code>、<code>Quotation</code>、<code>Gallery</code>、<code>Details</code>、<code>MapBlock</code>、<code>ButtonRow</code>、<code>MediaBlock</code>…）带有格式化文本（<code>Styled</code>、<code>Linked</code>、<code>UserMention</code>、<code>FormattedDate</code>…）。任何文本都有 <code>plainText()</code>："
+
+#. paragraph
+#, fuzzy
+msgid "Unknown new kinds of blocks and text arrive as <code>UnsupportedBlock</code> and <code>UnsupportedRichText</code> with their raw data, without breaking the whole message."
+msgstr "未知的新块和文本类型作为 <code>UnsupportedBlock</code> 和 <code>UnsupportedRichText</code> 到达，带有其原始数据，而不会破坏整个消息。"
+
+#. heading
+#, fuzzy
+msgid "From blocks"
+msgstr "从块"
+
+#. paragraph
+#, fuzzy
+msgid "The same classes build a message without markup or escaping:"
+msgstr "相同的类可以构建不带标记或转义的消息："
+
+#. paragraph
+#, fuzzy
+msgid "A received <code>RichContent</code> can be sent back: <code>RichMessage::blocks($content-&gt;blocks)</code> sends its media by their <code>FileId</code>. What Telegram would reject or silently ignore is rejected before the request: unknown blocks, a caption on the media itself, a list item label from a received message, an icon, style or <code>disabled</code> on a button's action (the look is set by <code>RichButton</code>), game and pay buttons, and a <code>Thinking</code> block outside a draft. <code>Thinking</code> is the \"Thinking…\" placeholder for <code>$stream-&gt;show(RichMessage::blocks([...]))</code>."
+msgstr "收到的 <code>RichContent</code> 可以发送回去：<code>RichMessage::blocks($content-&gt;blocks)</code> 通过其 <code>FileId</code> 发送其媒体。Telegram 会拒绝或静默忽略的内容会在请求前被拒绝：未知块、媒体本身上的标题、来自收到消息的列表项标签、图标、样式或按钮动作上的 <code>disabled</code>（外观由 <code>RichButton</code> 设置）、游戏和支付按钮，以及草稿外的 <code>Thinking</code> 块。<code>Thinking</code> 是 <code>$stream-&gt;show(RichMessage::blocks([...]))</code> 的“Thinking…”占位符。"
+
+#. heading
+#, fuzzy
+msgid "Ephemeral messages"
+msgstr "短暂消息"
+
+#. paragraph
+#, fuzzy
+msgid "A message that only one user sees. It works in groups where the bot is an administrator (in a private chat Telegram answers <code>BOT_NOT_ADMIN</code>); delivery is not guaranteed, especially to users who are offline."
+msgstr "仅一个用户可见的消息。它适用于机器人是管理员的群组（在私聊中，Telegram 会回答 <code>BOT_NOT_ADMIN</code>）；投递不保证，尤其是对离线用户。"
+
+#. paragraph
+#, fuzzy
+msgid "Text, media (except albums), stickers, locations, venues, contacts and rich messages can be ephemeral; for a poll, dice, invoice, game, checklist, album, forward or copy the option is rejected with an exception. <code>$bot-&gt;reply()</code> to a received ephemeral message makes the answer ephemeral for its author by itself, because Telegram would not accept it otherwise."
+msgstr "文本、媒体（专辑除外）、贴纸、位置、场所、联系人和富消息可以是短暂的；对于投票、骰子、发票、游戏、清单、专辑、转发或副本，该选项会被抛出异常拒绝。<code>$bot-&gt;reply()</code> 对收到的短暂消息会自动使其回复对作者短暂，因为 Telegram 否则不会接受。"
+
+#. heading
+#, fuzzy
+msgid "Widgets"
+msgstr "小部件"
+
+#. paragraph
+#, fuzzy
+msgid "An HTML widget inside a message: your own code, data and queries to the bot. For now Telegram allows widgets to some bots only (others get <code>INPUT_MEDIA_WIDGET_NOT_ALLOWED</code>), in production only in private chats, and such messages are always protected from forwarding."
+msgstr "消息中的 HTML 小部件：您自己的代码、数据和对机器人的查询。目前，Telegram 仅允许部分机器人使用小部件（其他机器人会收到 <code>INPUT_MEDIA_WIDGET_NOT_ALLOWED</code>），仅在生产环境中的私聊中允许，且此类消息始终受到转发保护。"
+
+#. paragraph
+#, fuzzy
+msgid "Telegram's limits are checked at construction: HTML up to 32768 bytes and up to 4096 bytes after zlib compression, data up to 1024 bytes. A query carries a <code>DataQuery</code> (with a TON wallet card if the user attached one), a <code>SignedDataQuery</code> (data signed by a wallet: check the signature) or a <code>SentTransactionQuery</code>. Widgets and rich messages can also be inline results (without uploading new files)."
+msgstr "Telegram 的限制在构建时检查：HTML 最多 32768 字节，zlib 压缩后最多 4096 字节，数据最多 1024 字节。查询携带 <code>DataQuery</code>（如果用户附加了钱包卡，则包含 TON 钱包卡）、<code>SignedDataQuery</code>（由钱包签名的数据：检查签名）或 <code>SentTransactionQuery</code>。小部件和富消息也可以是内联结果（无需上传新文件）。"
+
+#. heading
+#, fuzzy
+msgid "Live photos"
+msgstr "实况照片"
+
+#. paragraph
+#, fuzzy
+msgid "A short video (up to 10 seconds and 10 MB) together with a still frame:"
+msgstr "一个短视频（最多 10 秒和 10 MB）连同一张静态帧："
+
+#. paragraph
+#, fuzzy
+msgid "<code>LivePhotoMessage</code> fits wherever photos and videos do: in albums, in <code>editMedia()</code>, in the media of a poll and of its options; in paid media use <code>PaidLivePhoto</code>. A received one arrives as <code>LivePhoto</code> (<code>$content-&gt;livePhoto</code>: the video, its size, duration and the <code>photo</code> frame)."
+msgstr "<code>LivePhotoMessage</code> 适用于照片和视频的所有位置：在专辑中、在 <code>editMedia()</code> 中、在投票及其选项的媒体中；在付费媒体中使用 <code>PaidLivePhoto</code>。收到的实况照片作为 <code>LivePhoto</code> 到达（<code>$content-&gt;livePhoto</code>：视频、其大小、持续时间和 <code>photo</code> 帧）。"
+
+#. heading
+#, fuzzy
+msgid "Reactions, media edits, live location, batches"
+msgstr "反应、媒体编辑、实时位置、批量操作"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>ReactionChanged</code> (<code>$e-&gt;change-&gt;added()</code>, <code>removed()</code>) and <code>ReactionCountsChanged</code> events need administrator rights and <code>message_reaction</code> / <code>message_reaction_count</code> in allowed updates."
+msgstr "<code>ReactionChanged</code>（<code>$e-&gt;change-&gt;added()</code>、<code>removed()</code>）和 <code>ReactionCountsChanged</code> 事件需要管理员权限以及允许更新中的 <code>message_reaction</code> / <code>message_reaction_count</code>。"
+
+#. heading
+#, fuzzy
+msgid "Text and commands"
+msgstr "文本和命令"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$message-&gt;text()</code> returns the text of a message or the caption of its media (<code>FormattedText</code>, castable to string). <code>$message-&gt;isCommand('start')</code> checks for a command, and <code>$message-&gt;command()</code> returns it: for <code>/start@my_bot ref-42</code> that is <code>name: 'start'</code>, <code>arguments: 'ref-42'</code>, <code>addressee: @my_bot</code>. Entity offsets are counted in UTF-16, as Telegram does, so <code>$text-&gt;substring($entity)</code> is correct for emoji."
+msgstr "<code>$message-&gt;text()</code> 返回消息的文本或其媒体的标题（<code>FormattedText</code>，可转换为字符串）。<code>$message-&gt;isCommand('start')</code> 检查命令，<code>$message-&gt;command()</code> 返回它：对于 <code>/start@my_bot ref-42</code>，它是 <code>name: 'start'</code>、<code>arguments: 'ref-42'</code>、<code>addressee: @my_bot</code>。实体偏移量按 UTF-16 计数，与 Telegram 一致，因此 <code>$text-&gt;substring($entity)</code> 对于表情符号是正确的。"
+
+#. heading
+#, fuzzy
+msgid "Polls"
+msgstr "投票"
+
+#. paragraph
+#, fuzzy
+msgid "The Bot API rules are checked at construction: 1–12 options; a quiz has correct answers and only a quiz has an explanation; options can be added only to a non-anonymous regular poll; a poll closes either after a period or at a date. The media of the description and of the options are different sets of types (<code>PollMedia</code>, <code>PollChoiceMedia</code>), so a sticker cannot go into a poll's description. Incoming votes are <code>PollAnswered</code> events (<code>PollAnswer</code> with the voter as <code>User|Chat</code>), changes of a poll are <code>PollUpdated</code>."
+msgstr "Bot API 规则在构建时检查：1–12 个选项；测验有正确答案，且只有测验有解释；选项只能添加到非匿名的普通投票；投票在一段时间后或在某个日期关闭。描述和选项的媒体是不同的类型集（<code>PollMedia</code>、<code>PollChoiceMedia</code>），因此贴纸不能放入投票的描述中。传入的投票是 <code>PollAnswered</code> 事件（带有作为 <code>User|Chat</code> 的选民的 <code>PollAnswer</code>），投票的变化是 <code>PollUpdated</code>。"
+
+#. heading
+#, fuzzy
+msgid "Games"
+msgstr "游戏"
+
+#. paragraph
+#, fuzzy
+msgid "Pressing a game button is a <code>CallbackQuery</code> with a <code>GameRequest</code> in its <code>payload</code>; answer with <code>answerCallbackQuery($query, url: $gameUrl)</code>."
+msgstr "按下游戏按钮是带有 <code>GameRequest</code> 的 <code>CallbackQuery</code>，位于其 <code>payload</code> 中；使用 <code>answerCallbackQuery($query, url: $gameUrl)</code> 回答。"
+
+#. heading
+#, fuzzy
+msgid "Checklists"
+msgstr "清单"
+
+#. paragraph
+#, fuzzy
+msgid "Checklists (on behalf of a business account only) are <code>new ChecklistMessage('Groceries', [new ChecklistItem(1, 'Bread')])</code> with <code>SendOptions::forBusinessConnection()</code>; edit them with <code>$bot-&gt;editChecklist($message, ...)</code>. Ticked and added tasks arrive as the <code>ChecklistTasksDone</code> and <code>ChecklistTasksAdded</code> service events."
+msgstr "清单（仅代表商业账户）是 <code>new ChecklistMessage('Groceries', [new ChecklistItem(1, 'Bread')])</code>，并带有 <code>SendOptions::forBusinessConnection()</code>；使用 <code>$bot-&gt;editChecklist($message, ...)</code> 编辑它们。已勾选和添加的任务作为 <code>ChecklistTasksDone</code> 和 <code>ChecklistTasksAdded</code> 服务事件到达。"
+
+#. heading
+#, fuzzy
+msgid "Paid media"
+msgstr "付费媒体"
+
+#. paragraph
+#, fuzzy
+msgid "Paid media are <code>new PaidMediaMessage(50, [new PaidPhoto($file), new PaidVideo($video)], 'Caption', payload: 'post-1')</code>; received ones are <code>PaidMedia</code> content (<code>PaidMediaPreview</code> before purchase), and a purchase is the <code>PaidMediaPurchased</code> event."
+msgstr "付费媒体是 <code>new PaidMediaMessage(50, [new PaidPhoto($file), new PaidVideo($video)], 'Caption', payload: 'post-1')</code>；收到的付费媒体是 <code>PaidMedia</code> 内容（购买前为 <code>PaidMediaPreview</code>），购买是 <code>PaidMediaPurchased</code> 事件。"

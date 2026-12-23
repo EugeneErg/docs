@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Compiling"
+msgstr "编译"
+
+#. paragraph
+#, fuzzy
+msgid "A rule that runs many times can be compiled: its check is written once as plain PHP code that reads the data directly, with no objects per rule."
+msgstr "一个多次运行的规则可以被编译：其检查只写一次，作为直接读取数据的普通 PHP 代码，无需为每个规则创建对象。"
+
+#. heading
+#, fuzzy
+msgid "How it works"
+msgstr "工作原理"
+
+#. paragraph
+#, fuzzy
+msgid "The compiled code only answers one question: do the data pass? For the rule above it looks like this:"
+msgstr "编译后的代码只回答一个问题：数据是否通过？对于上述规则，它如下所示："
+
+#. paragraph
+#, fuzzy
+msgid "When the answer is no, the rule itself is asked for the violations. So messages, paths, translations and <code>anyOf</code> alternatives are always those of the rule: there is no second implementation to drift apart. Invalid data take as long as without compiling; the code stops at the first failure."
+msgstr "当答案为否时，规则本身会被询问违规情况。因此，消息、路径、翻译和 <code>anyOf</code> 选项始终来自规则：没有第二个实现会产生偏差。无效数据的处理时间与不编译时相同；代码在第一个失败处停止。"
+
+#. heading
+#, fuzzy
+msgid "What becomes code"
+msgstr "什么会变成代码"
+
+#. paragraph
+#, fuzzy
+msgid "Types, comparisons and <code>between</code>, strict <code>equal</code> and <code>in</code>, <code>empty</code>, <code>exists</code>, patterns, formats, <code>length()</code>, <code>byteLength()</code> and <code>count()</code>, callbacks (called as they are), chains with <code>optional()</code> and <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> and <code>some</code>, references up the data with <code>parent()</code>."
+msgstr "类型、比较和 <code>between</code>、严格 <code>equal</code> 和 <code>in</code>、<code>empty</code>、<code>exists</code>、模式、格式、<code>length()</code>、<code>byteLength()</code> 和 <code>count()</code>、回调（按原样调用）、带有 <code>optional()</code> 和 <code>nullable()</code> 的链式调用、<code>all</code>、<code>any</code>、<code>not</code>、<code>when</code>、<code>each</code> 和 <code>some</code>、使用 <code>parent()</code> 向上引用数据。"
+
+#. paragraph
+#, fuzzy
+msgid "Everything else still works: a rule or an expression class of your own, loose comparisons, <code>keys()</code> and <code>eachKey()</code> are called from the code as objects, in the node of the data they stand in."
+msgstr "其他一切仍然有效：您自己的规则或表达式类、松散比较，<code>keys()</code> 和 <code>eachKey()</code> 从代码中作为对象调用，在它们所在的数据节点中。"
+
+#. paragraph
+#, fuzzy
+msgid "The code is pruned as it is written: a check already made on the same path is not made again (<code>isString()-&gt;length()</code> checks the type once), and a length, a count or a proven int needs no guard before a comparison. Data that pass make no object at all: the node of the data is made only when a rule of your own asks for it."
+msgstr "代码在编写时被精简：同一路径上已进行的检查不会重复执行（<code>isString()-&gt;length()</code> 只检查一次类型），长度、计数或已证明的 int 在比较前不需要保护。通过的数据不会创建任何对象：数据节点仅在您自己的规则请求时才会被创建。"
+
+#. heading
+#, fuzzy
+msgid "A plain function"
+msgstr "普通函数"
+
+#. paragraph
+#, fuzzy
+msgid "For a hot path, the check alone, with no method call around it:"
+msgstr "对于热路径，仅检查本身，不带任何方法调用："
+
+#. paragraph
+#, fuzzy
+msgid "A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns for the same <code>if</code> written by hand."
+msgstr "1 到 64 个字符的字符串以这种方式大约需要 75 ns，而手写的相同 <code>if</code> 则需要 25–40 ns。"
+
+#. heading
+#, fuzzy
+msgid "When to compile"
+msgstr "何时编译"
+
+#. list item
+#, fuzzy
+msgid "<b>The rule is reused</b>: a request body checked on every call, a list of records. Compiling takes longer than one check, so build the compiled rule once and keep it, as you keep the rule."
+msgstr "<b>规则被重复使用</b>：每次请求都要检查的请求体，一组记录。编译比一次检查耗时更长，因此构建一次编译规则并保留它，就像保留规则一样。"
+
+#. list item
+#, fuzzy
+msgid "<b>Most data are valid</b>: that is where the time goes. On invalid data compiling changes nothing."
+msgstr "<b>大多数数据是有效的</b>：时间花费在此处。对于无效数据，编译没有任何改变。"
+
+#. paragraph
+#, fuzzy
+msgid "A long list needs no call. <code>each()</code> compiles the rule of its elements in the process after 40 checks, about what compiling costs, and a <a href=\"./classes\">class with attributes</a> is compiled the same way, in <code>Assert::attributes()</code> and <code>Assert::hydrate()</code>. A request with a few rows compiles nothing; a list of 1 000 rows is checked about 6× faster and becomes objects about 4× faster. There is nothing to set up, no files to write and none to clear. A rule with a callback or a rule class of your own is never compiled by itself: your code is called once for each value."
+msgstr "长列表无需调用。<code>each()</code> 在处理过程中在 40 次检查后编译其元素的规则，大约相当于编译的开销，而带有属性的 <a href=\"./classes\">类</a> 以同样的方式编译，在 <code>Assert::attributes()</code> 和 <code>Assert::hydrate()</code> 中。包含少量行的请求不编译任何内容；1 000 行的列表检查速度大约快 6 倍，对象化速度大约快 4 倍。无需设置，无需写入文件，也无需清理文件。带有回调或您自己的规则类的规则永远不会自行编译：您的代码会为每个值调用一次。"
+
+#. paragraph
+#, fuzzy
+msgid "A compiled rule is a rule: it can be put inside other rules, negated, and translated like any other."
+msgstr "编译后的规则仍是一个规则：它可以放在其他规则中，被取反，并像任何其他规则一样进行翻译。"
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "速度"
+
+#. paragraph
+#, fuzzy
+msgid "1 000 lines of a valid order, from the <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">benchmark</a>:"
+msgstr "来自 <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">基准测试</a> 的 1 000 行有效订单："
+
+#. table cell
+#, fuzzy
+msgid "Assert"
+msgstr "Assert"
+
+#. table cell
+#, fuzzy
+msgid "Assert, compiled"
+msgstr "Assert，已编译"
+
+#. table cell
+#, fuzzy
+msgid "Respect\\Validation"
+msgstr "Respect\\Validation"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "2.4 ms"
+msgstr "2.4 ms"
+
+#. table cell
+#, fuzzy
+msgid "0.75 ms"
+msgstr "0.75 ms"
+
+#. table cell
+#, fuzzy
+msgid "7.1 ms"
+msgstr "7.1 ms"
+
+#. table cell
+#, fuzzy
+msgid "234 ms"
+msgstr "234 ms"

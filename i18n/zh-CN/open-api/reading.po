@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Reading documents"
+msgstr "读取文档"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader</code> does the opposite of <code>Builder</code>: it takes a finished document and gives the objects back, so a document from another tool can be changed and written again."
+msgstr "<code>Reader</code> 与 <code>Builder</code> 的作用相反：它接收一个完成的文档并返回对象，因此另一个工具的文档可以被修改并重新写入。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>One reference, one object.</b> Every <code>$ref</code> to <code>Pet</code> gives the same instance, so writing the document back gives references again, not copies. A recursive schema comes back as a real cycle, through <code>DeferredSchema</code>. A component that only refers to another one (<code>PetBase: {$ref: Pet}</code>) stays a component of its own."
+msgstr "<b>一个引用，一个对象。</b> 每个指向 <code>Pet</code> 的 <code>$ref</code> 都会返回同一个实例，因此将文档写回时会得到引用，而不是副本。递归架构会通过 <code>DeferredSchema</code> 还原为真正的循环。仅引用另一个组件的组件（<code>PetBase: {$ref: Pet}</code>）仍保持为独立的组件。"
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "多个文件"
+
+#. paragraph
+#, fuzzy
+msgid "<code>readAll()</code> takes the documents by file name, as <code>Builder</code> does — the names are what the references between them carry:"
+msgstr "<code>readAll()</code> 按文件名获取文档，与 <code>Builder</code> 相同——文档之间的引用所携带的就是这些名称："
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "每个对象一个文件"
+
+#. paragraph
+#, fuzzy
+msgid "A description split into files of one object each — as <code>redocly split</code> writes it — is read the same way. <code>readDescription()</code> gives every file: the documents as <code>Openapi</code>, the other files as the objects they hold, ready to go back into <code>Builder</code>:"
+msgstr "将一个对象拆分为多个文件的描述（如 <code>redocly split</code> 写出的那样）以相同方式读取。<code>readDescription()</code> 返回每个文件：文档作为 <code>Openapi</code>，其他文件作为它们所持有的对象，准备重新放入 <code>Builder</code>："
+
+#. paragraph
+#, fuzzy
+msgid "A file without the <code>openapi</code> field is read as what the place that refers to it expects — a schema, a response, a path item — and in the version of the document that does. References are resolved relative to the file they stand in, as RFC 3986 resolves any. A file nothing refers to is read by its directory (<code>components/schemas/</code>, <code>components/responses/</code> and so on — <code>redocly split</code> leaves unused components so); elsewhere that is an error, and so is a file one place takes for a schema and another for a response."
+msgstr "没有 <code>openapi</code> 字段的文件会被读取为引用它的位置所期望的内容——架构、响应、路径项——并使用该文档的版本。引用相对于所在的文件解析，如同 RFC 3986 解析任何引用一样。没有任何文件引用的文件按其目录读取（<code>components/schemas/</code>、<code>components/responses/</code> 等等——<code>redocly split</code> 会保留未使用的组件）；否则这是错误，同一个文件被一个位置视为架构而另一个位置视为响应也是错误。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Builder(...$files)</code> writes the same layout back. <code>readAll()</code> keeps only the documents: the objects of the other files live on inside them, so writing those back bundles the description into self-contained documents:"
+msgstr "<code>new Builder(...$files)</code> 会写回相同的布局。<code>readAll()</code> 仅保留文档：其他文件的对象仍然存在于文档中，因此将它们写回会将描述打包为自包含的文档："
+
+#. heading
+#, fuzzy
+msgid "YAML"
+msgstr "YAML"
+
+#. paragraph
+#, fuzzy
+msgid "JSON is parsed by <code>ext-json</code>. For YAML pass a <code>YamlDecoder</code>, which needs <code>ext-yaml</code>:"
+msgstr "JSON 由 <code>ext-json</code> 解析。对于 YAML，请传入 <code>YamlDecoder</code>，它需要 <code>ext-yaml</code>："
+
+#. paragraph
+#, fuzzy
+msgid "<code>YamlDecoder</code> reads by the YAML 1.2 core schema, as OpenAPI requires; ext-yaml itself follows YAML 1.1, where <code>no</code> and <code>on</code> are booleans and <code>12:30</code> is a number. One limitation remains: ext-yaml hands <code>1e3</code> and <code>0o17</code> over as strings before the decoder sees them."
+msgstr "<code>YamlDecoder</code> 按 YAML 1.2 核心架构读取，如 OpenAPI 所要求；ext-yaml 本身遵循 YAML 1.1，其中 <code>no</code> 和 <code>on</code> 是布尔值，<code>12:30</code> 是数字。一个限制仍然存在：ext-yaml 在解码器看到之前会将 <code>1e3</code> 和 <code>0o17</code> 作为字符串传递。"
+
+#. paragraph
+#, fuzzy
+msgid "Without ext-yaml — or with <code>symfony/yaml</code> already in the project — a decoder is a few lines over <code>DecoderInterface</code>:"
+msgstr "没有 ext-yaml —— 或者项目中已有 <code>symfony/yaml</code> —— 一个解码器只需在 <code>DecoderInterface</code> 基础上写几行代码："
+
+#. paragraph
+#, fuzzy
+msgid "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+msgstr "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader::read($content, strict: false)</code> reads the document and drops such fields. Real documents have them: NestJS, for one, writes <code>in</code> and <code>name</code> on a security scheme of type <code>http</code>, where the specification defines them only for <code>apiKey</code>."
+msgstr "<code>Reader::read($content, strict: false)</code> 读取文档并丢弃此类字段。真实文档中会有这些字段：例如，NestJS 会在类型为 <code>http</code> 的安全方案上写入 <code>in</code> 和 <code>name</code>，而规范仅为 <code>apiKey</code> 定义了这些字段。"
+
+#. paragraph
+#, fuzzy
+msgid "A document that contradicts itself is refused in either mode, with the place — a path parameter that the template does not have, a requirement for a scope no flow declares, an enumeration value that its own <code>maxLength</code> excludes."
+msgstr "自相矛盾的文档在两种模式下都会被拒绝，并指出位置——模板中没有的路径参数、没有流声明的作用域要求、其自身 <code>maxLength</code> 排除的枚举值。"
+
+#. heading
+#, fuzzy
+msgid "Changing and writing back"
+msgstr "修改并写回"
+
+#. paragraph
+#, fuzzy
+msgid "Every object is readonly, so a change is a new object made of the old parts. The parts are public: <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, and each map's <code>items</code>."
+msgstr "每个对象均为只读，因此更改会生成由旧部分组成的新对象。各部分为公开：<code>$openapi-&gt;info</code>、<code>-&gt;components</code>、<code>-&gt;paths</code>，以及每个映射的 <code>items</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The <a href=\"./recipes\">recipes</a> split a document into files, merge two, and upgrade 3.0 to 3.1 the same way."
+msgstr "包中的 <a href=\"./recipes\">食谱</a> 将文档拆分为文件、合并两个文档，并以相同方式将 3.0 升级到 3.1。"
+
+#. paragraph
+#, fuzzy
+msgid "The package's round trip is tested on seventeen large public descriptions — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes and documents from FastAPI, NestJS, drf-spectacular, Spring Boot and other generators — comparing meaning before and after."
+msgstr "该包的往返测试在十七个大型公开描述上进行——GitHub、Stripe、Twilio、Asana、Discord、Kubernetes 以及来自 FastAPI、NestJS、drf-spectacular、Spring Boot 和其他生成器的文档——对比前后的含义。"

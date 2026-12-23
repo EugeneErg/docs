@@ -1,0 +1,677 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Analysing patterns"
+msgstr "分析模式"
+
+#. paragraph
+#, fuzzy
+msgid "Each analysis is a class that takes the pattern: <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>, <code>ReDoS\\Detector</code>, <code>Lint\\Linter</code> and <code>Optimize\\Optimizer</code>, all under <code>EugeneErg\\RegularExpression\\</code>. Since 3.0 none of them is a method of <code>RegularExpression</code>."
+msgstr "每个分析都是一个类，遵循模式：<code>Explain\\Explainer</code>、<code>Pcre\\Requirements</code>、<code>ReDoS\\Detector</code>、<code>Lint\\Linter</code> 和 <code>Optimize\\Optimizer</code>，均位于 <code>EugeneErg\\RegularExpression\\</code> 下。自 3.0 起，它们都不是 <code>RegularExpression</code> 的方法。"
+
+#. heading
+#, fuzzy
+msgid "In plain words"
+msgstr "用大白话讲"
+
+#. paragraph
+#, fuzzy
+msgid "One part per line, nested as the pattern is. The <code>m</code> and <code>s</code> modes, including those switched inside the pattern, change what <code>^</code>, <code>$</code> and <code>.</code> are said to be; Unicode properties get their names, bytes that are not printable are escaped."
+msgstr "每行一部分，按模式嵌套排列。<code>m</code> 和 <code>s</code> 模式（包括模式内部切换的模式）会改变 <code>^</code>、<code>$</code> 和 <code>.</code> 的含义；Unicode 属性会获取其名称，不可打印字节会被转义。"
+
+#. heading
+#, fuzzy
+msgid "Laid out over lines"
+msgstr "分行排列"
+
+#. paragraph
+#, fuzzy
+msgid "A long pattern with the <code>x</code> modifier, groups and branches one under another, in words beside them:"
+msgstr "带有 <code>x</code> 修饰符的长模式，分组和分支逐行排列，旁边用文字说明："
+
+#. paragraph
+#, fuzzy
+msgid "What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them. <code>vendor/bin/regex format '/…/' --comments</code> does the same, and an action in the editor."
+msgstr "排列好的内容会被重新读取，必须生成相同的语法树，否则模式会原样返回。其自身的注释会被保留，且不会添加新注释。<code>vendor/bin/regex format '/…/' --comments</code> 执行相同操作，编辑器中的某个动作也是如此。"
+
+#. heading
+#, fuzzy
+msgid "As a diagram"
+msgstr "作为图表"
+
+#. paragraph
+#, fuzzy
+msgid "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](/regex/diagram.svg)</m>"
+msgstr "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](/regex/diagram.svg)</m>"
+
+#. paragraph
+#, fuzzy
+msgid "A string matches when it goes from the left end to the right; a way over a box leaves it out, a way back under it takes it again. It is one SVG file with no scripts, for a page, a README or a review, dark where the reader's system is. <code>vendor/bin/regex diagram '/…/' &gt; pattern.svg</code> draws it from the command line, and the <a href=\"/regex/playground\">playground</a> as you write."
+msgstr "字符串匹配是指从左端到右端；绕过一个框会将其排除，从下方绕回会再次取用。这是一个不含脚本的 SVG 文件，适用于页面、README 或评论，会根据读者系统自动适配深色模式。<code>vendor/bin/regex diagram '/…/' &gt; pattern.svg</code> 可从命令行绘制，<a href=\"/regex/playground\">playground</a> 则在你编写时实时显示。"
+
+#. heading
+#, fuzzy
+msgid "ReDoS"
+msgstr "ReDoS"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that could backtrack without end gets inputs built to make it do so — a piece that it and a repeat after it can share, many times, then what neither takes — and PCRE runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. Only a repeat on which PCRE gives up is reported, so a report is never a false alarm and its <code>attack</code> is the proof. An empty list is not a proof of safety. The search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "每个可能无限回溯的重复都会构造输入来诱发其回溯——一个它和后续重复可共享的片段，重复多次，再加上两者都不匹配的部分——PCRE 会运行这些输入，不启用 JIT 并使用默认回溯限制；随后用更长的输入配合 JIT 运行。只有 PCRE 放弃的重复会被报告，因此报告绝非误报，其 <code>attack</code> 即为证明。空列表并非安全的证明。搜索在 <code>find($regex, seconds: 5.0)</code> 后停止。"
+
+#. paragraph
+#, fuzzy
+msgid "The linter, <a href=\"#a-whole-codebase\"><code>regex scan</code></a> and the analysers warn when a text of 1,000 bytes or less is enough. A pattern such as <code>^(.+)\\[(.+)\\]$</code> takes 1,500 and more and is a note: PHP gives up on such a text in milliseconds, and <code>preg_match()</code> returns <code>false</code>."
+msgstr "linter、<a href=\"#a-whole-codebase\"><code>regex scan</code></a> 和分析器会在文本长度为 1,000 字节或更少时发出警告。例如模式 <code>^(.+)\\[(.+)\\]$</code> 需要 1,500 字节或更多，会被标记为提示：PHP 会在毫秒内放弃此类文本，且 <code>preg_match()</code> 返回 <code>false</code>。"
+
+#. heading
+#, fuzzy
+msgid "PCRE versions"
+msgstr "PCRE 版本"
+
+#. paragraph
+#, fuzzy
+msgid "PHP builds bring different PCRE2 releases; a pattern written on one may not compile, or mean something else, on another."
+msgstr "PHP 构建带有不同的 PCRE2 版本；在一个版本上编写的模式，在另一个版本上可能无法编译，或含义不同。"
+
+#. paragraph
+#, fuzzy
+msgid "The syntax a release brought, from 10.23 to 10.47, the newest first; <code>minimum()</code> is <code>\"10.30\"</code> for a pattern that needs nothing newer. It is checked against a real PCRE2 10.42 on the PCRE2 test suite, both ways: each pattern it says needs a release after 10.42 is one 10.42 refuses to compile, and each pattern 10.42 refuses is one it says needs a later release."
+msgstr "各版本引入的语法，从 10.23 到 10.47，按最新版本优先排列；<code>minimum()</code> 对于不需要更新版本的模式为 <code>\"10.30\"</code>。它会在真实的 PCRE2 10.42 上与 PCRE2 测试套件双向验证：它声明需要 10.42 之后版本的每个模式，10.42 都会拒绝编译；10.42 拒绝的每个模式，它都声明需要更高版本。"
+
+#. heading
+#, fuzzy
+msgid "The versions a project runs on"
+msgstr "项目运行的版本"
+
+#. paragraph
+#, fuzzy
+msgid "tells what of a pattern some of these versions refuse, and what they read otherwise, by the PCRE2 each brings:"
+msgstr "说明某些版本拒绝模式的哪些部分，以及它们如何读取其他部分，依据各自带来的 PCRE2："
+
+#. table cell
+#, fuzzy
+msgid "PHP"
+msgstr "PHP"
+
+#. table cell
+#, fuzzy
+msgid "PCRE2"
+msgstr "PCRE2"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php: '&gt;=8.1'</code> in the parameters of the PHPStan extension, <code>&lt;php&gt;</code> in the Psalm plugin and <code>php</code> in the options of the language server do the same. The PHP that runs the check must take the pattern itself, so run it on the newest; a PHP built with the system's library has that PCRE2."
+msgstr "PHPStan 扩展参数中的 <code>php: '&gt;=8.1'</code>、Psalm 插件中的 <code>&lt;php&gt;</code> 以及语言服务器选项中的 <code>php</code> 作用相同。运行检查的 PHP 必须能处理模式本身，因此应在最新版本上运行；使用系统库构建的 PHP 拥有该 PCRE2。"
+
+#. heading
+#, fuzzy
+msgid "Lint"
+msgstr "Lint"
+
+#. paragraph
+#, fuzzy
+msgid "Each <code>Finding</code> has the <code>rule</code>, a <code>severity</code>, a <code>message</code> in plain English, the <code>part</code> it is about and, when there is one, the <code>fix</code> to write instead."
+msgstr "每个 <code>Finding</code> 都有 <code>rule</code>、一个 <code>severity</code>、用大白话写的 <code>message</code>、涉及的 <code>part</code>，以及（如果有的话）要替换为的 <code>fix</code>。"
+
+#. table cell
+#, fuzzy
+msgid "Severity"
+msgstr "严重程度"
+
+#. table cell
+#, fuzzy
+msgid "Rules"
+msgstr "规则"
+
+#. table cell
+#, fuzzy
+msgid "error"
+msgstr "error"
+
+#. table cell
+#, fuzzy
+msgid "<code>unicode.multibyteWithoutU</code>: <code>[é]</code> or <code>é+</code> without <code>u</code> — PCRE reads the character as bytes"
+msgstr "<code>unicode.multibyteWithoutU</code>：<code>[é]</code> 或 <code>é+</code> 缺少 <code>u</code> —— PCRE 将字符读取为字节"
+
+#. table cell
+#, fuzzy
+msgid "warning: never matches"
+msgstr "warning: never matches"
+
+#. table cell
+#, fuzzy
+msgid "<code>anchor.impossible</code> (<code>a^b</code>, <code>a\\zb</code>, <code>a$b</code>), <code>anchor.impossibleBoundary</code> (<code>a\\bb</code>), <code>backreference.unset</code> (<code>\\1(a)</code>), <code>quantifier.possessiveImpossible</code> (<code>a*+a</code>), <code>lookaround.impossible</code> (<code>(?=a)b</code>), <code>alternation.unreachable</code> (<code>(?:dog\\|dogs)</code> at the end)"
+msgstr "<code>anchor.impossible</code> (<code>a^b</code>, <code>a\\zb</code>, <code>a$b</code>), <code>anchor.impossibleBoundary</code> (<code>a\\bb</code>), <code>backreference.unset</code> (<code>\\1(a)</code>), <code>quantifier.possessiveImpossible</code> (<code>a*+a</code>), <code>lookaround.impossible</code> (<code>(?=a)b</code>), <code>alternation.unreachable</code> (<code>(?:dog\\|dogs)</code> 在末尾)"
+
+#. table cell
+#, fuzzy
+msgid "warning"
+msgstr "warning"
+
+#. table cell
+#, fuzzy
+msgid "<code>anchor.alternation</code> (<code>^a\\|b\\|c$</code>), <code>class.suspiciousRange</code> (<code>[A-z]</code>), <code>class.alternation</code> (<code>[jpg\\|png]</code>), <code>class.octalReference</code> (<code>[\\1]</code>), <code>unicode.propertyWithoutU</code>, <code>quantifier.lazyAtEnd</code> (<code>a.+?</code>), <code>quantifier.emptyRepeat</code> (<code>(a*)*</code>), <code>quantifier.assertion</code> (<code>(?=a)+</code>), <code>alternation.dotNewline</code> (<code>(.\\|\\n)</code>), <code>alternation.duplicate</code>, <code>quantifier.zero</code> (<code>b{0}</code>), <code>redos</code>, <code>class.grapheme</code> (<code>[👨‍👩‍👧]</code>: one character to the eye, several to a class), <code>pcre.meaningChanges</code> (<code>a{,3}</code>: text before PCRE2 10.43, a repeat since), <code>dot.unescaped</code> (<code>/www.example.com/</code>, <code>/.php$/</code>), <code>class.numbers</code> (<code>[1-12]</code>: 1 or 2), <code>quantifier.asText</code> (<code>\\d{1-3}</code>), <code>class.backspace</code> (<code>[\\s\\b]</code>), <code>unicode.codePointWithoutU</code> (<code>\\x{e9}</code>: a byte, not é)"
+msgstr "<code>anchor.alternation</code> (<code>^a\\|b\\|c$</code>), <code>class.suspiciousRange</code> (<code>[A-z]</code>), <code>class.alternation</code> (<code>[jpg\\|png]</code>), <code>class.octalReference</code> (<code>[\\1]</code>), <code>unicode.propertyWithoutU</code>, <code>quantifier.lazyAtEnd</code> (<code>a.+?</code>), <code>quantifier.emptyRepeat</code> (<code>(a*)*</code>), <code>quantifier.assertion</code> (<code>(?=a)+</code>), <code>alternation.dotNewline</code> (<code>(.\\|\\n)</code>), <code>alternation.duplicate</code>, <code>quantifier.zero</code> (<code>b{0}</code>), <code>redos</code>, <code>class.grapheme</code> (<code>[👨‍👩‍👧]</code>：肉眼看是一个字符，在字类中是多个)，<code>pcre.meaningChanges</code> (<code>a{,3}</code>：PCRE2 10.43 之前的文本，自那以后为重复)，<code>dot.unescaped</code> (<code>/www.example.com/</code>, <code>/.php$/</code>), <code>class.numbers</code> (<code>[1-12]</code>：1 或 2)，<code>quantifier.asText</code> (<code>\\d{1-3}</code>), <code>class.backspace</code> (<code>[\\s\\b]</code>), <code>unicode.codePointWithoutU</code> (<code>\\x{e9}</code>：一个字节，而非 é)"
+
+#. table cell
+#, fuzzy
+msgid "warning: by <a href=\"#compare\">proof</a>"
+msgstr "warning: by <a href=\"#compare\">proof</a>"
+
+#. table cell
+#, fuzzy
+msgid "<code>pattern.impossible</code> (<code>^(?=.*\\d)[a-z]+$</code>: no string matches), <code>alternation.redundant</code> (<code>(?:[\\w%]\\|%[0-9A-F]{2})*</code>: the class takes the <code>%</code> already), <code>group.alwaysEmpty</code> (<code>^\\w+(\\d*)$</code>)"
+msgstr "<code>pattern.impossible</code> (<code>^(?=.*\\d)[a-z]+$</code>：无字符串匹配), <code>alternation.redundant</code> (<code>(?:[\\w%]\\|%[0-9A-F]{2})*</code>：字类已包含 <code>%</code>), <code>group.alwaysEmpty</code> (<code>^\\w+(\\d*)$</code>)"
+
+#. table cell
+#, fuzzy
+msgid "info"
+msgstr "info"
+
+#. table cell
+#, fuzzy
+msgid "<code>class.digits</code> (<code>[0-9]</code>), <code>quantifier.mergeable</code> (<code>\\d\\d\\d\\d</code>, <code>aa*</code>), <code>alternation.characters</code> (<code>(?:a\\|b)</code>), <code>alternation.empty</code> (<code>(?:ab\\|)</code>), <code>group.redundant</code> (<code>(?:ab)c</code>), <code>group.empty</code>, <code>group.emptyCapture</code>, <code>class.duplicate</code> (<code>[a-z_\\d0-9]</code>), <code>class.single</code> (<code>[.]</code>), <code>class.singleRange</code> (<code>[a-a]</code>), <code>quantifier.redundant</code> (<code>b{1}</code>), <code>modifier.unused</code> (<code>/\\d+/i</code>), <code>modifier.redundant</code> (<code>(?i)</code> under <code>i</code>), <code>group.quantifiedCapture</code> (<code>(\\d)+</code>), <code>literal.invisible</code>, <code>lookaround.redundant</code> (<code>(?!a)b</code>), <code>anchor.dollarNewline</code> (<code>^\\d+$</code> lets <code>\"1\\n\"</code> through), <code>literal.spaces</code> (two spaces in a row)"
+msgstr "<code>class.digits</code> (<code>[0-9]</code>), <code>quantifier.mergeable</code> (<code>\\d\\d\\d\\d</code>, <code>aa*</code>), <code>alternation.characters</code> (<code>(?:a\\|b)</code>), <code>alternation.empty</code> (<code>(?:ab\\|)</code>), <code>group.redundant</code> (<code>(?:ab)c</code>), <code>group.empty</code>, <code>group.emptyCapture</code>, <code>class.duplicate</code> (<code>[a-z_\\d0-9]</code>), <code>class.single</code> (<code>[.]</code>), <code>class.singleRange</code> (<code>[a-a]</code>), <code>quantifier.redundant</code> (<code>b{1}</code>), <code>modifier.unused</code> (<code>/\\d+/i</code>), <code>modifier.redundant</code> (<code>(?i)</code> 在 <code>i</code> 下), <code>group.quantifiedCapture</code> (<code>(\\d)+</code>), <code>literal.invisible</code>, <code>lookaround.redundant</code> (<code>(?!a)b</code>), <code>anchor.dollarNewline</code> (<code>^\\d+$</code> 允许 <code>\"1\\n\"</code> 通过), <code>literal.spaces</code> (连续两个空格)"
+
+#. table cell
+#, fuzzy
+msgid "info: by <a href=\"#compare\">proof</a>"
+msgstr "info: by <a href=\"#compare\">proof</a>"
+
+#. paragraph
+#, fuzzy
+msgid "50 rules in all. A rule speaks only when it is sure: <code>^\\s+|\\s+$</code> trims both ends and is left alone, <code>^</code> after a line break in <code>m</code> mode is fine, a lazy repeat in <code>U</code> mode is greedy, <code>[\\w.+-]</code> is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by <code>(*FAIL)</code>, and every simplification matches all the same."
+msgstr "共 50 条规则。规则只有在确定时才会发言：<code>^\\s+|\\s+$</code> 修剪两端并保持原样，<code>m</code> 模式下换行后的 <code>^</code> 没问题，<code>U</code> 模式下的惰性重复是贪婪的，<code>[\\w.+-]</code> 就是它所说的意思。规则在 PCRE2 测试套件和来自真实代码的 671 个模式上进行测试：声明永不匹配的部分替换为 <code>(*FAIL)</code> 后不变，且每个简化都匹配相同的字符串。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>lint(reDoSSeconds: 0)</code> leaves the ReDoS search out."
+msgstr "<code>lint(reDoSSeconds: 0)</code> 会跳过 ReDoS 搜索。"
+
+#. heading
+#, fuzzy
+msgid "Optimize"
+msgstr "Optimize"
+
+#. paragraph
+#, fuzzy
+msgid "It makes the simplifications the linter reports, and drops a lazy repeat that ends the pattern, a branch written twice and modifiers that change nothing. Every set of rewrites is <a href=\"#compare\">proven</a> to give the same <code>$matches</code> for every string, and <code>$o-&gt;proven</code> says so. Where a pattern is beyond proof (a backreference, recursion), PCRE must match the same with both patterns on strings made from each of them, their near misses and strings containing a match."
+msgstr "它执行 linter 报告的简化，并删除模式末尾的惰性重复、重复出现的分支以及不改变任何内容的修饰符。每组重写都经过 <a href=\"#compare\">证明</a> 对每个字符串都给出相同的 <code>$matches</code>，且 <code>$o-&gt;proven</code> 会说明这一点。对于无法证明的模式（如反向引用、递归），PCRE 必须在由每个模式、其近似字符串以及包含匹配项的字符串构成的字符串上，对两个模式产生相同的匹配结果。"
+
+#. heading
+#, fuzzy
+msgid "Compare"
+msgstr "Compare"
+
+#. paragraph
+#, fuzzy
+msgid "What holds of two patterns for every string there is, not for a sample, with the shortest string that refutes it:"
+msgstr "对两个模式对每个字符串都成立的条件，而非仅对样本成立，使用能反驳它的最短字符串："
+
+#. table cell
+#, fuzzy
+msgid "True when"
+msgstr "True when"
+
+#. table cell
+#, fuzzy
+msgid "both give the same <code>$matches</code>, groups included, in <code>preg_match()</code>, <code>preg_match_all()</code>, <code>preg_replace()</code> and <code>preg_split()</code>; <code>groups: false</code> compares the whole match only"
+msgstr "both give the same <code>$matches</code>, groups included, in <code>preg_match()</code>, <code>preg_match_all()</code>, <code>preg_replace()</code> and <code>preg_split()</code>; <code>groups: false</code> compares the whole match only"
+
+#. table cell
+#, fuzzy
+msgid "both find a match in the same strings, wherever it is"
+msgstr "both find a match in the same strings, wherever it is"
+
+#. table cell
+#, fuzzy
+msgid "<code>$wide</code> finds a match in every string <code>$narrow</code> does"
+msgstr "<code>$wide</code> finds a match in every string <code>$narrow</code> does"
+
+#. table cell
+#, fuzzy
+msgid "no string has a match of both: two routes that never clash"
+msgstr "no string has a match of both: two routes that never clash"
+
+#. paragraph
+#, fuzzy
+msgid "<code>holds</code> is <code>true</code>, <code>false</code>, or <code>null</code> when it cannot be told, with the <code>reason</code>: backreferences, recursion, conditions on groups, <code>\\X</code>, <code>\\K</code>, verbs such as <code>(*SKIP)</code>, groups captured in a lookaround, <code>u</code> on one side only, or too many states. Lookarounds, atomic groups, possessive and lazy repeats and the order of branches are covered. A <code>false</code> is confirmed by PCRE before it is given."
+msgstr "<code>holds</code> is <code>true</code>, <code>false</code>, or <code>null</code> when it cannot be told, with the <code>reason</code>: backreferences, recursion, conditions on groups, <code>\\X</code>, <code>\\K</code>, verbs such as <code>(*SKIP)</code>, groups captured in a lookaround, <code>u</code> on one side only, or too many states. Lookarounds, atomic groups, possessive and lazy repeats and the order of branches are covered. A <code>false</code> is confirmed by PCRE before it is given."
+
+#. paragraph
+#, fuzzy
+msgid "The engine is checked against PCRE itself on its own test suite and on 671 patterns from real code. Of those, 645 can be proven the same as their normalized form, in 3 ms at the median."
+msgstr "The engine is checked against PCRE itself on its own test suite and on 671 patterns from real code. Of those, 645 can be proven the same as their normalized form, in 3 ms at the median."
+
+#. heading
+#, fuzzy
+msgid "PHPStan"
+msgstr "PHPStan"
+
+#. paragraph
+#, fuzzy
+msgid "With <a href=\"https://github.com/phpstan/extension-installer\">phpstan/extension-installer</a> the extension is on by itself; without it:"
+msgstr "With <a href=\"https://github.com/phpstan/extension-installer\">phpstan/extension-installer</a> the extension is on by itself; without it:"
+
+#. paragraph
+#, fuzzy
+msgid "For patterns made of constant strings — <code>new RegularExpression('…')</code>, <code>fromPattern('…')</code>, <code>literal('…')</code>, <code>-&gt;withModifiers('…')</code> — PHPStan then:"
+msgstr "For patterns made of constant strings — <code>new RegularExpression('…')</code>, <code>fromPattern('…')</code>, <code>literal('…')</code>, <code>-&gt;withModifiers('…')</code> — PHPStan then:"
+
+#. list item
+#, fuzzy
+msgid "reports a pattern that does not compile, with PCRE's message;"
+msgstr "reports a pattern that does not compile, with PCRE's message;"
+
+#. list item
+#, fuzzy
+msgid "reports <code>group('name')</code> of a group the pattern does not have;"
+msgstr "reports <code>group('name')</code> of a group the pattern does not have;"
+
+#. list item
+#, fuzzy
+msgid "reports ReDoS, with the input that proves it;"
+msgstr "reports ReDoS, with the input that proves it;"
+
+#. list item
+#, fuzzy
+msgid "reports the errors and likely mistakes the linter finds, and with <code>lintSimplifications: true</code> what can be written plainer;"
+msgstr "reports the errors and likely mistakes the linter finds, and with <code>lintSimplifications: true</code> what can be written plainer;"
+
+#. list item
+#, fuzzy
+msgid "knows the groups: <code>match()</code> returns a result whose <code>group('year')</code> is <code>string</code>, or <code>string|null</code> for a group that may not take part, and the callback of <code>replace()</code> gets the same type."
+msgstr "knows the groups: <code>match()</code> returns a result whose <code>group('year')</code> is <code>string</code>, or <code>string|null</code> for a group that may not take part, and the callback of <code>replace()</code> gets the same type."
+
+#. heading
+#, fuzzy
+msgid "preg_*() and other libraries"
+msgstr "preg_*() and other libraries"
+
+#. paragraph
+#, fuzzy
+msgid "The constant patterns given to <code>preg_match()</code>, <code>preg_replace()</code> and the others, and to <a href=\"#a-whole-codebase\">other libraries</a>, are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:"
+msgstr "The constant patterns given to <code>preg_match()</code>, <code>preg_replace()</code> and the others, and to <a href=\"#a-whole-codebase\">other libraries</a>, are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:"
+
+#. paragraph
+#, fuzzy
+msgid "In <code>preg_*()</code> a pattern that does not compile is reported by PHPStan itself. Calls of your own are named: <code>calls: ['App\\Str::matches#1']</code>, <code>#1</code> when the pattern is the second argument. <code>preg: false</code> switches this off."
+msgstr "In <code>preg_*()</code> a pattern that does not compile is reported by PHPStan itself. Calls of your own are named: <code>calls: ['App\\Str::matches#1']</code>, <code>#1</code> when the pattern is the second argument. <code>preg: false</code> switches this off."
+
+#. heading
+#, fuzzy
+msgid "Laravel and Symfony"
+msgstr "Laravel and Symfony"
+
+#. paragraph
+#, fuzzy
+msgid "Frameworks keep patterns in plain strings. The extension knows where to look and checks them as its own — compiling, lint, ReDoS — without depending on either framework:"
+msgstr "Frameworks keep patterns in plain strings. The extension knows where to look and checks them as its own — compiling, lint, ReDoS — without depending on either framework:"
+
+#. table cell
+#, fuzzy
+msgid "Framework"
+msgstr "Framework"
+
+#. table cell
+#, fuzzy
+msgid "Where"
+msgstr "位置"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "<code>where()</code> of a route, <code>Route::pattern()</code> and <code>patterns()</code>, the <code>regex:</code> and <code>not_regex:</code> rules — split at <code>\\|</code> as Laravel splits a field's rules given as a string"
+msgstr "<code>where()</code> of a route, <code>Route::pattern()</code> and <code>patterns()</code>, the <code>regex:</code> and <code>not_regex:</code> rules — split at <code>\\|</code> as Laravel splits a field's rules given as a string"
+
+#. table cell
+#, fuzzy
+msgid "Symfony"
+msgstr "Symfony"
+
+#. table cell
+#, fuzzy
+msgid "the <code>Regex</code> constraint, as an attribute or with <code>new</code>; the <code>requirements</code> of a route attribute"
+msgstr "the <code>Regex</code> constraint, as an attribute or with <code>new</code>; the <code>requirements</code> of a route attribute"
+
+#. paragraph
+#, fuzzy
+msgid "A route's part is checked as the router compiles it: anchored, with <code>sDu</code>. <code>frameworks: false</code> switches this off."
+msgstr "A route's part is checked as the router compiles it: anchored, with <code>sDu</code>. <code>frameworks: false</code> switches this off."
+
+#. heading
+#, fuzzy
+msgid "Psalm"
+msgstr "Psalm"
+
+#. paragraph
+#, fuzzy
+msgid "The same checks — patterns that do not compile, ReDoS, the linter, the patterns given to <code>preg_*()</code> and other libraries, those of Laravel and Symfony — run in Psalm:"
+msgstr "The same checks — patterns that do not compile, ReDoS, the linter, the patterns given to <code>preg_*()</code> and other libraries, those of Laravel and Symfony — run in Psalm:"
+
+#. paragraph
+#, fuzzy
+msgid "The settings are those of the PHPStan extension, all optional: <code>reDoS</code>, <code>reDoSSeconds</code>, <code>lint</code>, <code>lintSimplifications</code>, <code>preg</code>, <code>frameworks</code>. The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>."
+msgstr "The settings are those of the PHPStan extension, all optional: <code>reDoS</code>, <code>reDoSSeconds</code>, <code>lint</code>, <code>lintSimplifications</code>, <code>preg</code>, <code>frameworks</code>. The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The groups are typed as in PHPStan. For Psalm, <code>RegularExpression</code> and <code>MatchResult</code> take the pattern as a template, which <code>match()</code> and <code>matchAll()</code> carry on:"
+msgstr "The groups are typed as in PHPStan. For Psalm, <code>RegularExpression</code> and <code>MatchResult</code> take the pattern as a template, which <code>match()</code> and <code>matchAll()</code> carry on:"
+
+#. paragraph
+#, fuzzy
+msgid "A plain <code>RegularExpression</code> in a signature still means any pattern. The callback of <code>replace()</code> gets the same type."
+msgstr "A plain <code>RegularExpression</code> in a signature still means any pattern. The callback of <code>replace()</code> gets the same type."
+
+#. heading
+#, fuzzy
+msgid "Rector"
+msgstr "Rector"
+
+#. paragraph
+#, fuzzy
+msgid "<code>OptimizeRegularExpressionRector</code> writes the literal patterns of <code>preg_*</code> calls, <code>fromPattern()</code> and <code>new RegularExpression()</code> as <a href=\"#optimize\"><code>optimize()</code></a> does. On the source of Laravel 12 it changes 14 files:"
+msgstr "<code>OptimizeRegularExpressionRector</code> 将 <code>preg_*</code> 调用、<code>fromPattern()</code> 和 <code>new RegularExpression()</code> 的字面量模式写为 <a href=\"#optimize\"><code>optimize()</code></a> 所做的那样。在 Laravel 12 的源代码上，它会更改 14 个文件："
+
+#. paragraph
+#, fuzzy
+msgid "<code>LiteralPregToStringFunctionRector</code> takes the regular expression out of plain text: <code>preg_replace('/, /', '; ', $s)</code> becomes <code>str_replace(', ', '; ', $s)</code>, <code>/…/i</code> on ASCII <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> <code>explode('::', $s)</code> — only where the result cannot differ: no <code>u</code>, a replacement without <code>$</code> or <code>\\</code>, no limit, no flags."
+msgstr "<code>LiteralPregToStringFunctionRector</code> 从纯文本中提取正则表达式：<code>preg_replace('/, /', '; ', $s)</code> 变为 <code>str_replace(', ', '; ', $s)</code>，<code>/…/i</code> 在 ASCII 上变为 <code>str_ireplace()</code>，<code>preg_split('/::/', $s)</code> 变为 <code>explode('::', $s)</code> —— 仅在结果不会不同时才进行：没有 <code>u</code> 标志，替换中没有 <code>$</code> 或 <code>\\</code>，没有限制，没有标志。"
+
+#. heading
+#, fuzzy
+msgid "Command line"
+msgstr "命令行"
+
+#. paragraph
+#, fuzzy
+msgid "One pattern at a time, with no analyser:"
+msgstr "一次一个模式，无分析器："
+
+#. paragraph
+#, fuzzy
+msgid "<code>-</code> reads the pattern from the input. The exit code is 1 when <code>lint</code> finds an error or a likely mistake, <code>redos</code> an input PCRE gives up on or <code>compare</code> a difference, and 2 for a pattern that does not compile or a comparison that cannot be decided."
+msgstr "<code>-</code> 从输入读取模式。当 <code>lint</code> 发现错误或可能的错误时，退出码为 1；<code>redos</code> 对输入的 PCRE 放弃时，退出码为 1；<code>compare</code> 发现差异时，退出码为 1；对于无法编译的模式或无法判定的比较，退出码为 2。"
+
+#. heading
+#, fuzzy
+msgid "A whole codebase"
+msgstr "整个代码库"
+
+#. paragraph
+#, fuzzy
+msgid "reads the PHP files without running them and without an analyser; it needs <code>composer require --dev nikic/php-parser</code>. It finds the patterns given to"
+msgstr "读取 PHP 文件而不运行它们，也不需要分析器；它需要 <code>composer require --dev nikic/php-parser</code>。它查找传递给的模式："
+
+#. table cell
+#, fuzzy
+msgid "<code>preg_*()</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>"
+msgstr "<code>preg_*()</code>、带有 <code>FILTER_VALIDATE_REGEXP</code> 的 <code>filter_var()</code>、<code>RegexIterator</code>"
+
+#. table cell
+#, fuzzy
+msgid "Wrappers"
+msgstr "包装器"
+
+#. table cell
+#, fuzzy
+msgid "this library, composer/pcre, nette/utils, spatie/regex, thecodingmachine/safe"
+msgstr "本库、composer/pcre、nette/utils、spatie/regex、thecodingmachine/safe"
+
+#. table cell
+#, fuzzy
+msgid "<code>Str</code>, <code>Str::of()</code>, routes, validation rules"
+msgstr "<code>Str</code>、<code>Str::of()</code>、路由、验证规则"
+
+#. table cell
+#, fuzzy
+msgid "strings, Finder, the <code>Regex</code> constraint, route requirements"
+msgstr "字符串、Finder、<code>Regex</code> 约束、路由要求"
+
+#. table cell
+#, fuzzy
+msgid "Assertions"
+msgstr "断言"
+
+#. table cell
+#, fuzzy
+msgid "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation, eugene-erg/assert"
+msgstr "PHPUnit、Pest、webmozart/assert、beberlei/assert、Respect\\Validation、eugene-erg/assert"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read where it is kept: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by <code>foreach</code>, and what is put together of these with <code>.</code>, <code>sprintf()</code> or <code>implode()</code>. The calls whose pattern is known only at run time are counted, and <code>--unread</code> lists them."
+msgstr "模式在其存放处被读取：在调用中、任何扫描文件的常量中、从不写入的私有属性中、只写一次的变量中、由 <code>foreach</code> 遍历的数组中，以及由 <code>.</code>、<code>sprintf()</code> 或 <code>implode()</code> 组合而成的内容中。模式仅在运行时才已知的调用会被计数，<code>--unread</code> 会列出它们。"
+
+#. heading
+#, fuzzy
+msgid "In CI"
+msgstr "在 CI 中"
+
+#. table cell
+#, fuzzy
+msgid "For"
+msgstr "用于"
+
+#. table cell
+#, fuzzy
+msgid "annotations of GitHub Actions"
+msgstr "GitHub Actions 的注解"
+
+#. table cell
+#, fuzzy
+msgid "GitHub's code scanning, and other services that take SARIF 2.1.0"
+msgstr "GitHub 的代码扫描，以及其他支持 SARIF 2.1.0 的服务"
+
+#. table cell
+#, fuzzy
+msgid "Code Quality of GitLab"
+msgstr "GitLab 的代码质量"
+
+#. table cell
+#, fuzzy
+msgid "Jenkins, reviewdog, test reports"
+msgstr "Jenkins、reviewdog、测试报告"
+
+#. table cell
+#, fuzzy
+msgid "people and scripts"
+msgstr "人员和脚本"
+
+#. paragraph
+#, fuzzy
+msgid "GitHub's code scanning keeps what was found and shows what a pull request adds:"
+msgstr "GitHub 的代码扫描保留已发现的内容，并显示拉取请求新增的内容："
+
+#. paragraph
+#, fuzzy
+msgid "In GitLab:"
+msgstr "在 GitLab 中："
+
+#. paragraph
+#, fuzzy
+msgid "A project that has findings already keeps them, and is told of the new ones only:"
+msgstr "已有发现的项目会保留它们，并仅被告知新发现的内容："
+
+#. paragraph
+#, fuzzy
+msgid "The exit code is 1 for an error or a likely mistake, 2 when a file does not parse, 0 otherwise."
+msgstr "退出码为 1 表示错误或可能的错误，2 表示文件无法解析，否则为 0。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>// @regex-ignore</code> on the line, or the one above, leaves its findings out; <code>// @regex-ignore class.single, redos</code> leaves out these."
+msgstr "<code>// @regex-ignore</code> 在该行或上一行，会排除其发现；<code>// @regex-ignore class.single, redos</code> 会排除这些发现。"
+
+#. heading
+#, fuzzy
+msgid "In the editor"
+msgstr "在编辑器中"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lsp</code> is a language server. An editor that speaks the Language Server Protocol shows, as you write PHP:"
+msgstr "<code>vendor/bin/regex lsp</code> 是一个语言服务器。支持语言服务器协议的编辑器在编写 PHP 时会显示："
+
+#. list item
+#, fuzzy
+msgid "the findings of the linter and ReDoS under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;"
+msgstr "linter 和 ReDoS 的发现，位于其所涉及的字符下方；无法编译的模式；以及引用模式中不存在的组的替换；"
+
+#. list item
+#, fuzzy
+msgid "on hover, the pattern in plain words, with strings it matches and strings it does not;"
+msgstr "悬停时，用纯文字说明模式，以及它匹配和不匹配的字符串；"
+
+#. list item
+#, fuzzy
+msgid "quick fixes: those of the linter, \"Simplify\" where the shorter pattern is proven to match the same, and a long pattern laid out over lines;"
+msgstr "快速修复：linter 的修复，“简化”（当较短的模式被证明匹配相同内容时），以及将长模式分行显示；"
+
+#. list item
+#, fuzzy
+msgid "as you type, what may follow: escapes, Unicode properties, groups, the names of the pattern's own groups, modifiers, each with what it means."
+msgstr "输入时，显示可能的后续内容：转义序列、Unicode 属性、组、模式自身组的名称、修饰符，每个都附有其含义。"
+
+#. paragraph
+#, fuzzy
+msgid "It reads the patterns <a href=\"#a-whole-codebase\"><code>regex scan</code></a> does. It needs <code>composer require --dev nikic/php-parser</code>."
+msgstr "它读取 <a href=\"#a-whole-codebase\"><code>regex scan</code></a> 所读取的模式。它需要 <code>composer require --dev nikic/php-parser</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "In <b>PhpStorm</b> install the free plugin <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a> and add a language server in its settings: the command <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, and in <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> with the language id <code>php</code>."
+msgstr "在 <b>PhpStorm</b> 中安装免费插件 <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>，并在其设置中添加一个语言服务器：命令为 <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>，并在 <i>Mappings</i>、<i>File name patterns</i> 中，将 <code>*.php</code> 与语言 ID <code>php</code> 关联。"
+
+#. paragraph
+#, fuzzy
+msgid "In <b>Neovim</b> 0.11 and later:"
+msgstr "在 <b>Neovim</b> 0.11 及更高版本中："
+
+#. paragraph
+#, fuzzy
+msgid "Helix and Sublime Text, and the settings, are in the <a href=\"https://github.com/EugeneErg/RegularExpression#in-the-editor\">README</a>. VS Code starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, takes the command <code>vendor/bin/regex lsp</code> for PHP files in its settings."
+msgstr "Helix 和 Sublime Text 及其设置在 <a href=\"https://github.com/EugeneErg/RegularExpression#in-the-editor\">README</a> 中。VS Code 仅通过扩展启动语言服务器，目前尚无针对此工具的扩展。可启动任何服务器的扩展（例如 <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>）会在其设置中为 PHP 文件使用命令 <code>vendor/bin/regex lsp</code>。"
+
+#. heading
+#, fuzzy
+msgid "For coding agents"
+msgstr "面向编码代理"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex mcp</code> is a server of the <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: an agent that writes PHP asks it instead of guessing what a pattern does. In Claude Code, in the project:"
+msgstr "<code>vendor/bin/regex mcp</code> 是 <a href=\"https://modelcontextprotocol.io\">模型上下文协议</a> 的一个服务器：编写 PHP 的代理会向其询问，而不是猜测模式的作用。在 Claude Code 中，在项目内："
+
+#. paragraph
+#, fuzzy
+msgid "Other clients take the same command in their configuration, with the full path if they do not start it in the project:"
+msgstr "其他客户端在其配置中使用相同的命令，如果它们不在项目中启动，则需使用完整路径："
+
+#. table cell
+#, fuzzy
+msgid "Tool"
+msgstr "工具"
+
+#. table cell
+#, fuzzy
+msgid "Answers"
+msgstr "回答"
+
+#. table cell
+#, fuzzy
+msgid "does PHP compile it, likely mistakes with fixes, strings that make PCRE give up"
+msgstr "PHP 是否能编译它，可能的错误及修复，导致 PCRE 放弃的字符串"
+
+#. table cell
+#, fuzzy
+msgid "what it matches in the strings given, with groups and offsets"
+msgstr "它在给定字符串中匹配的内容，包含组和偏移量"
+
+#. table cell
+#, fuzzy
+msgid "do two patterns match the same: <a href=\"#compare\">proven</a>, or the shortest string that tells them apart"
+msgstr "两个模式是否匹配相同内容：<a href=\"#compare\">已证明</a>，或能区分它们的最短字符串"
+
+#. table cell
+#, fuzzy
+msgid "strings it matches and near misses"
+msgstr "它匹配的字符串和近似匹配"
+
+#. table cell
+#, fuzzy
+msgid "the pattern in plain English"
+msgstr "用纯英文说明的模式"
+
+#. table cell
+#, fuzzy
+msgid "the same pattern shorter"
+msgstr "更短的相同模式"
+
+#. table cell
+#, fuzzy
+msgid "the pattern <a href=\"/regex/transpiling\">for JavaScript, Python, Go or Rust</a>"
+msgstr "<a href=\"/regex/transpiling\">适用于 JavaScript、Python、Go 或 Rust</a> 的模式"
+
+#. table cell
+#, fuzzy
+msgid "a pattern of JavaScript, JSON Schema or OpenAPI for PHP"
+msgstr "适用于 PHP 的 JavaScript、JSON Schema 或 OpenAPI 模式"
+
+#. paragraph
+#, fuzzy
+msgid "The tools read no files, change nothing and use no network."
+msgstr "这些工具不读取文件，不更改任何内容，也不使用网络。"
+
+#. heading
+#, fuzzy
+msgid "In real code"
+msgstr "在实际代码中"
+
+#. paragraph
+#, fuzzy
+msgid "The linter run on the 671 patterns of the <a href=\"/regex/comparison\">benchmark corpus</a> — Laravel, Symfony, Monolog and the libraries they bring — reports two likely mistakes and seven patterns PCRE gives up on for a text of 1,000 bytes or less; the notes are left out here."
+msgstr "在 <a href=\"/regex/comparison\">基准测试语料库</a>（Laravel、Symfony、Monolog 及其引入的库）的 671 个模式上运行 linter —— 报告了两个可能的错误和七个 PCRE 对 1,000 字节或更少文本会放弃的模式；此处省略了注释。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/string</code>, <code>WcswidthDataGenerator.php</code>: <code>/^([A-H\\d]{4,})(?:\\.\\.([A-H\\d]{4,}))? +; [W|F]/m</code> — the class <code>[W|F]</code> matches <code>W</code>, <code>F</code> and <code>|</code>; <code>(?:W|F)</code> or <code>[WF]</code> was meant."
+msgstr "<code>symfony/string</code>，<code>WcswidthDataGenerator.php</code>：<code>/^([A-H\\d]{4,})(?:\\.\\.([A-H\\d]{4,}))? +; [W|F]/m</code> —— 字符类 <code>[W|F]</code> 匹配 <code>W</code>、<code>F</code> 和 <code>|</code>；本意可能是 <code>(?:W|F)</code> 或 <code>[WF]</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>laravel/framework</code>, <code>ApiInstallCommand.php</code>: <code>/\\d{4}_\\d{2}_\\d{2}_\\d{6}_create_personal_access_tokens_table.php/</code> — the dot before <code>php</code> is any character; no harm there."
+msgstr "<code>laravel/framework</code>，<code>ApiInstallCommand.php</code>：<code>/\\d{4}_\\d{2}_\\d{2}_\\d{6}_create_personal_access_tokens_table.php/</code> —— <code>php</code> 前的点匹配任意字符；这无害。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/routing</code> (<code>AttributeClassLoader</code>) and <code>symfony/error-handler</code> (<code>DebugClassLoader</code>): <code>/^(?:\\\\?[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)+$/</code> — 20 letters and a character that is none are too much."
+msgstr "<code>symfony/routing</code>（<code>AttributeClassLoader</code>）和 <code>symfony/error-handler</code>（<code>DebugClassLoader</code>）：<code>/^(?:\\\\?[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)+$/</code> —— 20 个字母加上一个不是字母的字符就太多了。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/console</code>, <code>Helper/Table.php</code>: <code>/^&lt;(\\w+|(\\w+=[\\w,]+;?)*)&gt;.+&lt;\\/(\\w+|(\\w+=\\w+;?)*)?&gt;$/</code> — 75 bytes."
+msgstr "<code>symfony/console</code>，<code>Helper/Table.php</code>：<code>/^&lt;(\\w+|(\\w+=[\\w,]+;?)*)&gt;.+&lt;\\/(\\w+|(\\w+=\\w+;?)*)?&gt;$/</code> —— 75 字节。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/finder</code>, <code>DateComparator.php</code>: <code>\\s*(.+?)\\s*$</code> — a run of spaces that ends in something else, on what a developer writes."
+msgstr "<code>symfony/finder</code>，<code>DateComparator.php</code>：<code>\\s*(.+?)\\s*$</code> —— 以其他内容结尾的空格序列，针对开发者编写的内容。"
+
+#. paragraph
+#, fuzzy
+msgid "Each report comes with the input PCRE gives up on: none is a guess. '''"
+msgstr "每个报告都附带 PCRE 放弃的输入：没有一个是猜测。'''"

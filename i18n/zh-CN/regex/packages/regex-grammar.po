@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "regex-grammar"
+msgstr "regex-grammar"
+
+#. paragraph
+#, fuzzy
+msgid "Recursive PCRE patterns as parsers. PCRE tells whether a pattern with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code> matches, but keeps nothing of what its recursions matched. This package turns such a pattern into a grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>, whose named groups are the nodes of a tree, and checks the grammar against PCRE. Patterns are read by <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a>."
+msgstr "递归 PCRE 模式作为解析器。PCRE 会判断带有 <code>(?(DEFINE)…)</code>、<code>(?&amp;name)</code> 或 <code>(?R)</code> 的模式是否匹配，但不会保留其递归匹配的任何内容。此包将此类模式转换为 <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a> 的语法，其命名组为树的节点，并针对 PCRE 检查语法。模式由 <a href=\"https://github.com/EugeneErg/RegularExpression\">eugene-erg/regular-expression</a> 读取。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegexGrammar::from()</code> takes the pattern with its delimiters and modifiers, or a <code>RegularExpression</code>."
+msgstr "<code>RegexGrammar::from()</code> 接受带有分隔符和修饰符的模式，或一个 <code>RegularExpression</code>。"
+
+#. heading
+#, fuzzy
+msgid "How a pattern becomes a grammar"
+msgstr "模式如何转换为语法"
+
+#. table cell
+#, fuzzy
+msgid "In the pattern"
+msgstr "在模式中"
+
+#. table cell
+#, fuzzy
+msgid "In the grammar"
+msgstr "在语法中"
+
+#. table cell
+#, fuzzy
+msgid "the whole pattern"
+msgstr "整个模式"
+
+#. table cell
+#, fuzzy
+msgid "the start rule <code>pattern</code>, the root of the tree (<code>(?R)</code> if a group is named <code>pattern</code>)"
+msgstr "起始规则 <code>pattern</code>，即树的根（如果某个组名为 <code>pattern</code>，则为 <code>(?R)</code>）"
+
+#. table cell
+#, fuzzy
+msgid "a named group <code>(?&lt;sum&gt;…)</code>"
+msgstr "命名组 <code>(?&lt;sum&gt;…)</code>"
+
+#. table cell
+#, fuzzy
+msgid "a rule <code>sum</code> that makes a node <code>sum</code>"
+msgstr "规则 <code>sum</code>，它创建一个名为 <code>sum</code> 的节点"
+
+#. table cell
+#, fuzzy
+msgid "a numbered group that is called, <code>(…)</code> with <code>(?1)</code>"
+msgstr "被调用的编号组，即带有 <code>(?1)</code> 的 <code>(…)</code>"
+
+#. table cell
+#, fuzzy
+msgid "a rule <code>(?1)</code>, which makes no node"
+msgstr "规则 <code>(?1)</code>，它不创建节点"
+
+#. table cell
+#, fuzzy
+msgid "references to these rules"
+msgstr "对这些规则的引用"
+
+#. table cell
+#, fuzzy
+msgid "its groups are rules; it matches nothing"
+msgstr "其组为规则；它不匹配任何内容"
+
+#. table cell
+#, fuzzy
+msgid "everything between the calls"
+msgstr "调用之间的所有内容"
+
+#. table cell
+#, fuzzy
+msgid "PCRE patterns, matched by PCRE with its own backtracking"
+msgstr "由 PCRE 及其自身回溯匹配的 PCRE 模式"
+
+#. paragraph
+#, fuzzy
+msgid "The grammar reads the whole subject, from its start to its end. The modifiers <code>i</code>, <code>m</code>, <code>s</code>, <code>D</code>, <code>U</code> and <code>n</code> reach every part; <code>x</code> is read before."
+msgstr "语法读取整个主体，从开头到结尾。修饰符 <code>i</code>、<code>m</code>、<code>s</code>、<code>D</code>、<code>U</code> 和 <code>n</code> 作用于每个部分；<code>x</code> 在读取前处理。"
+
+#. heading
+#, fuzzy
+msgid "Where a grammar and the pattern part ways"
+msgstr "语法与模式分道扬镳之处"
+
+#. paragraph
+#, fuzzy
+msgid "Where calls meet a choice or a repeat, the grammar does not backtrack, as no PEG does: a branch that matches is taken for good, and a repeat repeats as often as it can. <code>(?&amp;a)|(?&amp;a)y</code> never matches <code>xy</code> as a grammar, where PCRE tries the second branch."
+msgstr "当调用遇到选择或重复时，语法不进行回溯，如同所有 PEG 一样：匹配的分支会被最终采纳，重复会尽可能多次重复。作为语法，<code>(?&amp;a)|(?&amp;a)y</code> 永远不会匹配 <code>xy</code>，而 PCRE 会尝试第二个分支。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>mismatches()</code> reads strings the pattern matches, and near misses, with the grammar and with the pattern matched whole, and returns the subjects they read differently, shortest first. Put the longer branch first when it finds some. An empty list is a good sign, not a proof; <code>$samples</code> and <code>$seed</code> say how many strings are tried and which."
+msgstr "<code>mismatches()</code> 读取模式匹配的字符串和近似匹配项，使用语法和完整匹配的模式，并返回读取不同的主体，按长度从短到长排序。当它找到一些时，请将较长的分支放在前面。空列表是一个好迹象，而非证明；<code>$samples</code> 和 <code>$seed</code> 决定尝试多少字符串以及尝试哪些。"
+
+#. heading
+#, fuzzy
+msgid "What a grammar cannot say"
+msgstr "语法无法表达的内容"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ConversionException</code> is thrown for:"
+msgstr "以下情况会抛出 <code>ConversionException</code>："
+
+#. list item
+#, fuzzy
+msgid "a backreference, <code>\\1</code> or <code>\\k&lt;name&gt;</code>: it matches text found before;"
+msgstr "反向引用，<code>\\1</code> 或 <code>\\k&lt;name&gt;</code>：它匹配之前找到的文本；"
+
+#. list item
+#, fuzzy
+msgid "a condition other than <code>DEFINE</code>, <code>(?(1)…|…)</code>;"
+msgstr "除 <code>DEFINE</code> 以外的条件，<code>(?(1)…|…)</code>；"
+
+#. list item
+#, fuzzy
+msgid "a call that gives back groups, <code>(?1(2))</code>;"
+msgstr "返回组的调用，<code>(?1(2))</code>；"
+
+#. list item
+#, fuzzy
+msgid "a lazy repeat or a lookbehind around calls;"
+msgstr "调用周围的惰性重复或后行断言；"
+
+#. list item
+#, fuzzy
+msgid "modifiers that change between calls, <code>(?i)</code> or <code>(?i:…)</code>, and start options such as <code>(*UCP)</code>."
+msgstr "调用之间变化的修饰符，<code>(?i)</code> 或 <code>(?i:…)</code>，以及诸如 <code>(*UCP)</code> 之类的启动选项。"
+
+#. paragraph
+#, fuzzy
+msgid "Backreferences and conditions are refused anywhere in the pattern. A lazy repeat, a lookbehind or a modifier inside a part between calls is PCRE's and works as usual."
+msgstr "反向引用和条件在模式中的任何位置都会被拒绝。调用之间部分中的惰性重复、后行断言或修饰符属于 PCRE 并照常工作。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

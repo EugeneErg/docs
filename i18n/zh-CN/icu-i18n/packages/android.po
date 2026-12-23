@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Android resources formatter"
+msgstr "Android 资源格式化程序"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> files for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: import the strings of an app, export translations that the app uses natively, with <code>getString()</code> and <code>getQuantityString()</code>."
+msgstr "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> 文件用于 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>：导入应用的字符串，导出应用原生使用的翻译，并使用 <code>getString()</code> 和 <code>getQuantityString()</code>。"
+
+#. heading
+#, fuzzy
+msgid "Two formatters"
+msgstr "两个格式化程序"
+
+#. table cell
+#, fuzzy
+msgid "Strings in the file"
+msgstr "文件中的字符串"
+
+#. table cell
+#, fuzzy
+msgid "printf: <code>Hi %1$s, %2$d new</code>"
+msgstr "printf: <code>Hi %1$s, %2$d new</code>"
+
+#. table cell
+#, fuzzy
+msgid "ICU: <code>Hi {name}, {count, plural, …}</code>"
+msgstr "ICU: <code>Hi {name}, {count, plural, …}</code>"
+
+#. table cell
+#, fuzzy
+msgid "The app formats with"
+msgstr "应用使用的格式化程序"
+
+#. table cell
+#, fuzzy
+msgid "<code>android.icu.text.MessageFormat</code> (API 24+)"
+msgstr "<code>android.icu.text.MessageFormat</code> (API 24+)"
+
+#. table cell
+#, fuzzy
+msgid "Plurals"
+msgstr "复数"
+
+#. table cell
+#, fuzzy
+msgid "an ICU plural inside a <code>&lt;string&gt;</code>"
+msgstr "在 <code>&lt;string&gt;</code> 中的 ICU 复数"
+
+#. table cell
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, two plurals"
+msgstr "<code>select</code>、<code>selectordinal</code>、两个复数"
+
+#. table cell
+#, fuzzy
+msgid "refused: native resources have none"
+msgstr "拒绝：原生资源中没有"
+
+#. table cell
+#, fuzzy
+msgid "yes"
+msgstr "是"
+
+#. paragraph
+#, fuzzy
+msgid "Native Android resources have no <code>select</code>: a message with one fails in <code>AndroidXmlFormatter</code> with the resource name. Write such strings as ICU with <code>AndroidIcuXmlFormatter</code>, as Google advises for gender and other selects. The grammatical gender of the user (Android 14, <code>values-fr-feminine/</code>) is a set of resource folders, not a select, and is not supported yet."
+msgstr "原生 Android 资源没有 <code>select</code>：带有一个 select 的消息在 <code>AndroidXmlFormatter</code> 中会因资源名称而失败。请使用 <code>AndroidIcuXmlFormatter</code> 将此类字符串编写为 ICU，如 Google 对性别和其他 select 所建议的那样。用户的语法性别（Android 14，<code>values-fr-feminine/</code>）是一组资源文件夹，而不是 select，目前尚不受支持。"
+
+#. heading
+#, fuzzy
+msgid "What is handled"
+msgstr "处理的内容"
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b> are resolved on import and written back on export: <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. An apostrophe is always escaped on export, because an unescaped one breaks the build. Whitespace collapses as aapt collapses it, and <code>\"quoted\"</code> spans keep their spaces. Spaces that aapt would drop are written as <code>\\u0020</code>."
+msgstr "<b>转义序列</b> 在导入时解析，并在导出时写回：<code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>。导出时总是转义单引号，因为未转义的单引号会破坏构建。空白符会像 aapt 一样折叠，而 <code>\"quoted\"</code> 跨度保留其空格。aapt 会丢弃的空格写为 <code>\\u0020</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Markup</b> stays in the text: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. Both formatters implement <code>MarkupFormatterInterface</code> (core 4.4), so the translator keeps it: providers see only the words, every tag is a placeholder that must come back once and nest, <code>&lt;xliff:g&gt;</code> with its content (<code>%1$s</code>, an example) is not translated, and a translation with other markup is not imported. CDATA is words: its HTML is text, and a translation writes it escaped (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), which is the same string to Android. If a provider breaks a tag, the text is written escaped, so the app still builds."
+msgstr "<b>标记</b> 保留在文本中：<code>&lt;b&gt;</code>、<code>&lt;i&gt;</code>、<code>&lt;a href&gt;</code>、<code>&lt;xliff:g&gt;</code>、CDATA、<code>&amp;amp;</code>。两个格式化程序都实现了 <code>MarkupFormatterInterface</code>（核心 4.4），因此翻译器会保留它：提供者只看到单词，每个标记都是必须按原样返回并正确嵌套的占位符，<code>&lt;xliff:g&gt;</code> 及其内容（<code>%1$s</code>，示例）不翻译，且带有其他标记的翻译不会被导入。CDATA 是单词：其 HTML 是文本，翻译会将其写为转义形式（<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>），这对 Android 来说是相同的字符串。如果提供者破坏了标记，文本会被写为转义形式，因此应用仍可构建。"
+
+#. list item
+#, fuzzy
+msgid "<b>Not imported</b>: <code>translatable=\"false\"</code>, references (<code>@string/other</code>, <code>?attr/x</code>) and other resource types (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). These are not texts to translate."
+msgstr "<b>不导入</b>：<code>translatable=\"false\"</code>、引用（<code>@string/other</code>、<code>?attr/x</code>）和其他资源类型（<code>dimen</code>、<code>color</code>、<code>integer-array</code>）。这些不是要翻译的文本。"
+
+#. list item
+#, fuzzy
+msgid "<b>printf ↔ ICU</b> comes from <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> in its Java dialect. <code>%1$.2f</code> becomes <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>, which prints exactly what Android prints. Formats without an exact ICU counterpart (<code>%x</code>, <code>%5d</code>, <code>%e</code>) fail with the resource name, not silently."
+msgstr "<b>printf ↔ ICU</b> 来自 <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> 的 Java 方言。<code>%1$.2f</code> 变为 <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>，这与 Android 打印的完全一致。没有确切 ICU 对应项的格式（<code>%x</code>、<code>%5d</code>、<code>%e</code>）会因资源名称而失败，而不会静默失败。"
+
+#. list item
+#, fuzzy
+msgid "<b>Plain text</b>: <code>50% off</code>, or <code>formatted=\"false\"</code>, is not a format. It is imported as text, and a text with <code>%</code> and no arguments is exported with <code>formatted=\"false\"</code>."
+msgstr "<b>纯文本</b>：<code>50% off</code> 或 <code>formatted=\"false\"</code> 不是格式。它作为文本导入，而带有 <code>%</code> 且无参数的文本会导出为 <code>formatted=\"false\"</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Plurals</b>: <code>&lt;plurals name=\"files\"&gt;</code> becomes <code>{files, plural, one {…} other {…}}</code>. In Android the quantity is a separate argument of <code>getQuantityString()</code>, so the selector is named after the resource and the items keep their own <code>%1$d</code>. All CLDR categories (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) map one to one."
+msgstr "<b>复数</b>：<code>&lt;plurals name=\"files\"&gt;</code> 变为 <code>{files, plural, one {…} other {…}}</code>。在 Android 中，数量是 <code>getQuantityString()</code> 的单独参数，因此选择器以资源命名，项目保留其自身的 <code>%1$d</code>。所有 CLDR 类别（<code>zero</code>、<code>one</code>、<code>two</code>、<code>few</code>、<code>many</code>、<code>other</code>）一一映射。"
+
+#. list item
+#, fuzzy
+msgid "<b>A plural inside a sentence</b> (<code>You have {0, plural, …} in {1}</code>) is moved to the top on export, since <code>&lt;plurals&gt;</code> covers a whole string. <code>#</code> of a numbered selector becomes <code>%1$d</code>."
+msgstr "<b>句子中的复数</b>（<code>You have {0, plural, …} in {1}</code>）在导出时移至顶部，因为 <code>&lt;plurals&gt;</code> 覆盖整个字符串。编号选择器的 <code>#</code> 变为 <code>%1$d</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "What Android cannot express fails with the resource name instead of being changed: <code>select</code>, <code>selectordinal</code>, two plurals in one string, exact numbers (<code>=0</code>), an offset, named variables, and <code>#</code> of a named selector."
+msgstr "Android 无法表达的内容会因资源名称而失败，而不是被更改：<code>select</code>、<code>selectordinal</code>、一个字符串中的两个复数、精确数字（<code>=0</code>）、偏移量、命名变量，以及命名选择器的 <code>#</code>。"
+
+#. heading
+#, fuzzy
+msgid "Version 1.0.0"
+msgstr "版本 1.0.0"
+
+#. paragraph
+#, fuzzy
+msgid "Do not use 1.0.0. It passed messages to the translator as strings, which the translator stores as plain text, so <code>Hello %1$s</code> came back as <code>Hello {0}</code>. 2.0 works with translator 3.0, and a test runs the whole import and export path through the real translator."
+msgstr "不要使用 1.0.0。它将消息作为字符串传递给翻译器，翻译器将其存储为纯文本，因此 <code>Hello %1$s</code> 会变回 <code>Hello {0}</code>。2.0 与翻译器 3.0 配合使用，并且一个测试会运行整个导入和导出路径，使用真实的翻译器。"
+
+#. heading
+#, fuzzy
+msgid "Updating a file"
+msgstr "更新文件"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> (core 3.1) writes the texts into the file as it is:"
+msgstr "<code>updateFile()</code>（核心 3.1）将文本写入文件，保持其原样："
+
+#. list item
+#, fuzzy
+msgid "a resource that already says the same is not touched: its escaping, CDATA and printf form (<code>%s</code> rather than <code>%1$s</code>) stay;"
+msgstr "已表达相同含义的资源不被触动：其转义、CDATA 和 printf 形式（<code>%s</code> 而非 <code>%1$s</code>）保持不变；"
+
+#. list item
+#, fuzzy
+msgid "a changed resource keeps its element and attributes (<code>tools:ignore</code>…); one that changed its kind (a string that became plurals) is replaced;"
+msgstr "更改的资源保留其元素和属性（<code>tools:ignore</code>…）；更改了类型的资源（字符串变为复数）会被替换；"
+
+#. list item
+#, fuzzy
+msgid "comments, <code>translatable=\"false\"</code> strings, references and other resources (<code>dimen</code>, <code>integer-array</code>…) stay;"
+msgstr "注释、<code>translatable=\"false\"</code> 字符串、引用和其他资源（<code>dimen</code>、<code>integer-array</code>…）保持不变；"
+
+#. list item
+#, fuzzy
+msgid "resources no longer in the source are removed; new ones are written after the resource before them in the source, in its order."
+msgstr "不再存在于源中的资源被移除；新资源写在源中其前面的资源之后，按其顺序。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code> builds the file from the translator's tree: comments, <code>tools:</code> attributes and the resources that are not strings are not in it."
+msgstr "<code>getFile()</code> 从翻译器的树中构建文件：注释、<code>tools:</code> 属性和非字符串资源不在其中。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "支持的版本"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "版本"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "自"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "错误修复"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "安全修复"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "直到 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "直到 2028-12-01"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-01"
+msgstr "直到 2027-06-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "行所承诺的内容以及如何报告漏洞：<a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">支持政策</a> 和 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">安全政策</a>。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Classes and objects"
+msgstr "类和对象"
+
+#. paragraph
+#, fuzzy
+msgid "A class can carry its own rules: attributes on its public properties. <code>Assert::attributes()</code> checks data against them, and <code>Assert::hydrate()</code> checks and then builds the object."
+msgstr "类可以携带自己的规则：其公共属性上的特性。<code>Assert::attributes()</code> 针对它们检查数据，而 <code>Assert::hydrate()</code> 检查然后构建对象。"
+
+#. heading
+#, fuzzy
+msgid "What the types say"
+msgstr "类型所说的"
+
+#. paragraph
+#, fuzzy
+msgid "The type of a property is a rule of its own, before its attributes:"
+msgstr "属性的类型本身就是一条规则，在其特性之前："
+
+#. list item
+#, fuzzy
+msgid "a key that may be missing has a default or is nullable; the rest must exist, and a missing one is reported as <code>exists</code>;"
+msgstr "一个可能缺失的键有默认值或可为 null；其余必须存在，缺失的会报告为 <code>exists</code>；"
+
+#. list item
+#, fuzzy
+msgid "<code>int</code>, <code>string</code>, <code>bool</code>, <code>array</code> are checked strictly; <code>float</code> takes an int too, as PHP does;"
+msgstr "<code>int</code>、<code>string</code>、<code>bool</code>、<code>array</code> 会被严格检查；<code>float</code> 也接受 int，如同 PHP 所做的那样；"
+
+#. list item
+#, fuzzy
+msgid "a class of yours is checked by its own attributes (data as an array, or an object of it); a class inside itself works;"
+msgstr "你自己的类由其自身的特性检查（数据作为数组，或它的一个对象）；类内部自身也可行；"
+
+#. list item
+#, fuzzy
+msgid "an enum takes its case, or one of its values; an enum with no values, the name of a case;"
+msgstr "枚举取其用例，或其一值；无值的枚举，取用例的名称；"
+
+#. list item
+#, fuzzy
+msgid "a date (<code>DateTimeImmutable</code>, <code>DateTimeInterface</code>) takes an object, or a string of JSON Schema's <code>date-time</code> or <code>date</code>; with <code>#[Date]</code>, <code>#[DateTime]</code> or <code>#[DateFormat('d.m.Y')]</code> the attribute tells its format;"
+msgstr "日期（<code>DateTimeImmutable</code>、<code>DateTimeInterface</code>）取一个对象，或 JSON Schema 的 <code>date-time</code> 或 <code>date</code> 字符串；使用 <code>#[Date]</code>、<code>#[DateTime]</code> 或 <code>#[DateFormat('d.m.Y')]</code> 时，特性告知其格式；"
+
+#. list item
+#, fuzzy
+msgid "a collection of <a href=\"/collections/\">eugeneerg/collections</a> is checked by the types it declares: each element, and each key of a map;"
+msgstr "<a href=\"/collections/\">eugeneerg/collections</a> 的集合由其声明的类型检查：每个元素，以及映射的每个键；"
+
+#. list item
+#, fuzzy
+msgid "a class of PHP other than a date (<code>SplFileInfo</code>, an uploaded file), an interface or an abstract class takes only an object of it: nothing is built of an array;"
+msgstr "PHP 中除日期外的类（<code>SplFileInfo</code>、上传的文件）、接口或抽象类仅取其对象：不会从数组构建任何东西；"
+
+#. list item
+#, fuzzy
+msgid "a union with a class is not checked by its type."
+msgstr "与类的联合类型不按其类型检查。"
+
+#. heading
+#, fuzzy
+msgid "Attributes"
+msgstr "特性"
+
+#. paragraph
+#, fuzzy
+msgid "One attribute per rule, named as the rule: <code>#[A\\Length(1, 36)]</code>, <code>#[A\\Regex('/^[A-Z]+$/')]</code>, <code>#[A\\Between(1, 100)]</code>, <code>#[A\\In(['a', 'b'])]</code>, <code>#[A\\Email]</code>, <code>#[A\\ByteLength(max: 64)]</code>, <code>#[A\\MimeType('image/*')]</code> and the <a href=\"./rules\">rest</a>. Three are about structure:"
+msgstr "每条规则一个特性，按规则命名：<code>#[A\\Length(1, 36)]</code>、<code>#[A\\Regex('/^[A-Z]+$/')]</code>、<code>#[A\\Between(1, 100)]</code>、<code>#[A\\In(['a', 'b'])]</code>、<code>#[A\\Email]</code>、<code>#[A\\ByteLength(max: 64)]</code>、<code>#[A\\MimeType('image/*')]</code> 和 <a href=\"./rules\">其余</a>。三个关于结构："
+
+#. paragraph
+#, fuzzy
+msgid "<code>A\\Field</code> refers to a sibling property; a default of a property counts when the key is missing."
+msgstr "<code>A\\Field</code> 指向一个同级属性；属性的默认值在键缺失时生效。"
+
+#. heading
+#, fuzzy
+msgid "Keys other than the names"
+msgstr "非名称的键"
+
+#. paragraph
+#, fuzzy
+msgid "The data may name a property otherwise: <code>#[From]</code> on the property, or <code>#[Keys]</code> on the class for all of them."
+msgstr "数据可以以其他方式命名属性：属性上的 <code>#[From]</code>，或类上的 <code>#[Keys]</code> 用于所有属性。"
+
+#. paragraph
+#, fuzzy
+msgid "The checks and their messages use the key (<code>mail must be an email address</code>), <code>A\\Field('firstName')</code> reads it, <code>hydrate()</code> takes it and <code>extract()</code> writes it. A parameter of the constructor that is no property takes <code>#[From]</code> too."
+msgstr "检查及其消息使用键（<code>mail must be an email address</code>），<code>A\\Field('firstName')</code> 读取它，<code>hydrate()</code> 获取它，<code>extract()</code> 写入它。构造函数中不是属性的参数也采用 <code>#[From]</code>。"
+
+#. heading
+#, fuzzy
+msgid "Keys of no property"
+msgstr "无属性的键"
+
+#. paragraph
+#, fuzzy
+msgid "By default they are let by: a class also reads the answers of an API, which may add fields any day. For data your own clients send, refuse them, or a typo in an optional key passes unseen:"
+msgstr "默认情况下它们被允许：类也读取 API 的响应，响应可能随时添加字段。对于你自己的客户端发送的数据，拒绝它们，否则可选键中的拼写错误将不被察觉："
+
+#. paragraph
+#, fuzzy
+msgid "Each class tells it for itself, a class inside too. An object given instead of an array is not checked for it. In a request it is about the keys of the body: parameters of the query, headers and cookies are never refused. In the OpenAPI document it is <code>additionalProperties: false</code>."
+msgstr "每个类自行决定，嵌套类也是如此。传入对象而非数组时，不会对此进行检查。在请求中，这涉及正文的键：查询参数、标头和 Cookie 永远不会被拒绝。在 OpenAPI 文档中，它是 <code>additionalProperties: false</code>。"
+
+#. heading
+#, fuzzy
+msgid "Building the object"
+msgstr "构建对象"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Assert::hydrate(Order::class, $data, $message = null)</code> checks first and throws what <a href=\"./violations#the-exception\"><code>assert()</code></a> throws, so the object is built only from data that passed:"
+msgstr "<code>Assert::hydrate(Order::class, $data, $message = null)</code> 首先检查并抛出 <a href=\"./violations#the-exception\"><code>assert()</code></a> 抛出的内容，因此对象仅由通过检查的数据构建："
+
+#. list item
+#, fuzzy
+msgid "the constructor takes the keys by name, and nothing is set after it. A public property it does not take is its own to fill: it need not be in the data, and stays as the constructor made it when it is, so <code>admin: true</code> in a request makes nobody an admin;"
+msgstr "构造函数按名称获取键，之后不再设置任何内容。它不获取的公共属性由其自身填充：数据中无需包含它，如果包含，它保持构造函数设定的状态，因此请求中的 <code>admin: true</code> 不会让任何人成为管理员；"
+
+#. list item
+#, fuzzy
+msgid "an array becomes the class of its property; of a union of classes, the class whose attributes it passes;"
+msgstr "数组成为其属性的类；对于类的联合，成为其属性通过的那个类；"
+
+#. list item
+#, fuzzy
+msgid "a value becomes the case of a backed enum, a string a date (in the format of <code>#[DateFormat]</code>);"
+msgstr "值成为支持枚举的用例，字符串成为日期（按 <code>#[DateFormat]</code> 的格式）；"
+
+#. list item
+#, fuzzy
+msgid "an array of a collection becomes the collection, its elements built too;"
+msgstr "集合的数组成为集合，其元素也被构建；"
+
+#. list item
+#, fuzzy
+msgid "the elements of <code>#[Each(Line::class)]</code> become <code>Line</code>, in arrays of arrays too; those of an enum its cases, those of a date dates. <code>list&lt;Line&gt;</code> in the PHPDoc is not read: <a href=\"./phpstan#elements-only-the-phpdoc-names\">PHPStan reports</a> a list where only it names the class;"
+msgstr "<code>#[Each(Line::class)]</code> 的元素成为 <code>Line</code>，在嵌套数组中也是如此；枚举的元素成为其用例，日期的元素成为日期。PHPDoc 中的 <code>list&lt;Line&gt;</code> 不被读取：<a href=\"./phpstan#elements-only-the-phpdoc-names\">PHPStan 报告</a> 一个列表，而仅由它命名类；"
+
+#. list item
+#, fuzzy
+msgid "an object of the class is returned as it is."
+msgstr "类的对象按原样返回。"
+
+#. paragraph
+#, fuzzy
+msgid "A property the constructor leaves with no value is a <code>LogicException</code>, and so are data for a class with no constructor: the mistake is in the class, not in the data. <code>Assert::attributes()</code> alone checks an array for such a class all the same."
+msgstr "构造函数未赋值的属性是 <code>LogicException</code>，没有构造函数的类的数据也是如此：错误在类中，而非数据中。<code>Assert::attributes()</code> 单独检查数组，对这类类同样适用。"
+
+#. heading
+#, fuzzy
+msgid "Back to the data"
+msgstr "返回数据"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Assert::extract($object)</code> gives the data <code>hydrate()</code> takes back: the public properties at their keys, the objects inside as their data, a case as its value (or its name), a date in the format of its attribute (<code>#[Date]</code> as <code>2026-12-12</code>, <code>#[DateFormat]</code> in its own, RFC 3339 by default), a collection as an array, a file as it is. Nothing is checked: the object is built already."
+msgstr "<code>Assert::extract($object)</code> 返回 <code>hydrate()</code> 接收的数据：公共属性在其键处，内部对象作为其数据，用例作为其值（或名称），日期按其特性格式（<code>#[Date]</code> 为 <code>2026-12-12</code>，<code>#[DateFormat]</code> 为其自身格式，默认 RFC 3339），集合作为数组，文件按原样。不进行检查：对象已构建。"
+
+#. paragraph
+#, fuzzy
+msgid "One class then describes a request and a response, and <a href=\"/assert/packages/open-api\">eugene-erg/assert-open-api</a> makes its schema with the same keys."
+msgstr "一个类随后描述请求和响应，<a href=\"/assert/packages/open-api\">eugene-erg/assert-open-api</a> 使用相同的键生成其架构。"
+
+#. heading
+#, fuzzy
+msgid "Rules from the documentation"
+msgstr "文档中的规则"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"/assert/packages/open-api\">eugene-erg/assert-open-api</a> writes these classes from an OpenAPI document: one class per schema, with the attributes that check it, and what an attribute cannot say listed in its comment. Keys such as <code>user_name</code> become camelCase properties with <code>#[Keys]</code> or <code>#[From]</code>, so the data keeps its keys."
+msgstr "<a href=\"/assert/packages/open-api\">eugene-erg/assert-open-api</a> 从 OpenAPI 文档编写这些类：每个架构一个类，带有检查它的特性，以及特性无法表达的内容列在其注释中。如 <code>user_name</code> 的键通过 <code>#[Keys]</code> 或 <code>#[From]</code> 成为 camelCase 属性，因此数据保留其键。"
+
+#. paragraph
+#, fuzzy
+msgid "It goes the other way too: the classes become schemas of the document."
+msgstr "反之亦然：类成为文档的架构。"

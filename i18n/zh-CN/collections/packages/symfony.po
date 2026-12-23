@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/collections-symfony"
+msgstr "eugeneerg/collections-symfony"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://symfony.com\">Symfony</a> integration for <a href=\"https://github.com/EugeneErg/Collections\">eugeneerg/collections</a>: immutable typed collections in Serializer and in <code>dump()</code>."
+msgstr "<a href=\"https://symfony.com\">Symfony</a> 与 <a href=\"https://github.com/EugeneErg/Collections\">eugeneerg/collections</a> 的集成：在 Serializer 和 <code>dump()</code> 中使用不可变类型化集合。"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/README.ru.md\">Русская версия</a> · <a href=\"https://eugeneerg.github.io/docs/collections/\">Documentation</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/README.ru.md\">俄文版</a> · <a href=\"https://eugeneerg.github.io/docs/collections/\">文档</a>"
+
+#. heading
+#, fuzzy
+msgid "Why"
+msgstr "为什么"
+
+#. paragraph
+#, fuzzy
+msgid "Symfony Serializer turns a collection into JSON without help, but cannot turn JSON back into one: <code>ObjectNormalizer</code> reads a JSON list as object properties and silently returns an empty collection, and with a generic PHPDoc it passes a plain array to the constructor. There is no attribute or tag for this. <code>CollectionDenormalizer</code> fixes that."
+msgstr "Symfony Serializer 可以将集合转换为 JSON，但无法将 JSON 转换回集合：<code>ObjectNormalizer</code> 将 JSON 列表读取为对象属性并静默返回空集合，而使用泛型 PHPDoc 时，它会将普通数组传递给构造函数。没有为此设计的属性或标签。<code>CollectionDenormalizer</code> 修复了此问题。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>dump()</code> shows a collection's internal hashes next to its elements. <code>CollectionCaster</code> shows only the elements."
+msgstr "<code>dump()</code> 会在集合元素旁显示其内部哈希值。<code>CollectionCaster</code> 仅显示元素。"
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "安装"
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, Symfony 6.4, 7 or 8."
+msgstr "PHP 8.2+，Symfony 6.4、7 或 8。"
+
+#. heading
+#, fuzzy
+msgid "Serializer"
+msgstr "Serializer"
+
+#. paragraph
+#, fuzzy
+msgid "In a Symfony application with autoconfiguration, register the service; it gets the <code>serializer.normalizer</code> tag and runs before <code>ObjectNormalizer</code>:"
+msgstr "在启用自动配置的 Symfony 应用程序中，注册该服务；它将获得 <code>serializer.normalizer</code> 标签并在 <code>ObjectNormalizer</code> 之前运行："
+
+#. paragraph
+#, fuzzy
+msgid "Standalone, put it before <code>ObjectNormalizer</code>:"
+msgstr "独立使用时，将其放在 <code>ObjectNormalizer</code> 之前："
+
+#. paragraph
+#, fuzzy
+msgid "Collections work anywhere the serializer goes: as the root type, as a typed property of a DTO, in <code>#[MapRequestPayload]</code>."
+msgstr "集合可在 Serializer 可用的任何地方使用：作为根类型、作为 DTO 的类型化属性、在 <code>#[MapRequestPayload]</code> 中。"
+
+#. list item
+#, fuzzy
+msgid "Each element is denormalized by the serializer into the type the collection declares, so enums, dates and your objects use their usual normalizers. Nested collections (<code>ImmutableMap&lt;string, Users&gt;</code>) are built too."
+msgstr "每个元素都会被 Serializer 转换为集合声明的类型，因此枚举、日期和您的对象会使用其常规 normalizer。嵌套集合（如 <code>ImmutableMap&lt;string, Users&gt;</code>）也会被构建。"
+
+#. list item
+#, fuzzy
+msgid "For a union of classes (<code>Cat|Dog</code>) each class is tried in order; the first that can be built wins. <code>Users|null</code> accepts <code>null</code> as is."
+msgstr "对于类的联合（如 <code>Cat|Dog</code>），每个类会按顺序尝试；第一个可构建的类获胜。<code>Users|null</code> 会原样接受 <code>null</code>。"
+
+#. list item
+#, fuzzy
+msgid "The collection is built through its factory: element types and invariants are checked."
+msgstr "集合通过其工厂构建：会检查元素类型和不变量。"
+
+#. list item
+#, fuzzy
+msgid "Wrong data becomes <code>NotNormalizableValueException</code> with the path (<code>order.lines[2]</code>). With <code>COLLECT_DENORMALIZATION_ERRORS</code>, as in <code>#[MapRequestPayload]</code>, it is reported like any other invalid field. Exceptions from your invariants are not wrapped: they are your domain's to translate."
+msgstr "错误数据会变成带路径（如 <code>order.lines[2]</code>）的 <code>NotNormalizableValueException</code>。使用 <code>COLLECT_DENORMALIZATION_ERRORS</code> 时（如在 <code>#[MapRequestPayload]</code> 中），它会像任何其他无效字段一样被报告。来自您不变量的异常不会被包装：它们由您的领域负责翻译。"
+
+#. paragraph
+#, fuzzy
+msgid "Serialization needs nothing extra: collections are <code>JsonSerializable</code> and iterable."
+msgstr "序列化无需额外配置：集合是 <code>JsonSerializable</code> 且可迭代的。"
+
+#. heading
+#, fuzzy
+msgid "dump()"
+msgstr "dump()"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing to configure: when <code>symfony/var-dumper</code> is installed, the caster is registered by Composer's autoloader, so <code>dump()</code>, the profiler and the debug toolbar show"
+msgstr "无需配置：安装 <code>symfony/var-dumper</code> 后，caster 会由 Composer 的自动加载器注册，因此 <code>dump()</code>、分析器和调试工具栏会显示"
+
+#. paragraph
+#, fuzzy
+msgid "If you create cloners before the autoloader runs, call <code>CollectionCaster::register()</code> or pass <code>CollectionCaster::CASTERS</code> to <code>VarCloner::addCasters()</code>."
+msgstr "如果在自动加载器运行前创建了 cloner，请调用 <code>CollectionCaster::register()</code> 或将 <code>CollectionCaster::CASTERS</code> 传递给 <code>VarCloner::addCasters()</code>。"
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "版本控制"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://semver.org/\">Semantic Versioning</a>. The public API is the two classes above and <code>CollectionCaster::CASTERS</code>."
+msgstr "<a href=\"https://semver.org/\">语义化版本控制</a>。公共 API 是上述两个类以及 <code>CollectionCaster::CASTERS</code>。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"
+
+#. paragraph
+#, fuzzy
+msgid "CI also runs the tests on PHP 8.2–8.5 with the lowest and the highest dependencies, and mutation testing with Infection at 100% MSI."
+msgstr "CI 还会在 PHP 8.2–8.5 上使用最低和最高依赖项运行测试，并使用 Infection 进行 100% MSI 的变异测试。"
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "许可证"
+
+#. paragraph
+#, fuzzy
+msgid "MIT, see <a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/LICENSE\">LICENSE</a>."
+msgstr "MIT，请参阅 <a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/LICENSE\">LICENSE</a>。"

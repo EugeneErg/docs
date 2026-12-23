@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "References"
+msgstr "引用"
+
+#. paragraph
+#, fuzzy
+msgid "There is no <code>$ref</code> string to write in this package. A reference is the object itself: put it into a section of <code>components</code>, use the same instance somewhere else, and the builder prints a <code>$ref</code> there."
+msgstr "此包中没有可写入的 <code>$ref</code> 字符串。引用即对象本身：将其放入 <code>components</code> 的某个部分，在其他地方使用同一实例，构建器会在该处输出 <code>$ref</code>。"
+
+#. heading
+#, fuzzy
+msgid "Components and identity"
+msgstr "组件与标识"
+
+#. paragraph
+#, fuzzy
+msgid "<code>x404</code> is printed as <code>$ref: \"#/components/responses/NotFound\"</code>, and inside <code>NotFound</code> the schema as <code>$ref: \"#/components/schemas/Error\"</code>."
+msgstr "<code>x404</code> 输出为 <code>$ref: \"#/components/responses/NotFound\"</code>，并在 <code>NotFound</code> 内将架构输出为 <code>$ref: \"#/components/schemas/Error\"</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by <b>identity</b>, not by value. Two schemas that print the same are still two schemas, and one that is not in <code>components</code> is written out in full wherever it is used — which is what you want for a small inline schema and the reason to register a shared one."
+msgstr "对象按 <b>标识</b> 比较，而非按值。两个输出相同的架构仍是两个架构，而不在 <code>components</code> 中的架构会在每处使用时完整写出——这正是你对小型内联架构所期望的，也是注册共享架构的原因。"
+
+#. paragraph
+#, fuzzy
+msgid "Every section of <code>components</code> works this way: <code>schemas</code>, <code>responses</code>, <code>parameters</code>, <code>examples</code>, <code>requestBodies</code>, <code>headers</code>, <code>securitySchemes</code>, <code>links</code>, <code>callbacks</code> and, in 3.1, <code>pathItems</code>."
+msgstr "<code>components</code> 的每个部分都是这样工作的：<code>schemas</code>、<code>responses</code>、<code>parameters</code>、<code>examples</code>、<code>requestBodies</code>、<code>headers</code>、<code>securitySchemes</code>、<code>links</code>、<code>callbacks</code>，以及 3.1 中的 <code>pathItems</code>。"
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "多个文件"
+
+#. paragraph
+#, fuzzy
+msgid "Hand the builder several documents, and a reference into another file carries its name:"
+msgstr "将多个文档交给构建器，对另一文件的引用会携带其名称："
+
+#. paragraph
+#, fuzzy
+msgid "Documents that refer to each other have to be of the same version: a 3.0 document pointing into a 3.1 one would read 3.1 schemas as 3.0. The build refuses that and names both files. One <code>Builder</code> may still hold a 3.0 and a 3.1 document side by side as long as they do not refer to each other."
+msgstr "互相引用的文档必须为同一版本：3.0 文档指向 3.1 文档会将 3.1 架构读作 3.0。构建会拒绝此情况并指出两个文件。一个 <code>Builder</code> 仍可同时持有一个 3.0 和一个 3.1 文档，只要它们互不引用。"
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "每个对象一个文件"
+
+#. paragraph
+#, fuzzy
+msgid "A description may also keep single objects in files of their own — a schema, a path item, a response — the way <code>redocly split</code> lays it out. Pass such an object beside the documents, under its file name:"
+msgstr "描述还可以将单个对象保存在各自的文件中——一个模式、一个路径项、一个响应——就像 <code>redocly split</code> 所做的那样。将此类对象与文档一起传递，使用其文件名："
+
+#. paragraph
+#, fuzzy
+msgid "Every use of the object becomes a reference to its file, relative to the file it stands in: in <code>openapi.yaml</code> the path is <code>$ref: paths/users.yaml</code> and the declaration of <code>User</code> is <code>$ref: schemas/User.yaml</code>; a schema that refers to itself is <code>$ref: \"#\"</code>; an operation without an id is reached by <code>operationRef: paths/users.yaml#/get</code>."
+msgstr "对象的每次使用都会变成对其文件的引用，路径相对于所在文件：在 <code>openapi.yaml</code> 中路径为 <code>$ref: paths/users.yaml</code>，<code>User</code> 的声明为 <code>$ref: schemas/User.yaml</code>；自引用架构为 <code>$ref: \"#\"</code>；无 ID 的操作通过 <code>operationRef: paths/users.yaml#/get</code> 访问。"
+
+#. paragraph
+#, fuzzy
+msgid "Such a file has no <code>openapi</code> field and so no version of its own: it is written in the version of the document that refers to it, and documents of different versions cannot share it. One object passed as two files is kept in the first, and the second becomes a reference to it. <code>Reader::readDescription()</code> reads such a description back — see <a href=\"./reading#a-file-per-object\">Reading documents</a>."
+msgstr "此类文件没有 <code>openapi</code> 字段，因此没有自己的版本：它按引用它的文档的版本编写，不同版本的文档无法共享它。一个对象作为两个文件传递时，保留在第一个文件中，第二个文件变为对它的引用。<code>Reader::readDescription()</code> 会读回此类描述——参见 <a href=\"./reading#a-file-per-object\">读取文档</a>。"
+
+#. heading
+#, fuzzy
+msgid "A reference with a description of its own"
+msgstr "带有自身描述的引用"
+
+#. paragraph
+#, fuzzy
+msgid "When a use has to say something different from the component, wrap it in <code>Reference</code>. In 3.1 a reference may carry its own <code>summary</code> and <code>description</code>:"
+msgstr "当使用处需要表达与组件不同的内容时，用 <code>Reference</code> 包装。在 3.1 中，引用可携带自身的 <code>summary</code> 和 <code>description</code>："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reference</code> takes the target object too, so there is still only one way to refer to something. It works for schemas, responses, request bodies, parameters, headers, examples, links and path items. 3.0 has no such override: there the build refuses a <code>Reference</code> with a <code>summary</code> or a <code>description</code>."
+msgstr "<code>Reference</code> 也接受目标对象，因此引用某物仍只有一种方式。它适用于架构、响应、请求体、参数、头部、示例、链接和路径项。3.0 没有此类覆盖：构建会拒绝带有 <code>summary</code> 或 <code>description</code> 的 <code>Reference</code>。"
+
+#. heading
+#, fuzzy
+msgid "Recursive schemas"
+msgstr "递归架构"
+
+#. paragraph
+#, fuzzy
+msgid "A schema cannot be passed to its own constructor, so the inner use is deferred with a closure:"
+msgstr "架构不能传给自身的构造函数，因此内部使用通过闭包延迟："
+
+#. paragraph
+#, fuzzy
+msgid "<code>children.items</code> becomes <code>$ref: \"#/components/schemas/Node\"</code>. A recursive schema has to be registered in <code>components</code>: written out in place, it would never end. The same trick with <code>Paths\\DeferredOperation</code> lets an operation <a href=\"./paths#links\">link to itself</a>."
+msgstr "<code>children.items</code> 变为 <code>$ref: \"#/components/schemas/Node\"</code>。递归架构必须在 <code>components</code> 中注册：原地写出会永无止境。使用 <code>Paths\\DeferredOperation</code> 的同样技巧可让操作 <a href=\"./paths#links\">自链接</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "In 3.1 a schema may keep schemas of its own in <code>$defs</code>; one used from there is referred to by the same rule:"
+msgstr "在 3.1 中，架构可在 <code>$defs</code> 中保留自身架构；从中使用的架构按相同规则引用："
+
+#. paragraph
+#, fuzzy
+msgid "<code>$dynamicRef</code> takes the target schema as well, and the builder writes its <code>$dynamicAnchor</code>:"
+msgstr "<code>$dynamicRef</code> 也接受目标架构，构建器会写出其 <code>$dynamicAnchor</code>："
+
+#. paragraph
+#, fuzzy
+msgid "The other core keywords — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$comment</code> — live in the same <code>Resource</code> object."
+msgstr "其他核心关键字——<code>$id</code>、<code>$schema</code>、<code>$vocabulary</code>、<code>$anchor</code>、<code>$comment</code>——位于同一 <code>Resource</code> 对象中。"
+
+#. heading
+#, fuzzy
+msgid "When a reference cannot be made"
+msgstr "无法创建引用时"
+
+#. paragraph
+#, fuzzy
+msgid "A reference that has nowhere to point is an error at build time, not a broken document:"
+msgstr "无处可指的引用在构建时是错误，而非损坏的文档："
+
+#. list item
+#, fuzzy
+msgid "a schema in a discriminator's <code>mapping</code> that is in no <code>components.schemas</code> — <code>ComponentsNotFoundOpenapiException</code>;"
+msgstr "判别器的 <code>mapping</code> 中不在任何 <code>components.schemas</code> 中的架构——<code>ComponentsNotFoundOpenapiException</code>；"
+
+#. list item
+#, fuzzy
+msgid "a <code>Link</code> to an operation that is in none of the documents — <code>OperationNotFoundOpenapiException</code>;"
+msgstr "指向不在任何文档中的操作的 <code>Link</code>——<code>OperationNotFoundOpenapiException</code>；"
+
+#. list item
+#, fuzzy
+msgid "an oauth2 <code>Scope</code> that no flow declares — <code>ScopeNotFoundOpenapiException</code>."
+msgstr "未被任何流声明的 OAuth2 <code>Scope</code>——<code>ScopeNotFoundOpenapiException</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"./errors\">Errors</a>."
+msgstr "参见 <a href=\"./errors\">错误</a>。"

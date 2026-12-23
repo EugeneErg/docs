@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Why typed collections"
+msgstr "为什么使用类型化集合"
+
+#. paragraph
+#, fuzzy
+msgid "A PHP array says nothing about what is in it. <code>array $users</code> may hold users, ids, <code>null</code>, or a user and an order, and every function that receives it either trusts the caller or checks again. PHPDoc (<code>list&lt;User&gt;</code>) helps static analysis, but nothing stops a wrong value at runtime, and nothing carries the rules of the domain: that an order has at least one line, that a cart has one line per product, that a transaction balances."
+msgstr "PHP 数组无法说明其中包含什么。<code>array $users</code> 可能包含用户、ID、<code>null</code>，或者既有用户又有订单，而每个接收它的函数要么信任调用者，要么再次检查。PHPDoc（<code>list&lt;User&gt;</code>）有助于静态分析，但无法阻止运行时出现错误的值，也无法承载领域规则：例如订单至少有一行，购物车每种产品只有一行，交易收支平衡。"
+
+#. paragraph
+#, fuzzy
+msgid "A collection class fixes both:"
+msgstr "集合类同时解决了这两个问题："
+
+#. list item
+#, fuzzy
+msgid "<b>The type is checked when data enters.</b> <code>Users::of($order)</code> throws <code>InvalidElementType: Users[0] expects User, got Order.</code> The rest of the code never checks again."
+msgstr "<b>数据进入时检查类型。</b> <code>Users::of($order)</code> 抛出 <code>InvalidElementType: Users[0] expects User, got Order.</code> 其余代码无需再次检查。"
+
+#. list item
+#, fuzzy
+msgid "<b>PHPStan knows it too.</b> <code>Users::of($order)</code> is an error before you run anything; <code>$users-&gt;first()</code> is a <code>User</code>; <code>$users-&gt;filter(...)</code> is still <code>Users</code>."
+msgstr "<b>PHPStan 也知道这一点。</b> <code>Users::of($order)</code> 在运行前即报错；<code>$users-&gt;first()</code> 是 <code>User</code>；<code>$users-&gt;filter(...)</code> 仍然是 <code>Users</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>The domain rules live with the data.</b> An invariant in <code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>remove()</code> and <code>slice()</code>, so no operation can produce a broken collection."
+msgstr "<b>领域规则与数据共存。</b> <code>assertInvariants()</code> 中的不变式会在每个新实例上运行，包括 <code>filter()</code>、<code>remove()</code> 和 <code>slice()</code> 的结果，因此没有任何操作能产生损坏的集合。"
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing changes behind your back.</b> A collection passed to another function or stored in an object stays as it was. Every operation returns a new one."
+msgstr "<b>不会在你背后悄悄改变。</b> 传递给另一个函数或存储在对象中的集合保持不变。每个操作都返回一个新集合。"
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "不适用场景"
+
+#. list item
+#, fuzzy
+msgid "<b>Hot loops over millions of scalars.</b> A collection is an object around an array; for raw number crunching, an array is faster. The numbers are in <a href=\"./performance\">Performance</a>."
+msgstr "<b>处理数百万个标量的热循环。</b> 集合是围绕数组的对象；对于原始数值计算，数组更快。详情请参阅 <a href=\"./performance\">性能</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Data you only pass through.</b> A decoded JSON payload that goes straight into a template does not need a type."
+msgstr "<b>仅传递的数据。</b> 直接放入模板的解码后 JSON 负载不需要类型。"
+
+#. list item
+#, fuzzy
+msgid "<b>You need mutation.</b> These collections are immutable by design; there is no mutable variant."
+msgstr "<b>你需要可变性。</b> 这些集合默认不可变；没有可变变体。"
+
+#. paragraph
+#, fuzzy
+msgid "How it compares with ramsey/collection, loophp/collection, noctud/collection and eboreum/collections: <a href=\"/collections/comparison\">Comparison</a>."
+msgstr "与 ramsey/collection、loophp/collection、noctud/collection 和 eboreum/collections 的对比：<a href=\"/collections/comparison\">对比</a>。"

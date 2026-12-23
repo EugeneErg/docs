@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Why this client"
+msgstr "为什么选择此客户端"
+
+#. paragraph
+#, fuzzy
+msgid "Most Telegram libraries for PHP are thin wrappers: a method per API call and an array of parameters. The Bot API documentation then becomes your type system. You find out that callback data may not exceed 64 bytes, that a pay button must come first, or that <code>parse_mode</code> and <code>entities</code> exclude each other only when Telegram answers <code>400 Bad Request</code> in production."
+msgstr "大多数 PHP 的 Telegram 库都是薄薄的封装：一个 API 调用对应一个方法，并传递一个参数数组。Bot API 文档就成了你的类型系统。你会发现回调数据不能超过 64 字节，支付按钮必须放在第一位，或者 <code>parse_mode</code> 和 <code>entities</code> 互斥，只有在生产环境下 Telegram 返回 <code>400 Bad Request</code> 时才会知道。"
+
+#. paragraph
+#, fuzzy
+msgid "This client moves those rules into the types:"
+msgstr "此客户端将这些规则移入类型中："
+
+#. list item
+#, fuzzy
+msgid "<b>Invariants in the types.</b> A button does exactly one thing; pay and game buttons can only come first; callback data is 1–64 bytes; a video note cannot be sent by URL (<code>FileId|LocalFile</code>); an album has 2–10 items and audio goes only with audio; text is either markup or entities, never both."
+msgstr "<b>类型中的不变量。</b> 一个按钮只执行一件操作；支付和游戏按钮只能排在第一位；回调数据为 1–64 字节；视频消息不能通过 URL 发送（<code>FileId|LocalFile</code>）；相册包含 2–10 个项目，音频只能与音频一起发送；文本要么是标记，要么是实体，不能同时存在。"
+
+#. list item
+#, fuzzy
+msgid "<b>A message is an envelope plus content.</b> <code>$message-&gt;content instanceof Text</code> guarantees text; every service event is a class of its own."
+msgstr "<b>消息是信封加内容。</b> <code>$message-&gt;content instanceof Text</code> 保证是文本；每个服务事件都是一个独立的类。"
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing is lost.</b> What the model does not cover yet arrives as <code>UnsupportedContent</code> or <code>UnsupportedUpdate</code> with the raw data; variants from newer API versions come as <code>Unknown*</code>."
+msgstr "<b>不丢失任何内容。</b> 模型尚未覆盖的内容将以 <code>UnsupportedContent</code> 或 <code>UnsupportedUpdate</code> 的形式到达，并附带原始数据；较新 API 版本的变体将以 <code>Unknown*</code> 形式出现。"
+
+#. list item
+#, fuzzy
+msgid "<b>Completeness under control.</b> A coverage registry lists every field of every type and method of the Bot API with its status. A new field in the API fails the build until it gets one, and a daily workflow opens a pull request when Telegram publishes a new version."
+msgstr "<b>完整性可控。</b> 覆盖率注册表列出了 Bot API 中每种类型和方法的每个字段及其状态。API 中的新字段在获得状态之前会导致构建失败，并且每日工作流会在 Telegram 发布新版本时打开拉取请求。"
+
+#. list item
+#, fuzzy
+msgid "<b>Short, but never ambiguous.</b> A primitive is accepted only where it has one meaning: an <code>int</code> recipient is a chat id, a string in a text is plain text, a string in a button is a URL or callback data. A username, a file, markup or a duration needs its value object."
+msgstr "<b>简洁，但绝不含糊。</b> 原始类型仅在只有一种含义时才被接受：<code>int</code> 接收者是聊天 ID，文本中的字符串是纯文本，按钮中的字符串是 URL 或回调数据。用户名、文件、标记或时长需要其值对象。"
+
+#. list item
+#, fuzzy
+msgid "<b>No hidden waiting.</b> Nothing is retried unless you ask: errors are thrown at once with what you need to decide, and <code>RequestNotSentException</code> tells you a retry is safe. Opt-in retries repeat only what cannot send a message twice. The token never reaches logs or exceptions."
+msgstr "<b>无隐藏等待。</b> 除非你要求，否则不会重试：错误会立即抛出，并附带你做出决策所需的信息，而 <code>RequestNotSentException</code> 告诉你重试是安全的。可选重试仅重复那些无法发送两次消息的操作。令牌永远不会出现在日志或异常中。"
+
+#. paragraph
+#, fuzzy
+msgid "How it compares with phptg/bot-api, Nutgram, php-telegram-bot/core and irazasyed/telegram-bot-sdk, row by row: <a href=\"/telegram/comparison\">Comparison</a>."
+msgstr "与 phptg/bot-api、Nutgram、php-telegram-bot/core 和 irazasyed/telegram-bot-sdk 的逐行对比：<a href=\"/telegram/comparison\">对比</a>。"
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "不适用场景"
+
+#. list item
+#, fuzzy
+msgid "<b>You only need one or two calls.</b> A <code>curl</code> to <code>sendMessage</code> is shorter than any library."
+msgstr "<b>你只需要一两次调用。</b> 对 <code>sendMessage</code> 发送一个 <code>curl</code> 请求比任何库都更简短。"
+
+#. list item
+#, fuzzy
+msgid "<b>You want a bot framework.</b> This is a client: it sends, receives and models. Conversations, state machines, middleware and storage are up to your application or framework; updates arrive as PSR-14 events, so they plug into whatever dispatcher you already use."
+msgstr "<b>你想要一个机器人框架。</b> 这是一个客户端：它发送、接收和建模。对话、状态机、中间件和存储由你的应用程序或框架决定；更新作为 PSR-14 事件到达，因此可以插入到你已使用的任何分发器中。"
+
+#. paragraph
+#, fuzzy
+msgid "The decisions behind the design, with the alternatives that were rejected, are in <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\"><code>docs/decisions.md</code></a> of the repository."
+msgstr "设计背后的决策及被拒绝的替代方案，记录在仓库的 <a href=\"https://github.com/EugeneErg/TelegramBotApiClient/blob/master/docs/decisions.md\"><code>docs/decisions.md</code></a> 中。"

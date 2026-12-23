@@ -39,6 +39,7 @@ const words = {
     filter: 'Filter by name or purpose',
     noMatch: 'No package matches.',
     foundation: 'The foundation',
+    guide: 'What it is for',
     openMap: 'The whole map',
   },
   summaries: Object.fromEntries([...products.flatMap(packagesOf), ...unlisted].map((pkg) => [pkg.name, pkg.summary])),

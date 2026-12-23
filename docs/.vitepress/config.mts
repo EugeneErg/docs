@@ -78,7 +78,7 @@ function sidebar(product: Product, t: Words, prefix: string): DefaultTheme.Sideb
 }
 
 // the theme of a language: its links lead to its pages
-function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words['machine'], languageMenu: Words['language'], relations: Words['relations'], summaries: Words['summaries'], taglines: Record<string, string> } {
+function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words['machine'], languageMenu: Words['language'], relations: Words['relations'], summaries: Words['summaries'], guides: Record<string, Record<string, string>>, taglines: Record<string, string> } {
   return {
     nav: [
       {
@@ -104,6 +104,7 @@ function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words
     languageMenu: t.language,
     relations: t.relations,
     summaries: t.summaries,
+    guides: Object.fromEntries(Object.entries(t.products).map(([slug, { pages }]) => [slug, { ...pages, recipes: t.sidebar.recipes }])),
     // the home page lists the products with their taglines in the language
     taglines: Object.fromEntries(products.map((product) => [product.slug, t.products[product.slug]?.tagline ?? product.tagline])),
     outline: { label: t.labels.outline },

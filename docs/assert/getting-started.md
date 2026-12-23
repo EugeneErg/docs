@@ -61,3 +61,4 @@ Assert::lessThan($from, $to)->assert();  // "10 must be less than 5" when $from 
 - [Rules](/assert/rules): every rule with its message.
 - [Negation](/assert/negation) and [conditions](/assert/conditions).
 - [Classes and objects](/assert/classes): attributes on a DTO, and the object built from the data.
+- [What you can add](/assert/extensions): HTTP requests, Laravel, Symfony, OpenAPI and the rest.

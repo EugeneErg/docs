@@ -30,13 +30,17 @@ const packages = {};
 for (const product of products) {
   for (const pkg of packagesOf(product)) {
     const core = pkg.repo === product.repo;
-    packages[pkg.name] ??= { repo: pkg.repo, branch: pkg.branch, title: core ? product.name : null, core: core ? product.slug : null, pages: {} };
+    packages[pkg.name] ??= { repo: pkg.repo, branch: pkg.branch, title: core ? product.name : null, core: core ? product.slug : null, pages: {}, guides: {} };
     packages[pkg.name].pages[product.slug] = pkg.slug;
+
+    if (pkg.guide) {
+      packages[pkg.name].guides[product.slug] = pkg.guide;
+    }
   }
 }
 
 for (const pkg of unlisted) {
-  packages[pkg.name] = { repo: pkg.repo, branch: pkg.branch, title: pkg.title ?? null, core: pkg.core ? '' : null, early: pkg.early ?? false, pages: {} };
+  packages[pkg.name] = { repo: pkg.repo, branch: pkg.branch, title: pkg.title ?? null, core: pkg.core ? '' : null, early: pkg.early ?? false, pages: {}, guides: {} };
 }
 
 await Promise.all(Object.entries(packages).map(async ([name, pkg]) => {

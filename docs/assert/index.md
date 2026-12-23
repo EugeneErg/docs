@@ -25,8 +25,10 @@ features:
     details: not() flips any rule, including all, any, each and some, by De Morgan's laws. Type preconditions are never negated, so not(lessThan(x, 5)) still rejects null.
   - title: Every failure, structured
     details: Each violation carries a code, a path like items[1].qty, a message and its parameters, ready to return from an API or to translate.
-  - title: Documentation from the rules
-    details: eugene-erg/assert-open-api turns a rule into an OpenAPI schema, and lists what JSON Schema cannot say instead of dropping it.
+  - title: Requests, frameworks, documents
+    details: Small packages around it read HTTP requests, work inside Laravel and Symfony, and write the OpenAPI document from the same classes. Take only those you need.
+    link: /assert/extensions
+    linkText: What you can add
   - title: Tested to the last mutant
     details: PHP 8.3+, PHPStan at max with strict rules, 100% line coverage and a 100% mutation score with Infection, no runtime dependencies.
 ---

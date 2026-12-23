@@ -57,6 +57,15 @@ entry has a page.
 One `# ` title per page (**checked**), `## ` sections for tasks. Code first, then what it does and what it refuses.
 Links between pages of one product: relative (`./schemas`) or absolute (`/open-api/schemas`).
 
+## Packages around the core
+
+A readme is a reference: it says all a package can do. The guide says when to take it and shows the first use.
+
+- **Checked:** every package but the core is named or linked on a page of the guide.
+- A package that adds an ability of its own has a page: what it is for, the shortest use, what else it can do, and
+  when it is not needed. Packages of one kind (formats, providers) share a page with a table to choose by.
+- `guide` of the package in `scripts/products.mjs` is that page; the page of the package links to it.
+
 ## recipes.md — Recipes
 
 **Checked:** the title *Recipes*. Every recipe is a `## ` section named after the task (*A webhook in plain PHP*,

@@ -65,3 +65,30 @@ The tests read the 3 000+ patterns of the PCRE2 test suite as normal and as exte
 - every match is within the computed lengths.
 
 They run on PCRE2 10.42 locally and on 10.47 in CI.
+
+## What a pattern matched, as a tree
+
+The tree above is of the pattern. With a recursive pattern one often wants the other tree: of the text it matched. PCRE says yes or no and forgets what the recursions found. [eugene-erg/regex-grammar](/regex/packages/regex-grammar) turns such a pattern into a parser whose named groups are the nodes:
+
+```bash
+composer require eugene-erg/regex-grammar
+```
+
+```php
+use EugeneErg\PegParser\Parser;
+use EugeneErg\RegexGrammar\RegexGrammar;
+
+$parser = new Parser(RegexGrammar::from('/
+    (?(DEFINE)
+        (?<sum>     (?&product) (?: \s*[-+]\s* (?&product) )* )
+        (?<product> (?&value)   (?: \s*[*\/]\s* (?&value) )* )
+        (?<value>   \d+ | \( \s* (?&sum) \s* \) )
+    )
+    \s* (?&sum) \s*
+/x'));
+
+$parser->parse('1 + 2 * (3 - 4)')->get('sum')->all('product')[1]->text;   // "2 * (3 - 4)"
+$parser->parse('1 + (2');   // ParseException: Unexpected end of input at line 1, column 7, …
+```
+
+A grammar does not backtrack as PCRE does, so the two may read a text differently. `RegexGrammar::mismatches($pattern)` looks for such texts; put the longer branch first when it finds some. For a language you design from scratch, write the grammar for [peg-parser](/regex/packages/peg-parser) itself.

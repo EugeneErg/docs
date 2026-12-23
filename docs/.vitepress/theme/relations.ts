@@ -10,6 +10,8 @@ export interface Package {
   // no release yet
   early?: boolean
   pages: Record<string, string>
+  // the guide page of each product that tells what the package is for
+  guides: Record<string, string>
   php: string | null
   requires: string[]
   suggests: string[]

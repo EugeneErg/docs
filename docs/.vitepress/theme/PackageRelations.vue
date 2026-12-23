@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { products } from '../../../scripts/products.mjs'
 import PackageLinks from './PackageLinks.vue'
 import { installs, packages, useRelations } from './relations'
 
 // What a package is built on and what uses it: above its readme, and under the features of a product's home page
 // for the core of the product.
-const { page } = useData()
+const { page, theme } = useData()
 const { prefix, words } = useRelations()
 
 const place = computed(() => {
@@ -23,6 +24,15 @@ const name = computed(() => {
     : Object.keys(packages).find((key) => (slug === undefined ? packages[key].core === product : packages[key].pages[product] === slug))
 })
 const pkg = computed(() => (name.value === undefined ? undefined : packages[name.value]))
+// the page of the guide that tells what the package is for: the readme below it is the reference
+const guide = computed(() => {
+  const product = place.value?.product
+  const link = product === undefined || place.value?.slug === undefined ? undefined : pkg.value?.guides[product]
+  const english = products.find(({ slug }) => slug === product)?.guide.flatMap((group) => group.items).find((item) => item.link === link)?.text
+  const titles = theme.value.guides as Record<string, Record<string, string>>
+
+  return link === undefined || product === undefined ? undefined : { link, text: titles[product]?.[link] ?? english ?? link }
+})
 // what comes along beyond the packages named above it
 const indirect = computed(() => (name.value === undefined ? [] : installs(name.value).filter((other) => !packages[name.value!].requires.includes(other))))
 </script>
@@ -31,6 +41,7 @@ const indirect = computed(() => (name.value === undefined ? [] : installs(name.v
   <section v-if="name && pkg" class="package-relations" :class="{ home: place?.slug === undefined }">
     <!-- a readme says it itself -->
     <code v-if="place?.slug === undefined">composer require {{ name }}</code>
+    <a v-if="guide" class="guide-link" :href="withBase(`${prefix}/${place?.product}/${guide.link}`)">{{ words.guide }}: {{ guide.text }}</a>
     <dl>
       <div>
         <dt>{{ words.requires }}</dt>

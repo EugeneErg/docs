@@ -18,9 +18,11 @@ permissions:
   pages: write
   id-token: write
 
+# Deployments go one after another. A pull request has a queue of its own: a queue keeps one waiting run, so in a
+# common one the pull requests cancelled the checks of each other.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   open-api-examples:

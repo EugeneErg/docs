@@ -52,12 +52,21 @@ await Promise.all(Object.entries(packages).map(async ([name, pkg]) => {
   delete pkg.branch;
 }));
 
-const missing = Object.entries(packages).flatMap(([name, pkg]) =>
-  [...pkg.requires, ...pkg.suggests].filter((other) => !packages[other]).map((other) => `${name} needs ${other}, which scripts/products.mjs does not list`));
+// A package may start to need a new one at any time, by a commit in its own repository. That must not stop a build of
+// this site that has nothing to do with it: the relation is left out and told of, as an annotation of the run on GitHub.
+const listed = (name) => (other) => {
+  if (packages[other]) {
+    return true;
+  }
 
-if (missing.length > 0) {
-  console.error(missing.map((error) => `✗ ${error}`).join('\n'));
-  process.exit(1);
+  console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : '! '}${name} needs ${other}, which scripts/products.mjs does not list`);
+
+  return false;
+};
+
+for (const [name, pkg] of Object.entries(packages)) {
+  pkg.requires = pkg.requires.filter(listed(name));
+  pkg.suggests = pkg.suggests.filter(listed(name));
 }
 
 for (const pkg of Object.values(packages)) {

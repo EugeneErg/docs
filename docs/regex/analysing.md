@@ -315,6 +315,7 @@ vendor/bin/regex mcp                         # the server for coding agents, see
 
 ```bash
 vendor/bin/regex scan src config         # file:line: message [code]; vendor/ and dot directories are skipped
+vendor/bin/regex scan . --exclude=tests      # but the directories and files of that name; also src/Legacy or *Test.php
 vendor/bin/regex scan src --format=github   # annotations on the lines of a pull request
 vendor/bin/regex scan src --call='App\Str::matches#1'   # a call of your own: the pattern is its second argument
 ```
@@ -329,7 +330,7 @@ reads the PHP files without running them and without an analyser; it needs `comp
 | Symfony | strings, Finder, the `Regex` constraint, route requirements |
 | Assertions | PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\Validation, eugene-erg/assert |
 
-A pattern is read where it is kept: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by `foreach`, and what is put together of these with `.`, `sprintf()` or `implode()`. The calls whose pattern is known only at run time are counted, and `--unread` lists them.
+A pattern is read where it is kept: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by `foreach`, and what is put together of these with `.`, `sprintf()` or `implode()`. Of `'/^' . preg_quote($name, '/') . '[A-z]/'` all is read but the name, shown as `…`: only what holds whatever it is is reported. The calls whose pattern is known only at run time are counted, and `--unread` lists them.
 
 #### In CI
 

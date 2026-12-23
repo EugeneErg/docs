@@ -26,11 +26,6 @@ msgstr "パターンの構造に従い、1行に1つずつ入れ子にします�
 msgid "ReDoS"
 msgstr "ReDoS"
 
-#. paragraph
-#, fuzzy
-msgid "Every repeat that could backtrack without end gets an input built to make it do so, and PCRE runs it, without JIT and with the default backtrack limit. Only a repeat on which PCRE gives up is reported, so a report is never a false alarm and its <code>attack</code> is the proof. An empty list is not a proof of safety. The search stops after <code>findReDoS(seconds: 5.0)</code>."
-msgstr "終わりなくバックトラックしうるすべての反復に対し、そうさせるための入力が作成され、PCRE は JIT なし、デフォルトのバックトラック制限でそれを実行します。PCRE が諦める反復のみが報告されるため、報告は決して誤検知ではなく、その <code>attack</code> が証拠となります。空のリストは安全性の証明ではありません。検索は <code>findReDoS(seconds: 5.0)</code> で停止します。"
-
 #. heading
 #, fuzzy
 msgid "PCRE versions"
@@ -226,25 +221,10 @@ msgstr "1 つずつパターンを、解析ツールなしで："
 msgid "In real code"
 msgstr "実際のコードで"
 
-#. paragraph
-#, fuzzy
-msgid "The linter run on the 671 patterns of the <a href=\"/regex/comparison\">benchmark corpus</a> — Laravel, Symfony, Monolog and the libraries they bring — reports one likely mistake and ten repeats PCRE gives up on; the notes are left out here."
-msgstr "<a href=\"/regex/comparison\">ベンチマークコーパス</a>（Laravel、Symfony、Monolog、およびそれらがもたらすライブラリ）の 671 のパターンでリンタを実行すると、1 つの考えられる誤りと PCRE が諦める 10 つの反復が報告されます。注記はここでは省略します。"
-
 #. list item
 #, fuzzy
 msgid "<code>symfony/string</code>, <code>WcswidthDataGenerator.php</code>: <code>/^([A-H\\d]{4,})(?:\\.\\.([A-H\\d]{4,}))? +; [W|F]/m</code> — the class <code>[W|F]</code> matches <code>W</code>, <code>F</code> and <code>|</code>; <code>(?:W|F)</code> or <code>[WF]</code> was meant."
 msgstr "<code>symfony/string</code>、<code>WcswidthDataGenerator.php</code>：<code>/^([A-H\\d]{4,})(?:\\.\\.([A-H\\d]{4,}))? +; [W|F]/m</code> — クラス <code>[W|F]</code> は <code>W</code>、<code>F</code>、<code>|</code> に一致します。意図していたのは <code>(?:W|F)</code> または <code>[WF]</code> です。"
-
-#. list item
-#, fuzzy
-msgid "<code>laravel/framework</code>, <code>Validation/Rules/Password.php</code>: <code>/(\\p{Ll}+.*\\p{Lu})|(\\p{Lu}+.*\\p{Ll})/u</code> — on about 3 000 letters of one case PCRE gives up and <code>preg_match()</code> returns <code>false</code> instead of <code>0</code> — in a few milliseconds with the JIT. Here it does no harm: <code>false</code> fails the check as <code>0</code> would, and a password with both cases matches at once. In code that tells <code>false</code> from <code>0</code>, or runs without the JIT, it would."
-msgstr "<code>laravel/framework</code>、<code>Validation/Rules/Password.php</code>：<code>/(\\p{Ll}+.*\\p{Lu})|(\\p{Lu}+.*\\p{Ll})/u</code> — 同じケースの約 3,000 文字に対して PCRE が諦め、<code>preg_match()</code> が <code>0</code> の代わりに <code>false</code> を返します。JIT を使用すると数ミリ秒で発生します。ここでは害はありません。<code>false</code> は <code>0</code> と同様にチェックを失敗させ、両方のケースを含むパスワードはすぐに一致します。<code>false</code> と <code>0</code> を区別するコード、または JIT なしで実行されるコードでは害になります。"
-
-#. list item
-#, fuzzy
-msgid "<code>symfony/finder</code> (<code>NumberComparator</code>, <code>DateComparator</code>), <code>monolog/monolog</code> (<code>Utils</code>), <code>laravel/framework</code> (<code>BladeCompiler</code>), <code>symfony/routing</code> and <code>symfony/error-handler</code> (class name checks): <code>\\s*</code> or a repeated group next to one that matches the same, on inputs written by developers rather than users."
-msgstr "<code>symfony/finder</code>（<code>NumberComparator</code>、<code>DateComparator</code>）、<code>monolog/monolog</code>（<code>Utils</code>）、<code>laravel/framework</code>（<code>BladeCompiler</code>）、<code>symfony/routing</code> および <code>symfony/error-handler</code>（クラス名チェック）：<code>\\s*</code> または同じものに一致するグループの隣にある繰り返しグループ。ユーザーではなく開発者が書いた入力に対して。"
 
 #. paragraph
 #, fuzzy
@@ -263,11 +243,6 @@ msgstr "リリースが導入した構文（10.23 から 10.47、新しい順）
 
 #. table cell
 #, fuzzy
-msgid "<code>anchor.alternation</code> (<code>^a\\|b\\|c$</code>), <code>class.suspiciousRange</code> (<code>[A-z]</code>), <code>class.alternation</code> (<code>[jpg\\|png]</code>), <code>class.octalReference</code> (<code>[\\1]</code>), <code>unicode.propertyWithoutU</code>, <code>quantifier.lazyAtEnd</code> (<code>a.+?</code>), <code>quantifier.emptyRepeat</code> (<code>(a*)*</code>), <code>quantifier.assertion</code> (<code>(?=a)+</code>), <code>alternation.dotNewline</code> (<code>(.\\|\\n)</code>), <code>alternation.duplicate</code>, <code>quantifier.zero</code> (<code>b{0}</code>), <code>redos</code>, <code>class.grapheme</code> (<code>[👨‍👩‍👧]</code>: one character to the eye, several to a class), <code>pcre.meaningChanges</code> (<code>a{,3}</code>: text before PCRE2 10.43, a repeat since)"
-msgstr "<code>anchor.alternation</code>（<code>^a\\|b\\|c$</code>）、<code>class.suspiciousRange</code>（<code>[A-z]</code>）、<code>class.alternation</code>（<code>[jpg\\|png]</code>）、<code>class.octalReference</code>（<code>[\\1]</code>）、<code>unicode.propertyWithoutU</code>、<code>quantifier.lazyAtEnd</code>（<code>a.+?</code>）、<code>quantifier.emptyRepeat</code>（<code>(a*)*</code>）、<code>quantifier.assertion</code>（<code>(?=a)+</code>）、<code>alternation.dotNewline</code>（<code>(.\\|\\n)</code>）、<code>alternation.duplicate</code>、<code>quantifier.zero</code>（<code>b{0}</code>）、<code>redos</code>、<code>class.grapheme</code>（<code>[👨‍👩‍👧]</code>：目には1文字、クラスには複数）、<code>pcre.meaningChanges</code>（<code>a{,3}</code>：PCRE2 10.43 以前はテキスト、それ以降は繰り返し）"
-
-#. table cell
-#, fuzzy
 msgid "warning: by <a href=\"#compare\">proof</a>"
 msgstr "警告：<a href=\"#compare\">証明</a>による"
 
@@ -275,16 +250,6 @@ msgstr "警告：<a href=\"#compare\">証明</a>による"
 #, fuzzy
 msgid "<code>pattern.impossible</code> (<code>^(?=.*\\d)[a-z]+$</code>: no string matches), <code>alternation.redundant</code> (<code>(?:[\\w%]\\|%[0-9A-F]{2})*</code>: the class takes the <code>%</code> already), <code>group.alwaysEmpty</code> (<code>^\\w+(\\d*)$</code>)"
 msgstr "<code>pattern.impossible</code>（<code>^(?=.*\\d)[a-z]+$</code>：一致する文字列なし）、<code>alternation.redundant</code>（<code>(?:[\\w%]\\|%[0-9A-F]{2})*</code>：クラスが既に <code>%</code> を含む）、<code>group.alwaysEmpty</code>（<code>^\\w+(\\d*)$</code>）"
-
-#. table cell
-#, fuzzy
-msgid "<code>class.digits</code> (<code>[0-9]</code>), <code>quantifier.mergeable</code> (<code>\\d\\d\\d\\d</code>, <code>aa*</code>), <code>alternation.characters</code> (<code>(?:a\\|b)</code>), <code>alternation.empty</code> (<code>(?:ab\\|)</code>), <code>group.redundant</code> (<code>(?:ab)c</code>), <code>group.empty</code>, <code>group.emptyCapture</code>, <code>class.duplicate</code> (<code>[a-z_\\d0-9]</code>), <code>class.single</code> (<code>[.]</code>), <code>class.singleRange</code> (<code>[a-a]</code>), <code>quantifier.redundant</code> (<code>b{1}</code>), <code>modifier.unused</code> (<code>/\\d+/i</code>), <code>modifier.redundant</code> (<code>(?i)</code> under <code>i</code>), <code>group.quantifiedCapture</code> (<code>(\\d)+</code>), <code>literal.invisible</code>, <code>lookaround.redundant</code> (<code>(?!a)b</code>), <code>anchor.dollarNewline</code> (<code>^\\d+$</code> lets <code>\"1\\n\"</code> through)"
-msgstr "<code>class.digits</code>（<code>[0-9]</code>）、<code>quantifier.mergeable</code>（<code>\\d\\d\\d\\d</code>、<code>aa*</code>）、<code>alternation.characters</code>（<code>(?:a\\|b)</code>）、<code>alternation.empty</code>（<code>(?:ab\\|)</code>）、<code>group.redundant</code>（<code>(?:ab)c</code>）、<code>group.empty</code>、<code>group.emptyCapture</code>、<code>class.duplicate</code>（<code>[a-z_\\d0-9]</code>）、<code>class.single</code>（<code>[.]</code>）、<code>class.singleRange</code>（<code>[a-a]</code>）、<code>quantifier.redundant</code>（<code>b{1}</code>）、<code>modifier.unused</code>（<code>/\\d+/i</code>）、<code>modifier.redundant</code>（<code>i</code> モード下の <code>(?i)</code>）、<code>group.quantifiedCapture</code>（<code>(\\d)+</code>）、<code>literal.invisible</code>、<code>lookaround.redundant</code>（<code>(?!a)b</code>）、<code>anchor.dollarNewline</code>（<code>^\\d+$</code> は <code>\"1\\n\"</code> を通す）"
-
-#. paragraph
-#, fuzzy
-msgid "41 rules in all. A rule speaks only when it is sure: <code>^\\s+|\\s+$</code> trims both ends and is left alone, <code>^</code> after a line break in <code>m</code> mode is fine, a lazy repeat in <code>U</code> mode is greedy, <code>[\\w.+-]</code> is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by <code>(*FAIL)</code>, and every simplification matches all the same."
-msgstr "合計41ルール。ルールは確信がある場合にのみ報告します。<code>^\\s+|\\s+$</code> は両端をトリムしそのままにされ、<code>m</code> モードでの改行後の <code>^</code> は問題なく、<code>U</code> モードでの貪欲でない繰り返しは貪欲であり、<code>[\\w.+-]</code> はそのままの意味です。ルールはPCRE2テストスイートと実コードからの671パターンで試されます。一致しないとされる部分を <code>(*FAIL)</code> に置き換えても何も変わらず、すべての簡略化は同じ文字列に一致します。"
 
 #. paragraph
 #, fuzzy
@@ -336,26 +301,6 @@ msgstr "<code>holds</code> は <code>true</code>、<code>false</code>、また�
 msgid "The engine is checked against PCRE itself on its own test suite and on 671 patterns from real code. Of those, 645 can be proven the same as their normalized form, in 3 ms at the median."
 msgstr "エンジンはPCRE自体のテストスイートと実コードからの671パターンでチェックされます。そのうち645は正規化形式と同じであることが証明でき、中央値で3msかかります。"
 
-#. heading
-#, fuzzy
-msgid "preg_*() calls"
-msgstr "preg_*() 呼び出し"
-
-#. paragraph
-#, fuzzy
-msgid "The constant patterns of <code>preg_match()</code>, <code>preg_replace()</code> and the others are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:"
-msgstr "<code>preg_match()</code>、<code>preg_replace()</code> などの定数パターンも、ありそうな間違いやReDoSについてチェックされ、置換内の参照も同様です："
-
-#. paragraph
-#, fuzzy
-msgid "A pattern that does not compile is reported by PHPStan itself. <code>preg: false</code> switches this off."
-msgstr "コンパイルできないパターンはPHPStan自体によって報告されます。<code>preg: false</code> でこれをオフにできます。"
-
-#. paragraph
-#, fuzzy
-msgid "The same checks — patterns that do not compile, ReDoS, the linter, <code>preg_*()</code> calls, the patterns of Laravel and Symfony — run in Psalm:"
-msgstr "同じチェック（コンパイルできないパターン、ReDoS、リンター、<code>preg_*()</code> 呼び出し、LaravelとSymfonyのパターン）がPsalmで実行されます："
-
 #. paragraph
 #, fuzzy
 msgid "The settings are those of the PHPStan extension, all optional: <code>reDoS</code>, <code>reDoSSeconds</code>, <code>lint</code>, <code>lintSimplifications</code>, <code>preg</code>, <code>frameworks</code>. The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>."
@@ -391,16 +336,6 @@ msgstr "リンターとReDoSの調査結果が該当する文字のすぐ下に�
 msgid "on hover, the pattern in plain words, with strings it matches and strings it does not;"
 msgstr "ホバー時に、平易な言葉でのパターン、一致する文字列と一致しない文字列；"
 
-#. list item
-#, fuzzy
-msgid "quick fixes: those of the linter, and \"Simplify\" where the shorter pattern is proven to match the same."
-msgstr "クイック修正：リンターのもの、および短いパターンが同じように一致することが証明されている場合の「Simplify」。"
-
-#. paragraph
-#, fuzzy
-msgid "It reads the patterns of <code>preg_*()</code> calls, of this library, and of the rules of Laravel, Symfony and Assert. It needs <code>composer require --dev nikic/php-parser</code>."
-msgstr "<code>preg_*()</code> 呼び出し、このライブラリ、およびLaravel、Symfony、Assertのルールのパターンを読み取ります。<code>composer require --dev nikic/php-parser</code> が必要です。"
-
 #. paragraph
 #, fuzzy
 msgid "In <b>PhpStorm</b> install the free plugin <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a> and add a language server in its settings: the command <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, and in <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> with the language id <code>php</code>."
@@ -415,6 +350,383 @@ msgstr "<b>Neovim</b> 0.11 以降："
 #, fuzzy
 msgid "Helix and Sublime Text, and the settings, are in the <a href=\"https://github.com/EugeneErg/RegularExpression#in-the-editor\">README</a>. VS Code starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, takes the command <code>vendor/bin/regex lsp</code> for PHP files in its settings."
 msgstr "HelixとSublime Text、および設定は <a href=\"https://github.com/EugeneErg/RegularExpression#in-the-editor\">README</a> にあります。VS Codeは拡張機能からのみ言語サーバーを起動し、このライブラリ用の拡張機能はまだありません。<a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a> のように任意のサーバーを起動する拡張機能は、設定でPHPファイルにコマンド <code>vendor/bin/regex lsp</code> を取ります。"
+
+#. heading
+#, fuzzy
+msgid "Laid out over lines"
+msgstr "行に沿って配置"
+
+#. paragraph
+#, fuzzy
+msgid "A long pattern with the <code>x</code> modifier, groups and branches one under another, in words beside them:"
+msgstr "<code>x</code> 修飾子、グループ、分岐を持つ長いパターンを、それぞれの横に言葉を添えて、縦に並べたもの: "
+
+#. paragraph
+#, fuzzy
+msgid "What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them. <code>vendor/bin/regex format '/…/' --comments</code> does the same, and an action in the editor."
+msgstr "配置されたものは再読みされ、同じ構文木を与えなければならず、そうでなければパターンは元のまま返されます。独自のコメントは保持され、新たなコメントは追加されません。<code>vendor/bin/regex format '/…/' --comments</code> も同じことを行い、エディタのアクションも同様です。"
+
+#. heading
+#, fuzzy
+msgid "As a diagram"
+msgstr "図として"
+
+#. paragraph
+#, fuzzy
+msgid "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](/regex/diagram.svg)</m>"
+msgstr "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](/regex/diagram.svg)</m>"
+
+#. paragraph
+#, fuzzy
+msgid "A string matches when it goes from the left end to the right; a way over a box leaves it out, a way back under it takes it again. It is one SVG file with no scripts, for a page, a README or a review, dark where the reader's system is. <code>vendor/bin/regex diagram '/…/' &gt; pattern.svg</code> draws it from the command line, and the <a href=\"/regex/playground\">playground</a> as you write."
+msgstr "文字列は左端から右端まで進む場合に一致します。ボックスを越える経路はそれを除外し、その下に戻る経路は再び取り込みます。スクリプトを含まない 1 つの SVG ファイルであり、ページ、README、レビュー用で、読者のシステムがダークモードの場合はダーク表示になります。<code>vendor/bin/regex diagram '/…/' &gt; pattern.svg</code> はコマンドラインから描画し、<a href=\"/regex/playground\">playground</a> は入力中に描画します。"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that could backtrack without end gets inputs built to make it do so — a piece that it and a repeat after it can share, many times, then what neither takes — and PCRE runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. Only a repeat on which PCRE gives up is reported, so a report is never a false alarm and its <code>attack</code> is the proof. An empty list is not a proof of safety. The search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "無限にバックトラックし得るすべての反復に対し、それを引き起こす入力が構築されます。つまり、それ自身とその後の反復が共有できる断片、それを何度も繰り返し、どちらも取らないものです。PCRE は JIT なしでデフォルトのバックトラック制限でこれらを実行し、次に JIT ありでより長いものを実行します。PCRE が諦める反復のみが報告されるため、報告は決して誤検知ではなく、その <code>attack</code> が証拠となります。空のリストは安全性の証明ではありません。検索は <code>find($regex, seconds: 5.0)</code> の後に停止します。"
+
+#. paragraph
+#, fuzzy
+msgid "The linter, <a href=\"#a-whole-codebase\"><code>regex scan</code></a> and the analysers warn when a text of 1,000 bytes or less is enough. A pattern such as <code>^(.+)\\[(.+)\\]$</code> takes 1,500 and more and is a note: PHP gives up on such a text in milliseconds, and <code>preg_match()</code> returns <code>false</code>."
+msgstr "リンター、<a href=\"#a-whole-codebase\"><code>regex scan</code></a>、およびアナライザは、1,000 バイト以下のテキストで十分な場合に警告します。<code>^(.+)\\[(.+)\\]$</code> のようなパターンは 1,500 バイト以上を要し、注記となります。PHP はそのようなテキストに対してミリ秒単位で諦め、<code>preg_match()</code> は <code>false</code> を返します。"
+
+#. heading
+#, fuzzy
+msgid "The versions a project runs on"
+msgstr "プロジェクトが実行されるバージョン"
+
+#. paragraph
+#, fuzzy
+msgid "tells what of a pattern some of these versions refuse, and what they read otherwise, by the PCRE2 each brings:"
+msgstr "各バージョンが同梱する PCRE2 によって、パターンのどの部分を拒否し、どのように読み取るかを示します: "
+
+#. table cell
+#, fuzzy
+msgid "PHP"
+msgstr "PHP"
+
+#. table cell
+#, fuzzy
+msgid "PCRE2"
+msgstr "PCRE2"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php: '&gt;=8.1'</code> in the parameters of the PHPStan extension, <code>&lt;php&gt;</code> in the Psalm plugin and <code>php</code> in the options of the language server do the same. The PHP that runs the check must take the pattern itself, so run it on the newest; a PHP built with the system's library has that PCRE2."
+msgstr "PHPStan 拡張のパラメータに <code>php: '&gt;=8.1'</code>、Psalm プラグインに <code>&lt;php&gt;</code>、言語サーバのオプションに <code>php</code> を指定すると同じことが行われます。チェックを実行する PHP はパターン自体を処理する必要があるため、最新バージョンで実行してください。システムのライブラリでビルドされた PHP はその PCRE2 を備えています。"
+
+#. table cell
+#, fuzzy
+msgid "<code>anchor.alternation</code> (<code>^a\\|b\\|c$</code>), <code>class.suspiciousRange</code> (<code>[A-z]</code>), <code>class.alternation</code> (<code>[jpg\\|png]</code>), <code>class.octalReference</code> (<code>[\\1]</code>), <code>unicode.propertyWithoutU</code>, <code>quantifier.lazyAtEnd</code> (<code>a.+?</code>), <code>quantifier.emptyRepeat</code> (<code>(a*)*</code>), <code>quantifier.assertion</code> (<code>(?=a)+</code>), <code>alternation.dotNewline</code> (<code>(.\\|\\n)</code>), <code>alternation.duplicate</code>, <code>quantifier.zero</code> (<code>b{0}</code>), <code>redos</code>, <code>class.grapheme</code> (<code>[👨‍👩‍👧]</code>: one character to the eye, several to a class), <code>pcre.meaningChanges</code> (<code>a{,3}</code>: text before PCRE2 10.43, a repeat since), <code>dot.unescaped</code> (<code>/www.example.com/</code>, <code>/.php$/</code>), <code>class.numbers</code> (<code>[1-12]</code>: 1 or 2), <code>quantifier.asText</code> (<code>\\d{1-3}</code>), <code>class.backspace</code> (<code>[\\s\\b]</code>), <code>unicode.codePointWithoutU</code> (<code>\\x{e9}</code>: a byte, not é)"
+msgstr "<code>anchor.alternation</code> (<code>^a\\|b\\|c$</code>), <code>class.suspiciousRange</code> (<code>[A-z]</code>), <code>class.alternation</code> (<code>[jpg\\|png]</code>), <code>class.octalReference</code> (<code>[\\1]</code>), <code>unicode.propertyWithoutU</code>, <code>quantifier.lazyAtEnd</code> (<code>a.+?</code>), <code>quantifier.emptyRepeat</code> (<code>(a*)*</code>), <code>quantifier.assertion</code> (<code>(?=a)+</code>), <code>alternation.dotNewline</code> (<code>(.\\|\\n)</code>), <code>alternation.duplicate</code>, <code>quantifier.zero</code> (<code>b{0}</code>), <code>redos</code>, <code>class.grapheme</code> (<code>[👨‍👩‍👧]</code>: 目には 1 文字、クラスには複数), <code>pcre.meaningChanges</code> (<code>a{,3}</code>: PCRE2 10.43 以前はテキスト、それ以降は反復), <code>dot.unescaped</code> (<code>/www.example.com/</code>, <code>/.php$/</code>), <code>class.numbers</code> (<code>[1-12]</code>: 1 または 2), <code>quantifier.asText</code> (<code>\\d{1-3}</code>), <code>class.backspace</code> (<code>[\\s\\b]</code>), <code>unicode.codePointWithoutU</code> (<code>\\x{e9}</code>: バイト、é ではない)"
+
+#. table cell
+#, fuzzy
+msgid "<code>class.digits</code> (<code>[0-9]</code>), <code>quantifier.mergeable</code> (<code>\\d\\d\\d\\d</code>, <code>aa*</code>), <code>alternation.characters</code> (<code>(?:a\\|b)</code>), <code>alternation.empty</code> (<code>(?:ab\\|)</code>), <code>group.redundant</code> (<code>(?:ab)c</code>), <code>group.empty</code>, <code>group.emptyCapture</code>, <code>class.duplicate</code> (<code>[a-z_\\d0-9]</code>), <code>class.single</code> (<code>[.]</code>), <code>class.singleRange</code> (<code>[a-a]</code>), <code>quantifier.redundant</code> (<code>b{1}</code>), <code>modifier.unused</code> (<code>/\\d+/i</code>), <code>modifier.redundant</code> (<code>(?i)</code> under <code>i</code>), <code>group.quantifiedCapture</code> (<code>(\\d)+</code>), <code>literal.invisible</code>, <code>lookaround.redundant</code> (<code>(?!a)b</code>), <code>anchor.dollarNewline</code> (<code>^\\d+$</code> lets <code>\"1\\n\"</code> through), <code>literal.spaces</code> (two spaces in a row)"
+msgstr "<code>class.digits</code> (<code>[0-9]</code>), <code>quantifier.mergeable</code> (<code>\\d\\d\\d\\d</code>, <code>aa*</code>), <code>alternation.characters</code> (<code>(?:a\\|b)</code>), <code>alternation.empty</code> (<code>(?:ab\\|)</code>), <code>group.redundant</code> (<code>(?:ab)c</code>), <code>group.empty</code>, <code>group.emptyCapture</code>, <code>class.duplicate</code> (<code>[a-z_\\d0-9]</code>), <code>class.single</code> (<code>[.]</code>), <code>class.singleRange</code> (<code>[a-a]</code>), <code>quantifier.redundant</code> (<code>b{1}</code>), <code>modifier.unused</code> (<code>/\\d+/i</code>), <code>modifier.redundant</code> (<code>(?i)</code> under <code>i</code>), <code>group.quantifiedCapture</code> (<code>(\\d)+</code>), <code>literal.invisible</code>, <code>lookaround.redundant</code> (<code>(?!a)b</code>), <code>anchor.dollarNewline</code> (<code>^\\d+$</code> lets <code>\"1\\n\"</code> through), <code>literal.spaces</code> (two spaces in a row)"
+
+#. table cell
+#, fuzzy
+msgid "info: by <a href=\"#compare\">proof</a>"
+msgstr "info: by <a href=\"#compare\">proof</a>"
+
+#. paragraph
+#, fuzzy
+msgid "50 rules in all. A rule speaks only when it is sure: <code>^\\s+|\\s+$</code> trims both ends and is left alone, <code>^</code> after a line break in <code>m</code> mode is fine, a lazy repeat in <code>U</code> mode is greedy, <code>[\\w.+-]</code> is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by <code>(*FAIL)</code>, and every simplification matches all the same."
+msgstr "合計 50 のルール。ルールは確信がある場合にのみ発言します: <code>^\\s+|\\s+$</code> は両端をトリムし、そのままにされます。<code>m</code> モードでの改行後の <code>^</code> は問題ありません。<code>U</code> モードでの貪欲でない反復は貪欲です。<code>[\\w.+-]</code> はそのままの意味です。ルールは PCRE2 テストスイートと実際のコードからの 671 のパターンで試されます。一致しないと言われた部分を <code>(*FAIL)</code> に置き換えても何も変わらず、すべての簡略化は同じように一致します。"
+
+#. heading
+#, fuzzy
+msgid "preg_*() and other libraries"
+msgstr "preg_*() とその他のライブラリ"
+
+#. paragraph
+#, fuzzy
+msgid "The constant patterns given to <code>preg_match()</code>, <code>preg_replace()</code> and the others, and to <a href=\"#a-whole-codebase\">other libraries</a>, are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:"
+msgstr "<code>preg_match()</code>、<code>preg_replace()</code> などに与えられる定数パターン、および <a href=\"#a-whole-codebase\">その他のライブラリ</a> に与えられるパターンも、誤りの可能性や ReDoS についてチェックされます。また、置換内の参照も同様です: "
+
+#. paragraph
+#, fuzzy
+msgid "In <code>preg_*()</code> a pattern that does not compile is reported by PHPStan itself. Calls of your own are named: <code>calls: ['App\\Str::matches#1']</code>, <code>#1</code> when the pattern is the second argument. <code>preg: false</code> switches this off."
+msgstr "<code>preg_*()</code> では、コンパイルできないパターンは PHPStan 自体が報告します。独自の呼び出しは名前付けされます: <code>calls: ['App\\Str::matches#1']</code>。<code>#1</code> はパターンが第 2 引数の場合です。<code>preg: false</code> でこれをオフにできます。"
+
+#. paragraph
+#, fuzzy
+msgid "The same checks — patterns that do not compile, ReDoS, the linter, the patterns given to <code>preg_*()</code> and other libraries, those of Laravel and Symfony — run in Psalm:"
+msgstr "同じチェック（コンパイルできないパターン、ReDoS、リンター、<code>preg_*()</code> やその他のライブラリに与えられるパターン、Laravel や Symfony のもの）は Psalm でも実行されます: "
+
+#. heading
+#, fuzzy
+msgid "A whole codebase"
+msgstr "コードベース全体"
+
+#. paragraph
+#, fuzzy
+msgid "reads the PHP files without running them and without an analyser; it needs <code>composer require --dev nikic/php-parser</code>. It finds the patterns given to"
+msgstr "PHP ファイルを実行せず、アナライザなしで読み取ります。<code>composer require --dev nikic/php-parser</code> が必要です。以下に与えられるパターンを見つけます: "
+
+#. table cell
+#, fuzzy
+msgid "<code>preg_*()</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>"
+msgstr "<code>preg_*()</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>"
+
+#. table cell
+#, fuzzy
+msgid "Wrappers"
+msgstr "ラッパー"
+
+#. table cell
+#, fuzzy
+msgid "this library, composer/pcre, nette/utils, spatie/regex, thecodingmachine/safe"
+msgstr "this library, composer/pcre, nette/utils, spatie/regex, thecodingmachine/safe"
+
+#. table cell
+#, fuzzy
+msgid "<code>Str</code>, <code>Str::of()</code>, routes, validation rules"
+msgstr "<code>Str</code>, <code>Str::of()</code>, routes, validation rules"
+
+#. table cell
+#, fuzzy
+msgid "strings, Finder, the <code>Regex</code> constraint, route requirements"
+msgstr "strings, Finder, the <code>Regex</code> constraint, route requirements"
+
+#. table cell
+#, fuzzy
+msgid "Assertions"
+msgstr "アサーション"
+
+#. table cell
+#, fuzzy
+msgid "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation, eugene-erg/assert"
+msgstr "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation, eugene-erg/assert"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read where it is kept: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by <code>foreach</code>, and what is put together of these with <code>.</code>, <code>sprintf()</code> or <code>implode()</code>. The calls whose pattern is known only at run time are counted, and <code>--unread</code> lists them."
+msgstr "パターンは保存されている場所で読み取られます。呼び出し内、スキャン対象ファイルの任意の定数、書き込まれないプライベートプロパティ、一度だけ書き込まれる変数、<code>foreach</code> で処理される配列、およびこれらを <code>.</code>、<code>sprintf()</code>、<code>implode()</code> で組み合わせたものです。実行時にのみパターンがわかる呼び出しはカウントされ、<code>--unread</code> でリストされます。"
+
+#. heading
+#, fuzzy
+msgid "In CI"
+msgstr "CI で"
+
+#. table cell
+#, fuzzy
+msgid "For"
+msgstr "対象:"
+
+#. table cell
+#, fuzzy
+msgid "annotations of GitHub Actions"
+msgstr "annotations of GitHub Actions"
+
+#. table cell
+#, fuzzy
+msgid "GitHub's code scanning, and other services that take SARIF 2.1.0"
+msgstr "GitHub's code scanning, and other services that take SARIF 2.1.0"
+
+#. table cell
+#, fuzzy
+msgid "Code Quality of GitLab"
+msgstr "Code Quality of GitLab"
+
+#. table cell
+#, fuzzy
+msgid "Jenkins, reviewdog, test reports"
+msgstr "Jenkins, reviewdog, test reports"
+
+#. table cell
+#, fuzzy
+msgid "people and scripts"
+msgstr "people and scripts"
+
+#. paragraph
+#, fuzzy
+msgid "GitHub's code scanning keeps what was found and shows what a pull request adds:"
+msgstr "GitHub のコードスキャンは検出された内容を保持し、プルリクエストが追加する内容を表示します: "
+
+#. paragraph
+#, fuzzy
+msgid "In GitLab:"
+msgstr "GitLab では: "
+
+#. paragraph
+#, fuzzy
+msgid "A project that has findings already keeps them, and is told of the new ones only:"
+msgstr "既に所見があるプロジェクトはそれらを保持し、新しいものだけが通知されます: "
+
+#. paragraph
+#, fuzzy
+msgid "The exit code is 1 for an error or a likely mistake, 2 when a file does not parse, 0 otherwise."
+msgstr "エラーまたは誤りの可能性がある場合は終了コード 1、ファイルが解析できない場合は 2、それ以外は 0 です。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>// @regex-ignore</code> on the line, or the one above, leaves its findings out; <code>// @regex-ignore class.single, redos</code> leaves out these."
+msgstr "<code>// @regex-ignore</code> を行またはその直上の行に記述すると、その所見が除外されます。<code>// @regex-ignore class.single, redos</code> とすると、これらが除外されます。"
+
+#. list item
+#, fuzzy
+msgid "quick fixes: those of the linter, \"Simplify\" where the shorter pattern is proven to match the same, and a long pattern laid out over lines;"
+msgstr "クイック修正: リンターのもの、「Simplify」（短いパターンが同じに一致することが証明された場合）、および行に沿って配置された長いパターン;"
+
+#. list item
+#, fuzzy
+msgid "as you type, what may follow: escapes, Unicode properties, groups, the names of the pattern's own groups, modifiers, each with what it means."
+msgstr "入力中に続く可能性のあるもの: エスケープ、Unicode プロパティ、グループ、パターン独自のグループ名、修飾子、それぞれの意味とともに。"
+
+#. paragraph
+#, fuzzy
+msgid "It reads the patterns <a href=\"#a-whole-codebase\"><code>regex scan</code></a> does. It needs <code>composer require --dev nikic/php-parser</code>."
+msgstr "<a href=\"#a-whole-codebase\"><code>regex scan</code></a> が読み取るパターンを読み取ります。<code>composer require --dev nikic/php-parser</code> が必要です。"
+
+#. heading
+#, fuzzy
+msgid "For coding agents"
+msgstr "コーディングエージェント向け"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex mcp</code> is a server of the <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: an agent that writes PHP asks it instead of guessing what a pattern does. In Claude Code, in the project:"
+msgstr "<code>vendor/bin/regex mcp</code> は <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a> のサーバーです。PHP を記述するエージェントは、推測する代わりにこれにパターンの動作を尋ねます。Claude Code で、プロジェクト内: "
+
+#. paragraph
+#, fuzzy
+msgid "Other clients take the same command in their configuration, with the full path if they do not start it in the project:"
+msgstr "他のクライアントは設定に同じコマンドを取ります。プロジェクト内で起動しない場合はフルパスを指定してください: "
+
+#. table cell
+#, fuzzy
+msgid "Tool"
+msgstr "ツール"
+
+#. table cell
+#, fuzzy
+msgid "Answers"
+msgstr "回答"
+
+#. table cell
+#, fuzzy
+msgid "does PHP compile it, likely mistakes with fixes, strings that make PCRE give up"
+msgstr "PHP がコンパイルするか、修正付きの誤りの可能性、PCRE が諦める文字列"
+
+#. table cell
+#, fuzzy
+msgid "what it matches in the strings given, with groups and offsets"
+msgstr "与えられた文字列に一致するもの、グループとオフセット付き"
+
+#. table cell
+#, fuzzy
+msgid "do two patterns match the same: <a href=\"#compare\">proven</a>, or the shortest string that tells them apart"
+msgstr "2 つのパターンが同じに一致するか: <a href=\"#compare\">証明済み</a>、またはそれらを区別する最短の文字列"
+
+#. table cell
+#, fuzzy
+msgid "strings it matches and near misses"
+msgstr "一致する文字列とニアミス"
+
+#. table cell
+#, fuzzy
+msgid "the pattern in plain English"
+msgstr "平易な英語でのパターン"
+
+#. table cell
+#, fuzzy
+msgid "the same pattern shorter"
+msgstr "同じパターンをより短く"
+
+#. table cell
+#, fuzzy
+msgid "the pattern <a href=\"/regex/transpiling\">for JavaScript, Python, Go or Rust</a>"
+msgstr "<a href=\"/regex/transpiling\">JavaScript、Python、Go、Rust 用</a> のパターン"
+
+#. table cell
+#, fuzzy
+msgid "a pattern of JavaScript, JSON Schema or OpenAPI for PHP"
+msgstr "PHP 用の JavaScript、JSON Schema、OpenAPI のパターン"
+
+#. paragraph
+#, fuzzy
+msgid "The tools read no files, change nothing and use no network."
+msgstr "ツールはファイルを読み取らず、何も変更せず、ネットワークを使用しません。"
+
+#. paragraph
+#, fuzzy
+msgid "The linter run on the 671 patterns of the <a href=\"/regex/comparison\">benchmark corpus</a> — Laravel, Symfony, Monolog and the libraries they bring — reports two likely mistakes and seven patterns PCRE gives up on for a text of 1,000 bytes or less; the notes are left out here."
+msgstr "<a href=\"/regex/comparison\">ベンチマークコーパス</a> の 671 のパターン（Laravel、Symfony、Monolog、およびそれらがもたらすライブラリ）に対してリンターを実行すると、2 つの誤りの可能性と 1,000 バイト以下のテキストで PCRE が諦める 7 つのパターンが報告されます。注記はここでは省略されています。"
+
+#. list item
+#, fuzzy
+msgid "<code>laravel/framework</code>, <code>ApiInstallCommand.php</code>: <code>/\\d{4}_\\d{2}_\\d{2}_\\d{6}_create_personal_access_tokens_table.php/</code> — the dot before <code>php</code> is any character; no harm there."
+msgstr "<code>laravel/framework</code>, <code>ApiInstallCommand.php</code>: <code>/\\d{4}_\\d{2}_\\d{2}_\\d{6}_create_personal_access_tokens_table.php/</code> — <code>php</code> の前のドットは任意の文字です。問題はありません。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/routing</code> (<code>AttributeClassLoader</code>) and <code>symfony/error-handler</code> (<code>DebugClassLoader</code>): <code>/^(?:\\\\?[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)+$/</code> — 20 letters and a character that is none are too much."
+msgstr "<code>symfony/routing</code> (<code>AttributeClassLoader</code>) と <code>symfony/error-handler</code> (<code>DebugClassLoader</code>): <code>/^(?:\\\\?[a-zA-Z_\\x7f-\\xff][a-zA-Z0-9_\\x7f-\\xff]*)+$/</code> — 20 文字と、それ以外の 1 文字は多すぎます。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/console</code>, <code>Helper/Table.php</code>: <code>/^&lt;(\\w+|(\\w+=[\\w,]+;?)*)&gt;.+&lt;\\/(\\w+|(\\w+=\\w+;?)*)?&gt;$/</code> — 75 bytes."
+msgstr "<code>symfony/console</code>, <code>Helper/Table.php</code>: <code>/^&lt;(\\w+|(\\w+=[\\w,]+;?)*)&gt;.+&lt;\\/(\\w+|(\\w+=\\w+;?)*)?&gt;$/</code> — 75 バイト。"
+
+#. list item
+#, fuzzy
+msgid "<code>symfony/finder</code>, <code>DateComparator.php</code>: <code>\\s*(.+?)\\s*$</code> — a run of spaces that ends in something else, on what a developer writes."
+msgstr "<code>symfony/finder</code>, <code>DateComparator.php</code>: <code>\\s*(.+?)\\s*$</code> — 開発者が書くものに対して、他の何かで終わるスペースの連続。"
+
+#, fuzzy
+#~ msgid "Every repeat that could backtrack without end gets an input built to make it do so, and PCRE runs it, without JIT and with the default backtrack limit. Only a repeat on which PCRE gives up is reported, so a report is never a false alarm and its <code>attack</code> is the proof. An empty list is not a proof of safety. The search stops after <code>findReDoS(seconds: 5.0)</code>."
+#~ msgstr "終わりなくバックトラックしうるすべての反復に対し、そうさせるための入力が作成され、PCRE は JIT なし、デフォルトのバックトラック制限でそれを実行します。PCRE が諦める反復のみが報告されるため、報告は決して誤検知ではなく、その <code>attack</code> が証拠となります。空のリストは安全性の証明ではありません。検索は <code>findReDoS(seconds: 5.0)</code> で停止します。"
+
+#, fuzzy
+#~ msgid "The linter run on the 671 patterns of the <a href=\"/regex/comparison\">benchmark corpus</a> — Laravel, Symfony, Monolog and the libraries they bring — reports one likely mistake and ten repeats PCRE gives up on; the notes are left out here."
+#~ msgstr "<a href=\"/regex/comparison\">ベンチマークコーパス</a>（Laravel、Symfony、Monolog、およびそれらがもたらすライブラリ）の 671 のパターンでリンタを実行すると、1 つの考えられる誤りと PCRE が諦める 10 つの反復が報告されます。注記はここでは省略します。"
+
+#, fuzzy
+#~ msgid "<code>laravel/framework</code>, <code>Validation/Rules/Password.php</code>: <code>/(\\p{Ll}+.*\\p{Lu})|(\\p{Lu}+.*\\p{Ll})/u</code> — on about 3 000 letters of one case PCRE gives up and <code>preg_match()</code> returns <code>false</code> instead of <code>0</code> — in a few milliseconds with the JIT. Here it does no harm: <code>false</code> fails the check as <code>0</code> would, and a password with both cases matches at once. In code that tells <code>false</code> from <code>0</code>, or runs without the JIT, it would."
+#~ msgstr "<code>laravel/framework</code>、<code>Validation/Rules/Password.php</code>：<code>/(\\p{Ll}+.*\\p{Lu})|(\\p{Lu}+.*\\p{Ll})/u</code> — 同じケースの約 3,000 文字に対して PCRE が諦め、<code>preg_match()</code> が <code>0</code> の代わりに <code>false</code> を返します。JIT を使用すると数ミリ秒で発生します。ここでは害はありません。<code>false</code> は <code>0</code> と同様にチェックを失敗させ、両方のケースを含むパスワードはすぐに一致します。<code>false</code> と <code>0</code> を区別するコード、または JIT なしで実行されるコードでは害になります。"
+
+#, fuzzy
+#~ msgid "<code>symfony/finder</code> (<code>NumberComparator</code>, <code>DateComparator</code>), <code>monolog/monolog</code> (<code>Utils</code>), <code>laravel/framework</code> (<code>BladeCompiler</code>), <code>symfony/routing</code> and <code>symfony/error-handler</code> (class name checks): <code>\\s*</code> or a repeated group next to one that matches the same, on inputs written by developers rather than users."
+#~ msgstr "<code>symfony/finder</code>（<code>NumberComparator</code>、<code>DateComparator</code>）、<code>monolog/monolog</code>（<code>Utils</code>）、<code>laravel/framework</code>（<code>BladeCompiler</code>）、<code>symfony/routing</code> および <code>symfony/error-handler</code>（クラス名チェック）：<code>\\s*</code> または同じものに一致するグループの隣にある繰り返しグループ。ユーザーではなく開発者が書いた入力に対して。"
+
+#, fuzzy
+#~ msgid "<code>anchor.alternation</code> (<code>^a\\|b\\|c$</code>), <code>class.suspiciousRange</code> (<code>[A-z]</code>), <code>class.alternation</code> (<code>[jpg\\|png]</code>), <code>class.octalReference</code> (<code>[\\1]</code>), <code>unicode.propertyWithoutU</code>, <code>quantifier.lazyAtEnd</code> (<code>a.+?</code>), <code>quantifier.emptyRepeat</code> (<code>(a*)*</code>), <code>quantifier.assertion</code> (<code>(?=a)+</code>), <code>alternation.dotNewline</code> (<code>(.\\|\\n)</code>), <code>alternation.duplicate</code>, <code>quantifier.zero</code> (<code>b{0}</code>), <code>redos</code>, <code>class.grapheme</code> (<code>[👨‍👩‍👧]</code>: one character to the eye, several to a class), <code>pcre.meaningChanges</code> (<code>a{,3}</code>: text before PCRE2 10.43, a repeat since)"
+#~ msgstr "<code>anchor.alternation</code>（<code>^a\\|b\\|c$</code>）、<code>class.suspiciousRange</code>（<code>[A-z]</code>）、<code>class.alternation</code>（<code>[jpg\\|png]</code>）、<code>class.octalReference</code>（<code>[\\1]</code>）、<code>unicode.propertyWithoutU</code>、<code>quantifier.lazyAtEnd</code>（<code>a.+?</code>）、<code>quantifier.emptyRepeat</code>（<code>(a*)*</code>）、<code>quantifier.assertion</code>（<code>(?=a)+</code>）、<code>alternation.dotNewline</code>（<code>(.\\|\\n)</code>）、<code>alternation.duplicate</code>、<code>quantifier.zero</code>（<code>b{0}</code>）、<code>redos</code>、<code>class.grapheme</code>（<code>[👨‍👩‍👧]</code>：目には1文字、クラスには複数）、<code>pcre.meaningChanges</code>（<code>a{,3}</code>：PCRE2 10.43 以前はテキスト、それ以降は繰り返し）"
+
+#, fuzzy
+#~ msgid "<code>class.digits</code> (<code>[0-9]</code>), <code>quantifier.mergeable</code> (<code>\\d\\d\\d\\d</code>, <code>aa*</code>), <code>alternation.characters</code> (<code>(?:a\\|b)</code>), <code>alternation.empty</code> (<code>(?:ab\\|)</code>), <code>group.redundant</code> (<code>(?:ab)c</code>), <code>group.empty</code>, <code>group.emptyCapture</code>, <code>class.duplicate</code> (<code>[a-z_\\d0-9]</code>), <code>class.single</code> (<code>[.]</code>), <code>class.singleRange</code> (<code>[a-a]</code>), <code>quantifier.redundant</code> (<code>b{1}</code>), <code>modifier.unused</code> (<code>/\\d+/i</code>), <code>modifier.redundant</code> (<code>(?i)</code> under <code>i</code>), <code>group.quantifiedCapture</code> (<code>(\\d)+</code>), <code>literal.invisible</code>, <code>lookaround.redundant</code> (<code>(?!a)b</code>), <code>anchor.dollarNewline</code> (<code>^\\d+$</code> lets <code>\"1\\n\"</code> through)"
+#~ msgstr "<code>class.digits</code>（<code>[0-9]</code>）、<code>quantifier.mergeable</code>（<code>\\d\\d\\d\\d</code>、<code>aa*</code>）、<code>alternation.characters</code>（<code>(?:a\\|b)</code>）、<code>alternation.empty</code>（<code>(?:ab\\|)</code>）、<code>group.redundant</code>（<code>(?:ab)c</code>）、<code>group.empty</code>、<code>group.emptyCapture</code>、<code>class.duplicate</code>（<code>[a-z_\\d0-9]</code>）、<code>class.single</code>（<code>[.]</code>）、<code>class.singleRange</code>（<code>[a-a]</code>）、<code>quantifier.redundant</code>（<code>b{1}</code>）、<code>modifier.unused</code>（<code>/\\d+/i</code>）、<code>modifier.redundant</code>（<code>i</code> モード下の <code>(?i)</code>）、<code>group.quantifiedCapture</code>（<code>(\\d)+</code>）、<code>literal.invisible</code>、<code>lookaround.redundant</code>（<code>(?!a)b</code>）、<code>anchor.dollarNewline</code>（<code>^\\d+$</code> は <code>\"1\\n\"</code> を通す）"
+
+#, fuzzy
+#~ msgid "41 rules in all. A rule speaks only when it is sure: <code>^\\s+|\\s+$</code> trims both ends and is left alone, <code>^</code> after a line break in <code>m</code> mode is fine, a lazy repeat in <code>U</code> mode is greedy, <code>[\\w.+-]</code> is what it says. The rules are tried on the PCRE2 test suite and on 671 patterns from real code: a part said never to match changes nothing when it is replaced by <code>(*FAIL)</code>, and every simplification matches all the same."
+#~ msgstr "合計41ルール。ルールは確信がある場合にのみ報告します。<code>^\\s+|\\s+$</code> は両端をトリムしそのままにされ、<code>m</code> モードでの改行後の <code>^</code> は問題なく、<code>U</code> モードでの貪欲でない繰り返しは貪欲であり、<code>[\\w.+-]</code> はそのままの意味です。ルールはPCRE2テストスイートと実コードからの671パターンで試されます。一致しないとされる部分を <code>(*FAIL)</code> に置き換えても何も変わらず、すべての簡略化は同じ文字列に一致します。"
+
+#, fuzzy
+#~ msgid "preg_*() calls"
+#~ msgstr "preg_*() 呼び出し"
+
+#, fuzzy
+#~ msgid "The constant patterns of <code>preg_match()</code>, <code>preg_replace()</code> and the others are checked too, for likely mistakes and ReDoS, and so are the references in a replacement:"
+#~ msgstr "<code>preg_match()</code>、<code>preg_replace()</code> などの定数パターンも、ありそうな間違いやReDoSについてチェックされ、置換内の参照も同様です："
+
+#, fuzzy
+#~ msgid "A pattern that does not compile is reported by PHPStan itself. <code>preg: false</code> switches this off."
+#~ msgstr "コンパイルできないパターンはPHPStan自体によって報告されます。<code>preg: false</code> でこれをオフにできます。"
+
+#, fuzzy
+#~ msgid "The same checks — patterns that do not compile, ReDoS, the linter, <code>preg_*()</code> calls, the patterns of Laravel and Symfony — run in Psalm:"
+#~ msgstr "同じチェック（コンパイルできないパターン、ReDoS、リンター、<code>preg_*()</code> 呼び出し、LaravelとSymfonyのパターン）がPsalmで実行されます："
+
+#, fuzzy
+#~ msgid "quick fixes: those of the linter, and \"Simplify\" where the shorter pattern is proven to match the same."
+#~ msgstr "クイック修正：リンターのもの、および短いパターンが同じように一致することが証明されている場合の「Simplify」。"
+
+#, fuzzy
+#~ msgid "It reads the patterns of <code>preg_*()</code> calls, of this library, and of the rules of Laravel, Symfony and Assert. It needs <code>composer require --dev nikic/php-parser</code>."
+#~ msgstr "<code>preg_*()</code> 呼び出し、このライブラリ、およびLaravel、Symfony、Assertのルールのパターンを読み取ります。<code>composer require --dev nikic/php-parser</code> が必要です。"
 
 #, fuzzy
 #~ msgid "The syntax a release brought, from 10.23 to 10.47, the newest first; <code>minimumPcreVersion()</code> is <code>\"10.30\"</code> for a pattern that needs nothing newer. It is checked against a real PCRE2 10.42 on the PCRE2 test suite, both ways: each pattern it says needs a release after 10.42 is one 10.42 refuses to compile, and each pattern 10.42 refuses is one it says needs a later release."

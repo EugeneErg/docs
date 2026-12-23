@@ -93,12 +93,14 @@ Each class tells it for itself, a class inside too. An object given instead of a
 
 `Assert::hydrate(Order::class, $data, $message = null)` checks first and throws what [`assert()`](./violations#the-exception) throws, so the object is built only from data that passed:
 
-- the constructor takes the keys by name; a public property outside it is set after;
+- the constructor takes the keys by name, and nothing is set after it. A public property it does not take is its own to fill: it need not be in the data, and stays as the constructor made it when it is, so `admin: true` in a request makes nobody an admin;
 - an array becomes the class of its property; of a union of classes, the class whose attributes it passes;
 - a value becomes the case of a backed enum, a string a date (in the format of `#[DateFormat]`);
 - an array of a collection becomes the collection, its elements built too;
 - the elements of `#[Each(Line::class)]` become `Line`, in arrays of arrays too; those of an enum its cases, those of a date dates. `list<Line>` in the PHPDoc is not read: [PHPStan reports](./phpstan#elements-only-the-phpdoc-names) a list where only it names the class;
 - an object of the class is returned as it is.
+
+A property the constructor leaves with no value is a `LogicException`, and so are data for a class with no constructor: the mistake is in the class, not in the data. `Assert::attributes()` alone checks an array for such a class all the same.
 
 ## Back to the data
 

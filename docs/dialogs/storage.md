@@ -39,6 +39,34 @@
   ) RETURNING *;
   ```
 
+## Checking yours
+
+Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:
+
+```php
+use EugeneErg\Dialogs\Outbox\OutboxStorageInterface;
+use EugeneErg\Dialogs\Storage\DialogStorageInterface;
+use EugeneErg\Dialogs\Testing\DialogStoragePromises;
+use PHPUnit\Framework\TestCase;
+
+final class DatabaseDialogsTest extends TestCase
+{
+    use DialogStoragePromises;
+
+    protected function storage(): DialogStorageInterface
+    {
+        return $this->dialogs; // the tables are empty before every test
+    }
+
+    protected function outbox(): OutboxStorageInterface
+    {
+        return $this->dialogs;
+    }
+}
+```
+
+The lock of a chat it cannot check, as that takes two processes: [the test of the example](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php) runs eight over the same messages.
+
 ## One to copy
 
 [SqliteDialogs](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php) implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages.

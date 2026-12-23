@@ -45,6 +45,30 @@ SELECT pg_advisory_xact_lock(hashtext(:key));
 
 Expired rows are never read again. Delete them by a task once a day, but keep challenges and attempts for as long as they are counted: an hour and 15 minutes by default.
 
+## Checking yours
+
+A repository is easy to write almost right. Since 0.2 the library has the tests of what each one promises, as traits for PHPUnit:
+
+```php
+use EugeneErg\Auths\Otp\ChallengeRepositoryInterface;
+use EugeneErg\Auths\Testing\ChallengePromises;
+use PHPUnit\Framework\TestCase;
+
+final class DatabaseChallengesTest extends TestCase
+{
+    use ChallengePromises;
+
+    protected function challenges(): ChallengeRepositoryInterface
+    {
+        return new DatabaseChallenges($this->connection); // the table is empty before every test
+    }
+}
+```
+
+The others are `AuthorizationPromises`, `InboundRequestPromises`, `AttemptPromises`, `PasswordPromises` and `IdentityPromises`. When your tables refer to users, override `userId()` to give one that exists.
+
+Two processes at the same moment they cannot check. Try it by yourself: run the same request in several processes and count how many passed.
+
 ## An implementation to look at
 
 The example of Dialogs has [requests of a bot](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteInboundRequests.php) and [identities](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteIdentities.php) in SQLite.

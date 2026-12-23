@@ -82,7 +82,7 @@ composer/pcre is the standard choice for a safer `preg_*` — Composer itself de
 | Pattern in words | `Explainer` | yes |
 | Laid out over lines | `Formatter`: with the `x` modifier, each line in words if asked; read again and compared | yes, read again and compared; and back to one line |
 | Pattern as a picture | `Diagram`: a railroad diagram in SVG | yes |
-| ReDoS | `ReDoS\Detector`: reported only when PCRE itself gives up on the input built, which is returned | yes |
+| ReDoS | `ReDoS\Detector`: reported only when PCRE itself gives up on the input built, which is returned with the length it takes | read from the pattern by automata, an input for most; a mode that tries it in PCRE |
 | PCRE versions | the release each piece of syntax needs, checked against PCRE2 10.42 on the suite; for the PHP versions of a project, what some of them refuse, of a pattern the running PHP takes | validation as any chosen release or range would |
 | Patterns from users | `PatternGuard`, a constraint for Symfony, a rule for Laravel | a constraint for Symfony, a rule for Laravel |
 | PHPStan | invalid patterns, unknown groups, in replacements too, ReDoS, types of matches; `preg_*()` calls included | yes |
@@ -109,6 +109,17 @@ The 671 patterns written by both for each language and run there, on strings eac
 | Rust | **596** | 552 |
 
 What either wrote gives the matches of PCRE, but for one thing in Go and Rust: a string that ends with a line break, which `$` without `D` lets through and those languages cannot say. This library keeps the match, and the match takes the line break with it; PHPRegex writes `$`, which does not match there: 143 of its patterns. Each says so beside the pattern.
+
+### ReDoS in real projects
+
+The patterns given to `preg_*()` and other calls in 27 open-source projects, Symfony, Laravel, WordPress, Drupal and Moodle among them: 10,403 different ones. An input counts when `preg_match()` gives up on it, as PHP runs it or without the JIT.
+
+| | This library | PHPRegex |
+|---|---:|---:|
+| Reported with an input | 600 | 683 |
+| PCRE gives up on the input | **600** | 503 |
+
+490 patterns are in both. PHPRegex, its repository on 22 December 2026, reads the pattern alone here, as it does unless told otherwise; its inputs were tried with up to 4,096 repeats, and some of the others can need more. The scripts are in [benchmarks/redos](https://github.com/EugeneErg/RegularExpression/tree/main/benchmarks/redos).
 
 PHPRegex has more rules about what a pattern costs and what PCRE's JIT does with it. This library reads patterns to make strings from them and proves its reading against PCRE match by match; its ReDoS check reports only what PCRE confirms.
 

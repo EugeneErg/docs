@@ -27,7 +27,7 @@ export const products = [
         { link: 'custom-rules', text: 'Custom rules' },
         { link: 'classes', text: 'Classes and objects' },
         { link: 'database', text: 'The database' },
-        { link: 'containers', text: 'For containers' },
+        { link: 'containers', text: 'Writing a container' },
         { link: 'compiling', text: 'Compiling' },
         { link: 'phpstan', text: 'PHPStan' },
       ] },
@@ -37,6 +37,10 @@ export const products = [
         { link: 'open-api', text: 'OpenAPI' },
         { link: 'countries', text: 'Rules of countries' },
         { link: 'testing', text: 'Testing' },
+      ] },
+      { text: 'An application', items: [
+        { link: 'environment', text: 'Settings from the environment' },
+        { link: 'container', text: 'Services and their wiring' },
       ] },
       { text: 'Frameworks', items: [
         { link: 'frameworks', text: 'What each package does' },
@@ -51,6 +55,10 @@ export const products = [
       ] },
       { title: 'Rules', packages: [
         { slug: 'countries', guide: 'countries', repo: 'assert-countries', name: 'eugene-erg/assert-countries', summary: 'Phone numbers, postal codes and national numbers by country.' },
+      ] },
+      { title: 'An application', packages: [
+        { slug: 'container', guide: 'container', repo: 'assert-container', name: 'eugene-erg/assert-container', summary: 'A PSR-11 container: services built from what their constructors ask for, the whole wiring checked without building anything.' },
+        { slug: 'env', guide: 'environment', repo: 'assert-env', name: 'eugene-erg/assert-env', summary: 'Settings from the environment as classes: types, limits, every error at once, secrets kept out of logs.' },
       ] },
       { title: 'Integrations', packages: [
         { slug: 'http', guide: 'http', repo: 'assert-http', name: 'eugene-erg/assert-http', summary: 'Fields of a class from the path, the query, the headers, the cookies and the body of a request, in the styles of OpenAPI.' },
@@ -274,8 +282,6 @@ export const unlisted = [
   { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, early: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
-  { repo: 'assert-container', name: 'eugene-erg/assert-container', summary: 'A container on eugene-erg/assert: services built from what their constructors ask for, the whole wiring checked without building anything.' },
-  { repo: 'assert-env', name: 'eugene-erg/assert-env', summary: 'Settings from the environment as classes of eugene-erg/assert: types, limits, every error at once, secrets kept out of logs.' },
   { repo: 'framework', name: 'eugene-erg/framework', early: true, summary: 'A PHP framework assembled from these libraries; for now, the storage of sync in PostgreSQL.' },
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },
 ];

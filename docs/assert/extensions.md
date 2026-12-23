@@ -13,6 +13,8 @@ Assert alone checks data in PHP and builds objects from it. It needs no other pa
 | [Ask the database whether a value exists or is free](./database) | the package of your framework |
 | [Get an OpenAPI document from the code](./open-api) | `assert-open-api` |
 | [Get rules or classes from an OpenAPI document](./open-api#from-a-document-to-the-code) | `assert-open-api` |
+| [Read the settings of an application from the environment](./environment) | `assert-env` |
+| [Build services and check their wiring](./container) | `assert-container` |
 | [Check phone numbers, postal codes, national numbers](./countries) | `assert-countries` |
 | [Say the errors in the language of the user](./violations#machine-translation) | `assert-icu-i18n-translator` |
 | [Use rules in PHPUnit or Pest](./testing) | `assert-phpunit` |
@@ -35,6 +37,12 @@ composer require eugene-erg/assert-symfony eugene-erg/assert-http eugene-erg/ass
 ```
 
 **Only forms** in either framework: its own package is enough, without the other two.
+
+**An application without a framework**: settings from the environment, services built from their constructors, requests as objects:
+
+```bash
+composer require eugene-erg/assert-env eugene-erg/assert-container eugene-erg/assert-http
+```
 
 **A client of an API**, in any project: `eugene-erg/assert-http`; the classes can be generated from the API's document by `eugene-erg/assert-open-api`.
 

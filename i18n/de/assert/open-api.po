@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "OpenAPI"
+msgstr "OpenAPI"
+
+#. paragraph
+#, fuzzy
+msgid "The rules already say what the document has to say: which fields there are, their types, their limits. <code>eugene-erg/assert-open-api</code> writes one from the other, in both directions."
+msgstr "Die Regeln sagen bereits, was das Dokument sagen muss: welche Felder es gibt, ihre Typen, ihre Grenzen. <code>eugene-erg/assert-open-api</code> schreibt das eine aus dem anderen, in beide Richtungen."
+
+#. paragraph
+#, fuzzy
+msgid "Which direction you need depends on what comes first:"
+msgstr "Welche Richtung Sie brauchen, hängt davon ab, was zuerst kommt:"
+
+#. list item
+#, fuzzy
+msgid "<b>The code is first.</b> You write classes and controllers; the document is made of them. Start with <a href=\"#a-document-of-the-routes\">a document of the routes</a>, or with <a href=\"#one-schema\">one schema</a> if your framework has no package here."
+msgstr "<b>Der Code ist zuerst.</b> Sie schreiben Klassen und Controller; das Dokument wird aus ihnen erstellt. Beginnen Sie mit <a href=\"#a-document-of-the-routes\">einem Dokument der Routen</a>, oder mit <a href=\"#one-schema\">einem Schema</a>, wenn Ihr Framework kein Paket hierfür hat."
+
+#. list item
+#, fuzzy
+msgid "<b>The document is first.</b> Somebody gives you <code>openapi.json</code>; the classes and the rules are made of it. Go to <a href=\"#from-a-document-to-the-code\">From a document to the code</a>."
+msgstr "<b>Das Dokument ist zuerst.</b> Jemand gibt Ihnen <code>openapi.json</code>; die Klassen und Regeln werden daraus erstellt. Gehen Sie zu <a href=\"#from-a-document-to-the-code\">Von einem Dokument zum Code</a>."
+
+#. paragraph
+#, fuzzy
+msgid "It stands on <a href=\"/open-api/\">eugene-erg/open-api</a>, whose objects the schemas are, and on <a href=\"/regex/\">eugene-erg/regular-expression</a>, which rewrites PHP patterns as JavaScript ones, as JSON Schema wants."
+msgstr "Es basiert auf <a href=\"/open-api/\">eugene-erg/open-api</a>, dessen Objekte die Schemas sind, und auf <a href=\"/regex/\">eugene-erg/regular-expression</a>, das PHP-Muster als JavaScript-Muster umschreibt, wie es JSON Schema verlangt."
+
+#. heading
+#, fuzzy
+msgid "A document of the routes"
+msgstr "Ein Dokument der Routen"
+
+#. paragraph
+#, fuzzy
+msgid "In <a href=\"./laravel\">Laravel</a> and <a href=\"./symfony\">Symfony</a>, with <code>eugene-erg/assert-http</code> installed too, a controller already says everything:"
+msgstr "In <a href=\"./laravel\">Laravel</a> und <a href=\"./symfony\">Symfony</a>, mit installiertem <code>eugene-erg/assert-http</code>, sagt ein Controller bereits alles:"
+
+#. paragraph
+#, fuzzy
+msgid "One command writes the document:"
+msgstr "Ein Befehl schreibt das Dokument:"
+
+#. paragraph
+#, fuzzy
+msgid "Of the class above it makes, among the rest:"
+msgstr "Von der Klasse oben erstellt er unter anderem:"
+
+#. paragraph
+#, fuzzy
+msgid "The 400 and the 422 that the framework package answers with are added by themselves. There are no annotations to keep in step with the code, because there is nothing beside the code."
+msgstr "Die 400 und die 422, mit denen das Framework-Paket antwortet, werden automatisch hinzugefügt. Es gibt keine Annotationen, die mit dem Code synchron gehalten werden müssen, weil es nichts neben dem Code gibt."
+
+#. heading
+#, fuzzy
+msgid "What is taken from a route"
+msgstr "Was von einer Route übernommen wird"
+
+#. list item
+#, fuzzy
+msgid "Optional variables at the end of a route become one path each, all with the same name: <code>/blog/{page}</code> and <code>/blog</code>."
+msgstr "Optionale Variablen am Ende einer Route werden zu je einem Pfad, alle mit demselben Namen: <code>/blog/{page}</code> und <code>/blog</code>."
+
+#. list item
+#, fuzzy
+msgid "The variable patterns become the requirements."
+msgstr "Die Variablenmuster werden zu den Anforderungen."
+
+#. list item
+#, fuzzy
+msgid "A route answering GET does not get a separate HEAD."
+msgstr "Eine Route, die GET beantwortet, bekommt keinen separaten HEAD."
+
+#. list item
+#, fuzzy
+msgid "A route answering any method is left out, with a warning."
+msgstr "Eine Route, die jede Methode beantwortet, wird mit einer Warnung ausgelassen."
+
+#. list item
+#, fuzzy
+msgid "The request class is the controller argument marked <code>#[FromRequest]</code>. Its body is read in the formats the reader consumes, or as multipart/form-data when it takes files."
+msgstr "Die Request-Klasse ist das Controller-Argument, das mit <code>#[FromRequest]</code> markiert ist. Ihr Body wird in den Formaten gelesen, die der Reader verarbeitet, oder als multipart/form-data, wenn er Dateien entgegennimmt."
+
+#. list item
+#, fuzzy
+msgid "The responses are the <code>#[Responds]</code> of the controller, or its return type with <code>#[Status]</code>."
+msgstr "Die Antworten sind die <code>#[Responds]</code> des Controllers oder sein Rückgabetyp mit <code>#[Status]</code>."
+
+#. list item
+#, fuzzy
+msgid "Each status of the failures in its <code>@throws</code> is a <code>Problem</code> response."
+msgstr "Jeder Status der Fehler in seinem <code>@throws</code> ist eine <code>Problem</code>-Antwort."
+
+#. list item
+#, fuzzy
+msgid "Access in Symfony comes from <code>access_control</code> in <code>security.yaml</code> and from <code>#[IsGranted]</code>. Any role of the rule lets a caller in, and every role of <code>#[IsGranted]</code> is needed on top. The rule is the one the caller of your API meets: the one for a request from a public address to the hosts of <code>servers</code>. OpenAPI cannot say who calls from where, so a rule only for your internal network is written in words into the description of the operation, and the command warns. A rule that differs by host, scheme, method or path for one route is an error."
+msgstr "Zugriff in Symfony kommt von <code>access_control</code> in <code>security.yaml</code> und von <code>#[IsGranted]</code>. Jede Rolle der Regel lässt einen Anrufer herein, und jede Rolle von <code>#[IsGranted]</code> ist zusätzlich erforderlich. Die Regel ist die, die der Anrufer Ihrer API trifft: die für eine Anfrage von einer öffentlichen Adresse an die Hosts von <code>servers</code>. OpenAPI kann nicht sagen, wer von wo anruft, daher wird eine Regel nur für Ihr internes Netzwerk in Worte in die Beschreibung der Operation gefasst, und der Befehl warnt. Eine Regel, die sich für eine Route nach Host, Schema, Methode oder Pfad unterscheidet, ist ein Fehler."
+
+#. list item
+#, fuzzy
+msgid "Access in Laravel comes from <code>auth</code>, <code>auth.basic</code> and <code>can</code>, wherever the route gets them: on the route, from its controller (<code>HasMiddleware</code>, or <code>middleware()</code> in the constructor), from a middleware group, or through an alias, including your own <code>Authenticate</code> class."
+msgstr "Zugriff in Laravel kommt von <code>auth</code>, <code>auth.basic</code> und <code>can</code>, wo immer die Route sie bekommt: auf der Route, von ihrem Controller (<code>HasMiddleware</code> oder <code>middleware()</code> im Konstruktor), von einer Middleware-Gruppe oder über einen Alias, einschließlich Ihrer eigenen <code>Authenticate</code>-Klasse."
+
+#. list item
+#, fuzzy
+msgid "If a route is closed but no security scheme is given for its firewall or guard, describing it is an error, not a warning. The route is never described as open."
+msgstr "Wenn eine Route geschlossen ist, aber kein Sicherheitsschema für ihre Firewall oder ihren Guard angegeben ist, ist es ein Fehler, sie zu beschreiben, keine Warnung. Die Route wird niemals als offen beschrieben."
+
+#. list item
+#, fuzzy
+msgid "The summary and description of an operation come from the PHPDoc of its controller or closure. The first paragraph is the summary; the paragraphs after it, up to the first tag, are the description."
+msgstr "Die Zusammenfassung und Beschreibung einer Operation stammen aus der PHPDoc ihres Controllers oder ihrer Closure. Der erste Absatz ist die Zusammenfassung; die Absätze danach, bis zum ersten Tag, sind die Beschreibung."
+
+#. paragraph
+#, fuzzy
+msgid "What could not be described is in the warnings of the command."
+msgstr "Was nicht beschrieben werden konnte, steht in den Warnungen des Befehls."
+
+#. heading
+#, fuzzy
+msgid "The document in the repository"
+msgstr "Das Dokument im Repository"
+
+#. paragraph
+#, fuzzy
+msgid "The settings of the command, the security schemes among them, come from the configuration: <code>assert.openapi</code> in <code>config/packages/assert.yaml</code> for Symfony, in <code>config/assert.php</code> for Laravel."
+msgstr "Die Einstellungen des Befehls, die Sicherheitsschemas unter ihnen, stammen aus der Konfiguration: <code>assert.openapi</code> in <code>config/packages/assert.yaml</code> für Symfony, in <code>config/assert.php</code> für Laravel."
+
+#. paragraph
+#, fuzzy
+msgid "Commit the file, so every change of the API shows in review as a diff of the document. In CI, <code>--check</code> writes nothing and fails while the file lags behind the code:"
+msgstr "Committen Sie die Datei, sodass jede Änderung der API im Review als Diff des Dokuments erscheint. In CI schreibt <code>--check</code> nichts und schlägt fehl, während die Datei hinter dem Code zurückbleibt:"
+
+#. paragraph
+#, fuzzy
+msgid "The servers of the API go in <code>servers</code>, as a list of URLs, or of a URL with a description each."
+msgstr "Die Server der API kommen in <code>servers</code>, als Liste von URLs oder von einer URL mit einer Beschreibung jeweils."
+
+#. paragraph
+#, fuzzy
+msgid "With <code>examples: true</code> (<code>'examples' =&gt; true</code> in Laravel) the document gets an example for each string with a pattern: the simplest string the pattern matches, by <a href=\"/regex/\">eugene-erg/regular-expression</a>. It is off by default, because readers take an example as a promise: \"AAA-0000\" passes a pattern of currency codes and is not one. A string with a format, an enumeration or a second pattern gets no example, and neither does one whose example would break its length."
+msgstr "Mit <code>examples: true</code> (<code>'examples' =&gt; true</code> in Laravel) erhält das Dokument für jeden String mit einem Muster ein Beispiel: die einfachste Zeichenfolge, die das Muster trifft, mittels <a href=\"/regex/\">eugene-erg/regular-expression</a>. Es ist standardmäßig deaktiviert, weil Leser ein Beispiel als Versprechen verstehen: \"AAA-0000\" entspricht einem Muster für Währungscodes, ist aber keiner. Ein String mit einem Format, einer Aufzählung oder einem zweiten Muster erhält kein Beispiel, ebenso wenig wie einer, dessen Beispiel seine Länge sprengen würde."
+
+#. paragraph
+#, fuzzy
+msgid "The command also warns about patterns worth a second look, such as a pattern open to ReDoS or a <code>$</code> without <code>D</code>; <code>--check</code> does not fail on them."
+msgstr "Der Befehl warnt auch über Muster, die einen zweiten Blick wert sind, wie ein Muster, das anfällig für ReDoS ist, oder ein <code>$</code> ohne <code>D</code>; <code>--check</code> schlägt nicht bei ihnen fehl."
+
+#. paragraph
+#, fuzzy
+msgid "It also prints the rules the document cannot express, such as <code>iban</code>."
+msgstr "Es druckt auch die Regeln aus, die das Dokument nicht ausdrücken kann, wie <code>iban</code>."
+
+#. heading
+#, fuzzy
+msgid "Moving an application over gradually"
+msgstr "Eine Anwendung schrittweise umstellen"
+
+#. paragraph
+#, fuzzy
+msgid "An application rarely moves to Assert in one go. Its older controllers are often already described by another tool (NelmioApiDocBundle, Scramble, L5-Swagger) or by hand, and the API still needs one document. Give that document as the base:"
+msgstr "Eine Anwendung stellt selten auf einmal auf Assert um. Ihre älteren Controller sind oft bereits durch ein anderes Tool (NelmioApiDocBundle, Scramble, L5-Swagger) oder von Hand beschrieben, und die API braucht immer noch ein Dokument. Geben Sie dieses Dokument als Basis an:"
+
+#. paragraph
+#, fuzzy
+msgid "The routes of Assert are laid into the base:"
+msgstr "Die Routen von Assert werden in die Basis gelegt:"
+
+#. list item
+#, fuzzy
+msgid "An operation the routes describe replaces the operation of the same method and path in the base, whatever its variables are named."
+msgstr "Eine Operation, die die Routen beschreiben, ersetzt die Operation derselben Methode und desselben Pfads in der Basis, egal wie ihre Variablen heißen."
+
+#. list item
+#, fuzzy
+msgid "Everything else in the base stays as it is."
+msgstr "Alles andere in der Basis bleibt, wie es ist."
+
+#. list item
+#, fuzzy
+msgid "Schemas that only the replaced operations needed are removed."
+msgstr "Schemas, die nur die ersetzten Operationen benötigten, werden entfernt."
+
+#. list item
+#, fuzzy
+msgid "The command prints how many it replaced; <code>-v</code> lists them."
+msgstr "Der Befehl druckt, wie viele er ersetzt hat; <code>-v</code> listet sie auf."
+
+#. paragraph
+#, fuzzy
+msgid "Each controller you move goes from the old description to one checked against the code. When nothing is left in the base, drop the option."
+msgstr "Jeder Controller, den Sie umstellen, geht von der alten Beschreibung zu einer, die gegen den Code geprüft ist. Wenn nichts mehr in der Basis ist, lassen Sie die Option weg."
+
+#. paragraph
+#, fuzzy
+msgid "Conflicts stop the command with the place and the way out. For example, the base still uses another schema with the name of one of yours, or it is of another OpenAPI version. The base must be a separate file, never the document written: otherwise routes you delete would stay in it. A base in YAML needs ext-yaml or symfony/yaml."
+msgstr "Konflikte stoppen den Befehl mit dem Ort und dem Ausweg. Zum Beispiel verwendet die Basis noch ein anderes Schema mit dem Namen eines Ihrer Schemas, oder sie ist einer anderen OpenAPI-Version. Die Basis muss eine separate Datei sein, niemals das geschriebene Dokument: andernfalls würden gelöschte Routen darin bleiben. Eine Basis in YAML benötigt ext-yaml oder symfony/yaml."
+
+#. heading
+#, fuzzy
+msgid "One schema"
+msgstr "Ein Schema"
+
+#. paragraph
+#, fuzzy
+msgid "Without a framework, or for a part of a document you build yourself with <a href=\"/open-api/\">eugene-erg/open-api</a>:"
+msgstr "Ohne Framework, oder für einen Teil eines Dokuments, das Sie selbst mit <a href=\"/open-api/\">eugene-erg/open-api</a> erstellen:"
+
+#. paragraph
+#, fuzzy
+msgid "A rule built in code is exported the same way; its schema is <code>$export-&gt;schema</code>."
+msgstr "Eine im Code erstellte Regel wird auf dieselbe Weise exportiert; ihr Schema ist <code>$export-&gt;schema</code>."
+
+#. heading
+#, fuzzy
+msgid "What a schema cannot say"
+msgstr "Was ein Schema nicht sagen kann"
+
+#. paragraph
+#, fuzzy
+msgid "JSON Schema has no word for a comparison of two fields, a check digit or a callback. Such a rule is not dropped silently. It is listed, with the place and the reason:"
+msgstr "JSON Schema hat kein Wort für einen Vergleich zweier Felder, eine Prüfziffer oder einen Callback. Eine solche Regel wird nicht stillschweigend fallen gelassen. Sie wird mit Ort und Grund aufgelistet:"
+
+#. paragraph
+#, fuzzy
+msgid "The document is then looser than the code, never stricter: a client that follows the document may still get a 422, but is not told that right data is wrong. Tell such rules in words, in the PHPDoc of the field: it becomes the <code>description</code>."
+msgstr "Das Dokument ist dann lockerer als der Code, nie strenger: ein Client, der dem Dokument folgt, kann immer noch eine 422 erhalten, wird aber nicht darauf hingewiesen, dass richtige Daten falsch sind. Sagen Sie solche Regeln in Worten, in der PHPDoc des Feldes: sie wird zur <code>description</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The table of what becomes what is in the <a href=\"/assert/packages/open-api#what-becomes-what\">readme</a>."
+msgstr "Die Tabelle, was in was umgewandelt wird, steht im <a href=\"/assert/packages/open-api#what-becomes-what\">readme</a>."
+
+#. heading
+#, fuzzy
+msgid "From a document to the code"
+msgstr "Von einem Dokument zum Code"
+
+#. heading
+#, fuzzy
+msgid "Classes"
+msgstr "Klassen"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DtoPrinter</code> writes a class for each object of the document, with the attributes that check it:"
+msgstr "<code>DtoPrinter</code> schreibt für jedes Objekt des Dokuments eine Klasse mit den Attributen, die es prüfen:"
+
+#. paragraph
+#, fuzzy
+msgid "Together with <a href=\"./http#calling-an-api\">HTTP</a> it is a typed client of the API. Run it again when the document changes; the files are written anew, so keep your own code out of them."
+msgstr "Zusammen mit <a href=\"./http#calling-an-api\">HTTP</a> ist es ein typisierter Client der API. Führen Sie es erneut aus, wenn sich das Dokument ändert; die Dateien werden neu geschrieben, halten Sie daher Ihren eigenen Code außerhalb von ihnen."
+
+#. heading
+#, fuzzy
+msgid "Rules"
+msgstr "Regeln"
+
+#. paragraph
+#, fuzzy
+msgid "To check data without generating anything, turn a schema into a rule:"
+msgstr "Um Daten ohne Generieren zu prüfen, verwandeln Sie ein Schema in eine Regel:"
+
+#. paragraph
+#, fuzzy
+msgid "This suits <a href=\"./testing#tests-of-the-contract\">tests of the contract</a>: the answer of your API is checked against the document you publish. <code>ClassPrinter</code> writes the rules of a whole document as one PHP class, if you want to read or edit them."
+msgstr "Dies eignet sich für <a href=\"./testing#tests-of-the-contract\">Tests des Vertrags</a>: die Antwort Ihrer API wird gegen das Dokument geprüft, das Sie veröffentlichen. <code>ClassPrinter</code> schreibt die Regeln eines ganzen Dokuments als eine PHP-Klasse, wenn Sie sie lesen oder bearbeiten möchten."

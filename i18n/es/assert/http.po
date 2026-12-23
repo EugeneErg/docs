@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "HTTP"
+msgstr "HTTP"
+
+#. paragraph
+#, fuzzy
+msgid "A request is not one array. The identifier is in the path, the page number in the query, a key in a header, the rest in the body, and everything but JSON arrives as text. <code>eugene-erg/assert-http</code> lets one class describe all of it. The class says where each field is and what it must be; you get an object, or errors that say where the wrong value was."
+msgstr "Una solicitud no es un solo array. El identificador está en la ruta, el número de página en la consulta, una clave en un encabezado, el resto en el cuerpo, y todo lo que no sea JSON llega como texto. <code>eugene-erg/assert-http</code> permite que una clase lo describa todo. La clase dice dónde está cada campo y qué debe ser; obtienes un objeto, o errores que indican dónde estaba el valor incorrecto."
+
+#. paragraph
+#, fuzzy
+msgid "It works with PSR-7 and knows no framework. <a href=\"./laravel#a-request-as-an-argument\">Laravel</a> and <a href=\"./symfony#a-request-as-an-argument\">Symfony</a> read the same classes from their own requests."
+msgstr "Funciona con PSR-7 y no conoce ningún framework. <a href=\"./laravel#a-request-as-an-argument\">Laravel</a> y <a href=\"./symfony#a-request-as-an-argument\">Symfony</a> leen las mismas clases desde sus propias solicitudes."
+
+#. heading
+#, fuzzy
+msgid "A request as a class"
+msgstr "Una solicitud como clase"
+
+#. list item
+#, fuzzy
+msgid "<code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> and <code>#[Cookie]</code> take the name of the field, or the name you give."
+msgstr "<code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> y <code>#[Cookie]</code> toman el nombre del campo, o el nombre que des."
+
+#. list item
+#, fuzzy
+msgid "A field with none of them is a key of the body. <code>#[Body]</code> takes the whole body: a list, a text."
+msgstr "Un campo sin ninguno de ellos es una clave del cuerpo. <code>#[Body]</code> toma todo el cuerpo: una lista, un texto."
+
+#. list item
+#, fuzzy
+msgid "Everything Assert has for <a href=\"./classes\">classes</a> works: nested classes, enums, dates, comparisons of fields."
+msgstr "Todo lo que Assert tiene para <a href=\"./classes\">clases</a> funciona: clases anidadas, enums, fechas, comparaciones de campos."
+
+#. heading
+#, fuzzy
+msgid "Text becomes types"
+msgstr "El texto se convierte en tipos"
+
+#. paragraph
+#, fuzzy
+msgid "The path, the query, the headers, the cookies and forms carry only text. The type of the field decides what the text is: <code>\"7\"</code> is an int for an <code>int</code>, <code>\"true\"</code> and <code>\"1\"</code> are true for a <code>bool</code>, and <code>\"007\"</code> stays <code>\"007\"</code> for a <code>string</code>. Text that is not of the type stays text, so the rules can tell about it. JSON has types of its own and is taken as it is."
+msgstr "La ruta, la consulta, los encabezados, las cookies y los formularios llevan solo texto. El tipo del campo decide qué es el texto: <code>\"7\"</code> es un int para un <code>int</code>, <code>\"true\"</code> y <code>\"1\"</code> son true para un <code>bool</code>, y <code>\"007\"</code> se queda como <code>\"007\"</code> para un <code>string</code>. El texto que no es del tipo se queda como texto, así las reglas pueden decir algo al respecto. JSON tiene sus propios tipos y se toma tal cual."
+
+#. paragraph
+#, fuzzy
+msgid "For a list, name the type of its elements: <code>#[Query] #[A\\Each(new A\\Type('int'))] public array $ids</code>."
+msgstr "Para una lista, indique el tipo de sus elementos: <code>#[Query] #[A\\Each(new A\\Type('int'))] public array $ids</code>."
+
+#. heading
+#, fuzzy
+msgid "Errors say where"
+msgstr "Los errores dicen dónde"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>PUT /orders/x?notify=maybe</code> with a wrong key and a zero quantity, <code>hydrate()</code> throws one exception with all of it:"
+msgstr "Para <code>PUT /orders/x?notify=maybe</code> con una clave incorrecta y una cantidad cero, <code>hydrate()</code> lanza una excepción con todo ello:"
+
+#. heading
+#, fuzzy
+msgid "As an answer"
+msgstr "Como respuesta"
+
+#. paragraph
+#, fuzzy
+msgid "A client needs this as data. The second argument of <code>hydrate()</code> gets a <code>Problem</code> (RFC 9457) made of the same violations. Put it into an exception of yours and write it where you handle exceptions:"
+msgstr "Un cliente necesita esto como datos. El segundo argumento de <code>hydrate()</code> recibe un <code>Problem</code> (RFC 9457) compuesto por las mismas violaciones. Ponlo en una excepción tuya y escríbelo donde manejes excepciones:"
+
+#. paragraph
+#, fuzzy
+msgid "Of the request above, two of its four errors shown:"
+msgstr "De la solicitud anterior, dos de sus cuatro errores mostrados:"
+
+#. paragraph
+#, fuzzy
+msgid "A form can find its field by <code>in</code> and <code>pointer</code>, without parsing messages. The packages of Laravel and Symfony do all of this themselves."
+msgstr "Un formulario puede encontrar su campo por <code>in</code> y <code>pointer</code>, sin analizar mensajes. Los paquetes de Laravel y Symfony hacen todo esto por sí mismos."
+
+#. paragraph
+#, fuzzy
+msgid "A body that cannot be read at all, such as broken JSON, throws <code>UnreadableInput</code> before any rule runs: a 400, not a 422."
+msgstr "Un cuerpo que no se puede leer en absoluto, como JSON roto, lanza <code>UnreadableInput</code> antes de que se ejecute cualquier regla: un 400, no un 422."
+
+#. heading
+#, fuzzy
+msgid "Lists and objects in a URL"
+msgstr "Listas y objetos en una URL"
+
+#. paragraph
+#, fuzzy
+msgid "There are several ways to write a list in a query, and OpenAPI has a name for each. The attributes use the same names and the same defaults:"
+msgstr "Hay varias formas de escribir una lista en una consulta, y OpenAPI tiene un nombre para cada una. Los atributos usan los mismos nombres y los mismos valores predeterminados:"
+
+#. table cell
+#, fuzzy
+msgid "Attribute"
+msgstr "Atributo"
+
+#. table cell
+#, fuzzy
+msgid "<code>id=3&amp;id=4&amp;id=5</code>, and <code>id[]=3&amp;id[]=4</code>"
+msgstr "<code>id=3&amp;id=4&amp;id=5</code>, y <code>id[]=3&amp;id[]=4</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A filter like <code>?filter[status]=paid&amp;filter[city]=Riga</code> is <code>#[Query(style: Style::DeepObject)]</code> over a field whose type is a class. The whole table, with the styles of a path, is in the <a href=\"/assert/packages/http#the-styles-of-openapi\">readme</a>."
+msgstr "Un filtro como <code>?filter[status]=paid&amp;filter[city]=Riga</code> es <code>#[Query(style: Style::DeepObject)]</code> sobre un campo cuyo tipo es una clase. Toda la tabla, con los estilos de una ruta, está en el <a href=\"/assert/packages/http#the-styles-of-openapi\">readme</a>."
+
+#. heading
+#, fuzzy
+msgid "Calling an API"
+msgstr "Llamar a una API"
+
+#. paragraph
+#, fuzzy
+msgid "The same attributes work in the other direction: they write an object into a request, each field in its place."
+msgstr "Los mismos atributos funcionan en la otra dirección: escriben un objeto en una solicitud, cada campo en su lugar."
+
+#. paragraph
+#, fuzzy
+msgid "Then check what came back. An API that changed its answer fails here, with the name of the field, and not three calls later:"
+msgstr "Luego verifica lo que regresó. Una API que cambió su respuesta falla aquí, con el nombre del campo, y no tres llamadas después:"
+
+#. paragraph
+#, fuzzy
+msgid "The status is not looked at: decide by it first which class the answer should be."
+msgstr "El estado no se revisa: decide por él primero qué clase debería ser la respuesta."
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "Archivos"
+
+#. paragraph
+#, fuzzy
+msgid "A file of a form is a field with the rules of files:"
+msgstr "Un archivo de un formulario es un campo con las reglas de archivos:"
+
+#. paragraph
+#, fuzzy
+msgid "To send files, give the writer <code>new Multipart()</code> in place of JSON."
+msgstr "Para enviar archivos, dale al escritor <code>new Multipart()</code> en lugar de JSON."
+
+#. heading
+#, fuzzy
+msgid "Other formats"
+msgstr "Otros formatos"
+
+#. paragraph
+#, fuzzy
+msgid "JSON and forms are read by the <code>Content-Type</code> of the request. Another format is a class with a <code>Decoder</code>, and an <code>Encoder</code> to write it too:"
+msgstr "JSON y formularios se leen mediante el <code>Content-Type</code> de la solicitud. Otro formato es una clase con un <code>Decoder</code>, y un <code>Encoder</code> para escribirlo también:"
+
+#. paragraph
+#, fuzzy
+msgid "A field may also hold a format inside the body, such as a JSON string in a form: <code>#[Decoded(Json::class)]</code>. The <a href=\"/assert/packages/http#bodies-and-formats-of-your-own\">readme</a> shows both."
+msgstr "Un campo también puede contener un formato dentro del cuerpo, como una cadena JSON en un formulario: <code>#[Decoded(Json::class)]</code>. El <a href=\"/assert/packages/http#bodies-and-formats-of-your-own\">readme</a> muestra ambos."
+
+#. heading
+#, fuzzy
+msgid "What a controller answers"
+msgstr "Lo que responde un controlador"
+
+#. paragraph
+#, fuzzy
+msgid "The package also has the words with which a controller says what it takes and answers: <code>#[FromRequest]</code>, <code>#[Status]</code>, <code>#[Responds]</code> and <code>FailureException</code>. They do nothing alone. <a href=\"./laravel\">Laravel</a> and <a href=\"./symfony\">Symfony</a> run them, and <a href=\"./open-api#a-document-of-the-routes\">OpenAPI</a> writes the document from them, so a controller is not tied to either."
+msgstr "El paquete también tiene las palabras con las que un controlador dice lo que toma y lo que responde: <code>#[FromRequest]</code>, <code>#[Status]</code>, <code>#[Responds]</code> y <code>FailureException</code>. No hacen nada por sí solas. <a href=\"./laravel\">Laravel</a> y <a href=\"./symfony\">Symfony</a> las ejecutan, y <a href=\"./open-api#a-document-of-the-routes\">OpenAPI</a> escribe el documento a partir de ellas, por lo que un controlador no está vinculado a ninguno de los dos."
+
+#. heading
+#, fuzzy
+msgid "When you do not need it"
+msgstr "Cuando no lo necesitas"
+
+#. list item
+#, fuzzy
+msgid "The data is only the body, already decoded: <code>Assert::hydrate(Order::class, $data)</code> is enough."
+msgstr "Los datos son solo el cuerpo, ya decodificado: <code>Assert::hydrate(Order::class, $data)</code> es suficiente."
+
+#. list item
+#, fuzzy
+msgid "Data from a queue, a file or a console command: they have no path and no headers."
+msgstr "Datos de una cola, un archivo o un comando de consola: no tienen ruta ni encabezados."
+
+#. list item
+#, fuzzy
+msgid "You want the errors of Laravel's form requests and nothing else: <a href=\"./laravel#a-form-request\"><code>ValidatesWithAssert</code></a> works without it."
+msgstr "Quieres los errores de las solicitudes de formulario de Laravel y nada más: <a href=\"./laravel#a-form-request\"><code>ValidatesWithAssert</code></a> funciona sin ello."

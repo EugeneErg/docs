@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Patterns from users"
+msgstr "Patterns from users"
+
+#. paragraph
+#, fuzzy
+msgid "A filter in an admin panel, a rule of an alert, a search with \"use a regular expression\": somebody types a pattern and the application runs it. It may be mistaken, and it may be made to keep the server busy. <code>PatternGuard</code> takes it, or says what is wrong:"
+msgstr "管理パネルのフィルタ、アラートのルール、「正規表現を使用」の検索など、誰かがパターンを入力し、アプリケーションがそれを実行する場面があります。パターンは誤っている可能性があり、サーバーに負荷をかけるために作成されることもあります。<code>PatternGuard</code> はそれを受け取るか、何が問題かを伝えます："
+
+#. paragraph
+#, fuzzy
+msgid "<code>check()</code> gives the <code>Rejection</code> instead of throwing it, or <code>null</code>. Its <code>reason</code> is stable, to decide on and to translate by:"
+msgstr "<code>check()</code> は例外を投げる代わりに <code>Rejection</code> を返し、または <code>null</code> を返します。その <code>reason</code> は安定しており、判断や翻訳に使用できます："
+
+#. table cell
+#, fuzzy
+msgid "Reason"
+msgstr "理由"
+
+#. table cell
+#, fuzzy
+msgid "nothing written, longer than <code>maxLength</code> (500 by default), not UTF-8"
+msgstr "何も記述されていない、<code>maxLength</code>（デフォルトは 500）より長い、UTF-8 ではない"
+
+#. table cell
+#, fuzzy
+msgid "PCRE does not compile it; the message says why and where"
+msgstr "PCRE がコンパイルできない。メッセージはその理由と場所を示します"
+
+#. table cell
+#, fuzzy
+msgid "a modifier that is not among those allowed"
+msgstr "許可されていない修飾子"
+
+#. table cell
+#, fuzzy
+msgid "recursion, a verb, a callout, a start option or <code>\\C</code>; <code>advanced: true</code> takes them"
+msgstr "再帰、動詞、コールアウト、開始オプション、または <code>\\C</code>。<code>advanced: true</code> はそれらを受け入れます"
+
+#. table cell
+#, fuzzy
+msgid "PCRE gives up on a text of <code>textLength</code> bytes, 1,000 if not said: as long as those you match"
+msgstr "PCRE は <code>textLength</code> バイトのテキストで処理を断念します（指定がない場合は 1,000）。マッチさせるテキストの長さに依存します"
+
+#. paragraph
+#, fuzzy
+msgid "With <code>delimited: false</code> the pattern is written without delimiters, as people expect in a form, and gets the <code>modifiers</code>."
+msgstr "<code>delimited: false</code> を指定すると、パターンは区切り文字なしで記述され、フォームで予想される通りになり、<code>modifiers</code> が適用されます。"
+
+#. heading
+#, fuzzy
+msgid "Symfony"
+msgstr "Symfony"
+
+#. paragraph
+#, fuzzy
+msgid "The settings are those of the guard. <code>message</code> replaces the message: <code>{{ reason }}</code> in it is the guard's, <code>{{ code }}</code> the reason, as <code>redos</code>."
+msgstr "設定はガードのものです。<code>message</code> はメッセージを置き換えます。その中の <code>{{ reason }}</code> はガードのもの、<code>{{ code }}</code> は理由、<code>redos</code> はそのものです。"
+
+#. heading
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new ValidPattern(translated: true)</code> takes the messages from your <code>validation.pattern.redos</code>, <code>validation.pattern.invalid</code> and so on, with <code>:part</code> for the part of the pattern."
+msgstr "<code>new ValidPattern(translated: true)</code> は、<code>validation.pattern.redos</code>、<code>validation.pattern.invalid</code> などからメッセージを取得し、パターンの部分に <code>:part</code> を使用します。"
+
+#. heading
+#, fuzzy
+msgid "Without the JIT"
+msgstr "JIT なし"
+
+#. paragraph
+#, fuzzy
+msgid "The pattern <code>accept()</code> gives starts with <code>(*NO_JIT)</code>: PCRE matches it without compiling it to machine code. Errors in its JIT let a pattern made for them write past PCRE's memory — one in every release before PCRE2 10.49, and PHP brings 10.44 or older. Whoever submits a pattern could be the one to make it. <code>new PatternGuard(jit: true)</code> keeps the JIT, for patterns of people you trust; long texts are matched faster with it."
+msgstr "<code>accept()</code> が返すパターンは <code>(*NO_JIT)</code> で始まります。PCRE はそれをマシンコードにコンパイルせずにマッチングします。JIT のエラーにより、そのために作成されたパターンが PCRE のメモリを超えて書き込む可能性があります。PCRE2 10.49 より前のすべてのリリースに一つあり、PHP は 10.44 以前を同梱しています。パターンを送信する誰かがその原因となる可能性があります。<code>new PatternGuard(jit: true)</code> は JIT を維持し、信頼できる人のパターンに使用します。長いテキストは JIT を使用するとより高速にマッチングされます。"
+
+#. paragraph
+#, fuzzy
+msgid "A validation rule only checks the text of the pattern: use the pattern <code>accept()</code> gives, not the text in <code>preg_match()</code>."
+msgstr "バリデーションルールはパターンのテキストのみをチェックします。<code>accept()</code> が返すパターンを使用し、<code>preg_match()</code> のテキストは使用しないでください。"
+
+#. heading
+#, fuzzy
+msgid "What it does not promise"
+msgstr "約束しないこと"
+
+#. paragraph
+#, fuzzy
+msgid "No check finds every slow pattern. Keep PCRE's limits (<code>pcre.backtrack_limit</code>), match texts of a bounded length, and match with <code>$regex-&gt;matches()</code>: where PCRE gives up it throws, while <code>preg_match()</code> returns <code>false</code>, which reads as \"no match\"."
+msgstr "どのチェックもすべての遅いパターンを見つけられるわけではありません。PCRE の制限（<code>pcre.backtrack_limit</code>）を守り、境界のある長さのテキストをマッチングし、<code>$regex-&gt;matches()</code> でマッチングしてください。PCRE が断念する場所では例外を投げますが、<code>preg_match()</code> は <code>false</code> を返し、「マッチなし」と読み取られます。"

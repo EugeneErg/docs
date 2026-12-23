@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "HTTP"
+msgstr "HTTP"
+
+#. paragraph
+#, fuzzy
+msgid "A request is not one array. The identifier is in the path, the page number in the query, a key in a header, the rest in the body, and everything but JSON arrives as text. <code>eugene-erg/assert-http</code> lets one class describe all of it. The class says where each field is and what it must be; you get an object, or errors that say where the wrong value was."
+msgstr "Запрос — не один массив. Идентификатор в пути, номер страницы в запросе, ключ в заголовке, остальное в теле, а всё, что не JSON, приходит как текст. <code>eugene-erg/assert-http</code> позволяет одному классу описать всё это. Класс говорит, где находится каждое поле и каким оно должно быть; вы получаете объект или ошибки, которые указывают, где было неверное значение."
+
+#. paragraph
+#, fuzzy
+msgid "It works with PSR-7 and knows no framework. <a href=\"./laravel#a-request-as-an-argument\">Laravel</a> and <a href=\"./symfony#a-request-as-an-argument\">Symfony</a> read the same classes from their own requests."
+msgstr "Он работает с PSR-7 и не привязан к фреймворку. <a href=\"./laravel#a-request-as-an-argument\">Laravel</a> и <a href=\"./symfony#a-request-as-an-argument\">Symfony</a> читают одни и те же классы из своих запросов."
+
+#. heading
+#, fuzzy
+msgid "A request as a class"
+msgstr "Запрос как класс"
+
+#. list item
+#, fuzzy
+msgid "<code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> and <code>#[Cookie]</code> take the name of the field, or the name you give."
+msgstr "<code>#[Path]</code>, <code>#[Query]</code>, <code>#[Header]</code> и <code>#[Cookie]</code> принимают имя поля, или имя, которое вы задали."
+
+#. list item
+#, fuzzy
+msgid "A field with none of them is a key of the body. <code>#[Body]</code> takes the whole body: a list, a text."
+msgstr "Поле без них — это ключ тела. <code>#[Body]</code> принимает всё тело: список, текст."
+
+#. list item
+#, fuzzy
+msgid "Everything Assert has for <a href=\"./classes\">classes</a> works: nested classes, enums, dates, comparisons of fields."
+msgstr "Всё, что есть в Assert для <a href=\"./classes\">классов</a>, работает: вложенные классы, перечисления, даты, сравнения полей."
+
+#. heading
+#, fuzzy
+msgid "Text becomes types"
+msgstr "Текст становится типами"
+
+#. paragraph
+#, fuzzy
+msgid "The path, the query, the headers, the cookies and forms carry only text. The type of the field decides what the text is: <code>\"7\"</code> is an int for an <code>int</code>, <code>\"true\"</code> and <code>\"1\"</code> are true for a <code>bool</code>, and <code>\"007\"</code> stays <code>\"007\"</code> for a <code>string</code>. Text that is not of the type stays text, so the rules can tell about it. JSON has types of its own and is taken as it is."
+msgstr "Путь, запрос, заголовки, куки и формы несут только текст. Тип поля определяет, что из этого текста получится: <code>\"7\"</code> — int для <code>int</code>, <code>\"true\"</code> и <code>\"1\"</code> — true для <code>bool</code>, а <code>\"007\"</code> остаётся <code>\"007\"</code> для <code>string</code>. Текст, не подходящий под тип, остаётся текстом, чтобы правила могли сообщить об этом. JSON имеет свои типы и берётся как есть."
+
+#. paragraph
+#, fuzzy
+msgid "For a list, name the type of its elements: <code>#[Query] #[A\\Each(new A\\Type('int'))] public array $ids</code>."
+msgstr "Для списка укажите тип его элементов: <code>#[Query] #[A\\Each(new A\\Type('int'))] public array $ids</code>."
+
+#. heading
+#, fuzzy
+msgid "Errors say where"
+msgstr "Ошибки указывают, где"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>PUT /orders/x?notify=maybe</code> with a wrong key and a zero quantity, <code>hydrate()</code> throws one exception with all of it:"
+msgstr "Для <code>PUT /orders/x?notify=maybe</code> с неверным ключом и нулевым количеством <code>hydrate()</code> выбрасывает одно исключение со всем этим:"
+
+#. heading
+#, fuzzy
+msgid "As an answer"
+msgstr "Как ответ"
+
+#. paragraph
+#, fuzzy
+msgid "A client needs this as data. The second argument of <code>hydrate()</code> gets a <code>Problem</code> (RFC 9457) made of the same violations. Put it into an exception of yours and write it where you handle exceptions:"
+msgstr "Клиенту нужны эти данные. Второй аргумент <code>hydrate()</code> получает <code>Problem</code> (RFC 9457), составленный из тех же нарушений. Поместите его в своё исключение и запишите там, где обрабатываете исключения:"
+
+#. paragraph
+#, fuzzy
+msgid "Of the request above, two of its four errors shown:"
+msgstr "Из запроса выше показано две из четырёх ошибок:"
+
+#. paragraph
+#, fuzzy
+msgid "A form can find its field by <code>in</code> and <code>pointer</code>, without parsing messages. The packages of Laravel and Symfony do all of this themselves."
+msgstr "Форма может найти своё поле по <code>in</code> и <code>pointer</code>, не парся сообщения. Пакеты Laravel и Symfony делают всё это сами."
+
+#. paragraph
+#, fuzzy
+msgid "A body that cannot be read at all, such as broken JSON, throws <code>UnreadableInput</code> before any rule runs: a 400, not a 422."
+msgstr "Тело, которое невозможно прочитать вообще, например битый JSON, выбрасывает <code>UnreadableInput</code> до запуска каких-либо правил: 400, а не 422."
+
+#. heading
+#, fuzzy
+msgid "Lists and objects in a URL"
+msgstr "Списки и объекты в URL"
+
+#. paragraph
+#, fuzzy
+msgid "There are several ways to write a list in a query, and OpenAPI has a name for each. The attributes use the same names and the same defaults:"
+msgstr "Есть несколько способов записать список в запросе, и у OpenAPI есть имя для каждого. Атрибуты используют те же имена и те же значения по умолчанию:"
+
+#. table cell
+#, fuzzy
+msgid "Attribute"
+msgstr "Атрибут"
+
+#. table cell
+#, fuzzy
+msgid "<code>id=3&amp;id=4&amp;id=5</code>, and <code>id[]=3&amp;id[]=4</code>"
+msgstr "<code>id=3&amp;id=4&amp;id=5</code>, и <code>id[]=3&amp;id[]=4</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A filter like <code>?filter[status]=paid&amp;filter[city]=Riga</code> is <code>#[Query(style: Style::DeepObject)]</code> over a field whose type is a class. The whole table, with the styles of a path, is in the <a href=\"/assert/packages/http#the-styles-of-openapi\">readme</a>."
+msgstr "Фильтр вроде <code>?filter[status]=paid&amp;filter[city]=Riga</code> — это <code>#[Query(style: Style::DeepObject)]</code> над полем, типом которого является класс. Вся таблица, со стилями пути, находится в <a href=\"/assert/packages/http#the-styles-of-openapi\">readme</a>."
+
+#. heading
+#, fuzzy
+msgid "Calling an API"
+msgstr "Вызов API"
+
+#. paragraph
+#, fuzzy
+msgid "The same attributes work in the other direction: they write an object into a request, each field in its place."
+msgstr "Те же атрибуты работают и в обратном направлении: они записывают объект в запрос, каждое поле на своё место."
+
+#. paragraph
+#, fuzzy
+msgid "Then check what came back. An API that changed its answer fails here, with the name of the field, and not three calls later:"
+msgstr "Затем проверьте, что вернулось. API, изменившее свой ответ, упадёт здесь, с именем поля, а не через три вызова:"
+
+#. paragraph
+#, fuzzy
+msgid "The status is not looked at: decide by it first which class the answer should be."
+msgstr "Статус не проверяется: решите по нему сначала, какой класс должен быть у ответа."
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "Файлы"
+
+#. paragraph
+#, fuzzy
+msgid "A file of a form is a field with the rules of files:"
+msgstr "Файл формы — это поле с правилами для файлов:"
+
+#. paragraph
+#, fuzzy
+msgid "To send files, give the writer <code>new Multipart()</code> in place of JSON."
+msgstr "Чтобы отправить файлы, передайте писателю <code>new Multipart()</code> вместо JSON."
+
+#. heading
+#, fuzzy
+msgid "Other formats"
+msgstr "Другие форматы"
+
+#. paragraph
+#, fuzzy
+msgid "JSON and forms are read by the <code>Content-Type</code> of the request. Another format is a class with a <code>Decoder</code>, and an <code>Encoder</code> to write it too:"
+msgstr "JSON и формы читаются по <code>Content-Type</code> запроса. Другой формат — это класс с <code>Decoder</code>, и <code>Encoder</code>, чтобы записывать его тоже:"
+
+#. paragraph
+#, fuzzy
+msgid "A field may also hold a format inside the body, such as a JSON string in a form: <code>#[Decoded(Json::class)]</code>. The <a href=\"/assert/packages/http#bodies-and-formats-of-your-own\">readme</a> shows both."
+msgstr "Поле может также содержать формат внутри тела, например JSON-строку в форме: <code>#[Decoded(Json::class)]</code>. <a href=\"/assert/packages/http#bodies-and-formats-of-your-own\">readme</a> показывает оба варианта."
+
+#. heading
+#, fuzzy
+msgid "What a controller answers"
+msgstr "Что отвечает контроллер"
+
+#. paragraph
+#, fuzzy
+msgid "The package also has the words with which a controller says what it takes and answers: <code>#[FromRequest]</code>, <code>#[Status]</code>, <code>#[Responds]</code> and <code>FailureException</code>. They do nothing alone. <a href=\"./laravel\">Laravel</a> and <a href=\"./symfony\">Symfony</a> run them, and <a href=\"./open-api#a-document-of-the-routes\">OpenAPI</a> writes the document from them, so a controller is not tied to either."
+msgstr "Пакет также содержит слова, которыми контроллер говорит, что он принимает и чем отвечает: <code>#[FromRequest]</code>, <code>#[Status]</code>, <code>#[Responds]</code> и <code>FailureException</code>. Они ничего не делают сами по себе. <a href=\"./laravel\">Laravel</a> и <a href=\"./symfony\">Symfony</a> запускают их, а <a href=\"./open-api#a-document-of-the-routes\">OpenAPI</a> пишет документ из них, поэтому контроллер не привязан ни к одному из них."
+
+#. heading
+#, fuzzy
+msgid "When you do not need it"
+msgstr "Когда он не нужен"
+
+#. list item
+#, fuzzy
+msgid "The data is only the body, already decoded: <code>Assert::hydrate(Order::class, $data)</code> is enough."
+msgstr "Данные — это только тело, уже декодированное: <code>Assert::hydrate(Order::class, $data)</code> достаточно."
+
+#. list item
+#, fuzzy
+msgid "Data from a queue, a file or a console command: they have no path and no headers."
+msgstr "Данные из очереди, файла или консольной команды: у них нет пути и заголовков."
+
+#. list item
+#, fuzzy
+msgid "You want the errors of Laravel's form requests and nothing else: <a href=\"./laravel#a-form-request\"><code>ValidatesWithAssert</code></a> works without it."
+msgstr "Вы хотите ошибки форм запросов Laravel и ничего больше: <a href=\"./laravel#a-form-request\"><code>ValidatesWithAssert</code></a> работает без него."

@@ -327,8 +327,11 @@ export const unlisted = [
   { repo: 'preparer-pdo', name: 'eugeneerg/preparer-pdo', summary: 'Runs the queries of Preparer on PDO: PostgreSQL and MySQL, nested transactions, cursors, typed rows.' },
   { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
-  { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, early: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
-  { repo: 'framework', name: 'eugene-erg/framework', early: true, summary: 'A PHP framework assembled from these libraries; for now, the storage of sync in PostgreSQL.' },
+  { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
+  { repo: 'sync-preparer', name: 'eugene-erg/sync-preparer', summary: 'The storage of Sync in PostgreSQL and MySQL: the journal of commands, the marks and the unit of work.' },
+  { repo: 'framework', name: 'eugene-erg/framework', summary: 'A PHP framework assembled from these libraries: explicit modules, the whole wiring checked before the first request.' },
+  { repo: 'assert-console', name: 'eugene-erg/assert-console', summary: 'Console commands whose arguments are a class: typed and checked by eugene-erg/assert, every error at once.' },
+  { repo: 'migrations', name: 'eugene-erg/migrations', title: 'Migrations', core: true, summary: 'Changes of a PostgreSQL or MySQL database, each done once; an interrupted one is told, not repeated blindly.' },
   { repo: 'router', name: 'eugene-erg/router', title: 'Router', core: true, summary: 'Routes for PSR-7 and PSR-15: nobody forgets to say who may open an address, and the order of the routes does not matter.' },
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },
 ];

@@ -155,7 +155,8 @@ $markdown = new MarkdownFormatter(
     links: ['hero.actions.*.link'],
     anchors: true,
     // a link to a page of the site leads to the page in the language; a file of public/, such as a picture, is one for all
-    link: static fn (string $url, string $locale): string => preg_match('{^/(?!/)(?![^?#]*\.(?!html\b|md\b)\w+(?:[?#]|$))}', $url) === 1 ? '/' . $locale . $url : $url,
+    // (the translator names a locale as ICU does, zh_CN, and the directories of the site are named zh-CN)
+    link: static fn (string $url, string $locale): string => preg_match('{^/(?!/)(?![^?#]*\.(?!html\b|md\b)\w+(?:[?#]|$))}', $url) === 1 ? '/' . str_replace('_', '-', $locale) . $url : $url,
     machine: 'machineTranslated',
 );
 

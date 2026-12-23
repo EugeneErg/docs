@@ -1,4 +1,6 @@
-# For containers
+# Writing a container
+
+This page is for those who write a container. To use a ready one, see [Services and their wiring](./container).
 
 A container that puts services into the data of [`hydrate()`](./classes#building-the-object) asks two things: what a class takes, and whether what it is about to get fits, with nothing made yet.
 

@@ -70,14 +70,19 @@ A string matches when it goes from the left end to the right; a way over a box l
 ```php
 $found = (new Detector())->find(RegularExpression::fromPattern('/^(a+)+$/'));
 
-$found[0]->kind;     // "exponential" (or "polynomial")
+$found[0]->kind;     // "exponential", or "polynomial": as a power of the length
+$found[0]->shortest; // 20: the bytes of the shortest input that is too much
+$found[0]->isLikely(); // true: not more than 1,000
+$found[0]->jit;      // true: also with PCRE's JIT, which PHP has on where it can
 $found[0]->part;     // "(a+)+"
 $found[0]->reason;   // "it repeats a part that repeats itself: …"
 $found[0]->attack;   // "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!"
 $found[0]->fix;      // "(a+)++"
 ```
 
-Every repeat that could backtrack without end gets an input built to make it do so, and PCRE runs it, without JIT and with the default backtrack limit. Only a repeat on which PCRE gives up is reported, so a report is never a false alarm and its `attack` is the proof. An empty list is not a proof of safety. The search stops after `findReDoS(seconds: 5.0)`.
+Every repeat that could backtrack without end gets inputs built to make it do so — a piece that it and a repeat after it can share, many times, then what neither takes — and PCRE runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. Only a repeat on which PCRE gives up is reported, so a report is never a false alarm and its `attack` is the proof. An empty list is not a proof of safety. The search stops after `find($regex, seconds: 5.0)`.
+
+The linter, [`regex scan`](#a-whole-codebase) and the analysers warn when a text of 1,000 bytes or less is enough. A pattern such as `^(.+)\[(.+)\]$` takes 1,500 and more and is a note: PHP gives up on such a text in milliseconds, and `preg_match()` returns `false`.
 
 ## PCRE versions
 
@@ -420,12 +425,13 @@ The tools read no files, change nothing and use no network.
 
 ## In real code
 
-The linter run on the 671 patterns of the [benchmark corpus](/regex/comparison) — Laravel, Symfony, Monolog and the libraries they bring — reports two likely mistakes and ten repeats PCRE gives up on; the notes are left out here.
+The linter run on the 671 patterns of the [benchmark corpus](/regex/comparison) — Laravel, Symfony, Monolog and the libraries they bring — reports two likely mistakes and seven patterns PCRE gives up on for a text of 1,000 bytes or less; the notes are left out here.
 
 - `symfony/string`, `WcswidthDataGenerator.php`: `/^([A-H\d]{4,})(?:\.\.([A-H\d]{4,}))? +; [W|F]/m` — the class `[W|F]` matches `W`, `F` and `|`; `(?:W|F)` or `[WF]` was meant.
 - `laravel/framework`, `ApiInstallCommand.php`: `/\d{4}_\d{2}_\d{2}_\d{6}_create_personal_access_tokens_table.php/` — the dot before `php` is any character; no harm there.
-- `laravel/framework`, `Validation/Rules/Password.php`: `/(\p{Ll}+.*\p{Lu})|(\p{Lu}+.*\p{Ll})/u` — on about 3 000 letters of one case PCRE gives up and `preg_match()` returns `false` instead of `0` — in a few milliseconds with the JIT. Here it does no harm: `false` fails the check as `0` would, and a password with both cases matches at once. In code that tells `false` from `0`, or runs without the JIT, it would.
-- `symfony/finder` (`NumberComparator`, `DateComparator`), `monolog/monolog` (`Utils`), `laravel/framework` (`BladeCompiler`), `symfony/routing` and `symfony/error-handler` (class name checks): `\s*` or a repeated group next to one that matches the same, on inputs written by developers rather than users.
+- `symfony/routing` (`AttributeClassLoader`) and `symfony/error-handler` (`DebugClassLoader`): `/^(?:\\?[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*)+$/` — 20 letters and a character that is none are too much.
+- `symfony/console`, `Helper/Table.php`: `/^<(\w+|(\w+=[\w,]+;?)*)>.+<\/(\w+|(\w+=\w+;?)*)?>$/` — 75 bytes.
+- `symfony/finder`, `DateComparator.php`: `\s*(.+?)\s*$` — a run of spaces that ends in something else, on what a developer writes.
 
 Each report comes with the input PCRE gives up on: none is a guess.
 '''

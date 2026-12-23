@@ -25,7 +25,7 @@ try {
 | `Invalid` | PCRE does not compile it; the message says why and where |
 | `Modifier` | a modifier that is not among those allowed |
 | `Construct` | recursion, a verb, a callout, a start option or `\C`; `advanced: true` takes them |
-| `ReDoS` | an input was found that PCRE gives up on |
+| `ReDoS` | PCRE gives up on a text of `textLength` bytes, 1,000 if not said: as long as those you match |
 
 With `delimited: false` the pattern is written without delimiters, as people expect in a form, and gets the `modifiers`.
 

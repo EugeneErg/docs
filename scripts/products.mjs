@@ -328,9 +328,10 @@ export const unlisted = [
   { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
-  { repo: 'framework', name: 'eugene-erg/framework', summary: 'A PHP framework assembled from these libraries: explicit modules, the whole wiring checked before the first request, ready modules for the database and sync.' },
+  { repo: 'framework', name: 'eugene-erg/framework', summary: 'A PHP framework assembled from these libraries: explicit modules, the whole wiring checked before the first request, ready modules for the database, sync and signing in.' },
   { repo: 'assert-console', name: 'eugene-erg/assert-console', summary: 'Console commands whose arguments are a class: typed and checked by eugene-erg/assert, every error at once.' },
   { repo: 'migrations', name: 'eugene-erg/migrations', title: 'Migrations', core: true, summary: 'Changes of a PostgreSQL or MySQL database, each done once; an interrupted one is told, not repeated blindly.' },
+  { repo: 'sessions', name: 'eugene-erg/sessions', title: 'Sessions', core: true, summary: 'Remembers who has signed in: a token in a cookie, a list of the sign-ins, the end of one or of all; the storage is a contract.' },
   { repo: 'router', name: 'eugene-erg/router', title: 'Router', core: true, summary: 'Routes for PSR-7 and PSR-15: nobody forgets to say who may open an address, and the order of the routes does not matter.' },
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },
 ];

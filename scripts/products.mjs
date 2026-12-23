@@ -274,6 +274,7 @@ export const unlisted = [
   { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, early: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
+  { repo: 'assert-env', name: 'eugene-erg/assert-env', summary: 'Settings from the environment as classes of eugene-erg/assert: types, limits, every error at once, secrets kept out of logs.' },
   { repo: 'framework', name: 'eugene-erg/framework', early: true, summary: 'A PHP framework assembled from these libraries; for now, the storage of sync in PostgreSQL.' },
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },
 ];

@@ -7,6 +7,7 @@ $identities = new Identities($identityRepository, $clock);
 
 $identities->ownerOf($proof);          // UserId, or null: nobody has it
 $identities->attach($userId, $proof);  // AttachResult
+$identities->of($userId);              // list of Identity: type, address, attachedAt
 $identities->detach($userId, $type, $address);
 ```
 
@@ -36,4 +37,14 @@ A proof started by one user and given for another is `ProofOfAnotherUserExceptio
 
 ## Taking an address away
 
-`detach()` needs no proof, as people detach what they have lost. It returns false when the address is not of this user. Check first that they have another way to sign in, and ask them to confirm it by one of those left.
+`detach()` needs no proof, as people detach what they have lost. It returns false when the address is not of this user. Check first that they have another way to sign in, and ask them to confirm it by one of those left:
+
+```php
+if (count($identities->of($currentUserId)) === 1 && !$users->hasPassword($currentUserId)) {
+    exit('It is your only way to sign in: attach another one first.');
+}
+
+$identities->detach($currentUserId, $type, $address);
+```
+
+The same list makes a page "Ways to sign in". It has no password, as the library does not know who has one.

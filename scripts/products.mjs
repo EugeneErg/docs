@@ -279,6 +279,7 @@ export const products = [
 // `early` one that has no release yet.
 export const unlisted = [
   { repo: 'Preparer', branch: 'master', name: 'eugeneerg/preparer', title: 'Preparer', core: true, summary: 'A typed SQL query builder for PostgreSQL and MySQL: aliases, subqueries and correlation worked out by the compiler.' },
+  { repo: 'preparer-pdo', name: 'eugeneerg/preparer-pdo', summary: 'Runs the queries of Preparer on PDO: PostgreSQL and MySQL, nested transactions, cursors, typed rows.' },
   { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, early: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },

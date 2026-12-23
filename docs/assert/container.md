@@ -46,7 +46,7 @@ foreach ($container->inspect(SignUp::class)->problems as $problem) {
 ```
 
 ```
-Mailer: It cannot be built: say which class stands for it. (needed by SignUp)
+Mailer: It cannot be built: say which class stands for it. (needed by SignUp, as mailer)
 MailSettings: MAIL_PER_MINUTE must be greater than or equal to 1 and less than or equal to 600
 ```
 

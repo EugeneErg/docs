@@ -76,4 +76,4 @@ $this->say('40');
 self::assertEquals(new AskAddress('40'), $this->channel->last());
 ```
 
-Both are [in the tests of the library](https://github.com/EugeneErg/dialogs/tree/main/tests/Support), some two hundred lines to copy.
+Both are [in the tests of the library](https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support), some two hundred lines to copy.

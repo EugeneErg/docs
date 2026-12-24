@@ -25,7 +25,6 @@ What it gives you:
 
 ## When not to use it
 
-- **Validation tied to a framework's UI.** The [adapters](/assert/frameworks) put the errors where Laravel and Symfony put theirs, and ask [the database](/assert/database) as theirs do, but the profiler of Symfony shows only the constraints of Symfony.
 - **National numbers of many countries.** Respect\Validation has more of them ready. Phone numbers, postal codes and the numbers of Russia are in [assert-countries](/assert/packages/countries).
 
 See the [comparison](/assert/comparison) with Respect\Validation, Laravel validation and webmozart/assert, with benchmarks.

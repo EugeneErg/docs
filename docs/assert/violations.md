@@ -143,3 +143,29 @@ $formatter = new DictionaryFormatter([
 ```
 
 `{example}` is empty when there is no example: the library is not installed, the rule is negated, or nothing matches the pattern. The English template stays `match {pattern}`. Whether to show an example is your choice, since "AAA-0000" passes a pattern of currency codes and is not one.
+
+## Watching the checks
+
+An `Observer` is told of every check in the application, whoever makes it. For example, a log of what clients send wrong:
+
+```php
+use EugeneErg\Assert\{Assert, Check, Observer};
+
+final class Refused implements Observer
+{
+    public function __construct(private LoggerInterface $log) {}
+
+    public function checked(Check $check): void   // rule, data, violations, milliseconds
+    {
+        if ($check->violations !== []) {
+            $this->log->info('Refused', ['violations' => $check->violations, 'ms' => $check->milliseconds]);
+        }
+    }
+}
+
+$before = Assert::observe(new Refused($log));     // null stops it
+```
+
+It is told before the exception is thrown. A check made within another is a part of it. There is one observer for the process, and `observe()` gives back the one before, so that yours can tell it too. `Compiled::closure()` is not observed: it is the check with nothing around it.
+
+The [panel of the profiler](./symfony#the-profiler) of Symfony is made this way.

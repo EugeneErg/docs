@@ -1,31 +1,43 @@
 # Why a library for dialogs
 
-A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second; the messenger repeats a webhook; the process dies after the state was saved and before the question was sent. Each of them is a small thing, and each breaks a bot that keeps "the current step" in a cache.
+A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second, or says nothing at all. The messenger repeats a webhook. The process dies after the state was saved and before the question was sent. You deploy a version where the step is gone, and four hundred people stand on it. Each of these is a small thing, and each breaks a bot that keeps "the current step" in a cache.
 
-With Dialogs you write the talk:
+With Dialogs you write only the talk:
 
 ```php
-public function answer(Turn $turn): Transition
+#[Scenario('pizza')]
+final readonly class PizzaScenario
 {
-    if ($turn->step instanceof AskAddress) {
-        return new Finish(['size' => $turn->step->size, 'address' => $turn->message->text], new Bye());
+    public function start(PizzaStart $start): AskSize
+    {
+        return new AskSize($start->pizza);
     }
 
-    return new Ask(new AskAddress($turn->message->text ?? ''));
+    public function size(AskSize $step, Size $size): AskAddress
+    {
+        return new AskAddress($step->pizza, $size);
+    }
+
+    public function address(AskAddress $step, string $address): Ordered
+    {
+        return new Ordered($step->pizza, $step->size, $address);
+    }
 }
 ```
 
-- **The state is a value, not a script in the middle.** What is stored is the [name of a step and its data](./scenarios) as JSON, not a serialized object or closure: a new version of your code reads it.
-- **Every message has one place to go.** [Six rules in a fixed order](./routing): a repeated one, a command, a reply, the current dialog, a fallback, nowhere.
-- **Saved first, sent after.** The dialog and [what it says](./channels) are written in one transaction.
-- **One chat, one at a time.** The [storage](./storage) holds a lock of the chat, so two quick messages do not start two dialogs.
-- **You can test a talk without a messenger.** Give it a storage in memory and a channel that writes down what was said.
+- **The scheme cannot lie.** It is read [from the types of the methods](./scenarios), there is no second list of transitions to forget. PHPStan checks them as any other code.
+- **Saved first, sent after.** The answer, the new step and [what is said](./channels) are one transaction; the messages of a chat are handled one after another.
+- **Time is a part of the talk.** [Silence, a payment, a message that has not come](./time) are answers like the others: a method for each.
+- **A new version reads old dialogs.** What is stored is the name of a step and its data. [A test](./versions) fails before you deploy a version that cannot read them.
+- **You see it before people do.** [Explorer](./testing) presses every button and tells what it has found, a model can play a person in a hurry.
+- **A model helps to understand, not to decide.** "The bigger one" becomes [an answer of your list](./ai), or nothing.
 
 ## When not to use it
 
 - **Commands without a memory.** A bot that answers `/weather` needs a client of the Bot API only, for example [ours](/telegram/).
 - **You want a whole framework for Telegram,** with handlers, middleware and menus: [Nutgram](https://nutgram.dev/).
+- **Many messengers must work today.** Here a channel is yours to write. [Chat SDK for PHP](https://github.com/bootdesk/chat-sdk-core) and [BotMan](https://botman.io/) have adapters.
 - **A free talk with a language model.** There are no steps in it; you need a history of messages, not a script.
 - **A long process of a company,** with people, deadlines and approvals: [symfony/workflow](https://symfony.com/doc/current/workflow.html) or a workflow engine.
 
-How it differs from conversations in bot frameworks: [Comparison](/dialogs/comparison).
+How it differs from the conversations of bot frameworks: [Comparison](/dialogs/comparison).

@@ -17,6 +17,7 @@ Symfony Validator and Laravel validation are what most PHP applications already 
 | All failures at once | yes | yes | `assert()` | yes | no, stops at the first |
 | Failure as data | code, path, parameters | violations with path, code, parameters | a tree of exceptions | messages by field | an exception message |
 | Phone numbers and postal codes | [by country](/assert/packages/countries) | no | yes | no | no |
+| VAT numbers of the EU | [yes](./countries#vat-numbers), by the check digits | no, separate packages | of Poland | no, separate packages | no |
 | National numbers | [15, of 7 countries](./countries#national-numbers) | no | 12, of 6 countries | no | no |
 | Ready rules | ~80 | ~70 | 150+ | ~100 | ~90 |
 | Attributes on DTOs | [yes](./classes) | yes | no | no | no |

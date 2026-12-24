@@ -40,12 +40,28 @@ Countries::phone(Assert::ref('phone'), Assert::ref('country'), mobile: true);
 Countries::postalCode(Assert::ref('zip'), 'DE');
 ```
 
+## VAT numbers
+
+Of the 27 countries of the European Union and of Northern Ireland:
+
+```php
+use EugeneErg\AssertCountries\Attributes\VatNumber;
+
+#[VatNumber] public string $vat,                          // of any of them, with the prefix: "DE136695976"
+#[VatNumber(new A\Field('country'))] public string $vat,  // of the country in $country: "136695976" too
+```
+
+The form and the check digits are checked here, with no request to anybody, so a slip of the hand is told at once. Whether the number is in use only [VIES](https://ec.europa.eu/taxation_customs/vies/) tells: ask it before an invoice with no VAT.
+
+Of a country outside of the Union any string passes, so one form takes buyers from everywhere.
+
 ## What is checked, and what is not
 
 | | Checked | Not checked |
 |---|---|---|
 | Phone | the length and the prefix, by Google's libphonenumber | whether somebody has the number |
 | Postal code | the form, in 181 countries and territories | whether the code is in use |
+| VAT number | the form and the check digits | whether the number is in use |
 | National numbers | the check digits, and the date of birth where there is one | whether the number was given to somebody |
 
 A country without postal codes, or one whose codes the package does not know, takes any string: refusing a right code is worse than letting a wrong one by.

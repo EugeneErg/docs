@@ -22,7 +22,7 @@ $violation->negated;     // false
 |---|---|
 | the rule's name: `lessThan`, `between`, `type`, `exists`, `in`, ... | the rule did not hold |
 | `invalid` | an operand cannot be checked by this rule at all: wrong type, unknown class, broken pattern. `parameters` has the `value` and the `rule` it was for. Never negated |
-| `any` | no alternative held; `alternatives` lists the violations of each alternative |
+| `any` | no alternative held; `alternatives` lists the violations of each alternative. What is wrong in every one of them is a violation of its own, told once; when the list would be longer than 10 000 characters, only the alternative with the least wrong is told |
 | `some` | the iterable had no elements, so none could match |
 
 ```php

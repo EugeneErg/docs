@@ -305,17 +305,25 @@ export const products = [
     tagline: 'Scripted dialogs in messengers, for PHP 8.3+',
     repo: 'dialogs',
     guide: [
-      { text: 'Guide', items: [
+      { text: 'A scenario', items: [
         { link: 'scenarios', text: 'Scenarios and steps' },
+        { link: 'messages', text: 'Messages' },
+        { link: 'time', text: 'Time and events' },
+        { link: 'testing', text: 'Testing a scenario' },
+        { link: 'versions', text: 'Changing a scenario' },
+      ] },
+      { text: 'Around it', items: [
         { link: 'routing', text: 'Where a message goes' },
         { link: 'channels', text: 'Channels and delivery' },
         { link: 'storage', text: 'Storage' },
+        { link: 'ai', text: 'A model that understands' },
+        { link: 'privacy', text: 'Personal data' },
       ] },
     ],
     extras: [{ link: 'https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in', text: 'Example bot' }],
     packages: [
       { title: 'Core', packages: [
-        { slug: 'dialogs', repo: 'dialogs', name: 'eugene-erg/dialogs', summary: 'Scripted dialogs with people in messengers: scenarios of typed steps, replies to earlier questions, no message lost.' },
+        { slug: 'dialogs', repo: 'dialogs', name: 'eugene-erg/dialogs', summary: 'Scripted dialogs with people in messengers: a scenario is a class whose methods are answers, silence is one of them, no message is lost.' },
       ] },
     ],
   },

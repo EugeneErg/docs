@@ -1,0 +1,151 @@
+# JSON, arrays and other types
+
+Some types are native in one database only. The column is made of what the other one has, with a check, and in queries it means the same.
+
+```php
+use EugeneErg\Preparer\Ddl\CreateTable;
+use EugeneErg\Preparer\Query\InsertQuery;
+use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Range;
+use EugeneErg\Preparer\Schema\Column;
+use EugeneErg\Preparer\Source\Table;
+use EugeneErg\Preparer\Source\Values;
+use EugeneErg\Preparer\Sql;
+
+$rooms = new Table('rooms', columns: [
+    'id' => Column::integer()->identity()->primaryKey(),
+    'options' => Column::json(),
+    'tags' => Column::array(Column::varchar(20)),
+    'busy' => Column::range(Column::date()),
+    'about' => Column::text(),
+]);
+$db->execute(new CreateTable($rooms));
+
+$day = static fn (string $date): DateTimeImmutable => new DateTimeImmutable($date);
+
+$db->execute(new InsertQuery($rooms, new Values(
+    [
+        'options' => Sql::json(['beds' => 2, 'view' => ['sea' => true]]),
+        'tags' => ['quiet', 'large'],
+        'busy' => Range::of($day('2026-07-01'), $day('2026-07-10')),
+        'about' => 'A quiet room with a view of the sea',
+    ],
+    [
+        'options' => Sql::json(['beds' => 1, 'view' => ['sea' => false]]),
+        'tags' => ['small'],
+        'busy' => Range::of($day('2026-07-05'), $day('2026-07-07')),
+        'about' => 'A small room over the kitchen',
+    ],
+)));
+```
+
+## JSON
+
+`get()` goes into JSON; `number()`, `bool()` and `value()` take a value of a type out of it:
+
+::: code-group
+
+```php [Objects]
+$query = (new SelectQuery())->from($rooms)
+    ->where($rooms->options->get('view')->get('sea')->bool())
+    ->select(['id' => $rooms->id, 'beds' => $rooms->options->get('beds')->number()->toInteger()]);
+```
+
+```php [A string]
+$query = Sql::select("
+    SELECT id, CAST(options -> 'beds' AS integer) AS beds
+    FROM {$rooms}
+    WHERE CAST(options -> 'view' -> 'sea' AS boolean)
+");
+```
+
+:::
+
+```json
+[
+  {"id":1,"beds":2}
+]
+```
+
+A value of another kind there fails, it is not NULL. The functions of the standard are there as well: `$rooms->options->path('beds')->value(SqlType::Integer)` is `JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)`.
+
+JSON can be made of rows. An order with its items as one row:
+
+```php
+$q = (new SelectQuery())->from($orders)->where($orders->id->equals(1));
+$lines = $q->correlate($items, $items->order_id->equals($orders->id));
+
+$query = $q->select([
+    'id' => $orders->id,
+    'items' => $lines->jsonArrayAgg(Sql::jsonObject(['product' => $items->product_id, 'quantity' => $items->quantity]), [$items->product_id]),
+]);
+```
+
+## Arrays
+
+An array is a list in PHP, both ways. Elements are counted from 1:
+
+```php
+$query = (new SelectQuery())->from($rooms)
+    ->where($rooms->tags->has('quiet'))
+    ->select(['id' => $rooms->id,
+        'tags' => $rooms->tags, 'first' => $rooms->tags->at(1), 'n' => $rooms->tags->count()]);
+```
+```json
+[
+  {"id":1,"tags":["quiet","large"],"first":"quiet","n":2}
+]
+```
+
+`contains()`, `overlaps()`, `concat()`, `trim()`; `Unnest::of($rooms->tags)` in `from()` makes a row of each element. More: [arrays.md](https://github.com/EugeneErg/Preparer/blob/master/docs/arrays.md) (in Russian).
+
+## Ranges
+
+What is free between two dates is one condition:
+
+```php
+$wanted = Range::of(new DateTimeImmutable('2026-07-07'), new DateTimeImmutable('2026-07-09'));
+
+$query = (new SelectQuery())->from($rooms)->where($rooms->busy->overlaps($wanted)->not())->select(['id' => $rooms->id]);
+```
+```json
+[
+  {"id":2}
+]
+```
+
+`contains()`, `within()`, `before()`, `after()`, `adjacent()`, `lower()`, `upper()`, `union()`, `intersect()`, `minus()`. Ranges are of numbers, dates and times; `multirange()` holds several.
+
+## Search in texts
+
+```php
+use EugeneErg\Preparer\Ddl\CreateIndex;
+
+$db->execute(new CreateIndex('rooms_about', $rooms, [$rooms->about], fulltext: true));
+
+$query = (new SelectQuery())->from($rooms)
+    ->where($rooms->about->search('room -kitchen'))
+    ->select(['id' => $rooms->id]);
+```
+```json
+[
+  {"id":1}
+]
+```
+
+Words in any order, a phrase in `"double quotes"`, `-without`, `this or that`. In PostgreSQL a second argument is the language, with the forms of its words. `Sql::search([$posts->title, $posts->body], '…')` searches several columns as one.
+
+## Intervals
+
+`Column::months()` and `Column::duration()` are the two kinds of the standard, `Column::interval()` holds both; all are `DateInterval` in PHP. A month has no length in days, so what depends on the date is not guessed: "is a month longer than 30 days" is NULL.
+
+## Others
+
+| | |
+|---|---|
+| `Column::inet()`, `Column::cidr()` | addresses: `->within('10.0.0.0/8')`, `->network()` |
+| `Column::set(['a', 'b'])` | a set of named values: `->has('a')`, `->with('b')`; a list in PHP |
+| `Column::geometry('Point', 4326)`, `Column::point()`, `circle()`… | figures: `->distance()`, `->contains()`; PostGIS for `geometry` in PostgreSQL |
+| `Column::bytes()` | bytes, a string in PHP; by hand `Sql::bytes($body)` |
+
+Each has a page in [the documentation of the package](https://github.com/EugeneErg/Preparer/tree/master/docs) (in Russian).

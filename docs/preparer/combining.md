@@ -8,16 +8,17 @@
 
 ```php [Objects]
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Source\Union;
 use EugeneErg\Preparer\Sql;
 
 $all = new Union(
     false,                    // true removes repeats, as UNION without ALL
-    (new SelectQuery())->from($users)->select(['kind' => Sql::value('user'), 'name' => $users->name]),
-    (new SelectQuery())->from($products)->select(['kind' => Sql::value('product'), 'name' => $products->name]),
+    new SelectQuery(['kind' => Sql::value('user'), 'name' => $users->name], $users),
+    new SelectQuery(['kind' => Sql::value('product'), 'name' => $products->name], $products),
 );
 
-$query = (new SelectQuery(limit: 4))->from($all)->orderBy($all->getString('name'))->select($all->all());
+$query = new SelectQuery($all->all(), (new Rows(limit: 4))->from($all)->orderBy($all->getString('name')));
 ```
 
 ```php [A string]
@@ -53,15 +54,16 @@ You never write `WITH` for the sake of `WITH`: the compiler does, when a query i
 ```php
 use EugeneErg\Preparer\Enum\JoinType;
 
-$paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
+$paid = (new Rows())->from($orders)->where($orders->status->equals('paid'));
 $next = $paid->copy();
 $later = $next->of($orders);          // the orders inside the copy
 
-$query = (new SelectQuery())
+$rows = (new Rows())
     ->from($paid)
     ->from($next, $later->user_id->equals($orders->user_id)->and($later->id->greater($orders->id)), JoinType::Left)
-    ->orderBy($orders->id)
-    ->select(['id' => $orders->id, 'next' => $later->id]);
+    ->orderBy($orders->id);
+
+$query = new SelectQuery(['id' => $orders->id, 'next' => $later->id], $rows);
 ```
 ```sql [PostgreSQL]
 WITH "w1" AS NOT MATERIALIZED (SELECT "t5"."id" AS "c1", "t5"."user_id" AS "c2" FROM "orders" AS "t5" WHERE "t5"."status" = 'paid') SELECT "t1"."c1" AS "id", "t3"."c1" AS "next"
@@ -99,17 +101,20 @@ $db->execute(new InsertQuery($sections, new Values(
 
 ```php [Objects]
 $tree = Recursive::of(
-    (new SelectQuery())->from($sections)->where($sections->id->equals(1))
-        ->select(['id' => $sections->id, 'depth' => Sql::value(0)]),
+    new SelectQuery(['id' => $sections->id, 'depth' => Sql::value(0)], (new Rows())->from($sections)->where($sections->id->equals(1))),
     function (Recursive $tree) use ($sections) {
         $child = $sections->copy();
 
-        return (new SelectQuery())->from($child)->from($tree, $child->parent_id->equals($tree->getInteger('id')))
-            ->select(['id' => $child->id, 'depth' => $tree->getInteger('depth')->plus(1)]);
+        return new SelectQuery(
+            ['id' => $child->id, 'depth' => $tree->getInteger('depth')->plus(1)],
+            (new Rows())->from($child)->from($tree, $child->parent_id->equals($tree->getInteger('id'))),
+        );
     },
 );
-$query = (new SelectQuery())->from($tree)->orderBy($tree->getInteger('depth'))
-    ->select(['id' => $tree->getInteger('id'), 'depth' => $tree->getInteger('depth')]);
+$query = new SelectQuery(
+    ['id' => $tree->getInteger('id'), 'depth' => $tree->getInteger('depth')],
+    (new Rows())->from($tree)->orderBy($tree->getInteger('depth')),
+);
 ```
 
 ```php [A string]
@@ -140,11 +145,12 @@ An array is a source, too:
 ```php
 $discounts = new Values(['category' => 'drinks', 'percent' => 10], ['category' => 'dishes', 'percent' => 25]);
 
-$query = (new SelectQuery())
+$rows = (new Rows())
     ->from($products)
     ->from($discounts, $discounts->getString('category')->equals($products->category))
-    ->orderBy($products->id)
-    ->select(['name' => $products->name, 'percent' => $discounts->getInteger('percent')]);
+    ->orderBy($products->id);
+
+$query = new SelectQuery(['name' => $products->name, 'percent' => $discounts->getInteger('percent')], $rows);
 ```
 ```json
 [
@@ -162,9 +168,9 @@ A series of dates joined with the orders has the empty days as well:
 use EugeneErg\Preparer\Source\Series;
 
 $day = Series::dates(new DateTimeImmutable('2026-04-01'), new DateTimeImmutable('2026-04-04'), new DateInterval('P1D'));
-$q = (new SelectQuery())->from($day)->from($orders, $orders->created_at->to(Column::date())->equals($day->value()), JoinType::Left);
+$q = (new Rows())->from($day)->from($orders, $orders->created_at->to(Column::date())->equals($day->value()), JoinType::Left);
 
-$query = $q->groupBy($day->value())->orderBy($day->value())->select(['day' => $day->value(), 'orders' => $q->count($orders->id)]);
+$query = new SelectQuery(['day' => $day->value(), 'orders' => $q->count($orders->id)], $q->groupBy($day->value())->orderBy($day->value()));
 ```
 
 The same in a string:

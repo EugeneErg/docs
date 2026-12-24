@@ -8,16 +8,17 @@ An aggregate belongs to a query: `$q->count()` counts the rows of `$q`.
 
 ```php [Objects]
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Sql;
 
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 
-$query = $q->groupBy($orders->status)->orderBy($orders->status)->select([
+$query = new SelectQuery([
     'status' => $orders->status,
     'orders' => $q->count(),
     'total' => $q->sum($orders->total),
     'large' => $q->count(filter: $orders->total->greater(60)),
-]);
+], $q->groupBy($orders->status)->orderBy($orders->status));
 ```
 
 ```php [A string]
@@ -42,8 +43,8 @@ $query = Sql::select("
 `filter:` is of every aggregate; MySQL, which has no `FILTER`, gets a `CASE`. A condition on an aggregate goes to `HAVING` by itself:
 
 ```php
-$q = (new SelectQuery())->from($orders)->groupBy($orders->user_id);
-$query = $q->where($q->count()->greater(1))->select(['user' => $orders->user_id]);
+$q = (new Rows())->from($orders)->groupBy($orders->user_id);
+$query = new SelectQuery(['user' => $orders->user_id], $q->where($q->count()->greater(1)));
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."user_id" AS "user"
@@ -67,14 +68,14 @@ HAVING COUNT(*) > 1
 | `jsonArrayAgg()`, `jsonObjectAgg()` | `JSON_ARRAYAGG(x)`, `JSON_OBJECTAGG(k VALUE x)` | |
 
 ```php
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 $q->from($users, $users->id->equals($orders->user_id));
 
-$query = $q->groupBy($users->name)->orderBy($users->name)->select([
+$query = new SelectQuery([
     'name' => $users->name,
     'orders' => $q->stringAgg($orders->id->toString(), ', ', [$orders->id]),
     'median' => $q->median($orders->total),
-]);
+], $q->groupBy($users->name)->orderBy($users->name));
 ```
 ```json
 [
@@ -86,13 +87,13 @@ $query = $q->groupBy($users->name)->orderBy($users->name)->select([
 ## Subtotals
 
 ```php
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 
-$query = $q->groupByRollup($orders->status)->orderBy($q->grouping($orders->status))->orderBy($orders->status)->select([
+$query = new SelectQuery([
     'status' => $orders->status,
     'all' => $q->grouping($orders->status),
     'total' => $q->sum($orders->total),
-]);
+], $q->groupByRollup($orders->status)->orderBy($q->grouping($orders->status))->orderBy($orders->status));
 ```
 ```json
 [
@@ -112,15 +113,15 @@ A window is of a query as well. It adds a value to each row and joins no rows to
 ::: code-group
 
 ```php [Objects]
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 $own = $q->window()->partitionBy($orders->user_id)->orderBy($orders->id);
 
-$query = $q->orderBy($orders->id)->select([
+$query = new SelectQuery([
     'id' => $orders->id,
     'number' => $own->rowNumber(),
     'before' => $own->lag($orders->total),
     'so_far' => $own->sum($orders->total),
-]);
+], $q->orderBy($orders->id));
 ```
 
 ```php [A string]
@@ -154,7 +155,7 @@ Functions: `rowNumber`, `rank`, `denseRank`, `percentRank`, `cumeDist`, `ntile`,
 
 ```php
 $w = $q->window()->orderBy($orders->id)->rows(-1, 1);
-$query = $q->select(['id' => $orders->id, 'smooth' => $w->avg($orders->total)->round(2)]);
+$query = new SelectQuery(['id' => $orders->id, 'smooth' => $w->avg($orders->total)->round(2)], $q);
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."id" AS "id", ROUND(CAST(AVG("t1"."total") OVER (ORDER BY "t1"."id" ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS numeric), 2) AS "smooth"
@@ -169,13 +170,14 @@ ORDER BY "t1"."id"
 In a condition of its own query a window does not exist yet. Ask it of the query from outside, and its value is carried up. The two largest orders of each user:
 
 ```php
-$ranked = (new SelectQuery())->from($orders);
+$ranked = (new Rows())->from($orders);
 $place = $ranked->window()->partitionBy($orders->user_id)->orderBy($orders->total, desc: true)->rowNumber();
 
-$query = (new SelectQuery())->from($ranked)
+$rows = (new Rows())->from($ranked)
     ->where($place->lessOrEquals(2))
-    ->orderBy($orders->id)
-    ->select(['id' => $orders->id, 'user' => $orders->user_id, 'place' => $place]);
+    ->orderBy($orders->id);
+
+$query = new SelectQuery(['id' => $orders->id, 'user' => $orders->user_id, 'place' => $place], $rows);
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."c1" AS "id", "t1"."c2" AS "user", "t1"."c3" AS "place"

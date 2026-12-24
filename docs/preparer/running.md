@@ -44,8 +44,9 @@ MySQL commits an open transaction at any DDL. Here it is refused instead, and `$
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
-$all = (new SelectQuery())->from($orders)->select(['id' => $orders->id, 'total' => $orders->total]);
+$all = new SelectQuery(['id' => $orders->id, 'total' => $orders->total], $orders);
 
 foreach ($db->cursor($all) as $row) {
     // the rows as they were when the reading began; the connection is busy until the end

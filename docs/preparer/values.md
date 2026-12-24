@@ -6,6 +6,7 @@ Some types are native in one database only. The column is made of what the other
 use EugeneErg\Preparer\Ddl\CreateTable;
 use EugeneErg\Preparer\Query\InsertQuery;
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Range;
 use EugeneErg\Preparer\Schema\Column;
 use EugeneErg\Preparer\Source\Table;
@@ -46,9 +47,10 @@ $db->execute(new InsertQuery($rooms, new Values(
 ::: code-group
 
 ```php [Objects]
-$query = (new SelectQuery())->from($rooms)
-    ->where($rooms->options->get('view')->get('sea')->bool())
-    ->select(['id' => $rooms->id, 'beds' => $rooms->options->get('beds')->number()->toInteger()]);
+$rows = (new Rows())->from($rooms)
+    ->where($rooms->options->get('view')->get('sea')->bool());
+
+$query = new SelectQuery(['id' => $rooms->id, 'beds' => $rooms->options->get('beds')->number()->toInteger()], $rows);
 ```
 
 ```php [A string]
@@ -72,13 +74,13 @@ A value of another kind there fails, it is not NULL. The functions of the standa
 JSON can be made of rows. An order with its items as one row:
 
 ```php
-$q = (new SelectQuery())->from($orders)->where($orders->id->equals(1));
+$q = (new Rows())->from($orders)->where($orders->id->equals(1));
 $lines = $q->correlate($items, $items->order_id->equals($orders->id));
 
-$query = $q->select([
+$query = new SelectQuery([
     'id' => $orders->id,
     'items' => $lines->jsonArrayAgg(Sql::jsonObject(['product' => $items->product_id, 'quantity' => $items->quantity]), [$items->product_id]),
-]);
+], $q);
 ```
 
 ## Arrays
@@ -86,10 +88,10 @@ $query = $q->select([
 An array is a list in PHP, both ways. Elements are counted from 1:
 
 ```php
-$query = (new SelectQuery())->from($rooms)
-    ->where($rooms->tags->has('quiet'))
-    ->select(['id' => $rooms->id,
-        'tags' => $rooms->tags, 'first' => $rooms->tags->at(1), 'n' => $rooms->tags->count()]);
+$rows = (new Rows())->from($rooms)
+    ->where($rooms->tags->has('quiet'));
+
+$query = new SelectQuery(['id' => $rooms->id, 'tags' => $rooms->tags, 'first' => $rooms->tags->at(1), 'n' => $rooms->tags->count()], $rows);
 ```
 ```json
 [
@@ -106,7 +108,7 @@ What is free between two dates is one condition:
 ```php
 $wanted = Range::of(new DateTimeImmutable('2026-07-07'), new DateTimeImmutable('2026-07-09'));
 
-$query = (new SelectQuery())->from($rooms)->where($rooms->busy->overlaps($wanted)->not())->select(['id' => $rooms->id]);
+$query = new SelectQuery(['id' => $rooms->id], (new Rows())->from($rooms)->where($rooms->busy->overlaps($wanted)->not()));
 ```
 ```json
 [
@@ -123,9 +125,10 @@ use EugeneErg\Preparer\Ddl\CreateIndex;
 
 $db->execute(new CreateIndex('rooms_about', $rooms, [$rooms->about], fulltext: true));
 
-$query = (new SelectQuery())->from($rooms)
-    ->where($rooms->about->search('room -kitchen'))
-    ->select(['id' => $rooms->id]);
+$rows = (new Rows())->from($rooms)
+    ->where($rooms->about->search('room -kitchen'));
+
+$query = new SelectQuery(['id' => $rooms->id], $rows);
 ```
 ```json
 [

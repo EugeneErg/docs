@@ -9,13 +9,15 @@ In SQL a value of a subquery is given a name inside, is listed there, and is rea
 ```php
 use EugeneErg\Preparer\Enum\JoinType;
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Sql;
 
-$query = (new SelectQuery())
+$rows = (new Rows())
     ->from($users)
     ->from($orders, $orders->user_id->equals($users->id), JoinType::Left)
-    ->orderBy($users->id)->orderBy($orders->id)
-    ->select(['name' => $users->name, 'total' => $orders->total]);
+    ->orderBy($users->id)->orderBy($orders->id);
+
+$query = new SelectQuery(['name' => $users->name, 'total' => $orders->total], $rows);
 ```
 ```json
 [
@@ -31,18 +33,19 @@ $query = (new SelectQuery())
 
 ## Read a query
 
-A query is a source as a table is. Its columns need no list:
+Rows are a source as a table is. What is read of them needs no list:
 
 ::: code-group
 
 ```php [Objects]
-$paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
+$paid = (new Rows())->from($orders)->where($orders->status->equals('paid'));
 
-$query = (new SelectQuery())
+$rows = (new Rows())
     ->from($users)
     ->from($paid, $orders->user_id->equals($users->id))
-    ->orderBy($orders->id)
-    ->select(['name' => $users->name, 'total' => $orders->total]);
+    ->orderBy($orders->id);
+
+$query = new SelectQuery(['name' => $users->name, 'total' => $orders->total], $rows);
 ```
 
 ```php [A string]
@@ -72,14 +75,14 @@ To join is to multiply: an order with five items is five rows, and a sum over th
 ::: code-group
 
 ```php [Objects]
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 $lines = $q->correlate($items, $items->order_id->equals($orders->id));
 
-$query = $q->orderBy($orders->id)->select([
+$query = new SelectQuery([
     'id' => $orders->id,
     'lines' => $lines->count(),
     'pieces' => $lines->sum($items->quantity),
-]);
+], $q->orderBy($orders->id));
 ```
 
 ```php [A string]
@@ -109,12 +112,12 @@ Take as many of them as needed: orders and items and letters of one user stand s
 A limit of 1 makes it one row, and its columns can be read:
 
 ```php
-$q = (new SelectQuery())->from($users);
+$q = (new Rows())->from($users);
 $q->correlate(
-    (new SelectQuery(limit: 1))->from($orders)->where($orders->user_id->equals($users->id))->orderBy($orders->created_at, desc: true),
+    (new Rows(limit: 1))->from($orders)->where($orders->user_id->equals($users->id))->orderBy($orders->created_at, desc: true),
 );
 
-$query = $q->orderBy($users->id)->select(['name' => $users->name, 'last' => $orders->id, 'at' => $orders->created_at]);
+$query = new SelectQuery(['name' => $users->name, 'last' => $orders->id, 'at' => $orders->created_at], $q->orderBy($users->id));
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."name" AS "name", "t2"."c1" AS "last", "t2"."c2" AS "at"
@@ -135,10 +138,10 @@ ORDER BY "t1"."id"
 ### Is there any
 
 ```php
-$q = (new SelectQuery())->from($users);
+$q = (new Rows())->from($users);
 $own = $q->correlate($orders, $orders->user_id->equals($users->id));
 
-$query = $q->where($own->exists()->not())->select(['name' => $users->name]);
+$query = new SelectQuery(['name' => $users->name], $q->where($own->exists()->not()));
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."name" AS "name"
@@ -153,10 +156,10 @@ WHERE NOT EXISTS (SELECT 1 FROM "orders" AS "t3" WHERE "t3"."user_id" = "t1"."id
 An aggregate counts the rows of the query it is asked of. So two levels are two queries. The largest number of orders one user has:
 
 ```php
-$byUser = (new SelectQuery())->from($orders)->groupBy($orders->user_id);
-$q = (new SelectQuery())->from($byUser);
+$byUser = (new Rows())->from($orders)->groupBy($orders->user_id);
+$q = (new Rows())->from($byUser);
 
-$query = $q->select(['most' => $q->max($byUser->count()), 'average' => $q->avg($byUser->count())->round(1)]);
+$query = new SelectQuery(['most' => $q->max($byUser->count()), 'average' => $q->avg($byUser->count())->round(1)], $q);
 ```
 ```sql [PostgreSQL]
 SELECT MAX("t1"."c1") AS "most", ROUND(CAST(AVG("t1"."c1") AS numeric), 1) AS "average"
@@ -169,10 +172,10 @@ Rows attached without a condition are the same for each row. The orders above th
 
 ```php
 $all = $orders->copy();
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 $every = $q->correlate($all);
 
-$query = $q->where($orders->total->greater($every->avg($all->total)))->orderBy($orders->id)->select(['id' => $orders->id]);
+$query = new SelectQuery(['id' => $orders->id], $q->where($orders->total->greater($every->avg($all->total)))->orderBy($orders->id));
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."id" AS "id"
@@ -186,11 +189,12 @@ ORDER BY "t1"."id"
 SQL writes `IN (SELECT …)`. Here the rows are asked:
 
 ```php
-$paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
+$paid = (new Rows())->from($orders)->where($orders->status->equals('paid'));
 
-$query = (new SelectQuery())->from($users)
-    ->where($paid->some($orders->user_id->equals($users->id)))
-    ->select(['name' => $users->name]);
+$rows = (new Rows())->from($users)
+    ->where($paid->some($orders->user_id->equals($users->id)));
+
+$query = new SelectQuery(['name' => $users->name], $rows);
 ```
 ```json
 [
@@ -198,17 +202,16 @@ $query = (new SelectQuery())->from($users)
 ]
 ```
 
-So `select()` is always of the whole query. Only the parts of [a union](./combining#union) have lists of their own: they meet by their columns.
+A `SelectQuery` is always the whole query: it is no source and no value, and there is no way to put it inside another one. Only the parts of [a union](./combining#union) have lists of their own: they meet by their columns.
 
 ## What is refused
 
 Where a query can be read in two ways, the compiler says so and does not choose. A column beside an aggregate:
 
 ```php
-$q = (new SelectQuery())->from($orders);
-$q->select(['status' => $orders->status, 'n' => $q->count()]);
+$q = (new Rows())->from($orders);
 
-$db->fetchAll($q->select(['status' => $orders->status, 'n' => $q->count()]));
+$db->fetchAll(new SelectQuery(['status' => $orders->status, 'n' => $q->count()], $q));
 ```
 ```text
 [E5] Column "status". Add the value to groupBy() or aggregate it.
@@ -218,7 +221,7 @@ $db->fetchAll($q->select(['status' => $orders->status, 'n' => $q->count()]));
 A table that is not in the query:
 
 ```php
-$db->fetchAll((new SelectQuery())->from($orders)->select(['name' => $users->name]));
+$db->fetchAll(new SelectQuery(['name' => $users->name], $orders));
 ```
 ```text
 [E2] Field "name" belongs to a source that is not in the query. Add the source with from().

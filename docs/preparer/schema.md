@@ -112,13 +112,14 @@ A view is a source, as a table is:
 ```php
 use EugeneErg\Preparer\Ddl\CreateView;
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Source\View;
 
-$q = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
-$paid = new View('paid_orders', $q->select(['id' => $orders->id, 'total' => $orders->total]));
+$q = (new Rows())->from($orders)->where($orders->status->equals('paid'));
+$paid = new View('paid_orders', new SelectQuery(['id' => $orders->id, 'total' => $orders->total], $q));
 $db->execute(new CreateView($paid));
 
-$query = (new SelectQuery())->from($paid)->orderBy($paid->id)->select(['id' => $paid->id, 'total' => $paid->total]);
+$query = new SelectQuery(['id' => $paid->id, 'total' => $paid->total], (new Rows())->from($paid)->orderBy($paid->id));
 ```
 ```json
 [

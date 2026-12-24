@@ -8,15 +8,16 @@ Here tables, values and queries are objects. This is a customer with the number 
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
-$q = (new SelectQuery())->from($users);
+$q = (new Rows())->from($users);
 $own = $q->correlate($orders, $orders->user_id->equals($users->id));
 
-$query = $q->orderBy($users->id)->select([
+$query = new SelectQuery([
     'name' => $users->name,
     'orders' => $own->count(),
     'spent' => $own->sum($orders->total),
-]);
+], $q->orderBy($users->id));
 ```
 ```json
 [

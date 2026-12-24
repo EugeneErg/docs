@@ -119,14 +119,16 @@ An object stands in a query once. For the second time take a copy, it is a table
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
 $other = $users->copy();
 
-$query = (new SelectQuery())
+$rows = (new Rows())
     ->from($users)
     ->from($other, $other->id->greater($users->id))
-    ->orderBy($users->id)->orderBy($other->id)
-    ->select(['one' => $users->name, 'other' => $other->name]);
+    ->orderBy($users->id)->orderBy($other->id);
+
+$query = new SelectQuery(['one' => $users->name, 'other' => $other->name], $rows);
 ```
 ```json
 [

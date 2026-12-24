@@ -14,8 +14,7 @@ It finds, without running anything:
 $users->emial;                       // Access to an undefined property … $emial
 $users->email->plus(1);              // Call to an undefined method StringType::plus()
 $users->id->equals(null);            // null given
-$q->from($paid->select([…]));        // a list where rows are wanted
-$q->select([…]);                     // on a separate line: its result is thrown away
+$q->from(new SelectQuery([…], $paid)); // a query where rows are wanted
 ```
 
 `$users->id` is `NumericType`, `$users->email` is `StringType`, and an editor that understands PHPDoc completes their methods.

@@ -37,7 +37,7 @@ $db->execute(new InsertQuery($products, new Values(
 )));
 ```
 
-And the rows of a query: `new InsertQuery($archive, $old->select([…]))`.
+And what a query gives: `new InsertQuery($archive, new SelectQuery([…], $old))`.
 
 ## Insert or update
 
@@ -98,20 +98,21 @@ while ($db->execute($portion) > 0) {
 
 `LIMIT` of `DELETE` and `UPDATE` is MySQL's; in PostgreSQL it works the same.
 
-## The rows of a query
+## Show, then change
 
-Show first, change after. The rows are the same:
+The same `Rows` are given to a `SELECT` and to a change:
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
-$old = (new SelectQuery())->from($orders)->where($orders->created_at->less(new DateTimeImmutable('2026-04-02')));
+$old = (new Rows())->from($orders)->where($orders->created_at->less(new DateTimeImmutable('2026-04-02')));
 
-$db->fetchAll($old->select(['id' => $orders->id]));                 // to look at
-$db->execute($old->update($orders, ['note' => 'to the archive']));  // to change
+$db->fetchAll(new SelectQuery(['id' => $orders->id], $old));                 // to look at
+$db->execute((new UpdateQuery($orders, $old))->set(['note' => 'to the archive']));    // to change
 ```
 
-`$old->delete($orders)` deletes them.
+`new DeleteQuery($orders, $old)` deletes them. The short of both: `$old->update($orders, ['note' => '…'])`, `$old->delete($orders)`.
 
 ## What has changed: RETURNING
 

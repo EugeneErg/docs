@@ -23,6 +23,7 @@ Symfony Validator and Laravel validation are what most PHP applications already 
 | One value made into an object and back | [`#[FromData]`, `#[ToData]`](./classes#one-value-as-an-object) | with the Serializer, a normalizer | no | no | no |
 | Rows of the database | [one query](./database) for all the values, Laravel and Symfony | `UniqueEntity`, an object at a time | no | `exists`, `unique` | no |
 | In the framework's own validation | [Laravel, Symfony](./frameworks) | itself | no | itself | no |
+| In the profiler of Symfony | [every check](./symfony#the-profiler), its time, what failed | the calls of the validator, what failed | no | no | no |
 | Arguments of a function in one line | [`Guard::email($email)`](./guards) | no | no | no | yes |
 | Psalm knows the type after a check | [the guards](./guards) | no | no | no | yes |
 | PHPStan knows the type after a check | yes | no | no | no | yes, with a plugin |
@@ -70,5 +71,4 @@ The numbers depend on the machine; the scripts are in the repository, so you can
 ## When to pick something else
 
 - **You guard function arguments and check nothing else**: webmozart/assert depends on nothing and is faster by parts of a microsecond. [assert-guard](./guards) is for a project whose classes Assert checks already: one line too, and the same messages.
-- **You live in the Symfony profiler**: Symfony Validator; Assert's [adapter](./frameworks) still runs beside it.
 - **You need the national numbers of many countries**: Respect\Validation has more of them. Phone numbers of any country, postal codes of 181 and the numbers of Russia are in [assert-countries](/assert/packages/countries).

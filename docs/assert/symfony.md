@@ -122,6 +122,16 @@ With `eugene-erg/assert-open-api` one command writes it from the routes, with th
 bin/console assert:openapi
 ```
 
+## The profiler
+
+In dev, with `AssertBundle` on, the profiler has a panel **Assert**: every check of the request, whoever made it. That is the validator, an argument of a controller, and `Assert::hydrate()` in a service too. There is nothing to turn on.
+
+- Each rule with the line of your code that called it, how many times, how many failed, and the time.
+- For the first ten that failed, the violations with their codes and the data they are about.
+- The number of failed checks is in the toolbar. For a command, run it with `--profile`.
+
+For a log of your own in production, see [Watching the checks](./violations#watching-the-checks).
+
 ## Calling another API
 
 Requests by HttpClient, with the same classes as in [HTTP](./http#calling-an-api):

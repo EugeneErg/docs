@@ -13,6 +13,7 @@ The rules work in any PHP code: `Assert::hydrate()` needs an array and nothing e
 | The failure in your code | `Errors::exception()` → `ValidationException` | `Violations::exception($data)` → `ValidationFailedException` |
 | [The database](./database) | `#[Exists]`, `#[Unique]` by tables and models | `#[Exists]`, `#[Unique]` by entities of Doctrine |
 | [A request as an argument](./http), with `assert-http` | yes | yes |
+| Every check in the profiler | no | [the panel Assert](./symfony#the-profiler) |
 | Errors of RFC 9457, with `assert-http` | yes, or those of Laravel | yes |
 | [The OpenAPI document](./open-api), with `assert-open-api` | `php artisan assert:openapi` | `bin/console assert:openapi` |
 

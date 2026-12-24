@@ -28,5 +28,5 @@ features:
   - title: Tested without a messenger
     details: Talk goes through a scenario in memory. Explorer presses every button by itself and finds dead ends, exceptions and texts that nobody has translated.
   - title: No messenger, framework or database inside
-    details: PHP 8.3+, a PSR-20 clock and interfaces. You give a storage and a channel; an example with Telegram and SQLite is there to copy.
+    details: PHP 8.3+, a PSR-20 clock and interfaces. Telegram is a package beside it; for another messenger you write a channel of four methods.
 ---

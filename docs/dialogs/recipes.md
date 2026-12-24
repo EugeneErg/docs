@@ -79,6 +79,22 @@ public function pizza(AskPizza $step, Choice $choice): AskSize
 
 What the question needs is put into the step: `message()` does not go to the database. More: [Answers to choose from](./messages#answers-to-choose-from).
 
+## Photos, as many as there are
+
+```php
+public function photos(AskPhotos $step, Files $files): AskPhotos
+{
+    return new AskPhotos([...$step->photos, $files->files[0]->id]);
+}
+
+public function done(AskPhotos $step, Done $done): Claimed // Done is an enum with one button
+{
+    return new Claimed($step->photos);
+}
+```
+
+An album comes here photo by photo, and none is lost. More: [Telegram](./telegram#what-a-person-sends).
+
 ## Ask a user in all their messengers
 
 "Your Telegram will be detached in 7 days. Is it not you?" goes everywhere, and one answer is enough. The answer is decided by a row of yours, in the same transaction:

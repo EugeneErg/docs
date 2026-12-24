@@ -77,7 +77,7 @@ $code = $engine->invite(new PizzaStart(7), new DateInterval('PT1H'));
 $url = 'https://t.me/your_bot?start=' . $code;
 ```
 
-The channel puts the code of `/start` into `Incoming::$invitation`. It works once; the database has only its hash. It is **not a sign-in**: a link may be sent to another, so put nothing personal there. For a sign-in see [Auths](/auths/bots).
+The channel puts the code of `/start` into `Incoming::$invitation`; that of [Telegram](./telegram) does. It works once; the database has only its hash. It is **not a sign-in**: a link may be sent to another, so put nothing personal there. For a sign-in see [Auths](/auths/bots).
 
 ## Who writes
 

@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "laravel-syntax-icu-i18n-translator"
+msgstr "laravel-syntax-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Laravel message syntax for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: <code>:name</code> placeholders and <code>a|b</code> plurals with <code>{0}</code> and <code>[2,19]</code> conditions, turned into ICU MessageFormat for translation and written back as Laravel lines."
+msgstr "Sintaxe de mensagens do Laravel para <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: placeholders <code>:name</code> e plurais <code>a|b</code> com condições <code>{0}</code> e <code>[2,19]</code>, convertidos para ICU MessageFormat para tradução e gravados de volta como linhas do Laravel."
+
+#. paragraph
+#, fuzzy
+msgid "It is a syntax, not a file format: give it to a file formatter."
+msgstr "É uma sintaxe, não um formato de arquivo: entregue a um formatador de arquivos."
+
+#. paragraph
+#, fuzzy
+msgid "Requires <code>ext-intl</code>."
+msgstr "Requer <code>ext-intl</code>."
+
+#. heading
+#, fuzzy
+msgid "Placeholders"
+msgstr "Marcadores de posição"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "ICU"
+msgstr "ICU"
+
+#. table cell
+#, fuzzy
+msgid "<code>{Name}</code>, <code>{NAME}</code>: Laravel fills each with its own case, so they stay separate variables"
+msgstr "<code>{Name}</code>, <code>{NAME}</code>: o Laravel preenche cada um com seu próprio caso, então eles permanecem como variáveis separadas"
+
+#. table cell
+#, fuzzy
+msgid "<code>:count</code> in a plural form"
+msgstr "<code>:count</code> em uma forma plural"
+
+#. table cell
+#, fuzzy
+msgid "text, quoted in ICU"
+msgstr "texto, entre aspas no ICU"
+
+#. paragraph
+#, fuzzy
+msgid "A placeholder is <code>:</code> followed by a letter or <code>_</code>, then letters, digits and <code>_</code>: <code>10:30</code> is text. Laravel itself replaces only the keys it is given, so <code>Note:important</code> is read as a placeholder here and stays <code>Note:important</code> at runtime unless an <code>important</code> key is passed."
+msgstr "Um placeholder é <code>:</code> seguido por uma letra ou <code>_</code>, depois letras, dígitos e <code>_</code>: <code>10:30</code> é texto. O próprio Laravel substitui apenas as chaves que recebe, então <code>Note:important</code> é lido como um placeholder aqui e permanece <code>Note:important</code> em tempo de execução, a menos que uma chave <code>important</code> seja passada."
+
+#. heading
+#, fuzzy
+msgid "Plurals"
+msgstr "Plurais"
+
+#. paragraph
+#, fuzzy
+msgid "A line with <code>|</code> is a plural over <code>:count</code>, as <code>trans_choice()</code> reads it. The conversion asks Laravel rather than imitating it: Laravel's own <code>MessageSelector</code> says what each number shows, php-intl says which CLDR category each number is in. The ICU message then shows <b>the same text for every whole number</b>:"
+msgstr "Uma linha com <code>|</code> é um plural sobre <code>:count</code>, como o <code>trans_choice()</code> lê. A conversão consulta o Laravel em vez de imitá-lo: o próprio <code>MessageSelector</code> do Laravel diz o que cada número mostra, o php-intl diz em qual categoria CLDR cada número se encaixa. A mensagem ICU então mostra <b>o mesmo texto para todo número inteiro</b>:"
+
+#. list item
+#, fuzzy
+msgid "the text most numbers of a category get becomes that category (<code>one</code>, <code>few</code>, <code>many</code>, …);"
+msgstr "o texto que a maioria dos números de uma categoria recebe torna-se essa categoria (<code>one</code>, <code>few</code>, <code>many</code>, …);"
+
+#. list item
+#, fuzzy
+msgid "numbers that get something else become <code>=N</code>. <code>[2,19]</code> is listed number by number, as ICU has no ranges;"
+msgstr "números que recebem algo diferente tornam-se <code>=N</code>. <code>[2,19]</code> é listado número por número, pois o ICU não tem intervalos;"
+
+#. list item
+#, fuzzy
+msgid "<code>[20,*]</code> and the plain forms become the categories, as they cover numbers without end."
+msgstr "<code>[20,*]</code> e as formas simples tornam-se as categorias, pois cobrem números sem fim."
+
+#. paragraph
+#, fuzzy
+msgid "Back to Laravel, there is one form per Laravel plural index, followed by <code>{N}</code> and <code>[a,b]</code> conditions for the numbers that differ, consecutive numbers merged into ranges. When every form is the same text, the line is written as people write it: <code>{0} None|[1,*] :count items</code>. Every line is checked against <code>MessageSelector</code> before it is returned, and refused if any number would show something else."
+msgstr "De volta ao Laravel, há uma forma por índice plural do Laravel, seguida por <code>{N}</code> e condições <code>[a,b]</code> para os números que diferem, números consecutivos mesclados em intervalos. Quando todas as formas são o mesmo texto, a linha é escrita como as pessoas escrevem: <code>{0} None|[1,*] :count items</code>. Cada linha é verificada contra <code>MessageSelector</code> antes de ser retornada, e recusada se algum número mostrar algo diferente."
+
+#. paragraph
+#, fuzzy
+msgid "Laravel's quirks are kept, not fixed. In <code>{0} No apples|:count apple|:count apples</code> (en) the number 1 shows <code> No apples</code>, because conditions keep their place in the form list; the ICU message says so too."
+msgstr "As peculiaridades do Laravel são mantidas, não corrigidas. Em <code>{0} No apples|:count apple|:count apples</code> (en) o número 1 mostra <code> No apples</code>, porque as condições mantêm seu lugar na lista de formas; a mensagem ICU diz o mesmo."
+
+#. paragraph
+#, fuzzy
+msgid "Limits, to keep messages readable and the check fast:"
+msgstr "Limites, para manter as mensagens legíveis e a verificação rápida:"
+
+#. list item
+#, fuzzy
+msgid "at most 1000 exact numbers (<code>=N</code>) per message;"
+msgstr "no máximo 1000 números exatos (<code>=N</code>) por mensagem;"
+
+#. list item
+#, fuzzy
+msgid "condition bounds up to 100 000."
+msgstr "limites de condições até 100 000."
+
+#. paragraph
+#, fuzzy
+msgid "Notes:"
+msgstr "Notas:"
+
+#. list item
+#, fuzzy
+msgid "Whole numbers are compared from 0 to 1099 (past the largest bound plus 200, if it is higher) and at a few large numbers. Laravel rules repeat every 10 or 100, so this covers them."
+msgstr "Números inteiros são comparados de 0 a 1099 (além do maior limite mais 200, se for maior) e em alguns números grandes. As regras do Laravel se repetem a cada 10 ou 100, então isso as cobre."
+
+#. list item
+#, fuzzy
+msgid "Fractions: where no whole number is <code>other</code> (ru, pl, uk…), ICU <code>other</code> gets the form of large numbers. Laravel has no fraction rules, so <code>other</code> is dropped on the way back."
+msgstr "Frações: onde nenhum número inteiro é <code>other</code> (ru, pl, uk…), o ICU <code>other</code> recebe a forma de números grandes. O Laravel não tem regras de fração, então <code>other</code> é descartado no caminho de volta."
+
+#. list item
+#, fuzzy
+msgid "<code>#</code> shows the number as the locale writes it (<code>10,000</code>), Laravel shows <code>10000</code>. This matters only while the message is in ICU: the line written back has <code>:count</code> again."
+msgstr "<code>#</code> mostra o número como o local o escreve (<code>10,000</code>), o Laravel mostra <code>10000</code>. Isso importa apenas enquanto a mensagem está no ICU: a linha gravada de volta tem <code>:count</code> novamente."
+
+#. list item
+#, fuzzy
+msgid "Spaces at the ends of a form are not part of it. Laravel trims a form chosen by a condition, but not one it falls back to: <code>{1} :count file|[2,*] :count files</code> shows \" 0 files\" for 0. Both ways the text is taken without them, so such a line comes back from a translation as <code>{1} :count file|[2,*] :count files</code>, not as an error."
+msgstr "Espaços nas extremidades de uma forma não fazem parte dela. O Laravel corta uma forma escolhida por uma condição, mas não uma para a qual recorre: <code>{1} :count file|[2,*] :count files</code> mostra \" 0 files\" para 0. De qualquer forma, o texto é tomado sem eles, então tal linha volta de uma tradução como <code>{1} :count file|[2,*] :count files</code>, não como um erro."
+
+#. list item
+#, fuzzy
+msgid "The locale goes to Laravel as it is: <code>MessageSelector</code> knows <code>pt_BR</code> but not <code>pt-BR</code>. Use the locale strings your application uses."
+msgstr "O local vai para o Laravel como está: <code>MessageSelector</code> conhece <code>pt_BR</code> mas não <code>pt-BR</code>. Use as strings de local que seu aplicativo usa."
+
+#. heading
+#, fuzzy
+msgid "What has no Laravel form"
+msgstr "O que não tem forma Laravel"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fromIcu()</code> throws <code>LaravelSyntaxException</code> (a <code>TranslatorExceptionInterface</code>) for:"
+msgstr "<code>fromIcu()</code> lança <code>LaravelSyntaxException</code> (um <code>TranslatorExceptionInterface</code>) para:"
+
+#. list item
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, several plurals in one message, a plural inside a plural;"
+msgstr "<code>select</code>, <code>selectordinal</code>, vários plurais em uma mensagem, um plural dentro de um plural;"
+
+#. list item
+#, fuzzy
+msgid "a plural over a variable other than <code>count</code> (trans_choice fills <code>:count</code>), or with <code>offset</code>;"
+msgstr "um plural sobre uma variável diferente de <code>count</code> (o trans_choice preenche <code>:count</code>), ou com <code>offset</code>;"
+
+#. list item
+#, fuzzy
+msgid "dates, times and formatted numbers (<code>{n, number, percent}</code>); a plain <code>{n, number}</code> becomes <code>:n</code>;"
+msgstr "datas, horas e números formatados (<code>{n, number, percent}</code>); um simples <code>{n, number}</code> se torna <code>:n</code>;"
+
+#. list item
+#, fuzzy
+msgid "<code>|</code> in text: Laravel would split the line on it;"
+msgstr "<code>|</code> no texto: o Laravel dividiria a linha nele;"
+
+#. list item
+#, fuzzy
+msgid "a plural form that starts like a condition (<code>[1] …</code>)."
+msgstr "uma forma plural que começa como uma condição (<code>[1] …</code>)."
+
+#. paragraph
+#, fuzzy
+msgid "Text around a plural is moved into each form: <code>You have {count, plural, one {# apple} other {# apples}}</code> becomes <code>You have :count apple|You have :count apples</code>."
+msgstr "O texto ao redor de um plural é movido para cada forma: <code>You have {count, plural, one {# apple} other {# apples}}</code> se torna <code>You have :count apple|You have :count apples</code>."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Desenvolvimento"
+
+#. paragraph
+#, fuzzy
+msgid "The tests compare both directions with Laravel's <code>MessageSelector</code> and php-intl's <code>MessageFormatter</code> for every number from 0 to 999."
+msgstr "Os testes comparam ambas as direções com o <code>MessageSelector</code> do Laravel e o <code>MessageFormatter</code> do php-intl para todo número de 0 a 999."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versões suportadas"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versão"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Desde"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correções de bugs"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correções de segurança"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "até 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "até 2028-12-01"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "O que as linhas prometem, e como reportar uma vulnerabilidade: a <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">política de suporte</a> e a <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">política de segurança</a>."

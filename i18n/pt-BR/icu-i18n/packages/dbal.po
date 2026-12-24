@@ -1,0 +1,222 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "dbal-icu-i18n-translator"
+msgstr "dbal-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Storage for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> on <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: the translation memory in MySQL, MariaDB, PostgreSQL or SQLite, in any PHP project. The Symfony bundle uses it; Laravel has its own Eloquent storage."
+msgstr "Armazenamento para <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> no <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: a memória de tradução em MySQL, MariaDB, PostgreSQL ou SQLite, em qualquer projeto PHP. O bundle do Symfony o usa; o Laravel tem seu próprio armazenamento Eloquent."
+
+#. paragraph
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the project goes there too: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+msgstr "Um <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossário</a> do projeto também vai para lá: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+msgstr "Requer PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "Tabelas"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "Tabela"
+
+#. table cell
+#, fuzzy
+msgid "Holds"
+msgstr "Armazena"
+
+#. table cell
+#, fuzzy
+msgid "messages: one row per text, context and language"
+msgstr "messages: uma linha por texto, contexto e idioma"
+
+#. table cell
+#, fuzzy
+msgid "translations: one row per text and language, shared by every message that has it"
+msgstr "translations: uma linha por texto e idioma, compartilhada por todas as mensagens que a possuem"
+
+#. table cell
+#, fuzzy
+msgid "which translation a message has for each variant and plural form, and whether a provider made it (<code>source_id</code>)"
+msgstr "qual tradução uma mensagem tem para cada variante e forma plural, e se um provedor a criou (<code>source_id</code>)"
+
+#. table cell
+#, fuzzy
+msgid "the key trees of files: a root per file, keys under it, messages at the leaves"
+msgstr "as árvores de chaves dos arquivos: uma raiz por arquivo, chaves abaixo dela, mensagens nas folhas"
+
+#. paragraph
+#, fuzzy
+msgid "Long texts — messages, translations and keys of files, which can be whole sentences — are found by their md5 hashes, so no index limit is hit. <code>new Tables('app_i18n_')</code> puts the tables under another prefix; pass it to <code>DbalStorage</code>."
+msgstr "Textos longos — mensagens, traduções e chaves de arquivos, que podem ser frases inteiras — são encontrados por seus hashes md5, então nenhum limite de índice é atingido. <code>new Tables('app_i18n_')</code> coloca as tabelas sob outro prefixo; passe-o para <code>DbalStorage</code>."
+
+#. heading
+#, fuzzy
+msgid "Creating the tables"
+msgstr "Criando as tabelas"
+
+#. list item
+#, fuzzy
+msgid "<b>By itself:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> creates the missing tables and brings existing ones up to date; other tables are not looked at. <code>sql($connection)</code> returns the statements without running them."
+msgstr "<b>Por si só:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> cria as tabelas faltantes e atualiza as existentes; outras tabelas não são verificadas. <code>sql($connection)</code> retorna as instruções sem executá-las."
+
+#. list item
+#, fuzzy
+msgid "<b>With your migrations:</b> <code>$storage-&gt;schema()-&gt;tables()</code> are DBAL <code>Table</code> objects and <code>addTo($schema)</code> returns your schema with them, for Doctrine Migrations or <code>doctrine:schema:update</code>."
+msgstr "<b>Com suas migrações:</b> <code>$storage-&gt;schema()-&gt;tables()</code> são objetos DBAL <code>Table</code> e <code>addTo($schema)</code> retorna seu schema com eles, para Doctrine Migrations ou <code>doctrine:schema:update</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Run it again after an update of the package that changes the tables (see <a href=\"#upgrading-to-23\">Upgrading</a>)."
+msgstr "Execute novamente após uma atualização do pacote que altera as tabelas (consulte <a href=\"#upgrading-to-23\">Atualização</a>)."
+
+#. paragraph
+#, fuzzy
+msgid "On MySQL and MariaDB the tables are <code>utf8mb4</code> whatever the database's default: a <code>latin1</code> database would refuse or mangle every text outside it. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> gives other DBAL table options; other platforms ignore them."
+msgstr "No MySQL e MariaDB as tabelas são <code>utf8mb4</code> qualquer que seja o padrão do banco de dados: um banco <code>latin1</code> recusaria ou corromperia qualquer texto fora dele. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> dá outras opções de tabela DBAL; outras plataformas as ignoram."
+
+#. heading
+#, fuzzy
+msgid "Long lists"
+msgstr "Listas longas"
+
+#. paragraph
+#, fuzzy
+msgid "The translator reads and writes in lists, a file at a time. Lists longer than a database takes in one statement are split into several of up to 900 parameters. A message, translation or key that another process has created meanwhile is taken as it is instead of failing on the unique index."
+msgstr "O tradutor lê e grava em listas, um arquivo de cada vez. Listas mais longas do que um banco de dados aceita em uma instrução são divididas em várias de até 900 parâmetros. Uma mensagem, tradução ou chave que outro processo criou entretanto é tomada como está em vez de falhar no índice único."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Transações"
+
+#. paragraph
+#, fuzzy
+msgid "What belongs together is written in one transaction: the old translations of a message go only when the new ones are in, and a file changes whole. The message or the file is locked for that time (<code>SELECT … FOR UPDATE</code>; SQLite locks the database), so a translation that a person saves while a provider is still answering is not lost. Providers are asked outside of transactions. After a deadlock the work is run again, up to three times."
+msgstr "O que pertence junto é gravado em uma transação: as traduções antigas de uma mensagem são removidas apenas quando as novas estão inseridas, e um arquivo muda inteiro. A mensagem ou o arquivo é bloqueado por esse tempo (<code>SELECT … FOR UPDATE</code>; o SQLite bloqueia o banco de dados), então uma tradução que uma pessoa salva enquanto um provedor ainda está respondendo não é perdida. Os provedores são consultados fora de transações. Após um deadlock, o trabalho é executado novamente, até três vezes."
+
+#. paragraph
+#, fuzzy
+msgid "Within a transaction of yours (<code>$connection-&gt;transactional(…)</code>) it is a savepoint."
+msgstr "Dentro de uma transação sua (<code>$connection-&gt;transactional(…)</code>) é um ponto de salvamento."
+
+#. heading
+#, fuzzy
+msgid "Deleting"
+msgstr "Exclusão"
+
+#. paragraph
+#, fuzzy
+msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message. The translator itself never deletes messages: they are memory shared by every file."
+msgstr "Exclusões limpam após si mesmas no código, não apenas através de chaves estrangeiras (que o SQLite impõe apenas quando solicitado): uma tradução excluída não deixa links, e mensagens traduzidas a partir dela não mantêm a fonte; uma mensagem excluída deixa suas chaves de arquivo sem uma mensagem. O tradutor em si nunca exclui mensagens: elas são memória compartilhada por todos os arquivos."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Desenvolvimento"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs them on SQLite, PostgreSQL 16, MySQL 8.4 and MariaDB 11."
+msgstr "O CI as executa no SQLite, PostgreSQL 16, MySQL 8.4 e MariaDB 11."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.3"
+msgstr "Atualizando para 2.3"
+
+#. paragraph
+#, fuzzy
+msgid "The table of paths has a new column with a unique index, so that two processes that add the same new file at once make one. Bring the tables up to date, before or after the update: <code>$storage-&gt;schema()-&gt;install($connection)</code>, the install command of your framework's package (<code>icu-i18n:install</code>), or a migration of yours. Nothing stored is changed. Until then the files already stored work, and a new one throws <code>OutdatedTablesException</code>."
+msgstr "A tabela de caminhos tem uma nova coluna com índice único, de modo que dois processos que adicionam o mesmo novo arquivo ao mesmo tempo façam um só. Atualize as tabelas, antes ou depois da atualização: <code>$storage-&gt;schema()-&gt;install($connection)</code>, o comando de instalação do pacote do seu framework (<code>icu-i18n:install</code>), ou uma migração sua. Nada armazenado é alterado. Até então os arquivos já armazenados funcionam, e um novo lança <code>OutdatedTablesException</code>."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Atualizando para 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The use of <code>DbalStorage</code> stays as it is. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "Para <code>eugene-erg/icu-i18n-translator</code> 5. O uso de <code>DbalStorage</code> permanece como está. Os métodos dos repositórios são os das novas interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), consulte <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Atualizando para 5.x</a> do tradutor."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versões suportadas"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versão"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Desde"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correções de bugs"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correções de segurança"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "até 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "até 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "até 2027-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "O que as linhas prometem, e como reportar uma vulnerabilidade: a <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">política de suporte</a> e a <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">política de segurança</a>."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licença"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

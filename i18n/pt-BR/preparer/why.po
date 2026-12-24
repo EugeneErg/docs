@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Why a typed query builder"
+msgstr "Por que um construtor de consultas tipado"
+
+#. paragraph
+#, fuzzy
+msgid "SQL written by hand is honest, and it is a string. A column renamed in the table stays in it until the query is run. A value taken out of a subquery has to be named inside, listed, and named again outside. A join added for one number doubles another. And the same text gives 0.6667 in MySQL and 0 in PostgreSQL."
+msgstr "SQL escrito à mão é honesto, e é uma string. Uma coluna renomeada na tabela permanece nela até que a consulta seja executada. Um valor retirado de uma subconsulta precisa ser nomeado dentro, listado e nomeado novamente fora. Um join adicionado para um número dobra outro. E o mesmo texto resulta em 0.6667 no MySQL e 0 no PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "The usual builders do not change that. They glue the same strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, and know nothing of what is in them."
+msgstr "Os construtores usuais não mudam isso. Eles colam as mesmas strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, e não sabem nada do que está nelas."
+
+#. paragraph
+#, fuzzy
+msgid "Here tables, values and queries are objects. This is a customer with the number of orders and their sum. SQL needs a subquery, a group and aliases for it; you need to say what you want:"
+msgstr "Aqui tabelas, valores e consultas são objetos. Este é um cliente com o número de pedidos e sua soma. O SQL precisa de uma subconsulta, um agrupamento e aliases para isso; você precisa dizer o que quer:"
+
+#. list item
+#, fuzzy
+msgid "<b>A value knows its type.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> and <code>$users-&gt;email-&gt;plus(1)</code> are errors in the editor, in <a href=\"./phpstan\">PHPStan</a> and in PHP, not in production."
+msgstr "<b>Um valor conhece seu tipo.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> e <code>$users-&gt;email-&gt;plus(1)</code> são erros no editor, no <a href=\"./phpstan\">PHPStan</a> e no PHP, não em produção."
+
+#. list item
+#, fuzzy
+msgid "<b>You name the value, the compiler carries it.</b> Through <a href=\"./subqueries\">subqueries</a>, groupings and unions, with <code>LATERAL</code>, <code>HAVING</code> and <code>WITH</code> where they are needed."
+msgstr "<b>Você nomeia o valor, o compilador o carrega.</b> Através de <a href=\"./subqueries\">subconsultas</a>, agrupamentos e uniões, com <code>LATERAL</code>, <code>HAVING</code> e <code>WITH</code> onde forem necessários."
+
+#. list item
+#, fuzzy
+msgid "<b>It does not guess.</b> Where a query can be read in two ways, it is <a href=\"./subqueries#what-is-refused\">refused</a> with what to add."
+msgstr "<b>Ele não adivinha.</b> Onde uma consulta pode ser lida de duas maneiras, ela é <a href=\"./subqueries#what-is-refused\">recusada</a> com o que adicionar."
+
+#. list item
+#, fuzzy
+msgid "<b>One query, one answer.</b> The same in <a href=\"./databases\">PostgreSQL and MySQL</a>: division, NULLs in an order, case of letters. What cannot be made the same is refused, not replaced."
+msgstr "<b>Uma consulta, uma resposta.</b> O mesmo em <a href=\"./databases\">PostgreSQL e MySQL</a>: divisão, NULLs em uma ordem, maiúsculas e minúsculas. O que não pode ser igualado é recusado, não substituído."
+
+#. list item
+#, fuzzy
+msgid "<b>SQL is not forbidden.</b> <a href=\"./strings\">Strings</a> are parsed into the same objects and mix with them."
+msgstr "<b>SQL não é proibido.</b> <a href=\"./strings\">Strings</a> são analisadas nos mesmos objetos e se misturam com eles."
+
+#. list item
+#, fuzzy
+msgid "<b>One description of a table</b> for queries, <a href=\"./schema\"><code>CREATE TABLE</code> and its changes</a>, rights, triggers."
+msgstr "<b>Uma descrição de uma tabela</b> para consultas, <a href=\"./schema\"><code>CREATE TABLE</code> e suas alterações</a>, direitos, gatilhos."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Quando não usá-lo"
+
+#. list item
+#, fuzzy
+msgid "<b>You want an ORM</b>: objects that load their relations and save themselves. That is <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> or <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+msgstr "<b>Você quer um ORM</b>: objetos que carregam suas relações e se salvam. Isso é <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> ou <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>SQLite, SQL Server, Oracle.</b> Only PostgreSQL and MySQL 8 are here; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> has them all."
+msgstr "<b>SQLite, SQL Server, Oracle.</b> Apenas PostgreSQL e MySQL 8 estão aqui; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> tem todos eles."
+
+#. list item
+#, fuzzy
+msgid "<b>A handful of plain queries.</b> PDO with prepared statements is enough."
+msgstr "<b>Um punhado de consultas simples.</b> PDO com prepared statements é suficiente."
+
+#. list item
+#, fuzzy
+msgid "<b>You need something settled for years.</b> The library is young, and until 1.0 a minor version may change what is public."
+msgstr "<b>Você precisa de algo estabelecido por anos.</b> A biblioteca é jovem, e até a 1.0 uma versão menor pode mudar o que é público."
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from other builders, feature by feature: <a href=\"/preparer/comparison\">Comparison</a>."
+msgstr "Como difere de outros construtores, recurso por recurso: <a href=\"/preparer/comparison\">Comparação</a>."

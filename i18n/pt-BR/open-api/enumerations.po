@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Enumerations"
+msgstr "Enumerações"
+
+#. paragraph
+#, fuzzy
+msgid "A closed set of values has a schema of its own: the <code>EnumSchema</code> of its type."
+msgstr "Um conjunto fechado de valores tem um esquema próprio: o <code>EnumSchema</code> do seu tipo."
+
+#. heading
+#, fuzzy
+msgid "Why not <code>enum:</code> on an ordinary schema"
+msgstr "Por que não <code>enum:</code> em um esquema comum"
+
+#. paragraph
+#, fuzzy
+msgid "Once the values are listed, a keyword that checks something — <code>minLength</code>, <code>pattern</code>, <code>minimum</code>, <code>items</code>, <code>properties</code>, <code>allOf</code> — either holds for every value and adds nothing, or cuts some values off, and then it is a mistake. So <code>EnumSchema</code> has no such parameters. What is left are the annotations: <code>title</code>, <code>description</code>, <code>nullable</code>, <code>access</code>, <code>deprecated</code>, <code>xml</code>, <code>format</code>, <code>default</code>, <code>externalDocs</code>, the content annotations of strings and the 3.1 <code>Resource</code>."
+msgstr "Uma vez listados os valores, uma palavra-chave que verifica algo — <code>minLength</code>, <code>pattern</code>, <code>minimum</code>, <code>items</code>, <code>properties</code>, <code>allOf</code> — ou vale para todos os valores e não adiciona nada, ou elimina alguns valores, e então é um erro. Portanto, o <code>EnumSchema</code> não possui tais parâmetros. O que resta são as anotações: <code>title</code>, <code>description</code>, <code>nullable</code>, <code>access</code>, <code>deprecated</code>, <code>xml</code>, <code>format</code>, <code>default</code>, <code>externalDocs</code>, as anotações de conteúdo de strings e o 3.1 <code>Resource</code>."
+
+#. paragraph
+#, fuzzy
+msgid "When an enumeration really has to be combined with something else, that is an <code>allOf</code>:"
+msgstr "Quando uma enumeração realmente precisa ser combinada com algo mais, isso é um <code>allOf</code>:"
+
+#. heading
+#, fuzzy
+msgid "What the package does itself"
+msgstr "O que o pacote faz por si só"
+
+#. list item
+#, fuzzy
+msgid "<b><code>const</code>.</b> A single value is printed as <code>const</code> in 3.1 and as a one-element <code>enum</code> in 3.0: in 3.1 <code>Kind</code> above becomes <code>{\"type\": \"string\", \"const\": \"user\"}</code>. There is no separate <code>const</code> parameter — it is the same enumeration."
+msgstr "<b><code>const</code>.</b> Um único valor é impresso como <code>const</code> no 3.1 e como um <code>enum</code> de um elemento no 3.0: no 3.1, <code>Kind</code> acima se torna <code>{\"type\": \"string\", \"const\": \"user\"}</code>. Não há um parâmetro <code>const</code> separado — é a mesma enumeração."
+
+#. list item
+#, fuzzy
+msgid "<b><code>nullable</code>.</b> <code>null</code> is added both to the type and to the list, as 3.0.3 requires. Writing <code>null</code> among the values yourself is an error."
+msgstr "<b><code>nullable</code>.</b> <code>null</code> é adicionado tanto ao tipo quanto à lista, conforme exige o 3.0.3. Escrever <code>null</code> entre os valores é um erro."
+
+#. list item
+#, fuzzy
+msgid "<b>The type.</b> Values of one type take the typed schema; <code>Untyped\\EnumSchema</code> is only for mixed sets, and <code>new Schemas\\Untyped\\EnumSchema(new Schemas\\Untyped\\Values('a', 'b'))</code> is refused with a hint to use <code>String\\EnumSchema</code>. <code>Boolean\\EnumSchema</code> takes one value: a list of <code>true</code> and <code>false</code> restricts nothing."
+msgstr "<b>O tipo.</b> Valores de um tipo usam o esquema tipado; <code>Untyped\\EnumSchema</code> é apenas para conjuntos mistos, e <code>new Schemas\\Untyped\\EnumSchema(new Schemas\\Untyped\\Values('a', 'b'))</code> é recusado com uma sugestão para usar <code>String\\EnumSchema</code>. <code>Boolean\\EnumSchema</code> aceita um valor: uma lista de <code>true</code> e <code>false</code> não restringe nada."
+
+#. heading
+#, fuzzy
+msgid "What it refuses"
+msgstr "O que ele recusa"
+
+#. paragraph
+#, fuzzy
+msgid "An empty list is refused as well. Repeats are found by meaning: <code>1</code> and <code>1.0</code> are one value, and so are two objects with the same keys in another order. The values are checked against the known formats — <code>date</code>, <code>date-time</code>, <code>email</code>, <code>uuid</code>, <code>ipv4</code>, <code>ipv6</code>, <code>byte</code>, <code>int32</code>, <code>float</code>."
+msgstr "Uma lista vazia também é recusada. Repetições são encontradas pelo significado: <code>1</code> e <code>1.0</code> são um único valor, e o mesmo ocorre com dois objetos com as mesmas chaves em outra ordem. Os valores são verificados em relação aos formatos conhecidos — <code>date</code>, <code>date-time</code>, <code>email</code>, <code>uuid</code>, <code>ipv4</code>, <code>ipv6</code>, <code>byte</code>, <code>int32</code>, <code>float</code>."
+
+#. heading
+#, fuzzy
+msgid "Reading enumerations"
+msgstr "Lendo enumerações"
+
+#. paragraph
+#, fuzzy
+msgid "A document from elsewhere often puts <code>enum</code> next to other keywords. <a href=\"./reading\">Reading</a> takes such a schema apart by meaning: an <code>example</code> and the keywords of other types are dropped; the simple checks (<code>maxLength</code>, <code>pattern</code>, the bounds) are applied to every value — if all values pass, the keyword is dropped, if some fail, the document is refused, because those values could never be valid. Anything else is kept through an <code>allOf</code>. A <code>nullable: true</code> without <code>null</code> in the list is read as nullable, which is how it is written in practice."
+msgstr "Um documento de outro lugar frequentemente coloca <code>enum</code> ao lado de outras palavras-chave. <a href=\"./reading\">Leitura</a> desmonta esse esquema pelo significado: um <code>example</code> e as palavras-chave de outros tipos são descartados; as verificações simples (<code>maxLength</code>, <code>pattern</code>, os limites) são aplicadas a cada valor — se todos passarem, a palavra-chave é descartada, se alguns falharem, o documento é recusado, porque esses valores nunca poderiam ser válidos. Qualquer outra coisa é mantida através de um <code>allOf</code>. Um <code>nullable: true</code> sem <code>null</code> na lista é lido como anulável, que é como é escrito na prática."

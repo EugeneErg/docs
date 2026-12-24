@@ -5,7 +5,7 @@ pageClass: comparison-page
 
 # Comparison
 
-Symfony Validator and Laravel validation are what most PHP applications already use; Respect\Validation has the most rules; webmozart/assert is the usual guard of function arguments. The facts were checked on 12 December 2026.
+Symfony Validator and Laravel validation are what most PHP applications already use; Respect\Validation has the most rules; webmozart/assert is the usual guard of function arguments. The facts were checked on 12 December 2026, deep and long data on 25 December.
 
 ## Features
 
@@ -67,6 +67,30 @@ The same classes read by [`hydrate()`](./classes#building-the-object) and by Val
 | 100 | 0.52 ms | 3.1 ms | 3.4 ms | 2.7 ms |
 | 1 000 | 3.3 ms | 20 ms | 30 ms | 32 ms |
 | 10 000 | 39 ms | 222 ms | 309 ms | 640 ms |
+
+### Deep and long data
+
+Data come from anyone, so a check should take no longer than they are large. A tree of filters, where each is one of three classes and holds another, by the number of levels; in brackets with a mistake at the bottom. It was stopped after 20 seconds.
+
+| Levels | Assert | Symfony | Laravel | Respect |
+|---:|---:|---:|---:|---:|
+| 5 | 0.4 ms (0.7 ms) | 0.8 ms (2.8 ms) | 3.1 ms (15 ms) | 4.9 ms (14 ms) |
+| 10 | 0.6 ms (3.4 ms) | 4.2 ms (58 ms) | 18 ms (609 ms) | 229 ms (594 ms) |
+| 15 | 1.0 ms (4.0 ms) | 36 ms (2.5 s) | 161 ms (17 s) | 11 s (> 2 GB) |
+| 20 | 0.4 ms (6.4 ms) | 201 ms (> 20 s) | 733 ms (> 20 s) | > 20 s |
+| 400 | 11 ms (194 ms) | > 20 s | > 20 s | |
+
+Their rules cannot name themselves, so one is written for each level, and data deeper than the rule are not looked into.
+
+The same rows checked for duplicates:
+
+| Rows | Assert | Symfony | Laravel, `distinct` | Respect |
+|---:|---:|---:|---:|---:|
+| 1 000 | 2.2 ms | 17 ms | 41 ms | 7.4 ms |
+| 4 000 | 5.8 ms | 252 ms | 236 ms | 271 ms |
+| 16 000 | 27 ms | 4.1 s | 0.5 s | 3.8 s |
+
+In a tree of one class, with no unions, Symfony and Respect are as fast or faster: Symfony tells a mistake 400 levels deep in 11 ms, Assert in 36 ms.
 
 The numbers depend on the machine; the scripts are in the repository, so you can run them on yours.
 

@@ -129,14 +129,12 @@ No alias was written, no `GROUP BY`, no `COALESCE`: the subquery, its key and th
 ## Change something
 
 ```php
-use EugeneErg\Preparer\Query\InsertQuery;
-use EugeneErg\Preparer\Query\UpdateQuery;
 
 $id = $db->fetchValue(
-    (new InsertQuery($users))->set(['name' => 'Kim', 'email' => 'kim@example.com'])->returning(['id' => $users->id]),
+    (new Rows())->insert($users, ['name' => 'Kim', 'email' => 'kim@example.com'])->select(['id' => $users->id]),
 );
 
-$db->execute((new UpdateQuery($users))->set(['active' => false])->where($users->id->equals($id)));   // 1
+$db->execute((new Rows())->from($users)->where($users->id->equals($id))->update($users, ['active' => false]));   // 1
 ```
 
 `RETURNING` works in MySQL too, though MySQL has none.

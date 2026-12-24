@@ -22,14 +22,14 @@ Values of a query, `:name`, are the second argument. Rows come with the types of
 
 ```php
 use EugeneErg\Preparer\Enum\IsolationLevel;
-use EugeneErg\Preparer\Query\UpdateQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\PreparerPdo\Connection;
 
 $db->transaction(function (Connection $db) use ($orders, $products) {
-    $db->execute((new UpdateQuery($orders))->set(['status' => 'paid'])->where($orders->id->equals(3)));
+    $db->execute((new Rows())->from($orders)->where($orders->id->equals(3))->update($orders, ['status' => 'paid']));
 
     $db->transaction(fn (Connection $db) => $db->execute(
-        (new UpdateQuery($products))->set(['stock' => $products->stock->minus(1)])->where($products->id->equals(2)),
+        (new Rows())->from($products)->where($products->id->equals(2))->update($products, ['stock' => $products->stock->minus(1)]),
     ));
 }, IsolationLevel::Serializable, attempts: 3);
 ```
@@ -44,7 +44,6 @@ MySQL commits an open transaction at any DDL. Here it is refused instead, and `$
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
-use EugeneErg\Preparer\Source\Rows;
 
 $all = new SelectQuery(['id' => $orders->id, 'total' => $orders->total], $orders);
 

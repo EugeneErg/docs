@@ -54,10 +54,10 @@ So it is said which is meant: `TablesOf::existing('shop')` or `TablesOf::always(
 A password is a `Secret`. It goes to the database, and is `'***'` wherever a query is printed: in `printable()`, in the message of an exception. Other values are hidden the same way:
 
 ```php
-use EugeneErg\Preparer\Query\UpdateQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Sql;
 
-$query = (new UpdateQuery($orders))->set(['note' => Sql::secret('4111 1111 1111 1111')])->where($orders->id->equals(1));
+$query = (new Rows())->from($orders)->where($orders->id->equals(1))->update($orders, ['note' => Sql::secret('4111 1111 1111 1111')]);
 
 $db->compile($query)->printable();
 ```

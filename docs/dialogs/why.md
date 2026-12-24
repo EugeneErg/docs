@@ -36,6 +36,7 @@ final readonly class PizzaScenario
 
 - **Commands without a memory.** A bot that answers `/weather` needs a client of the Bot API only, for example [ours](/telegram/).
 - **You want a whole framework for Telegram,** with handlers, middleware and menus: [Nutgram](https://nutgram.dev/).
+- **You want storages, commands and middleware ready.** [ChatFlow](https://github.com/chatflowphp/core) is an engine of the same kind with all of them; [what differs](/dialogs/comparison).
 - **Many messengers must work today.** Here only Telegram is ready, and a channel for another is yours to write. [Chat SDK for PHP](https://github.com/bootdesk/chat-sdk-core) and [BotMan](https://botman.io/) have adapters.
 - **A free talk with a language model.** There are no steps in it; you need a history of messages, not a script.
 - **A long process of a company,** with people, deadlines and approvals: [symfony/workflow](https://symfony.com/doc/current/workflow.html) or a workflow engine.

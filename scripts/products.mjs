@@ -386,8 +386,10 @@ export const standards = [
     name: 'Sync',
     pages: [
       { link: '', text: 'Overview' },
-      { link: 'exchange', text: 'The exchange' },
-      { link: 'document', text: 'The document' },
+      { link: 'reading', text: 'Reading' },
+      { link: 'commands', text: 'Commands' },
+      { link: 'signals', text: 'Signals and files' },
+      { link: 'schema', text: 'The schema' },
     ],
   },
 ];

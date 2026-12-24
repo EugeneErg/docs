@@ -90,7 +90,7 @@ The same rows checked for duplicates:
 | 4 000 | 5.8 ms | 252 ms | 236 ms | 271 ms |
 | 16 000 | 27 ms | 4.1 s | 0.5 s | 3.8 s |
 
-In a tree of one class, with no unions, Symfony and Respect are as fast or faster: Symfony tells a mistake 400 levels deep in 11 ms, Assert in 36 ms.
+In a tree of one class, with no unions, nobody grows like that, and Assert is not the first: 400 levels take Respect 2.3 ms, Assert 7.5 ms and Symfony 8.4 ms, and a mistake at their bottom Symfony tells in 11 ms, Assert in 36 ms.
 
 The numbers depend on the machine; the scripts are in the repository, so you can run them on yours.
 

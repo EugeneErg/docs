@@ -55,7 +55,7 @@ export const products = [
         { slug: 'assert', repo: 'Assert', name: 'eugene-erg/assert', summary: 'Composable validation rules with references between fields and structured violations.' },
       ] },
       { title: 'Rules', packages: [
-        { slug: 'countries', guide: 'countries', repo: 'assert-countries', name: 'eugene-erg/assert-countries', summary: 'Phone numbers, postal codes and national numbers by country.' },
+        { slug: 'countries', guide: 'countries', repo: 'assert-countries', name: 'eugene-erg/assert-countries', summary: 'Phone numbers, postal codes, VAT numbers and national numbers by country.' },
         { slug: 'guard', guide: 'guards', repo: 'assert-guard', name: 'eugene-erg/assert-guard', summary: 'Arguments of a function checked in one line and given back, with types for PHPStan and Psalm.' },
       ] },
       { title: 'An application', packages: [

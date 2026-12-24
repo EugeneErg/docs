@@ -124,7 +124,8 @@ final readonly class Book
 - The type and the attributes of the parameter are the rules of the value. The method takes one value; its other parameters need defaults.
 - An array goes to the constructor when it is public, any other value to the method. With a private constructor or an abstract class the method takes arrays too, so it can choose the class by what is in the data.
 - On a property the attribute wins over that of the class, and the other attributes there are about the value in the data. Elements take it as `#[A\Each(new A\FromData(Uuid::class, 'fromString'))]`.
-- The exceptions named in `refuses` are a violation, `price must be valid`; any other is a mistake of the code and passes through. The method is called twice, to check and to build, so it has to change nothing.
+- The exceptions named in `refuses` are a violation, `price must be valid`; any other is a mistake of the code and passes through. The method is then called while the data are checked, once for each value, so it has to change nothing.
+- A method with `refuses` may check what is inside the value itself, as one that chooses a class and calls `hydrate()` does: what is wrong there is told at its place in all the data, `order.address must exist`. An example is [A field needed only sometimes](./recipes#a-field-needed-only-sometimes).
 - `null` is never given to the method: where it may stand, it stays `null`.
 - `extract()` of such an object with no `#[ToData]` is a `LogicException`, unless the method takes an array: the data could not be read back.
 

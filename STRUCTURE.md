@@ -71,6 +71,12 @@ A readme is a reference: it says all a package can do. The guide says when to ta
 **Checked:** the title *Recipes*. Every recipe is a `## ` section named after the task (*A webhook in plain PHP*,
 not *Webhooks*), with complete code and a link to the guide page behind it.
 
+## Standards
+
+A standard says what goes between programs, whoever writes them, so it has none of the pages above. It lives in
+`docs/standards/<slug>/` and is listed in `standards` of `scripts/products.mjs`. It begins with `index.md`: what it is,
+its words, what is not decided. **Checked:** every page is in the sidebar, every sidebar entry has a page.
+
 ## A new product
 
 1. Add it to `scripts/products.mjs`: slug, name, tagline, repository, guide groups, extras, packages.

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type DefaultTheme, type LocaleSpecificConfig } from 'vitepress'
-import { products } from '../../scripts/products.mjs'
+import { products, standards } from '../../scripts/products.mjs'
 
 type Product = (typeof products)[number]
 
@@ -12,9 +12,11 @@ const languages: string[] = JSON.parse(readFileSync(new URL('../../i18n/language
 // from their catalogs by bin/translate.php
 type Words = {
   description: string
-  nav: Record<'products' | 'map', string>
+  nav: Record<'products' | 'map', string> & { standards?: string }
   sidebar: Record<'introduction' | 'why' | 'comparison' | 'gettingStarted' | 'practice' | 'recipes' | 'packages' | 'allPackages', string>
   products: Record<string, { tagline: string, groups: Record<string, string>, pages: Record<string, string> }>
+  // absent in a language until its catalog has them
+  standards?: Record<string, { pages: Record<string, string> }>
   relations: Record<string, string>
   summaries: Record<string, string>
   footer: Record<'license', string>
@@ -89,9 +91,26 @@ function theme(t: Words, prefix: string): DefaultTheme.Config & { machine: Words
           activeMatch: `^${prefix}/${product.slug}/`,
         })),
       },
+      {
+        text: t.nav.standards ?? 'Standards',
+        items: standards.map((standard) => ({
+          text: standard.name,
+          link: `${prefix}/standards/${standard.slug}/`,
+          activeMatch: `^${prefix}/standards/${standard.slug}/`,
+        })),
+      },
       { text: t.nav.map, link: `${prefix}/map` },
     ],
-    sidebar: Object.fromEntries(products.map((product) => [`${prefix}/${product.slug}/`, sidebar(product, t, prefix)])),
+    sidebar: Object.fromEntries([
+      ...products.map((product) => [`${prefix}/${product.slug}/`, sidebar(product, t, prefix)]),
+      ...standards.map((standard) => [`${prefix}/standards/${standard.slug}/`, [{
+        text: standard.name,
+        items: standard.pages.map((page) => ({
+          text: t.standards?.[standard.slug]?.pages[page.link || 'index'] ?? page.text,
+          link: `${prefix}/standards/${standard.slug}/${page.link}`,
+        })),
+      }]]),
+    ]),
     footer: { message: t.footer.license },
     // a page in a language is made from its catalog: that is what a person edits
     editLink: {

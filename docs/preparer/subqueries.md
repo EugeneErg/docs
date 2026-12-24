@@ -163,32 +163,42 @@ SELECT MAX("t1"."c1") AS "most", ROUND(CAST(AVG("t1"."c1") AS numeric), 1) AS "a
 FROM (SELECT COUNT(*) AS "c1" FROM "orders" AS "t2" GROUP BY "t2"."user_id") AS "t1"
 ```
 
-## One value
+## One number for all
 
-A query of one column stands for a value by `value()`:
+Rows attached without a condition are the same for each row. The orders above the average of all:
 
 ```php
 $all = $orders->copy();
-$q = (new SelectQuery())->from($all);
-$average = $q->select(['a' => $q->avg($all->total)])->value();
+$q = (new SelectQuery())->from($orders);
+$every = $q->correlate($all);
 
-$query = (new SelectQuery())->from($orders)->where($orders->total->greater($average))->select(['id' => $orders->id]);
+$query = $q->where($orders->total->greater($every->avg($all->total)))->orderBy($orders->id)->select(['id' => $orders->id]);
 ```
 ```sql [PostgreSQL]
 SELECT "t1"."id" AS "id"
 FROM "orders" AS "t1"
-WHERE "t1"."total" > (SELECT AVG("t3"."total") AS "a" FROM "orders" AS "t3")
+WHERE "t1"."total" > (SELECT AVG("t3"."total") FROM "orders" AS "t3")
+ORDER BY "t1"."id"
 ```
 
-And a list for `in()` is a query of one column as it is:
+## Is a value among the rows
+
+SQL writes `IN (SELECT …)`. Here the rows are asked:
 
 ```php
 $paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
 
 $query = (new SelectQuery())->from($users)
-    ->where($users->id->in($paid->select(['id' => $orders->user_id])))
+    ->where($paid->some($orders->user_id->equals($users->id)))
     ->select(['name' => $users->name]);
 ```
+```json
+[
+  {"name":"Ann"}
+]
+```
+
+So `select()` is always of the whole query. Only the parts of [a union](./combining#union) have lists of their own: they meet by their columns.
 
 ## What is refused
 
@@ -202,6 +212,7 @@ $db->fetchAll($q->select(['status' => $orders->status, 'n' => $q->count()]));
 ```
 ```text
 [E5] Column "status". Add the value to groupBy() or aggregate it.
+
 ```
 
 A table that is not in the query:
@@ -211,6 +222,7 @@ $db->fetchAll((new SelectQuery())->from($orders)->select(['name' => $users->name
 ```
 ```text
 [E2] Field "name" belongs to a source that is not in the query. Add the source with from().
+
 ```
 
 The codes are listed in [the rules of placement](https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md) (in Russian).

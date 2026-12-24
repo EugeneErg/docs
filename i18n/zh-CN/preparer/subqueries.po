@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Joins and subqueries"
+msgstr "连接和子查询"
+
+#. paragraph
+#, fuzzy
+msgid "In SQL a value of a subquery is given a name inside, is listed there, and is read by that name outside, through every level in between. Here you name the value itself, wherever it lives, and the compiler carries it up."
+msgstr "在 SQL 中，子查询的值在内部被命名，在其中列出，并通过中间的每一层，在外部以该名称读取。在这里，你命名值本身，无论它在哪里，编译器会将其提升。"
+
+#. heading
+#, fuzzy
+msgid "Join"
+msgstr "Join"
+
+#. paragraph
+#, fuzzy
+msgid "<code>from()</code> takes a source, then a condition, then how to join. Inner is the default:"
+msgstr "<code>from()</code> 先接受一个源，然后是一个条件，然后是连接方式。默认是内连接："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Left</code>, <code>Right</code>, <code>Full</code>, <code>Inner</code>, and one more, <code>Correlate</code>, below. <code>FULL JOIN</code> works in MySQL as well."
+msgstr "<code>Left</code>、<code>Right</code>、<code>Full</code>、<code>Inner</code>，还有一个是 <code>Correlate</code>，见下文。<code>FULL JOIN</code> 在 MySQL 中也适用。"
+
+#. heading
+#, fuzzy
+msgid "Read a query"
+msgstr "读取查询"
+
+#. paragraph
+#, fuzzy
+msgid "Rows are a source as a table is. What is read of them needs no list:"
+msgstr "行也是一个源，就像表一样。从中读取的内容不需要列表："
+
+#. paragraph
+#, fuzzy
+msgid "<code>$orders-&gt;total</code> lives in the subquery and is used outside of it. The column <code>\"c2\"</code> was made for it by the compiler, and would be made at each level if there were three."
+msgstr "<code>$orders-&gt;total</code> 存在于子查询中并在其外部使用。列 <code>\"c2\"</code> 是由编译器为其创建的，如果有三层，则会在每一层创建。"
+
+#. heading
+#, fuzzy
+msgid "Values of related rows"
+msgstr "关联行的值"
+
+#. paragraph
+#, fuzzy
+msgid "To join is to multiply: an order with five items is five rows, and a sum over them counts it five times. <code>correlate()</code> attaches the rows of each parent without that. It neither removes parents nor repeats them; what is taken of the attached rows is one value for each parent:"
+msgstr "连接就是乘法：一个订单有五个项目就是五行，对它们求和会将其计算五次。<code>correlate()</code> 为每个父行附加子行，而不会产生这种效果。它既不删除父行也不重复它们；从附加的行中取出的内容是每个父行的一个值："
+
+#. paragraph
+#, fuzzy
+msgid "Take as many of them as needed: orders and items and letters of one user stand side by side and do not multiply each other."
+msgstr "按需取用：订单、项目和一个用户的信件并排排列，互不相乘。"
+
+#. heading
+#, fuzzy
+msgid "The last one"
+msgstr "最后一个"
+
+#. paragraph
+#, fuzzy
+msgid "A limit of 1 makes it one row, and its columns can be read:"
+msgstr "限制为 1 会使其成为一行，其列可以被读取："
+
+#. paragraph
+#, fuzzy
+msgid "<code>LATERAL</code> was not asked for: the compiler sees that the subquery reads the user next to it."
+msgstr "未请求 <code>LATERAL</code>：编译器看到子查询读取了旁边的用户。"
+
+#. heading
+#, fuzzy
+msgid "Is there any"
+msgstr "是否有"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$own-&gt;some($condition)</code> and <code>$own-&gt;every($condition)</code> ask of the rows, too. Their answer is yes or no, never \"unknown\": a NULL is no match. SQL's <code>NOT IN</code> and <code>ALL</code> lose rows without a word there."
+msgstr "<code>$own-&gt;some($condition)</code> 和 <code>$own-&gt;every($condition)</code> 也询问行。它们的答案是是或否，绝不是“未知”：NULL 不匹配。SQL 的 <code>NOT IN</code> 和 <code>ALL</code> 会在不发出提示的情况下丢失行。"
+
+#. heading
+#, fuzzy
+msgid "An aggregate of an aggregate"
+msgstr "聚合的聚合"
+
+#. paragraph
+#, fuzzy
+msgid "An aggregate counts the rows of the query it is asked of. So two levels are two queries. The largest number of orders one user has:"
+msgstr "聚合统计其被询问的查询的行数。因此两个层级就是两个查询。一个用户拥有的最大订单数："
+
+#. heading
+#, fuzzy
+msgid "One number for all"
+msgstr "一个数字代表全部"
+
+#. paragraph
+#, fuzzy
+msgid "Rows attached without a condition are the same for each row. The orders above the average of all:"
+msgstr "无条件附加的行对每一行都相同。高于所有订单平均值的订单："
+
+#. heading
+#, fuzzy
+msgid "Is a value among the rows"
+msgstr "值是否在行中"
+
+#. paragraph
+#, fuzzy
+msgid "SQL writes <code>IN (SELECT …)</code>. Here the rows are asked:"
+msgstr "SQL 写 <code>IN (SELECT …)</code>。在这里，行被询问："
+
+#. paragraph
+#, fuzzy
+msgid "A <code>SelectQuery</code> is always the whole query: it is no source and no value, and there is no way to put it inside another one. Only the parts of <a href=\"./combining#union\">a union</a> have lists of their own: they meet by their columns."
+msgstr "<code>SelectQuery</code> 始终是整个查询：它既不是源也不是值，也无法放入另一个查询中。只有 <a href=\"./combining#union\">并集</a> 的部分才有自己的列表：它们通过列相遇。"
+
+#. heading
+#, fuzzy
+msgid "What is refused"
+msgstr "被拒绝的内容"
+
+#. paragraph
+#, fuzzy
+msgid "Where a query can be read in two ways, the compiler says so and does not choose. A column beside an aggregate:"
+msgstr "当查询可以以两种方式读取时，编译器会说明并不做选择。聚合旁边的列："
+
+#. paragraph
+#, fuzzy
+msgid "A table that is not in the query:"
+msgstr "不在查询中的表："
+
+#. paragraph
+#, fuzzy
+msgid "The codes are listed in <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md\">the rules of placement</a> (in Russian)."
+msgstr "代码列在 <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md\">放置规则</a> 中（俄语）。"

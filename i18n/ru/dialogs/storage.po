@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Storage"
+msgstr "Хранилище"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DialogStorageInterface</code> keeps dialogs, <code>OutboxStorageInterface</code> gives messages to senders. One class can be both; they use the same tables."
+msgstr "<code>DialogStorageInterface</code> хранит диалоги, <code>OutboxStorageInterface</code> отдаёт сообщения для отправки. Один класс может быть и тем и другим; они используют одни и те же таблицы."
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "Таблица"
+
+#. table cell
+#, fuzzy
+msgid "What it has"
+msgstr "Что содержит"
+
+#. table cell
+#, fuzzy
+msgid "messages"
+msgstr "сообщения"
+
+#. table cell
+#, fuzzy
+msgid "channel, address, id: those handled already, unique"
+msgstr "канал, адрес, id: уже обработанные, уникальные"
+
+#. table cell
+#, fuzzy
+msgid "dialogs"
+msgstr "Диалоги"
+
+#. table cell
+#, fuzzy
+msgid "id, chat, scenario, context, status, question, result, times"
+msgstr "id, чат, сценарий, контекст, статус, вопрос, результат, количество раз"
+
+#. table cell
+#, fuzzy
+msgid "outgoing"
+msgstr "исходящие"
+
+#. table cell
+#, fuzzy
+msgid "id, chat, dialog, scenario, step, data, reply to, leased until, id in the messenger, done at"
+msgstr "id, чат, диалог, сценарий, шаг, данные, ответ на, арендовано до, id в мессенджере, выполнено в"
+
+#. heading
+#, fuzzy
+msgid "What the engine relies on"
+msgstr "На чём опирается движок"
+
+#. list item
+#, fuzzy
+msgid "<b><code>atomically()</code></b> is a transaction with a lock of the chat. In PostgreSQL:"
+msgstr "<b><code>atomically()</code></b> — это транзакция с блокировкой чата. В PostgreSQL:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>remember()</code></b> is true for one of two requests only:"
+msgstr "<b><code>remember()</code></b> истинно только для одного из двух запросов:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>findActive()</code></b> has the last changed dialog first. Order by a number that grows with every change: two changes in one second are common."
+msgstr "<b><code>findActive()</code></b> сначала возвращает последний изменённый диалог. Сортировка по числу, которое растёт с каждым изменением: два изменения в одну секунду — обычное дело."
+
+#. list item
+#, fuzzy
+msgid "<b><code>lease()</code></b> gives a message to one worker, and never one that has an earlier unsent message in its chat:"
+msgstr "<b><code>lease()</code></b> отдаёт сообщение одному работнику, и никогда не тому, у которого в чате есть более раннее неотправленное сообщение:"
+
+#. heading
+#, fuzzy
+msgid "Checking yours"
+msgstr "Проверка своих"
+
+#. paragraph
+#, fuzzy
+msgid "Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:"
+msgstr "С версии 0.2 библиотека содержит тесты того, что обещает хранилище, в виде трейта для PHPUnit:"
+
+#. paragraph
+#, fuzzy
+msgid "The lock of a chat it cannot check, as that takes two processes: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">the test of the example</a> runs eight over the same messages."
+msgstr "Блокировку чата проверить нельзя, так как это требует двух процессов: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">тест примера</a> запускает восемь процессов над одними и теми же сообщениями."
+
+#. heading
+#, fuzzy
+msgid "One to copy"
+msgstr "Пример для копирования"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages."
+msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> реализует оба интерфейса. SQLite позволяет писать только одному процессу за раз, что строже, чем необходимо, и достаточно для небольшого бота; его тест запускает восемь процессов над одними и теми же сообщениями."
+
+#. heading
+#, fuzzy
+msgid "Cleaning"
+msgstr "Очистка"
+
+#. paragraph
+#, fuzzy
+msgid "Messages handled need to be kept for as long as the messenger may repeat them, a few days. Sent messages are needed while their dialog is active: replies find it by them."
+msgstr "Обработанные сообщения нужно хранить столько времени, сколько мессенджер может их повторять, несколько дней. Отправленные сообщения нужны, пока диалог активен: ответы находят его по ним."

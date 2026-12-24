@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Why a typed query builder"
+msgstr "型付きクエリビルダーを使う理由"
+
+#. paragraph
+#, fuzzy
+msgid "SQL written by hand is honest, and it is a string. A column renamed in the table stays in it until the query is run. A value taken out of a subquery has to be named inside, listed, and named again outside. A join added for one number doubles another. And the same text gives 0.6667 in MySQL and 0 in PostgreSQL."
+msgstr "手書きのSQLは正直であり、文字列です。テーブルで列名を変更しても、クエリが実行されるまでその文字列には反映されません。サブクエリから取り出した値は、内部で名前を付け、リスト化し、外部でもう一度名前を付ける必要があります。ある数値のために追加した結合が別の数値を二重にします。そして同じテキストがMySQLでは0.6667を、PostgreSQLでは0を返します。"
+
+#. paragraph
+#, fuzzy
+msgid "The usual builders do not change that. They glue the same strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, and know nothing of what is in them."
+msgstr "通常のビルダーはそれを変えません。同じ文字列を結合し、<code>-&gt;where('o.status', …)</code> や <code>-&gt;selectRaw('SUM(o.total)')</code> を使い、その中身を何も知りません。"
+
+#. paragraph
+#, fuzzy
+msgid "Here tables, values and queries are objects. This is a customer with the number of orders and their sum. SQL needs a subquery, a group and aliases for it; you need to say what you want:"
+msgstr "ここではテーブル、値、クエリがすべてオブジェクトです。注文数とその合計を持つ顧客の例です。SQLにはサブクエリ、グループ化、エイリアスが必要です。やりたいことを明示する必要があります："
+
+#. list item
+#, fuzzy
+msgid "<b>A value knows its type.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> and <code>$users-&gt;email-&gt;plus(1)</code> are errors in the editor, in <a href=\"./phpstan\">PHPStan</a> and in PHP, not in production."
+msgstr "<b>値はその型を知っています。</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> と <code>$users-&gt;email-&gt;plus(1)</code> は、エディタ、<a href=\"./phpstan\">PHPStan</a>、PHPにおいてエラーであり、本番環境ではありません。"
+
+#. list item
+#, fuzzy
+msgid "<b>You name the value, the compiler carries it.</b> Through <a href=\"./subqueries\">subqueries</a>, groupings and unions, with <code>LATERAL</code>, <code>HAVING</code> and <code>WITH</code> where they are needed."
+msgstr "<b>値に名前を付け、コンパイラがそれを運びます。</b> <a href=\"./subqueries\">サブクエリ</a>、グループ化、結合を通じて、必要な場所で <code>LATERAL</code>、<code>HAVING</code>、<code>WITH</code> を使用します。"
+
+#. list item
+#, fuzzy
+msgid "<b>It does not guess.</b> Where a query can be read in two ways, it is <a href=\"./subqueries#what-is-refused\">refused</a> with what to add."
+msgstr "<b>推測しません。</b> クエリが二通りに解釈できる場合、追加すべき内容とともに <a href=\"./subqueries#what-is-refused\">拒否</a> されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>One query, one answer.</b> The same in <a href=\"./databases\">PostgreSQL and MySQL</a>: division, NULLs in an order, case of letters. What cannot be made the same is refused, not replaced."
+msgstr "<b>一つのクエリ、一つの答え。</b> <a href=\"./databases\">PostgreSQL と MySQL</a> で同じです：除算、順序における NULL、大文字小文字。同じにできないものは置き換えられず、拒否されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>SQL is not forbidden.</b> <a href=\"./strings\">Strings</a> are parsed into the same objects and mix with them."
+msgstr "<b>SQL は禁止されていません。</b> <a href=\"./strings\">文字列</a> は同じオブジェクトに解析され、それらと混在します。"
+
+#. list item
+#, fuzzy
+msgid "<b>One description of a table</b> for queries, <a href=\"./schema\"><code>CREATE TABLE</code> and its changes</a>, rights, triggers."
+msgstr "<b>テーブルの一つの説明</b> をクエリ、<a href=\"./schema\"><code>CREATE TABLE</code> とその変更</a>、権限、トリガーに使用します。"
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Assertを使わないべき場合"
+
+#. list item
+#, fuzzy
+msgid "<b>You want an ORM</b>: objects that load their relations and save themselves. That is <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> or <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+msgstr "<b>ORM が必要な場合</b>：リレーションを読み込み、自分自身を保存するオブジェクトです。それは <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>、<a href=\"https://laravel.com/docs/eloquent\">Eloquent</a>、または <a href=\"https://cycle-orm.dev/\">Cycle</a> です。"
+
+#. list item
+#, fuzzy
+msgid "<b>SQLite, SQL Server, Oracle.</b> Only PostgreSQL and MySQL 8 are here; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> has them all."
+msgstr "<b>SQLite、SQL Server、Oracle。</b> ここには PostgreSQL と MySQL 8 のみがあります。<a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> にはそれらすべてがあります。"
+
+#. list item
+#, fuzzy
+msgid "<b>A handful of plain queries.</b> PDO with prepared statements is enough."
+msgstr "<b>ごく少数の単純なクエリ。</b> プリペアドステートメントを使用した PDO で十分です。"
+
+#. list item
+#, fuzzy
+msgid "<b>You need something settled for years.</b> The library is young, and until 1.0 a minor version may change what is public."
+msgstr "<b>長年にわたって安定しているものが必要な場合。</b> ライブラリは若く、1.0 まではマイナーバージョンで公開 API が変更される可能性があります。"
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from other builders, feature by feature: <a href=\"/preparer/comparison\">Comparison</a>."
+msgstr "他のビルダーとの違い、機能ごと：<a href=\"/preparer/comparison\">比較</a>。"

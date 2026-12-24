@@ -341,11 +341,6 @@ msgstr "一个 <code>group</code> 永远不直接存储翻译文本。它存储 
 msgid "Setup"
 msgstr "设置"
 
-#. heading
-#, fuzzy
-msgid "1. Storage: the repositories (7 interfaces)"
-msgstr "1. 存储：存储库（7 个接口）"
-
 #. paragraph
 #, fuzzy
 msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
@@ -743,11 +738,6 @@ msgstr "机器翻译和手动翻译"
 
 #. paragraph
 #, fuzzy
-msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."
-msgstr "<code>getTranslates()</code> 告诉谁制作了每个翻译：提供者为 <code>machine: true</code>，使用 <code>setTranslate()</code> 编写或使用 <code>importTranslations()</code> 导入的翻译（以及消息本身）为 <code>false</code>，槽没有自身翻译时为 <code>null</code>。提供者仅填充空槽，因此永远不会覆盖手动翻译。"
-
-#. paragraph
-#, fuzzy
 msgid "<code>getMachineKeys()</code> lists the keys of a file that wait for a person, for a review:"
 msgstr "<code>getMachineKeys()</code> 列出文件中等待人工审核的键："
 
@@ -1093,11 +1083,6 @@ msgstr "架构"
 
 #. paragraph
 #, fuzzy
-msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only."
-msgstr "读取和写入仓库是独立的接口。这允许将读取指向只读副本，将写入指向主库，或仅为读取使用缓存层。"
-
-#. paragraph
-#, fuzzy
 msgid "Repository contracts worth knowing:"
 msgstr "值得了解的仓库契约："
 
@@ -1135,11 +1120,6 @@ msgstr "服务是 <code>@internal</code>：通过 <code>Translator</code> 使用
 #, fuzzy
 msgid "Static analysis &amp; tests"
 msgstr "静态分析 &amp; 测试"
-
-#. paragraph
-#, fuzzy
-msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
-msgstr "测试在内存仓库（<code>src/Testing</code>）上端到端运行翻译器。<code>tests/StorageCallsTest.php</code> 检查调用次数不会随文件增长；<code>tests/PluralSlotsTest.php</code> 使用 php-intl（解析器的 <code>EquivalenceChecker</code>）检查输出。"
 
 #. heading
 #, fuzzy
@@ -1215,3 +1195,59 @@ msgstr "许可证"
 #, fuzzy
 msgid "MIT"
 msgstr "MIT"
+
+#. heading
+#, fuzzy
+msgid "1. Storage: the repositories (7 interfaces) and the transaction"
+msgstr "1. 存储：仓库（7 个接口）和事务"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+msgstr "<code>TransactionInterface</code> 是同一数据库的事务。它锁定更改的消息或文件："
+
+#. paragraph
+#, fuzzy
+msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+msgstr "翻译器向外部提供程序请求，因此只需几毫秒。如果没有一个（参数是可选的），在两次写入之间停止的进程可能会丢失正在替换的内容，而与机器文本同时保存的个人文本也可能丢失。"
+
+#. paragraph
+#, fuzzy
+msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+msgstr "特性 <code>Testing\\StoragePromises</code> 使用 PHPUnit 检查您的存储：一次存储的内容、随删除内容一起删除的内容、中途停止的进程、同时写入的两个进程。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation: one that a person saves while a provider is still answering stays too."
+msgstr "<code>getTranslates()</code> 告诉谁制作了每个翻译：<code>machine: true</code> 表示提供程序，<code>false</code> 表示使用 <code>setTranslate()</code> 编写或使用 <code>importTranslations()</code> 导入的翻译（以及消息本身），<code>null</code> 表示插槽没有自己的翻译。提供程序仅填充空插槽，因此永远不会覆盖手动翻译：在提供程序仍在响应时由人保存的翻译也会保留。"
+
+#. paragraph
+#, fuzzy
+msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+msgstr "读取和写入仓库是独立的接口。这样您可以将读取指向只读副本，将写入指向主库，或仅为读取使用缓存层。在事务中，读取也必须来自主库（Doctrine 和 Laravel 会自动处理）。"
+
+#. list item
+#, fuzzy
+msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+msgstr "已有的内容不会重新创建，保持原样：消息、文本、文件键。"
+
+#. paragraph
+#, fuzzy
+msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>), which keep the promises of <code>StoragePromises</code> as every storage does. <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+msgstr "测试在内存仓库（<code>src/Testing</code>）上端到端运行翻译器，这些仓库像每个存储一样遵守 <code>StoragePromises</code> 的承诺。<code>tests/StorageCallsTest.php</code> 检查调用次数不会随文件增长；<code>tests/PluralSlotsTest.php</code> 使用 php-intl（解析器的 <code>EquivalenceChecker</code>）检查输出。"
+
+#, fuzzy
+#~ msgid "1. Storage: the repositories (7 interfaces)"
+#~ msgstr "1. 存储：存储库（7 个接口）"
+
+#, fuzzy
+#~ msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."
+#~ msgstr "<code>getTranslates()</code> 告诉谁制作了每个翻译：提供者为 <code>machine: true</code>，使用 <code>setTranslate()</code> 编写或使用 <code>importTranslations()</code> 导入的翻译（以及消息本身）为 <code>false</code>，槽没有自身翻译时为 <code>null</code>。提供者仅填充空槽，因此永远不会覆盖手动翻译。"
+
+#, fuzzy
+#~ msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only."
+#~ msgstr "读取和写入仓库是独立的接口。这允许将读取指向只读副本，将写入指向主库，或仅为读取使用缓存层。"
+
+#, fuzzy
+#~ msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+#~ msgstr "测试在内存仓库（<code>src/Testing</code>）上端到端运行翻译器。<code>tests/StorageCallsTest.php</code> 检查调用次数不会随文件增长；<code>tests/PluralSlotsTest.php</code> 使用 php-intl（解析器的 <code>EquivalenceChecker</code>）检查输出。"

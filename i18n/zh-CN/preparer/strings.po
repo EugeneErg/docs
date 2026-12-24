@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Queries as strings"
+msgstr "作为字符串的查询"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Sql::select()</code> takes SQL and gives the same objects that you would build by hand. The string is parsed, so a mistake in it has a line and a column, and it goes to both databases: each gets it in its own words."
+msgstr "<code>Sql::select()</code> 接受 SQL 并给出与手动构建相同的对象。字符串会被解析，因此其中的错误会有行和列，并且会发送到两个数据库：每个数据库都会用自己的语言接收它。"
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "提供"
+
+#. table cell
+#, fuzzy
+msgid "a query to run"
+msgstr "要运行的查询"
+
+#. table cell
+#, fuzzy
+msgid "rows for <a href=\"./subqueries#read-a-query\">another query</a>, without a list"
+msgstr "用于 <a href=\"./subqueries#read-a-query\">另一个查询</a> 的行，不带列表"
+
+#. table cell
+#, fuzzy
+msgid "a change"
+msgstr "更改"
+
+#. table cell
+#, fuzzy
+msgid "any of them, and DDL, rights, <code>MERGE</code>"
+msgstr "其中任何一个，以及 DDL、权限、<code>MERGE</code>"
+
+#. heading
+#, fuzzy
+msgid "Objects in a string"
+msgstr "字符串中的对象"
+
+#. paragraph
+#, fuzzy
+msgid "An object goes into the string as it is, <code>{$users}</code>. No name is made up for it: a column is <code>{$users}.name</code>. A name can be given as usual, and a table without a description can be named by a word:"
+msgstr "对象原样放入字符串，如 <code>{$users}</code>。不会为其编造名称：列是 <code>{$users}.name</code>。可以按常规给出名称，没有描述的表可以用一个词命名："
+
+#. paragraph
+#, fuzzy
+msgid "A part built of objects, as the condition here, and a part written in SQL are of one query."
+msgstr "由对象构建的部分（如这里的条件）和用 SQL 编写的部分属于同一个查询。"
+
+#. heading
+#, fuzzy
+msgid "Values"
+msgstr "值"
+
+#. paragraph
+#, fuzzy
+msgid "A value is a parameter by its name, never a part of the text:"
+msgstr "值是按名称作为参数，而非文本的一部分："
+
+#. paragraph
+#, fuzzy
+msgid "A name that is not given is asked for when the query is run. So one query is compiled once and run many times:"
+msgstr "未给出的名称会在查询运行时询问。因此一个查询只需编译一次即可多次运行："
+
+#. paragraph
+#, fuzzy
+msgid "A list for <code>IN</code> goes by the object, for its length changes the text of the query: <code>WHERE {$orders-&gt;id-&gt;in(...$ids)}</code>."
+msgstr "用于 <code>IN</code> 的列表通过对象传递，因为其长度会改变查询文本：<code>WHERE {$orders-&gt;id-&gt;in(...$ids)}</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "PHP puts an ordinary variable into a string before anyone sees it: <code>\"… WHERE name = '$name'\"</code> is an injection here as anywhere. <a href=\"./phpstan\">The rule for PHPStan</a> finds these places."
+msgstr "PHP 会在任何人看到之前将普通变量放入字符串：<code>\"… WHERE name = '$name'\"</code> 在这里和任何地方一样是注入漏洞。<a href=\"./phpstan\">PHPStan 规则</a> 会找到这些位置。"
+
+#. heading
+#, fuzzy
+msgid "What is added to SQL"
+msgstr "添加到 SQL 的内容"
+
+#. paragraph
+#, fuzzy
+msgid "A nested query stands where rows stand, in <code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code> and <code>WITH</code>, and has no <code>SELECT</code>: what is needed of it is seen from outside."
+msgstr "嵌套查询位于行所在的位置，即 <code>FROM</code>、<code>JOIN</code>、<code>CORRELATE</code> 和 <code>WITH</code> 中，且没有 <code>SELECT</code>：所需内容从外部可见。"
+
+#. table cell
+#, fuzzy
+msgid "Instead of"
+msgstr "代替"
+
+#. table cell
+#, fuzzy
+msgid "Write"
+msgstr "写法"
+
+#. table cell
+#, fuzzy
+msgid "<code>(SELECT MAX(total) FROM orders WHERE …)</code> as a value"
+msgstr "作为值的 <code>(SELECT MAX(total) FROM orders WHERE …)</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o ON o.user_id = u.id</code>, then <code>o.max(o.total)</code>"
+msgstr "<code>CORRELATE orders o ON o.user_id = u.id</code>，然后是 <code>o.max(o.total)</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>(FROM orders o WHERE …) x</code>, then <code>x.total</code>"
+msgstr "<code>(FROM orders o WHERE …) x</code>，然后是 <code>x.total</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o</code>, then <code>u.id IN o.user_id</code>"
+msgstr "<code>CORRELATE orders o</code>，然后是 <code>u.id IN o.user_id</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>EXISTS (FROM orders o WHERE …)</code>, or <code>EXISTS o</code>"
+msgstr "<code>EXISTS (FROM orders o WHERE …)</code>，或 <code>EXISTS o</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A nested <code>SELECT</code> is an error that says what to write:"
+msgstr "嵌套 <code>SELECT</code> 是一个错误，它会说明应写什么："
+
+#. heading
+#, fuzzy
+msgid "One spelling"
+msgstr "统一拼写"
+
+#. paragraph
+#, fuzzy
+msgid "For each operation there is one: the standard's; if it has none, PostgreSQL's; if that has none, ours. The others are known and refused with the right one:"
+msgstr "每个操作都有一个：标准的；如果没有，则是 PostgreSQL 的；如果也没有，则是我们的。其他拼写都会被识别并用正确的拼写拒绝："
+
+#. paragraph
+#, fuzzy
+msgid "So a query looks the same whoever wrote it. <code>LIMIT n OFFSET m</code> is the only exception: it is taken beside <code>FETCH FIRST n ROWS ONLY</code>."
+msgstr "因此查询无论谁写都看起来一样。<code>LIMIT n OFFSET m</code> 是唯一的例外：它与 <code>FETCH FIRST n ROWS ONLY</code> 一起被接受。"
+
+#. heading
+#, fuzzy
+msgid "Mistakes"
+msgstr "错误"
+
+#. paragraph
+#, fuzzy
+msgid "Comments are <code>-- to the end of the line</code> and <code>/* … */</code>."
+msgstr "评论是 <code>-- to the end of the line</code> 和 <code>/* … */</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The whole list of what is added, spelling by spelling: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (in Russian)."
+msgstr "添加内容的完整列表，逐个拼写：<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a>（俄语）。"

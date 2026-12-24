@@ -323,11 +323,6 @@ msgstr "Traducciones automáticas y manuales"
 
 #. paragraph
 #, fuzzy
-msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."
-msgstr "<code>getTranslates()</code> indica quién hizo cada traducción: <code>machine: true</code> para proveedores, <code>false</code> para traducciones escritas con <code>setTranslate()</code> o importadas con <code>importTranslations()</code> (y para el propio mensaje), <code>null</code> cuando la ranura no tiene traducción propia. Los proveedores solo rellenan ranuras vacías, así que nunca sobrescriben una traducción manual."
-
-#. paragraph
-#, fuzzy
 msgid "<code>importTranslations()</code> says who the imported texts are from with <code>mode:</code>:"
 msgstr "<code>importTranslations()</code> indica de quién son los textos importados con <code>mode:</code>:"
 
@@ -555,11 +550,6 @@ msgstr "<code>addFile()</code> de un archivo sin su idioma de origen (una traduc
 #, fuzzy
 msgid "Architecture"
 msgstr "Arquitectura"
-
-#. paragraph
-#, fuzzy
-msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only."
-msgstr "Los repositorios de lectura y escritura son interfaces separadas. Esto permite apuntar las lecturas a una réplica de lectura y las escrituras a un primario, o usar una capa de caché solo para lecturas."
 
 #. paragraph
 #, fuzzy
@@ -871,11 +861,6 @@ msgstr "Uno o más proveedores (<code>TranslatorInterface</code>): los paquetes 
 msgid "The translation memory is four tables, behind repository interfaces: the DBAL package and the Laravel package implement them; implement them yourself only for another storage."
 msgstr "La memoria de traducción son cuatro tablas, detrás de interfaces de repositorio: el paquete DBAL y el paquete de Laravel las implementan; implementarlas solo para otro almacenamiento."
 
-#. heading
-#, fuzzy
-msgid "1. Storage: the repositories (7 interfaces)"
-msgstr "1. Almacenamiento: los repositorios (7 interfaces)"
-
 #. paragraph
 #, fuzzy
 msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
@@ -1166,11 +1151,6 @@ msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> mantiene el 
 msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
 msgstr "Los textos se comparan exactamente, mayúsculas y espacios incluidos: ten en cuenta la intercalación de tu base de datos."
 
-#. paragraph
-#, fuzzy
-msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
-msgstr "Las pruebas ejecutan el traductor de punta a punta en repositorios en memoria (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> verifica que el número de llamadas no crezca con el archivo; <code>tests/PluralSlotsTest.php</code> verifica la salida con php-intl (<code>EquivalenceChecker</code> del analizador)."
-
 #. table cell
 #, fuzzy
 msgid "5.x — LTS"
@@ -1215,6 +1195,62 @@ msgstr "<code>except:</code> nombra claves para dejarlas tal como están almacen
 #, fuzzy
 msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. A variant that lost an argument of its own (a <code>{name}</code>, or the number where the form has several) is translated by itself, when there is a provider of texts. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."
 msgstr "<code>getFile()</code>, <code>updateFile()</code> y <code>translateMessage()</code> preguntan a estos proveedores primero, para los mensajes que carecen de variantes en el idioma. Cada respuesta se comprueba como una traducción importada: los mismos argumentos, los mismos selectores, las formas plurales del idioma de destino. Una variante que perdió un argumento propio (un <code>{name}</code>, o el número donde la forma tiene varios) se traduce por sí misma, cuando hay un proveedor de textos. Una respuesta que no pasa la comprobación, se omite o proviene de un proveedor que lanza una excepción pasa al siguiente proveedor de mensajes, y al final a las variantes del <code>TranslatorInterface</code> proveedor por variante. Las respuestas se almacenan como traducciones automáticas; las traducciones manuales del mensaje se mantienen. <code>translateText()</code> no las usa: el texto sin formato no tiene formas que concordar."
+
+#. heading
+#, fuzzy
+msgid "1. Storage: the repositories (7 interfaces) and the transaction"
+msgstr "1. Almacenamiento: los repositorios (7 interfaces) y la transacción"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+msgstr "<code>TransactionInterface</code> es una transacción de la misma base de datos. Bloquea los mensajes o el archivo que cambian:"
+
+#. paragraph
+#, fuzzy
+msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+msgstr "El traductor consulta proveedores externos, por lo que tarda milisegundos. Sin uno (el parámetro es opcional), un proceso que se detiene entre dos escrituras puede perder lo que estaba reemplazando, y un texto de una persona guardado al mismo tiempo que el de una máquina puede perderse."
+
+#. paragraph
+#, fuzzy
+msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+msgstr "El trait <code>Testing\\StoragePromises</code> verifica un almacenamiento tuyo con PHPUnit: lo que se almacena una vez, lo que se va con lo que se elimina, un proceso que se detiene a mitad, dos que escriben a la vez."
+
+#. paragraph
+#, fuzzy
+msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation: one that a person saves while a provider is still answering stays too."
+msgstr "<code>getTranslates()</code> indica quién hizo cada traducción: <code>machine: true</code> para proveedores, <code>false</code> para traducciones escritas con <code>setTranslate()</code> o importadas con <code>importTranslations()</code> (y para el mensaje mismo), <code>null</code> cuando la ranura no tiene traducción propia. Los proveedores solo llenan ranuras vacías, así que nunca sobrescriben una traducción manual: una que una persona guarda mientras un proveedor aún responde se queda."
+
+#. paragraph
+#, fuzzy
+msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+msgstr "Los repositorios de lectura y escritura son interfaces separadas. Esto permite apuntar las lecturas a una réplica de lectura y las escrituras a un primario, o usar una capa de caché solo para lecturas. Dentro de una transacción, las lecturas también deben venir del primario (Doctrine y Laravel lo hacen por sí mismos)."
+
+#. list item
+#, fuzzy
+msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+msgstr "Lo que ya existe no se crea de nuevo y se queda como está: un mensaje, un texto, una clave de un archivo."
+
+#. paragraph
+#, fuzzy
+msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>), which keep the promises of <code>StoragePromises</code> as every storage does. <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+msgstr "Las pruebas ejecutan el traductor de extremo a extremo en repositorios en memoria (<code>src/Testing</code>), que cumplen las promesas de <code>StoragePromises</code> como cualquier almacenamiento. <code>tests/StorageCallsTest.php</code> verifica que el número de llamadas no crece con el archivo; <code>tests/PluralSlotsTest.php</code> verifica la salida con php-intl (<code>EquivalenceChecker</code> del analizador)."
+
+#, fuzzy
+#~ msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."
+#~ msgstr "<code>getTranslates()</code> indica quién hizo cada traducción: <code>machine: true</code> para proveedores, <code>false</code> para traducciones escritas con <code>setTranslate()</code> o importadas con <code>importTranslations()</code> (y para el propio mensaje), <code>null</code> cuando la ranura no tiene traducción propia. Los proveedores solo rellenan ranuras vacías, así que nunca sobrescriben una traducción manual."
+
+#, fuzzy
+#~ msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only."
+#~ msgstr "Los repositorios de lectura y escritura son interfaces separadas. Esto permite apuntar las lecturas a una réplica de lectura y las escrituras a un primario, o usar una capa de caché solo para lecturas."
+
+#, fuzzy
+#~ msgid "1. Storage: the repositories (7 interfaces)"
+#~ msgstr "1. Almacenamiento: los repositorios (7 interfaces)"
+
+#, fuzzy
+#~ msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+#~ msgstr "Las pruebas ejecutan el traductor de punta a punta en repositorios en memoria (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> verifica que el número de llamadas no crezca con el archivo; <code>tests/PluralSlotsTest.php</code> verifica la salida con php-intl (<code>EquivalenceChecker</code> del analizador)."
 
 #, fuzzy
 #~ msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."

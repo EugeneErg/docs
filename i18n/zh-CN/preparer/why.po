@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Why a typed query builder"
+msgstr "为什么使用类型化查询构建器"
+
+#. paragraph
+#, fuzzy
+msgid "SQL written by hand is honest, and it is a string. A column renamed in the table stays in it until the query is run. A value taken out of a subquery has to be named inside, listed, and named again outside. A join added for one number doubles another. And the same text gives 0.6667 in MySQL and 0 in PostgreSQL."
+msgstr "手写的 SQL 是诚实的，而且它是一个字符串。表中重命名的列会一直保留在其中，直到查询被执行。从子查询中取出的值必须在内部命名、列出，并在外部再次命名。为一个数字添加的连接会使另一个数字翻倍。同样的文本在 MySQL 中给出 0.6667，在 PostgreSQL 中给出 0。"
+
+#. paragraph
+#, fuzzy
+msgid "The usual builders do not change that. They glue the same strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, and know nothing of what is in them."
+msgstr "通常的构建器并没有改变这一点。它们粘合相同的字符串，<code>-&gt;where('o.status', …)</code>，<code>-&gt;selectRaw('SUM(o.total)')</code>，并且对其中的内容一无所知。"
+
+#. paragraph
+#, fuzzy
+msgid "Here tables, values and queries are objects. This is a customer with the number of orders and their sum. SQL needs a subquery, a group and aliases for it; you need to say what you want:"
+msgstr "在这里，表、值和查询都是对象。这是一个带有订单数量及其总和的客户。SQL 需要一个子查询、一个分组和为其设置的别名；你需要说明你想要什么："
+
+#. list item
+#, fuzzy
+msgid "<b>A value knows its type.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> and <code>$users-&gt;email-&gt;plus(1)</code> are errors in the editor, in <a href=\"./phpstan\">PHPStan</a> and in PHP, not in production."
+msgstr "<b>值知道其类型。</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> 和 <code>$users-&gt;email-&gt;plus(1)</code> 是编辑器、<a href=\"./phpstan\">PHPStan</a> 和 PHP 中的错误，而不是生产环境中的错误。"
+
+#. list item
+#, fuzzy
+msgid "<b>You name the value, the compiler carries it.</b> Through <a href=\"./subqueries\">subqueries</a>, groupings and unions, with <code>LATERAL</code>, <code>HAVING</code> and <code>WITH</code> where they are needed."
+msgstr "<b>你命名值，编译器携带它。</b> 通过 <a href=\"./subqueries\">子查询</a>、分组和联合，在需要的地方使用 <code>LATERAL</code>、<code>HAVING</code> 和 <code>WITH</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>It does not guess.</b> Where a query can be read in two ways, it is <a href=\"./subqueries#what-is-refused\">refused</a> with what to add."
+msgstr "<b>它不猜测。</b> 在一个查询可以有两种读取方式的地方，它会被 <a href=\"./subqueries#what-is-refused\">拒绝</a>，并告知需要添加什么。"
+
+#. list item
+#, fuzzy
+msgid "<b>One query, one answer.</b> The same in <a href=\"./databases\">PostgreSQL and MySQL</a>: division, NULLs in an order, case of letters. What cannot be made the same is refused, not replaced."
+msgstr "<b>一个查询，一个答案。</b> 在 <a href=\"./databases\">PostgreSQL 和 MySQL</a> 中是相同的：除法、排序中的 NULL、字母大小写。无法使其相同的内容会被拒绝，而不是被替换。"
+
+#. list item
+#, fuzzy
+msgid "<b>SQL is not forbidden.</b> <a href=\"./strings\">Strings</a> are parsed into the same objects and mix with them."
+msgstr "<b>SQL 并未被禁止。</b> <a href=\"./strings\">字符串</a> 被解析为相同的对象，并与它们混合。"
+
+#. list item
+#, fuzzy
+msgid "<b>One description of a table</b> for queries, <a href=\"./schema\"><code>CREATE TABLE</code> and its changes</a>, rights, triggers."
+msgstr "<b>一个表的描述</b> 用于查询，<a href=\"./schema\"><code>CREATE TABLE</code> 及其更改</a>、权限、触发器。"
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "不适用场景"
+
+#. list item
+#, fuzzy
+msgid "<b>You want an ORM</b>: objects that load their relations and save themselves. That is <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> or <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+msgstr "<b>你想要一个 ORM</b>：加载其关系并自行保存的对象。那是 <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>，<a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> 或 <a href=\"https://cycle-orm.dev/\">Cycle</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>SQLite, SQL Server, Oracle.</b> Only PostgreSQL and MySQL 8 are here; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> has them all."
+msgstr "<b>SQLite、SQL Server、Oracle。</b> 这里只有 PostgreSQL 和 MySQL 8；<a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> 拥有所有这些。"
+
+#. list item
+#, fuzzy
+msgid "<b>A handful of plain queries.</b> PDO with prepared statements is enough."
+msgstr "<b>少量的普通查询。</b> 带有预处理语句的 PDO 就足够了。"
+
+#. list item
+#, fuzzy
+msgid "<b>You need something settled for years.</b> The library is young, and until 1.0 a minor version may change what is public."
+msgstr "<b>你需要某样东西稳定多年。</b> 该库还很年轻，在 1.0 之前，次要版本可能会更改公共内容。"
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from other builders, feature by feature: <a href=\"/preparer/comparison\">Comparison</a>."
+msgstr "它与其他构建器的区别，逐功能对比：<a href=\"/preparer/comparison\">对比</a>。"

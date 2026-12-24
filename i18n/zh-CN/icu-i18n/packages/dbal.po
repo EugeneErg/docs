@@ -121,11 +121,6 @@ msgstr "CI 在 SQLite、PostgreSQL 16、MySQL 8.4 和 MariaDB 11 上运行它们
 msgid "Upgrading to 2.x"
 msgstr "升级到 2.x"
 
-#. paragraph
-#, fuzzy
-msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
-msgstr "适用于 <code>eugene-erg/icu-i18n-translator</code> 5。表保持不变，<code>DbalStorage</code> 的使用也保持不变。仓库的方法是新接口的方法（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…），请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">升级到 5.x</a>。"
-
 #. heading
 #, fuzzy
 msgid "Supported versions"
@@ -190,3 +185,42 @@ msgstr "许可证"
 #, fuzzy
 msgid "MIT"
 msgstr "MIT"
+
+#. paragraph
+#, fuzzy
+msgid "Run it again after an update of the package that changes the tables (see <a href=\"#upgrading-to-23\">Upgrading</a>)."
+msgstr "在更新会更改表的包之后再次运行（请参阅 <a href=\"#upgrading-to-23\">升级</a>）。"
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "事务"
+
+#. paragraph
+#, fuzzy
+msgid "What belongs together is written in one transaction: the old translations of a message go only when the new ones are in, and a file changes whole. The message or the file is locked for that time (<code>SELECT … FOR UPDATE</code>; SQLite locks the database), so a translation that a person saves while a provider is still answering is not lost. Providers are asked outside of transactions. After a deadlock the work is run again, up to three times."
+msgstr "属于同一组的内容写入同一个事务：旧翻译只有在新翻译写入后才会被移除，文件整体更改。在此期间，消息或文件被锁定（<code>SELECT … FOR UPDATE</code>；SQLite 锁定数据库），因此在提供程序仍在响应时保存的翻译不会丢失。提供程序在事务之外被请求。死锁后，工作会重新运行，最多三次。"
+
+#. paragraph
+#, fuzzy
+msgid "Within a transaction of yours (<code>$connection-&gt;transactional(…)</code>) it is a savepoint."
+msgstr "在你的事务中（<code>$connection-&gt;transactional(…)</code>），它是一个保存点。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.3"
+msgstr "升级到 2.3"
+
+#. paragraph
+#, fuzzy
+msgid "The table of paths has a new column with a unique index, so that two processes that add the same new file at once make one. Bring the tables up to date, before or after the update: <code>$storage-&gt;schema()-&gt;install($connection)</code>, the install command of your framework's package (<code>icu-i18n:install</code>), or a migration of yours. Nothing stored is changed. Until then the files already stored work, and a new one throws <code>OutdatedTablesException</code>."
+msgstr "路径表有一个带有唯一索引的新列，因此两个进程同时添加同一个新文件时只会创建一个。在更新前后使表保持最新：<code>$storage-&gt;schema()-&gt;install($connection)</code>、你框架包的安装命令（<code>icu-i18n:install</code>），或你自己的迁移。已存储的内容不会更改。在此之前，已存储的文件仍可正常工作，新文件将抛出 <code>OutdatedTablesException</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The use of <code>DbalStorage</code> stays as it is. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "适用于 <code>eugene-erg/icu-i18n-translator</code> 5。<code>DbalStorage</code> 的使用保持不变。仓库的方法是新接口的方法（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…），请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">升级到 5.x</a>。"
+
+#, fuzzy
+#~ msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+#~ msgstr "适用于 <code>eugene-erg/icu-i18n-translator</code> 5。表保持不变，<code>DbalStorage</code> 的使用也保持不变。仓库的方法是新接口的方法（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…），请参阅翻译器的 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">升级到 5.x</a>。"

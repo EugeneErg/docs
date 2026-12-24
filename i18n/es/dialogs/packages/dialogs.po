@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "dialogs"
+msgstr "diálogos"
+
+#. quote
+#, fuzzy
+msgid "<b>This page is about 0.2, the released version.</b> The library is being written anew for 0.3: the code in <code>main</code> is not finished and works in another way. What it will be is in <a href=\"https://github.com/EugeneErg/dialogs/blob/main/docs/specification.md\">the specification</a> (in Russian)."
+msgstr "<b>Esta página trata sobre 0.2, la versión publicada.</b> La biblioteca se está reescribiendo para 0.3: el código en <code>main</code> no está terminado y funciona de otra manera. Lo que será está en <a href=\"https://github.com/EugeneErg/dialogs/blob/main/docs/specification.md\">la especificación</a> (en ruso)."
+
+#. paragraph
+#, fuzzy
+msgid "Scripted dialogs with people in messengers, for PHP 8.3+: an order, a survey, a confirmation. You write the script; the package remembers where everybody has stopped, handles replies to earlier questions, and loses no message. It knows nothing of any messenger, framework or database."
+msgstr "Diálogos programados con personas en mensajeros, para PHP 8.3+: un pedido, una encuesta, una confirmación. Tú escribes el guion; el paquete recuerda dónde se ha detenido cada quien, maneja respuestas a preguntas anteriores y no pierde ningún mensaje. No sabe nada de ningún mensajero, framework o base de datos."
+
+#. paragraph
+#, fuzzy
+msgid "Until 1.0 a minor version may change what is public."
+msgstr "Hasta la versión 1.0, una versión menor puede cambiar lo que es público."
+
+#. heading
+#, fuzzy
+msgid "A scenario"
+msgstr "Un escenario"
+
+#. paragraph
+#, fuzzy
+msgid "A dialog stands on a <b>step</b>, a question with its data. An answer moves it along a <b>transition</b>: <code>Ask</code> the next step, <code>Finish</code>, or <code>SwitchTo</code> another scenario."
+msgstr "Un diálogo se basa en un <b>paso</b>, una pregunta con sus datos. Una respuesta lo avanza a lo largo de una <b>transición</b>: <code>Ask</code> el siguiente paso, <code>Finish</code>, o <code>SwitchTo</code> otro escenario."
+
+#. paragraph
+#, fuzzy
+msgid "A step holds data, not a text: <code>ChannelInterface</code> makes a text and buttons out of it, its own for every messenger. The whole scenario is in <a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support/Pizza\">tests/Support/Pizza</a>; a bot that works, with a storage in SQLite and a channel for Telegram, is in <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in\">examples/telegram-sign-in</a>."
+msgstr "Un paso guarda datos, no un texto: <code>ChannelInterface</code> crea un texto y botones a partir de él, propios para cada mensajero. Todo el escenario está en <a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support/Pizza\">tests/Support/Pizza</a>; un bot que funciona, con un almacenamiento en SQLite y un canal para Telegram, está en <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in\">examples/telegram-sign-in</a>."
+
+#. heading
+#, fuzzy
+msgid "Running it"
+msgstr "Ejecutándolo"
+
+#. heading
+#, fuzzy
+msgid "Where a message goes"
+msgstr "Adónde va un mensaje"
+
+#. list item
+#, fuzzy
+msgid "It has come before: nowhere, <code>Duplicate</code>."
+msgstr "Ya ha ocurrido antes: en ninguna parte, <code>Duplicate</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>RouterInterface::command()</code> starts a scenario for it: \"/order\". The other dialogs of the chat are cancelled, or wait if the <code>Start</code> is <code>parallel</code>."
+msgstr "<code>RouterInterface::command()</code> inicia un escenario para él: \"/order\". Los otros diálogos del chat se cancelan, o esperan si el <code>Start</code> es <code>parallel</code>."
+
+#. list item
+#, fuzzy
+msgid "It replies to a question of an active dialog, or presses its button: to that dialog. <code>Turn::$isCurrent</code> is false when the question is not the last one."
+msgstr "Responde a una pregunta de un diálogo activo, o presiona su botón: a ese diálogo. <code>Turn::$isCurrent</code> es falso cuando la pregunta no es la última."
+
+#. list item
+#, fuzzy
+msgid "To the last dialog of the chat, unless a day has passed since its question."
+msgstr "Al último diálogo del chat, a menos que haya pasado un día desde su pregunta."
+
+#. list item
+#, fuzzy
+msgid "<code>RouterInterface::fallback()</code> starts a scenario for it."
+msgstr "<code>RouterInterface::fallback()</code> inicia un escenario para él."
+
+#. list item
+#, fuzzy
+msgid "Nowhere, <code>Ignored</code>."
+msgstr "En ninguna parte, <code>Ignored</code>."
+
+#. heading
+#, fuzzy
+msgid "What to know"
+msgstr "Qué saber"
+
+#. list item
+#, fuzzy
+msgid "<b><code>DialogStorageInterface</code> is where correctness lives.</b> <code>atomically()</code> is a transaction with a lock of the chat; <code>(chat, message id)</code> is unique; <code>lease()</code> gives a message to one worker only."
+msgstr "<b><code>DialogStorageInterface</code> es donde vive la corrección.</b> <code>atomically()</code> es una transacción con un bloqueo del chat; <code>(chat, message id)</code> es único; <code>lease()</code> da un mensaje a un solo trabajador."
+
+#. list item
+#, fuzzy
+msgid "<b>Check your storage.</b> It is easy to write almost right: <code>Testing\\DialogStoragePromises</code> holds the tests of what both interfaces of the storage promise for PHPUnit, use the trait in a test of your own. What two processes do at the same moment it cannot check: try that by yourself."
+msgstr "<b>Comprueba tu almacenamiento.</b> Es fácil escribir casi bien: <code>Testing\\DialogStoragePromises</code> contiene las pruebas de lo que ambas interfaces del almacenamiento prometen para PHPUnit, usa el rasgo en una prueba propia. Lo que dos procesos hacen al mismo momento no puede comprobarlo: pruébalo tú mismo."
+
+#. list item
+#, fuzzy
+msgid "<b>A message may be sent twice, but is never lost</b>: when the process dies between the sending and the mark of it."
+msgstr "<b>Un mensaje puede enviarse dos veces, pero nunca se pierde</b>: cuando el proceso muere entre el envío y su marca."
+
+#. list item
+#, fuzzy
+msgid "<b><code>start()</code> and <code>answer()</code> run in the transaction.</b> What they write to the same database is saved with the dialog. Do what cannot be undone after <code>receive()</code>, by the result."
+msgstr "<b><code>start()</code> y <code>answer()</code> se ejecutan en la transacción.</b> Lo que escriben en la misma base de datos se guarda con el diálogo. Haz lo que no se puede deshacer después de <code>receive()</code>, por el resultado."
+
+#. list item
+#, fuzzy
+msgid "<b>Names of steps live as long as dialogs on them.</b> Keep an old step in <code>steps()</code> until its dialogs are over."
+msgstr "<b>Los nombres de los pasos viven mientras duren los diálogos en ellos.</b> Mantén un paso antiguo en <code>steps()</code> hasta que sus diálogos terminen."

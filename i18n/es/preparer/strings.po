@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Queries as strings"
+msgstr "Consultas como cadenas"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Sql::select()</code> takes SQL and gives the same objects that you would build by hand. The string is parsed, so a mistake in it has a line and a column, and it goes to both databases: each gets it in its own words."
+msgstr "<code>Sql::select()</code> toma SQL y devuelve los mismos objetos que construirías a mano. La cadena se analiza, por lo que un error en ella tiene una línea y una columna, y se envía a ambas bases de datos: cada una la recibe en sus propias palabras."
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "Da"
+
+#. table cell
+#, fuzzy
+msgid "a query to run"
+msgstr "una consulta para ejecutar"
+
+#. table cell
+#, fuzzy
+msgid "rows for <a href=\"./subqueries#read-a-query\">another query</a>, without a list"
+msgstr "filas para <a href=\"./subqueries#read-a-query\">otra consulta</a>, sin una lista"
+
+#. table cell
+#, fuzzy
+msgid "a change"
+msgstr "un cambio"
+
+#. table cell
+#, fuzzy
+msgid "any of them, and DDL, rights, <code>MERGE</code>"
+msgstr "cualquiera de ellos, y DDL, derechos, <code>MERGE</code>"
+
+#. heading
+#, fuzzy
+msgid "Objects in a string"
+msgstr "Objetos en una cadena"
+
+#. paragraph
+#, fuzzy
+msgid "An object goes into the string as it is, <code>{$users}</code>. No name is made up for it: a column is <code>{$users}.name</code>. A name can be given as usual, and a table without a description can be named by a word:"
+msgstr "Un objeto se inserta en la cadena tal cual, <code>{$users}</code>. No se inventa ningún nombre para él: una columna es <code>{$users}.name</code>. Se puede asignar un nombre como de costumbre, y una tabla sin descripción puede nombrarse con una palabra:"
+
+#. paragraph
+#, fuzzy
+msgid "A part built of objects, as the condition here, and a part written in SQL are of one query."
+msgstr "Una parte construida con objetos, como la condición aquí, y una parte escrita en SQL forman una sola consulta."
+
+#. heading
+#, fuzzy
+msgid "Values"
+msgstr "Valores"
+
+#. paragraph
+#, fuzzy
+msgid "A value is a parameter by its name, never a part of the text:"
+msgstr "Un valor es un parámetro por su nombre, nunca una parte del texto:"
+
+#. paragraph
+#, fuzzy
+msgid "A name that is not given is asked for when the query is run. So one query is compiled once and run many times:"
+msgstr "Un nombre que no se da se solicita al ejecutar la consulta. Así, una consulta se compila una vez y se ejecuta muchas veces:"
+
+#. paragraph
+#, fuzzy
+msgid "A list for <code>IN</code> goes by the object, for its length changes the text of the query: <code>WHERE {$orders-&gt;id-&gt;in(...$ids)}</code>."
+msgstr "Una lista para <code>IN</code> se pasa mediante el objeto, ya que su longitud cambia el texto de la consulta: <code>WHERE {$orders-&gt;id-&gt;in(...$ids)}</code>."
+
+#. paragraph
+#, fuzzy
+msgid "PHP puts an ordinary variable into a string before anyone sees it: <code>\"… WHERE name = '$name'\"</code> is an injection here as anywhere. <a href=\"./phpstan\">The rule for PHPStan</a> finds these places."
+msgstr "PHP inserta una variable común en una cadena antes de que nadie la vea: <code>\"… WHERE name = '$name'\"</code> es una inyección aquí como en cualquier otro lugar. <a href=\"./phpstan\">La regla para PHPStan</a> encuentra estos lugares."
+
+#. heading
+#, fuzzy
+msgid "What is added to SQL"
+msgstr "Lo que se añade a SQL"
+
+#. paragraph
+#, fuzzy
+msgid "A nested query stands where rows stand, in <code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code> and <code>WITH</code>, and has no <code>SELECT</code>: what is needed of it is seen from outside."
+msgstr "Una consulta anidada se sitúa donde se sitúan las filas, en <code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code> y <code>WITH</code>, y no tiene <code>SELECT</code>: lo que se necesita de ella se ve desde fuera."
+
+#. table cell
+#, fuzzy
+msgid "Instead of"
+msgstr "En lugar de"
+
+#. table cell
+#, fuzzy
+msgid "Write"
+msgstr "Escribir"
+
+#. table cell
+#, fuzzy
+msgid "<code>(SELECT MAX(total) FROM orders WHERE …)</code> as a value"
+msgstr "<code>(SELECT MAX(total) FROM orders WHERE …)</code> como un valor"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o ON o.user_id = u.id</code>, then <code>o.max(o.total)</code>"
+msgstr "<code>CORRELATE orders o ON o.user_id = u.id</code>, luego <code>o.max(o.total)</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>(FROM orders o WHERE …) x</code>, then <code>x.total</code>"
+msgstr "<code>(FROM orders o WHERE …) x</code>, luego <code>x.total</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o</code>, then <code>u.id IN o.user_id</code>"
+msgstr "<code>CORRELATE orders o</code>, luego <code>u.id IN o.user_id</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>EXISTS (FROM orders o WHERE …)</code>, or <code>EXISTS o</code>"
+msgstr "<code>EXISTS (FROM orders o WHERE …)</code>, o <code>EXISTS o</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A nested <code>SELECT</code> is an error that says what to write:"
+msgstr "Un <code>SELECT</code> anidado es un error que indica qué escribir:"
+
+#. heading
+#, fuzzy
+msgid "One spelling"
+msgstr "Una ortografía"
+
+#. paragraph
+#, fuzzy
+msgid "For each operation there is one: the standard's; if it has none, PostgreSQL's; if that has none, ours. The others are known and refused with the right one:"
+msgstr "Para cada operación hay una: la del estándar; si no tiene ninguna, la de PostgreSQL; si esa no tiene ninguna, la nuestra. Las demás se conocen y se rechazan con la correcta:"
+
+#. paragraph
+#, fuzzy
+msgid "So a query looks the same whoever wrote it. <code>LIMIT n OFFSET m</code> is the only exception: it is taken beside <code>FETCH FIRST n ROWS ONLY</code>."
+msgstr "Así, una consulta se ve igual quienquiera que la haya escrito. <code>LIMIT n OFFSET m</code> es la única excepción: se toma junto a <code>FETCH FIRST n ROWS ONLY</code>."
+
+#. heading
+#, fuzzy
+msgid "Mistakes"
+msgstr "Errores"
+
+#. paragraph
+#, fuzzy
+msgid "Comments are <code>-- to the end of the line</code> and <code>/* … */</code>."
+msgstr "Los comentarios son <code>-- to the end of the line</code> y <code>/* … */</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The whole list of what is added, spelling by spelling: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (in Russian)."
+msgstr "La lista completa de lo que se añade, ortografía por ortografía: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (en ruso)."

@@ -121,7 +121,6 @@ $db->fetchOne($take(3, 1));
 ```
 ```text
 Not enough in stock
-
 ```
 
 A failure undoes all that the procedure has done. In a string a call is `CALL {$take}(1, 30)`; inside another body it is `$left = $body->call($take($args->id, 1))`.

@@ -215,7 +215,6 @@ $db->fetchAll(new SelectQuery(['status' => $orders->status, 'n' => $q->count()],
 ```
 ```text
 [E5] Column "status". Add the value to groupBy() or aggregate it.
-
 ```
 
 A table that is not in the query:
@@ -225,7 +224,6 @@ $db->fetchAll(new SelectQuery(['name' => $users->name], $orders));
 ```
 ```text
 [E2] Field "name" belongs to a source that is not in the query. Add the source with from().
-
 ```
 
 The codes are listed in [the rules of placement](https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md) (in Russian).

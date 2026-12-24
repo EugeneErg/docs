@@ -43,6 +43,8 @@ $change->notify;  // true, a bool
 
 The path, the query, the headers, the cookies and forms carry only text. The type of the field decides what the text is: `"7"` is an int for an `int`, `"true"` and `"1"` are true for a `bool`, and `"007"` stays `"007"` for a `string`. Text that is not of the type stays text, so the rules can tell about it. JSON has types of its own and is taken as it is.
 
+A class read from one value, with a method of [`#[FromData]`](./classes#one-value-as-an-object), is that value here too: for `Weight::ofGrams(int $grams)` the text `1500` becomes the int the method takes.
+
 For a list, name the type of its elements: `#[Query] #[A\Each(new A\Type('int'))] public array $ids`.
 
 ## Errors say where

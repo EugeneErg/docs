@@ -61,7 +61,6 @@ $keys = new SelectQuery(['id' => $orders->id], (new Rows())->from($orders)->lock
 ```
 ```text
 [E15] FOR NO KEY UPDATE . The dialect cannot do this, and it cannot be emulated without changing what it means.
-
 ```
 
 A compiler works without a connection: a test can compile every query of a program for both databases and find what one of them cannot do.

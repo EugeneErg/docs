@@ -2,6 +2,7 @@
 // place: its repository. READMES_FROM=<dir> takes the readmes from local clones (<dir>/<repo>) instead.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { patiently } from './fetch.mjs';
 import { owner, packagesOf, products } from './products.mjs';
 
 const local = process.env.READMES_FROM;
@@ -27,7 +28,7 @@ async function load(repo, branch) {
       }
     }
 
-    const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${file}`);
+    const response = await patiently(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${file}`);
 
     if (response.ok) {
       return { text: await response.text(), file };

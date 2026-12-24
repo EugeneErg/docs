@@ -89,6 +89,45 @@ Assert::hydrate(CreateOrder::class, ['id' => 'a', 'prioritty' => 'high']);
 
 Each class tells it for itself, a class inside too. An object given instead of an array is not checked for it. In a request it is about the keys of the body: parameters of the query, headers and cookies are never refused. In the OpenAPI document it is `additionalProperties: false`.
 
+## One value as an object
+
+A price comes as `"12.50 EUR"`, an identifier as a string of a UUID. `#[FromData]` on a static method of the class says how the object is made of the value, `#[ToData]` how it is written back:
+
+```php
+final readonly class Money
+{
+    private function __construct(public int $cents, public string $currency) {}
+
+    #[A\FromData(refuses: UnknownCurrency::class)]
+    public static function parse(#[A\Regex('/^\d+\.\d\d [A-Z]{3}$/')] string $text): self { /* ... */ }
+
+    #[A\ToData]
+    public function text(): string { /* ... */ }
+}
+```
+
+For a class that is not yours, name the method on the property:
+
+```php
+final readonly class Book
+{
+    public function __construct(
+        public Money $price,
+        #[A\FromData(Uuid::class, 'fromString'), A\ToData('toString')]
+        public UuidInterface $id,
+        #[A\Each(Money::class)]
+        public array $discounts = [],
+    ) {}
+}
+```
+
+- The type and the attributes of the parameter are the rules of the value. The method takes one value; its other parameters need defaults.
+- An array goes to the constructor when it is public, any other value to the method. With a private constructor or an abstract class the method takes arrays too, so it can choose the class by what is in the data.
+- On a property the attribute wins over that of the class, and the other attributes there are about the value in the data. Elements take it as `#[A\Each(new A\FromData(Uuid::class, 'fromString'))]`.
+- The exceptions named in `refuses` are a violation, `price must be valid`; any other is a mistake of the code and passes through. The method is called twice, to check and to build, so it has to change nothing.
+- `null` is never given to the method: where it may stand, it stays `null`.
+- `extract()` of such an object with no `#[ToData]` is a `LogicException`, unless the method takes an array: the data could not be read back.
+
 ## Building the object
 
 `Assert::hydrate(Order::class, $data, $message = null)` checks first and throws what [`assert()`](./violations#the-exception) throws, so the object is built only from data that passed:

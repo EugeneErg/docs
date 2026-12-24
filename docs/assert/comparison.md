@@ -20,6 +20,7 @@ Symfony Validator and Laravel validation are what most PHP applications already 
 | Ready rules | ~80 | ~70 | 150+ | ~100 | ~90 |
 | Attributes on DTOs | [yes](./classes) | yes | no | no | no |
 | An object built from the data checked | [`hydrate()`](./classes#building-the-object) | with the Serializer, a second description | no | no | no |
+| One value made into an object and back | [`#[FromData]`, `#[ToData]`](./classes#one-value-as-an-object) | with the Serializer, a normalizer | no | no | no |
 | Rows of the database | [one query](./database) for all the values, Laravel and Symfony | `UniqueEntity`, an object at a time | no | `exists`, `unique` | no |
 | In the framework's own validation | [Laravel, Symfony](./frameworks) | itself | no | itself | no |
 | Arguments of a function in one line | [`Guard::email($email)`](./guards) | no | no | no | yes |
@@ -71,4 +72,3 @@ The numbers depend on the machine; the scripts are in the repository, so you can
 - **You guard function arguments and check nothing else**: webmozart/assert depends on nothing and is faster by parts of a microsecond. [assert-guard](./guards) is for a project whose classes Assert checks already: one line too, and the same messages.
 - **You live in the Symfony profiler**: Symfony Validator; Assert's [adapter](./frameworks) still runs beside it.
 - **You need the national numbers of many countries**: Respect\Validation has more of them. Phone numbers of any country, postal codes of 181 and the numbers of Russia are in [assert-countries](/assert/packages/countries).
-- **You convert while mapping**: a value of one type made from another, an object made by a named constructor, a field computed from two: Valinor. `hydrate()` takes the data as they are: `"5"` is not an int.

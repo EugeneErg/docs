@@ -36,6 +36,7 @@ export const products = [
         { link: 'http', text: 'HTTP' },
         { link: 'open-api', text: 'OpenAPI' },
         { link: 'countries', text: 'Rules of countries' },
+        { link: 'guards', text: 'Arguments of a function' },
         { link: 'testing', text: 'Testing' },
       ] },
       { text: 'An application', items: [
@@ -55,6 +56,7 @@ export const products = [
       ] },
       { title: 'Rules', packages: [
         { slug: 'countries', guide: 'countries', repo: 'assert-countries', name: 'eugene-erg/assert-countries', summary: 'Phone numbers, postal codes and national numbers by country.' },
+        { slug: 'guard', guide: 'guards', repo: 'assert-guard', name: 'eugene-erg/assert-guard', summary: 'Arguments of a function checked in one line and given back, with types for PHPStan and Psalm.' },
       ] },
       { title: 'An application', packages: [
         { slug: 'container', guide: 'container', repo: 'assert-container', name: 'eugene-erg/assert-container', summary: 'A PSR-11 container: services built from what their constructors ask for, the whole wiring checked without building anything.' },

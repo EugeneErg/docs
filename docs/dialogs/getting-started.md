@@ -175,7 +175,7 @@ $engine->tick();
 $outbox->deliver();
 ```
 
-`$storage` is [a storage](./storage), `$channel` and `$receiver` are [a channel](./channels) of the messenger. To see all of them at work, run [the example](https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in).
+`$storage` is [a storage](./storage), `$channel` and `$receiver` are [a channel](./channels) of the messenger; for Telegram [they are ready](./telegram). To see all of them at work, run [the example](https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in).
 
 ## Next
 

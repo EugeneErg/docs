@@ -315,6 +315,7 @@ export const products = [
       { text: 'Around it', items: [
         { link: 'routing', text: 'Where a message goes' },
         { link: 'channels', text: 'Channels and delivery' },
+        { link: 'telegram', text: 'Telegram' },
         { link: 'storage', text: 'Storage' },
         { link: 'ai', text: 'A model that understands' },
         { link: 'privacy', text: 'Personal data' },
@@ -324,6 +325,9 @@ export const products = [
     packages: [
       { title: 'Core', packages: [
         { slug: 'dialogs', repo: 'dialogs', name: 'eugene-erg/dialogs', summary: 'Scripted dialogs with people in messengers: a scenario is a class whose methods are answers, silence is one of them, no message is lost.' },
+      ] },
+      { title: 'Messengers', packages: [
+        { slug: 'dialogs-telegram', guide: 'telegram', repo: 'dialogs-telegram', name: 'eugene-erg/dialogs-telegram', summary: 'Telegram for dialogs: sends their messages by a bot and reads its updates, with buttons, files, albums and topics of forums.' },
       ] },
     ],
   },

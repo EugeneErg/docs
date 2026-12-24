@@ -1,6 +1,6 @@
 # Channels and delivery
 
-A channel sends to one messenger. It knows nothing of what is said:
+A channel sends to one messenger. For [Telegram](./telegram) there is one ready, for others write yours. It knows nothing of what is said:
 
 ```php
 final readonly class SmsChannel implements ChannelInterface
@@ -39,7 +39,7 @@ An `Outgoing` is exactly one message of the messenger, already within its limits
 - **`Rejected`**: there is no sense to try again. The scenario [is told](./time#a-question-that-has-not-come).
 - **An exception**: nobody knows whether it has come. It is sent again, for a day.
 
-[A channel for Telegram](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/Telegram/TelegramChannel.php) with buttons and styles is in the example.
+A channel for [Telegram](./telegram) is a package of its own.
 
 ## What comes from a messenger
 

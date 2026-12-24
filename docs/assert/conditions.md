@@ -33,6 +33,8 @@ The condition's own failures are never reported, and `not()` does not negate the
 
 `optional($ref, $rule)` is exactly `when(exists($ref), $rule)`.
 
+On a class a condition is told by its types: see [A field needed only sometimes](./recipes#a-field-needed-only-sometimes).
+
 ## Under not()
 
 `not(when(c, t, e))` negates the branch that was chosen. Without `$else`, a failed condition is reported instead, because "c and not t" needs `c`:

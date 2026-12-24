@@ -49,6 +49,70 @@ Assert::key('status')->in(['draft', 'published']);
 
 With a backed enum, check the value against its cases: `Assert::in(Assert::ref('status'), array_column(Status::cases(), 'value'))`.
 
+## A field needed only sometimes
+
+An address is needed for a courier and means nothing for a pickup. Give each way a class of its own, and the type of the property is their union:
+
+```php
+use EugeneErg\Assert\Attributes as A;
+
+final readonly class Courier
+{
+    public function __construct(
+        #[A\Equal('courier')] public string $type,
+        public string $address,
+    ) {}
+}
+
+final readonly class Pickup
+{
+    public function __construct(#[A\Equal('pickup')] public string $type) {}
+}
+
+final readonly class CreateOrder
+{
+    public function __construct(public string $id, public Courier|Pickup $delivery) {}
+}
+
+Assert::hydrate(CreateOrder::class, ['id' => '7', 'delivery' => ['type' => 'pickup']]);    // $delivery is a Pickup
+Assert::hydrate(CreateOrder::class, ['id' => '7', 'delivery' => ['type' => 'courier']]);
+// delivery.address must exist or delivery.type must be identical to "pickup"
+```
+
+The address is never `null` where it is needed, so the code after it has nothing to check. In the OpenAPI document it is a choice of two schemas.
+
+When the fields lie in the order itself, `{"id": "7", "delivery": "courier", "address": "..."}`, a method with [`#[FromData]`](./classes#one-value-as-an-object) chooses the class of the whole:
+
+```php
+abstract readonly class CreateOrder
+{
+    /** @param array<string, mixed> $data */
+    #[A\FromData(refuses: UnhandledMatchError::class)]
+    public static function of(array $data): self
+    {
+        return Assert::hydrate(match ($data['delivery'] ?? null) {
+            'courier' => CourierOrder::class,
+            'pickup' => PickupOrder::class,
+        }, $data);
+    }
+}
+
+final readonly class CourierOrder extends CreateOrder
+{
+    public function __construct(public string $id, public string $address) {}
+}
+
+final readonly class PickupOrder extends CreateOrder
+{
+    public function __construct(public string $id) {}
+}
+
+Assert::hydrate(CreateOrder::class, ['id' => '7', 'delivery' => 'courier']);
+// address must exist
+```
+
+For rules that make no object there is [`when`](./conditions#when).
+
 ## A partial update
 
 In a PATCH, every field is optional, but a field that is sent must be valid:

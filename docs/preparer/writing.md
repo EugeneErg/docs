@@ -112,7 +112,7 @@ $db->fetchAll(new SelectQuery(['id' => $orders->id], $old));                 // 
 $db->execute((new UpdateQuery($orders, $old))->set(['note' => 'to the archive']));    // to change
 ```
 
-`new DeleteQuery($orders, $old)` deletes them.
+`new DeleteQuery($orders, $old)` deletes them. The short of both: `$old->update($orders, ['note' => '…'])`, `$old->delete($orders)`.
 
 ## What has changed: RETURNING
 

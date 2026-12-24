@@ -28,6 +28,12 @@ $query = new SelectQuery(['n' => $paid->count(), 'sum' => $paid->sum($orders->to
 ]
 ```
 
+At the end of a chain the same is written shorter:
+
+```php
+$query = (new Rows())->from($users)->where($users->active)->orderBy($users->id)->select(['id' => $users->id]);
+```
+
 A whole table needs no `Rows` around it, and neither does [a union](./combining#union); without rows at all it is one row:
 
 ```php

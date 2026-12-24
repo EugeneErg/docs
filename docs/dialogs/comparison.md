@@ -5,7 +5,7 @@ pageClass: comparison-page
 
 # Comparison
 
-Most dialogs in PHP live inside bot frameworks: BotMan, Nutgram, php-telegram-bot and Chat SDK for PHP have "conversations". ChatFlow is the closest to this library: an engine that knows no messenger. The facts were read **on 24 December 2026** in the source of chatflowphp/core 2.1.0 with chatflowphp/telegram 2.2.0, BotMan 2.8.11, Nutgram 5.0.7, longman/telegram-bot 0.86.0 and bootdesk/chat-sdk-core 0.4.47; we have not run them. Ours are of dialogs 0.3 and dialogs-telegram 0.1; the latter has been tried on a fake Telegram, not yet on the real one.
+Most dialogs in PHP live inside bot frameworks: BotMan, Nutgram, php-telegram-bot and Chat SDK for PHP have "conversations". ChatFlow is the closest to this library: an engine that knows no messenger. The facts were read **on 24 December 2026** in the source of chatflowphp/core 2.1.0 with chatflowphp/telegram 2.2.0, BotMan 2.8.11, Nutgram 5.0.7, longman/telegram-bot 0.86.0 and bootdesk/chat-sdk-core 0.4.47. ChatFlow and Nutgram were also run, see [below](#the-same-failures); the rest were only read. Ours are of dialogs 0.3 and dialogs-telegram 0.1; the latter has been tried on a fake Telegram, not yet on the real one.
 
 ## Features
 
@@ -26,6 +26,26 @@ Most dialogs in PHP live inside bot frameworks: BotMan, Nutgram, php-telegram-bo
 | A test of a talk | in memory, and a walk through all the answers | in memory, step by step | a tester in [another package](https://github.com/botman/studio-addons) | a fake bot | — | — |
 | Commands, middleware, a client of the API | no | yes | yes | yes | yes | yes |
 | PHP | 8.3 | 8.2 | 7.1 | 8.4 | 8.1 | 8.2 |
+
+## The same failures
+
+One talk, "How many? City? Order 2 to Paris? [Yes]", written for three libraries as their documentation advises, and a fake Telegram that fails in the same places. The code is in [bench](https://github.com/EugeneErg/dialogs/tree/main/bench): run it yourself.
+
+| | **This library** | ChatFlow | Nutgram |
+|---|---|---|---|
+| Nothing fails | ✓ | ✓ | ✓ |
+| The webhook brings an answer twice | ✓ | "2" becomes the city too | "2" becomes the city too |
+| The webhook brings a press twice | ✓ | ✓ | ✓ |
+| A double tap on "Yes" | ✓ | ✓ | two orders |
+| Two messages at once | ✓ | ✓ | one is lost |
+| Telegram answers 502 to a question | ✓ | the question never comes | ✓ |
+| 502 to the last word | ✓ | ordered, but the person does not know | two orders |
+| The process is killed at a question | ✓ | "2" becomes the city too | ✓ |
+| "Yes" under a question of an old talk | ✓ | confirms the new order | confirms the new order |
+
+We chose the cases, and they are what this library was made for. An application may close some of these holes itself, by remembering the ids of updates for example. And after a failure ours sends again by the clock, so the person waits up to a minute, while Nutgram asks again at once.
+
+## What it adds and what it lacks
 
 What this library adds is what happens when something goes wrong: a webhook that comes twice, a network that fails after the dialog was saved, an answer to a question of yesterday. And the whole scheme is read from types, so a forgotten answer is found before the bot starts.
 

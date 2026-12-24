@@ -78,6 +78,17 @@ final class DatabaseDialogsTest extends TestCase
 ## Two to copy
 
 - [SqliteDialogs](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php) of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot.
-- [SqlStorage](https://github.com/EugeneErg/dialogs/blob/main/tests/Support/SqlStorage.php) of our own tests: SQLite and PostgreSQL. The tests of the library run over both.
+- [SqlStorage](https://github.com/EugeneErg/dialogs/blob/main/tests/Support/SqlStorage.php) of our own tests: SQLite, PostgreSQL and MySQL 8. The tests of the library run over all three.
 
-We have not tried MySQL. It needs another lock and has no `RETURNING`.
+## MySQL
+
+It works, with a few things to know:
+
+- **Set `READ COMMITTED`.** With the default isolation level new people who come at the same moment lock each other: under load we lost up to 6 events of 1200, and none with `SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED`. Try again after error 1213 anyway.
+- **Lock a chat by `GET_LOCK()`** before the transaction begins, and give it back after it ends. Its name has at most 64 characters: take a hash.
+- **Compare ids by `utf8mb4_0900_bin`.** The default collation takes "a" for "A", and `utf8mb4_bin` does not see a space at the end.
+- **`lease()` without `RETURNING`:** find a message, then `UPDATE … WHERE id = :id AND (hidden_until IS NULL OR hidden_until <= :now)`. One changed row means it is yours, none means look again. `FOR UPDATE SKIP LOCKED` may lock every row it has sorted, and other workers find nothing.
+- **`takeInvitation()`:** `SELECT … FOR UPDATE`, then `DELETE`.
+- **Take `LONGTEXT` for states and messages:** `TEXT` ends at 64 KB.
+
+We have not tried MariaDB: its collations have other names.

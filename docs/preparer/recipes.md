@@ -6,22 +6,23 @@ Conditions of a form come one by one, and the number of all rows is a second lis
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
 $input = ['search' => 'o', 'sort' => 'price', 'page' => 1];
 
-$found = (new SelectQuery())->from($products);
+$found = (new Rows())->from($products);
 
 if ($input['search'] !== '') {
     $found->where($products->name->ilike('%' . addcslashes($input['search'], '%_\\') . '%'));
 }
 
-$total = $db->fetchValue($found->select(['n' => $found->count()]));
+$total = $db->fetchValue(new SelectQuery(['n' => $found->count()], $found));
 
-$page = (new SelectQuery(limit: 20, offset: 20 * ($input['page'] - 1)))->from($found)
+$page = (new Rows(limit: 20, offset: 20 * ($input['page'] - 1)))->from($found)
     ->orderBy(['name' => $products->name, 'price' => $products->price][$input['sort']])
     ->orderBy($products->id);
 
-$query = $page->select(['id' => $products->id, 'name' => $products->name, 'price' => $products->price]);
+$query = new SelectQuery(['id' => $products->id, 'name' => $products->name, 'price' => $products->price], $page);
 ```
 ```json
 [
@@ -36,15 +37,15 @@ What may be sorted by is a list of columns, so a name from the request never get
 Several numbers of related rows, each counted by itself:
 
 ```php
-$q = (new SelectQuery())->from($users);
+$q = (new Rows())->from($users);
 $own = $q->correlate($orders, $orders->user_id->equals($users->id));
 
-$query = $q->orderBy($users->id)->select([
+$query = new SelectQuery([
     'name' => $users->name,
     'orders' => $own->count(),
     'paid' => $own->sum($orders->total, filter: $orders->status->equals('paid')),
     'last' => $own->max($orders->created_at),
-]);
+], $q->orderBy($users->id));
 ```
 ```json
 [
@@ -61,15 +62,15 @@ More: [Values of related rows](./subqueries#values-of-related-rows).
 ```php
 use EugeneErg\Preparer\Sql;
 
-$lines = (new SelectQuery())->from($items)->from($products, $products->id->equals($items->product_id));
+$lines = (new Rows())->from($items)->from($products, $products->id->equals($items->product_id));
 
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 $own = $q->correlate($lines, $items->order_id->equals($orders->id));
 
-$query = $q->where($orders->id->equals(1))->select([
+$query = new SelectQuery([
     'id' => $orders->id,
     'items' => $own->jsonArrayAgg(Sql::jsonObject(['name' => $products->name, 'quantity' => $items->quantity]), [$products->name]),
-]);
+], $q->where($orders->id->equals(1)));
 
 $row = $db->fetchOne($query);
 
@@ -91,11 +92,12 @@ use EugeneErg\Preparer\Enum\LockWait;
 use EugeneErg\Preparer\Query\UpdateQuery;
 use EugeneErg\PreparerPdo\Connection;
 
-$next = (new SelectQuery(limit: 1))->from($orders)
+$rows = (new Rows(limit: 1))->from($orders)
     ->where($orders->status->equals('new'))
     ->orderBy($orders->id)
-    ->lock(LockMode::Update, LockWait::SkipLocked)
-    ->select(['id' => $orders->id]);
+    ->lock(LockMode::Update, LockWait::SkipLocked);
+
+$next = new SelectQuery(['id' => $orders->id], $rows);
 
 $db->transaction(function (Connection $db) use ($next, $orders) {
     $id = $db->fetchValue($next);
@@ -128,7 +130,7 @@ $visit->onConflictUpdate(['day'], ['n' => $visits->n->plus(1)]);
 $db->execute($visit);
 $db->execute($visit);
 
-echo $db->fetchValue((new SelectQuery())->from($visits)->select(['n' => $visits->n]));
+echo $db->fetchValue(new SelectQuery(['n' => $visits->n], $visits));
 ```
 ```text
 2

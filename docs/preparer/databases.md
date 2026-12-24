@@ -53,8 +53,9 @@ What has no equal is not replaced by something near. In MySQL it is, for example
 use EugeneErg\Preparer\Compiler\MySqlCompiler;
 use EugeneErg\Preparer\Enum\LockMode;
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
-$keys = (new SelectQuery())->from($orders)->lock(LockMode::NoKeyUpdate)->select(['id' => $orders->id]);
+$keys = new SelectQuery(['id' => $orders->id], (new Rows())->from($orders)->lock(LockMode::NoKeyUpdate));
 
 (new MySqlCompiler())->compile($keys);
 ```

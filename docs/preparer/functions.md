@@ -4,13 +4,14 @@ A function is a method of a value, and a value has the methods of its type: a nu
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\Preparer\Sql;
 
-$query = (new SelectQuery())->from($products)->orderBy($products->id)->select([
+$query = new SelectQuery([
     'name' => $products->name->upper(),
     'third' => $products->price->divide(3)->round(2),
     'note' => Sql::case()->when($products->stock->equals(0), 'sold out')->else('in stock'),
-]);
+], (new Rows())->from($products)->orderBy($products->id));
 ```
 ```json
 [
@@ -70,13 +71,13 @@ A cast of what is no value of the type fails in both databases. MySQL alone woul
 | `->format('d.m.Y')` | `CAST(d AS text FORMAT 'DD.MM.YYYY')` |
 
 ```php
-$q = (new SelectQuery())->from($orders);
+$q = (new Rows())->from($orders);
 $month = $orders->created_at->format('Y-m');
 
-$query = $q->groupBy($month)->orderBy($month)->select([
+$query = new SelectQuery([
     'month' => $month,
     'total' => $q->sum($orders->total),
-]);
+], $q->groupBy($month)->orderBy($month));
 ```
 ```json
 [

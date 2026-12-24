@@ -37,9 +37,9 @@ It is called as an object, and gives a value of its type:
 
 ```php [Objects]
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
-$query = (new SelectQuery())->from($products)->orderBy($products->id)
-    ->select(['name' => $products->name, 'price' => $discount($products->price, 10)]);
+$query = new SelectQuery(['name' => $products->name, 'price' => $discount($products->price, 10)], (new Rows())->from($products)->orderBy($products->id));
 ```
 
 ```php [A string]
@@ -75,7 +75,7 @@ $factorial = new DbFunction('factorial_of', ['n' => Column::integer()], returns:
 });
 $db->execute(new CreateFunction($factorial));
 
-$query = (new SelectQuery(limit: 1))->from($users)->select(['x' => $factorial(5)]);
+$query = new SelectQuery(['x' => $factorial(5)], (new Rows(limit: 1))->from($users));
 ```
 ```json
 [
@@ -102,8 +102,8 @@ $take = new DbProcedure('take_from_stock',
             ->set(['stock' => $products->stock->minus($args->amount)])
             ->where($products->id->equals($args->product)));
 
-        $body->set($args->rest, (new SelectQuery())->from($products)
-            ->where($products->id->equals($args->product))->select(['stock' => $products->stock]));
+        $body->set($args->rest, new SelectQuery(['stock' => $products->stock], (new Rows())->from($products)
+            ->where($products->id->equals($args->product))));
 
         $body->if($args->rest->less(0), fn () => $body->fail('Not enough in stock'));
     },
@@ -154,7 +154,7 @@ $db->execute(new CreateTrigger('price', $products,
 
 $db->execute((new UpdateQuery($products))->set(['price' => 5])->where($products->id->equals(1)));
 
-$query = (new SelectQuery())->from($log)->select($log->all());
+$query = new SelectQuery($log->all(), $log);
 ```
 ```json
 [
@@ -174,7 +174,7 @@ use EugeneErg\Preparer\Schema\SessionVariable;
 $current = new SessionVariable('app.user_id', Column::integer());
 $db->execute($current->set(1));
 
-$query = (new SelectQuery())->from($orders)->where($orders->user_id->equals($current()))->orderBy($orders->id)->select(['id' => $orders->id]);
+$query = new SelectQuery(['id' => $orders->id], (new Rows())->from($orders)->where($orders->user_id->equals($current()))->orderBy($orders->id));
 ```
 ```json
 [

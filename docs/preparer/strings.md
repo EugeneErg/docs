@@ -24,7 +24,7 @@ $query = Sql::select("
 | | Gives |
 |---|---|
 | `Sql::select('SELECT …')` | a query to run |
-| `Sql::query('FROM … WHERE …')` | rows for [another query](./subqueries#read-a-query), without a list |
+| `Sql::rows('FROM … WHERE …')` | rows for [another query](./subqueries#read-a-query), without a list |
 | `Sql::insert()`, `Sql::update()`, `Sql::delete()` | a change |
 | `Sql::statement()` | any of them, and DDL, rights, `MERGE` |
 

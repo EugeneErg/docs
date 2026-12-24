@@ -58,12 +58,14 @@ $users = new Table('users', columns: [
 
 ```php [Objects]
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 
-$query = (new SelectQuery())
+$rows = (new Rows())
     ->from($users)
     ->where($users->active->and($users->email->like('%@example.com')))
-    ->orderBy($users->name)
-    ->select(['name' => $users->name, 'letters' => $users->name->length()]);
+    ->orderBy($users->name);
+
+$query = new SelectQuery(['name' => $users->name, 'letters' => $users->name->length()], $rows);
 ```
 
 ```php [A string]
@@ -86,14 +88,14 @@ The orders of each user, how many and for how much:
 ::: code-group
 
 ```php [Objects]
-$q = (new SelectQuery())->from($users);
+$q = (new Rows())->from($users);
 $own = $q->correlate($orders, $orders->user_id->equals($users->id));
 
-$query = $q->orderBy($users->id)->select([
+$query = new SelectQuery([
     'name' => $users->name,
     'orders' => $own->count(),
     'spent' => $own->sum($orders->total),
-]);
+], $q->orderBy($users->id));
 ```
 
 ```php [A string]

@@ -9,6 +9,7 @@ composer require eugeneerg/preparer-assert
 ```php
 use EugeneErg\Assert\Attributes as A;
 use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Rows;
 use EugeneErg\PreparerAssert\AssertRowMapper;
 use EugeneErg\PreparerPdo\Connection;
 
@@ -30,12 +31,12 @@ $db = new Connection($pdo, mapper: new AssertRowMapper());
 ```
 
 ```php
-$q = (new SelectQuery())->from($users);
+$q = (new Rows())->from($users);
 $own = $q->correlate($orders, $orders->user_id->equals($users->id));
 
-$customers = $q->orderBy($users->id)->select([
+$customers = new SelectQuery([
     'id' => $users->id, 'name' => $users->name, 'created_at' => $users->created_at, 'orders' => $own->count(),
-]);
+], $q->orderBy($users->id));
 
 $first = $db->fetchAll($customers, class: Customer::class)[0];   // list<Customer>
 

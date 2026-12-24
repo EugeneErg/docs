@@ -177,6 +177,48 @@ echo $db->execute((new Rows())->from($new)->from($goods)->insert($items, [
 
 PostgreSQL does it in one statement, `WITH … AS (INSERT … RETURNING id) INSERT …`, MySQL in a few of one transaction.
 
+## Several tables at once
+
+An order is paid, and its goods leave the stock. One statement does both:
+
+::: code-group
+
+```php [Objects]
+$rows = (new Rows())->from($orders)
+    ->from($items, $items->order_id->equals($orders->id))
+    ->from($products, $products->id->equals($items->product_id))
+    ->where($orders->status->equals('new'));
+
+$paid = $rows
+    ->update($orders, ['status' => 'paid'])
+    ->update($products, ['stock' => $products->stock->minus($items->quantity)]);
+```
+
+```php [A string]
+$paid = Sql::statement("
+    UPDATE {$orders} o
+    JOIN {$items} i ON i.order_id = o.id
+    JOIN {$products} p ON p.id = i.product_id
+    SET o.status = 'paid', p.stock = p.stock - i.quantity
+    WHERE o.status = 'new'
+");
+```
+
+:::
+
+```php
+echo $db->execute($paid);     // the rows of all the tables: an order and two products
+```
+```text
+3
+```
+
+- Of each table its rows among `$rows` are changed, each once: an order of two goods is one order.
+- Every value is what it was before the statement, in whatever order the tables are named.
+- Two different values for one row are an error of the database, not one of them by chance. Several rows are summed by [`correlate()`](./subqueries#values-of-related-rows).
+
+`$rows->delete($items, $orders)` deletes from both, `DELETE i, o FROM … JOIN …` in a string. In MySQL the tables need a key.
+
 ## Merge
 
 One table is brought in line with another: what is in both is updated or deleted, what is only in the second is inserted.

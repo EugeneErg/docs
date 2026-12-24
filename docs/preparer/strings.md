@@ -53,6 +53,21 @@ ORDER BY "t1"."id"
 
 A part built of objects, as the condition here, and a part written in SQL are of one query.
 
+A table may stand twice, under two names:
+
+```php
+$query = Sql::select("
+    SELECT a.id, b.id AS next
+    FROM {$orders} a
+    JOIN {$orders} b ON b.user_id = a.user_id AND b.id = a.id + 1
+");
+```
+```json
+[
+  {"id":1,"next":2}
+]
+```
+
 ## Values
 
 A value is a parameter by its name, never a part of the text:

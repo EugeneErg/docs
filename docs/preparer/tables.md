@@ -115,7 +115,7 @@ $logs->column('at', Column::timestamp())->year();
 
 ## The same table twice
 
-An object stands in a query once. For the second time take a copy, it is a table of its own with the same columns:
+An object stands in a query of objects once. For the second time take a copy, it is a table of its own with the same columns:
 
 ```php
 use EugeneErg\Preparer\Query\SelectQuery;

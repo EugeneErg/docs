@@ -122,7 +122,7 @@ $query = Sql::select("
     WITH RECURSIVE tree (id, depth) AS (
         SELECT s.id, 0 FROM {$sections} s WHERE s.id = 1
         UNION ALL
-        SELECT c.id, t.depth + 1 FROM {$sections->copy()} c JOIN tree t ON c.parent_id = t.id
+        SELECT c.id, t.depth + 1 FROM {$sections} c JOIN tree t ON c.parent_id = t.id
     )
     SELECT id, depth FROM tree ORDER BY depth
 ");

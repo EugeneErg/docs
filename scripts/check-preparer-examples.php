@@ -193,7 +193,7 @@ $runPage = static function (string $page, string $family, string $markdown) use 
         }
 
         if ($write && ($family === 'PostgreSQL' || $title === 'MySQL')) {
-            $replace[] = [$offset, strlen($body), $actual . "\n"];
+            $replace[] = [$offset, strlen($body), rtrim($actual) . "\n"];
         } elseif ($plain($actual) !== $plain($body)) {
             $fail("line $line is not\n$actual");
         }

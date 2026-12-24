@@ -89,7 +89,6 @@ Several workers take tasks and none of them takes one twice or waits for another
 ```php
 use EugeneErg\Preparer\Enum\LockMode;
 use EugeneErg\Preparer\Enum\LockWait;
-use EugeneErg\Preparer\Query\UpdateQuery;
 use EugeneErg\PreparerPdo\Connection;
 
 $rows = (new Rows(limit: 1))->from($orders)
@@ -104,7 +103,7 @@ $db->transaction(function (Connection $db) use ($next, $orders) {
 
     if ($id !== null) {
         // the work itself, then
-        $db->execute((new UpdateQuery($orders))->set(['status' => 'done'])->where($orders->id->equals($id)));
+        $db->execute((new Rows())->from($orders)->where($orders->id->equals($id))->update($orders, ['status' => 'done']));
     }
 });
 ```
@@ -117,15 +116,15 @@ A visit is added to the row of its day; the first one of a day makes the row:
 
 ```php
 use EugeneErg\Preparer\Ddl\CreateTable;
-use EugeneErg\Preparer\Query\InsertQuery;
 use EugeneErg\Preparer\Schema\Column;
 use EugeneErg\Preparer\Source\Table;
 
 $visits = new Table('visits', columns: ['day' => Column::date()->primaryKey(), 'n' => Column::integer()]);
 $db->execute(new CreateTable($visits));
 
-$visit = (new InsertQuery($visits))->set(['day' => new DateTimeImmutable('2026-04-01'), 'n' => 1]);
-$visit->onConflictUpdate(['day'], ['n' => $visits->n->plus(1)]);
+$visit = (new Rows())
+    ->insert($visits, ['day' => new DateTimeImmutable('2026-04-01'), 'n' => 1])
+    ->onConflictUpdate(['day'], ['n' => $visits->n->plus(1)]);
 
 $db->execute($visit);
 $db->execute($visit);
@@ -141,11 +140,10 @@ More: [Insert or update](./writing#insert-or-update).
 ## Clean a large table
 
 ```php
-use EugeneErg\Preparer\Query\DeleteQuery;
-
-$portion = (new DeleteQuery($visits, limit: 5000))
+$portion = (new Rows(limit: 5000))->from($visits)
     ->where($visits->day->less(new DateTimeImmutable('2026-01-01')))
-    ->orderBy($visits->day);
+    ->orderBy($visits->day)
+    ->delete($visits);
 
 while ($db->execute($portion) > 0) {
     // each portion is a transaction of its own, nobody waits long

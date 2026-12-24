@@ -15,7 +15,7 @@ use EugeneErg\Preparer\Sql;
 
 $rooms = new Table('rooms', columns: [
     'id' => Column::integer()->identity()->primaryKey(),
-    'options' => Column::json(),
+    'options' => Column::json(['beds' => Column::integer(), 'view' => Column::json(['sea' => Column::boolean()])]),
     'tags' => Column::array(Column::varchar(20)),
     'busy' => Column::range(Column::date()),
     'about' => Column::text(),
@@ -42,22 +42,22 @@ $db->execute(new InsertQuery($rooms, new Values(
 
 ## JSON
 
-`get()` goes into JSON; `number()`, `bool()` and `value()` take a value of a type out of it:
+What JSON holds is described as columns are, and read as they are:
 
 ::: code-group
 
 ```php [Objects]
 $rows = (new Rows())->from($rooms)
-    ->where($rooms->options->get('view')->get('sea')->bool());
+    ->where($rooms->options->view->sea);
 
-$query = new SelectQuery(['id' => $rooms->id, 'beds' => $rooms->options->get('beds')->number()->toInteger()], $rows);
+$query = new SelectQuery(['id' => $rooms->id, 'beds' => $rooms->options->beds], $rows);
 ```
 
 ```php [A string]
 $query = Sql::select("
-    SELECT id, CAST(options -> 'beds' AS integer) AS beds
-    FROM {$rooms}
-    WHERE CAST(options -> 'view' -> 'sea' AS boolean)
+    SELECT r.id, r.options.beds
+    FROM {$rooms} r
+    WHERE r.options.view.sea
 ");
 ```
 
@@ -69,7 +69,53 @@ $query = Sql::select("
 ]
 ```
 
-A value of another kind there fails, it is not NULL. The functions of the standard are there as well: `$rooms->options->path('beds')->value(SqlType::Integer)` is `JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)`.
+A member that is not there is NULL, one of another kind fails. The description says how JSON is read; what is written is not checked.
+
+A list of JSON is an array: one element is taken by its number, from 1, or all of them are made rows.
+
+```php
+use EugeneErg\Preparer\Source\Unnest;
+
+$carts = new Table('carts', columns: [
+    'id' => Column::integer()->primaryKey(),
+    'data' => Column::json(['items' => Column::array(Column::json(['name' => Column::text(), 'price' => Column::integer()]))]),
+]);
+$db->execute(new CreateTable($carts));
+$db->execute((new Rows())->insert($carts, [
+    'id' => 1,
+    'data' => Sql::json(['items' => [['name' => 'Tea', 'price' => 5], ['name' => 'Cup', 'price' => 7]]]),
+]));
+```
+
+::: code-group
+
+```php [Objects]
+$item = Unnest::of($carts->data->items);
+
+$query = (new Rows())->from($carts)->from($item)->select([
+    'name' => $item->value()->name,
+    'price' => $item->value()->price,
+    'first' => $carts->data->items->at(1)->name,
+]);
+```
+
+```php [A string]
+$query = Sql::select("
+    SELECT i.name, i.price, c.data.items[1].name AS first
+    FROM {$carts} c, UNNEST(c.data.items) AS i
+");
+```
+
+:::
+
+```json
+[
+  {"name":"Tea","price":5,"first":"Tea"},
+  {"name":"Cup","price":7,"first":"Tea"}
+]
+```
+
+What is not described is said where it is read, `$rooms->options->column('floor', Column::integer())`. The functions of the standard are there as well: `$rooms->options->path('beds')->value(SqlType::Integer)` is `JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)`.
 
 JSON can be made of rows. An order with its items as one row:
 

@@ -91,16 +91,15 @@ It is an action: called by itself, and may give back several values.
 
 ```php
 use EugeneErg\Preparer\Ddl\CreateProcedure;
-use EugeneErg\Preparer\Query\UpdateQuery;
 use EugeneErg\Preparer\Schema\DbProcedure;
 
 $take = new DbProcedure('take_from_stock',
     in: ['product' => Column::integer(), 'amount' => Column::integer()],
     out: ['rest' => Column::integer()],
     body: function ($args, $body) use ($products) {
-        $body->execute((new UpdateQuery($products))
-            ->set(['stock' => $products->stock->minus($args->amount)])
-            ->where($products->id->equals($args->product)));
+        $body->execute((new Rows())->from($products)
+            ->where($products->id->equals($args->product))
+            ->update($products, ['stock' => $products->stock->minus($args->amount)]));
 
         $body->set($args->rest, new SelectQuery(['stock' => $products->stock], (new Rows())->from($products)
             ->where($products->id->equals($args->product))));
@@ -133,7 +132,6 @@ What the database does with every row that is changed. A log of prices:
 use EugeneErg\Preparer\Ddl\CreateTable;
 use EugeneErg\Preparer\Ddl\CreateTrigger;
 use EugeneErg\Preparer\Enum\Change;
-use EugeneErg\Preparer\Query\InsertQuery;
 use EugeneErg\Preparer\Source\Table;
 
 $log = new Table('price_log', columns: [
@@ -144,14 +142,14 @@ $log = new Table('price_log', columns: [
 $db->execute(new CreateTable($log));
 
 $db->execute(new CreateTrigger('price', $products,
-    body: fn ($new, $old, $body) => $body->execute((new InsertQuery($log))->set([
+    body: fn ($new, $old, $body) => $body->execute((new Rows())->insert($log, [
         'product_id' => $new->id, 'was' => $old->price, 'became' => $new->price,
     ])),
     after: [Change::Update],
     when: fn ($new, $old) => $new->price->same($old->price)->not(),
 ));
 
-$db->execute((new UpdateQuery($products))->set(['price' => 5])->where($products->id->equals(1)));
+$db->execute((new Rows())->from($products)->where($products->id->equals(1))->update($products, ['price' => 5]));
 
 $query = new SelectQuery($log->all(), $log);
 ```

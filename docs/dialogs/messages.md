@@ -25,6 +25,10 @@ A press gives the enum or a `Choice` with the value. One may also write the labe
 
 After the answer the buttons are taken away. `afterAnswer(AfterAnswer::ShowChosen)` writes the answer in place of them, `Keep` leaves them.
 
+## An answer to a message
+
+`Message::text('In the area of the city only.')->asReply()` quotes the message of the person. It helps in a group, where several talk at once. After a press of a button there is nothing to quote, and it changes nothing.
+
 ## What does not fit
 
 Every messenger has limits, and [its channel](./channels) names them. The library lays a message out within them:

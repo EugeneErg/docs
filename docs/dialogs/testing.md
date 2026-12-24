@@ -15,7 +15,8 @@ Talk::with(new PizzaScenario($shop))
 
 - `wait('PT1H')` moves the time, and reminders come.
 - `undelivered()` says that the question has not come.
-- `assertAsked()`, `assertSaid()`, `assertClosed()`, `assertPassed()` look at where it is.
+- `answerPassed(new AskSize(7), Size::Small)` answers an earlier question.
+- `assertAsked()`, `assertSaid()`, `assertClosed()`, `assertPassed()` look at where it is; `isGoing()` and `stepName()` tell it without an assertion.
 - Instead of phrases it says their keys; `texts($texts, 'ru')` gives the real ones.
 
 ## A walk through everything
@@ -41,6 +42,8 @@ It finds:
 - keys without a translation, if your texts throw on an unknown key.
 
 `$found->changes` tells which messages look otherwise in a channel, `$found->messages` has all of them: the texts can be read without going through the talk. Give it stubs, not a real shop: it calls the methods many times.
+
+A scenario that gathers a list has no end of states. The walk stops after 2000 of them; `atMost(200)` makes it shorter.
 
 ## A rehearsal
 

@@ -89,6 +89,28 @@ new Outbox($engine, $storage, $channels, $clock, lease: new DateInterval('PT5M')
 
 A method throws: all is rolled back, `receive()` throws too, and the messenger repeats the webhook. After the third failure the event is put aside with `OutcomeStatus::Failed` and the last exception, so that one bad message does not lock the bot for ever. The dialog stays on its question.
 
+## What to look at
+
+Nothing of it is thrown, so write it to a log yourself:
+
+| | |
+|---|---|
+| `Delivery::$exceptions`, `Tick::$exceptions` | it will be tried again by itself |
+| `Delivery::$rejected` | pairs of a message and a `Rejected`: it will never come to the person, and `Rejected::$details` says why |
+| `Outcome::$exception` | the event was put aside, or a model has failed |
+
+What is thrown has `DialogsExceptionInterface`:
+
+| Exception | When | What to do |
+|---|---|---|
+| `InvalidScenariosException` | `Scenarios` is created | correct the scenarios: all mistakes are in the text |
+| `DeadOptionException` | a question has a button no method takes | add a method, or take the button away |
+| `DataException` | the data of a step, a start or a result cannot be stored or read | see [Changing a scenario](./versions) |
+| `UnknownNameException` | there is no class for a start or for a stored name | add the scenario to `Scenarios`, or name the old one in `was` |
+| `TooManyScenariosException` | scenarios pass a person to each other without end | break the circle |
+| `UnknownChannelException` | `Outbox` has no channel with the name of `Chat::$channel` | add it |
+| `ForgedRequestException` | a receiver does not trust a request | answer 403 |
+
 ## Several messengers
 
 ```php

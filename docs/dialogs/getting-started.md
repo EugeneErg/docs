@@ -6,94 +6,148 @@
 composer require eugene-erg/dialogs
 ```
 
-PHP 8.3 or newer and a [PSR-20](https://www.php-fig.org/psr/psr-20/) clock, for example `symfony/clock`. Until 1.0 a minor version may change what is public.
+PHP 8.3 or newer with `mbstring`, and a [PSR-20](https://www.php-fig.org/psr/psr-20/) clock, for example `symfony/clock`. Until 1.0 a minor version may change what is public; 0.3 does not read the dialogs of 0.2.
 
-## A step
+## Steps
 
-A step is a question and its data. It has no text: the texts live in the channel.
+A step is a question and all that is known by the time it is asked. The answers to choose from are an enum with labels:
 
 ```php
-use EugeneErg\Dialogs\Scenario\StepInterface;
+use EugeneErg\Dialogs\Attributes\Step;
+use EugeneErg\Dialogs\Contracts\{LabelInterface, StepInterface};
+use EugeneErg\Dialogs\Message\Message;
 
+enum Size: string implements LabelInterface
+{
+    case Small = '30';
+    case Big = '40';
+
+    public function label(): string
+    {
+        return $this->value . ' cm';
+    }
+}
+
+#[Step('pizza.size')]
 final readonly class AskSize implements StepInterface
 {
-    public static function fromArray(array $data): self
+    public function __construct(public int $pizza)
     {
-        return new self();
     }
 
-    public function jsonSerialize(): array
+    public function message(): Message
     {
-        return [];
+        return Message::text('What size?')->choices(...Size::cases());
     }
 }
 
+#[Step('pizza.address')]
 final readonly class AskAddress implements StepInterface
 {
-    public function __construct(public string $size)
+    public function __construct(public int $pizza, public Size $size)
     {
     }
 
-    public static function fromArray(array $data): self
+    public function message(): Message
     {
-        return new self($data['size']);
-    }
-
-    public function jsonSerialize(): array
-    {
-        return ['size' => $this->size];
+        return Message::text("A pizza of {$this->size->label()}. Where to?");
     }
 }
 ```
 
-## A scenario
+The name in `#[Step]` goes to the database: a class may be renamed, a name may not.
+
+## The scenario
+
+It begins with a start and ends with a result. Both are classes of yours:
 
 ```php
-use EugeneErg\Dialogs\Chat;
-use EugeneErg\Dialogs\Scenario\{Ask, Finish, ScenarioInterface, Transition, Turn};
+use EugeneErg\Dialogs\Attributes\{Result, Scenario};
+use EugeneErg\Dialogs\Contracts\ResultInterface;
+use EugeneErg\Dialogs\Transition\Repeat;
 
-final readonly class PizzaScenario implements ScenarioInterface
+final readonly class PizzaStart
 {
-    public static function steps(): array
+    public function __construct(public int $pizza)
     {
-        return ['size' => AskSize::class, 'address' => AskAddress::class];
+    }
+}
+
+#[Result('pizza.ordered')]
+final readonly class Ordered implements ResultInterface
+{
+    public function __construct(public int $pizza, public Size $size, public string $address)
+    {
     }
 
-    public function start(Chat $chat, array $context): Transition
+    public function message(): Message
     {
-        return new Ask(new AskSize());
+        return Message::text('We are cooking!');
+    }
+}
+
+#[Scenario('pizza')]
+final readonly class PizzaScenario
+{
+    public function start(PizzaStart $start): AskSize
+    {
+        return new AskSize($start->pizza);
     }
 
-    public function answer(Turn $turn): Transition
+    public function size(AskSize $step, Size $size): AskAddress
     {
-        $text = $turn->message->text ?? '';
+        return new AskAddress($step->pizza, $size);
+    }
 
-        if ($turn->step instanceof AskAddress) {
-            return new Finish(['size' => $turn->step->size, 'address' => $text]);
-        }
-
-        return in_array($text, ['30', '40'], true) ? new Ask(new AskAddress($text)) : new Ask(new AskSize());
+    public function address(AskAddress $step, string $address): Ordered|Repeat
+    {
+        return mb_strlen($address) < 5
+            ? new Repeat('Is it a real address?')
+            : new Ordered($step->pizza, $step->size, $address);
     }
 }
 ```
 
-What the person has chosen travels in the next step: the scenario itself remembers nothing.
+The names of the methods mean nothing; the types say all. Whatever the person writes in place of a size, the question is asked again: there is no method for it.
+
+## Try it
+
+No messenger and no database are needed:
+
+```php
+use EugeneErg\Dialogs\Testing\Talk;
+
+Talk::with(new PizzaScenario())
+    ->start(new PizzaStart(7))
+    ->say('hm')
+    ->assertAsked(new AskSize(7))
+    ->press(Size::Big)
+    ->say('Main street, 5')
+    ->assertResult(new Ordered(7, Size::Big, 'Main street, 5'));
+```
 
 ## Run it
 
 A router says which message starts what:
 
 ```php
-use EugeneErg\Dialogs\{IncomingMessage, RouterInterface, Start};
+use EugeneErg\Dialogs\Contracts\RouterInterface;
+use EugeneErg\Dialogs\Incoming;
+use EugeneErg\Dialogs\Routing\Open;
 
 final readonly class Router implements RouterInterface
 {
-    public function command(IncomingMessage $message): ?Start
+    public function command(Incoming $message): ?Open
     {
-        return $message->text === '/order' ? new Start('pizza') : null;
+        return $message->text() === '/order' ? new Open(new PizzaStart(7)) : null;
     }
 
-    public function fallback(IncomingMessage $message): ?Start
+    public function reply(ResultInterface $about, Incoming $message): ?Open
+    {
+        return null;
+    }
+
+    public function other(Incoming $message): ?Open
     {
         return null;
     }
@@ -101,30 +155,32 @@ final readonly class Router implements RouterInterface
 ```
 
 ```php
-use EugeneErg\Dialogs\{Engine, OutcomeStatus};
-use EugeneErg\Dialogs\Outbox\Outbox;
-use EugeneErg\Dialogs\Scenario\Scenarios;
+use EugeneErg\Dialogs\{Engine, Outbox, Scenarios};
 
-$scenarios = new Scenarios(['pizza' => new PizzaScenario()]);
-$engine = new Engine($scenarios, $storage, new Router(), $clock);
-$outbox = new Outbox($storage, $scenarios, ['telegram' => $telegramChannel], $clock);
+$engine = new Engine(new Scenarios([PizzaScenario::class]), $storage, $clock, new Router());
+$outbox = new Outbox($engine, $storage, ['telegram' => $channel], $clock);
 
 // a webhook
-$chat = new Chat('telegram', (string) $chatId);
-$outcome = $engine->receive(new IncomingMessage($chat, (string) $messageId, $clock->now(), $text));
-$outbox->deliver($chat);
+foreach ($receiver->read($request) as $message) {
+    $outcome = $engine->receive($message);
+    $outbox->answer($message);
 
-if ($outcome->status === OutcomeStatus::Finished) {
-    $orders->create($outcome->dialog->result); // ['size' => '40', 'address' => …]
+    if ($outcome->result instanceof Ordered) {
+        $kitchen->cook($outcome->result);
+    }
 }
+
+// every minute
+$engine->tick();
+$outbox->deliver();
 ```
 
-`$telegramChannel` is [a channel](./channels), `$storage` is [a storage](./storage). To see them at work, run [the example](https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in).
+`$storage` is [a storage](./storage), `$channel` and `$receiver` are [a channel](./channels) of the messenger. To see all of them at work, run [the example](https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in).
 
 ## Next
 
-- Wrong answers, going back, handing over to another script: [Scenarios and steps](./scenarios).
+- All the kinds of answers, going back, one scenario inside another: [Scenarios and steps](./scenarios).
+- Buttons, files, several languages: [Messages](./messages).
+- Reminders, payments, a blocked bot: [Time and events](./time).
 - Commands, replies, several dialogs at once: [Where a message goes](./routing).
-- Texts, buttons, failures of the network: [Channels and delivery](./channels).
-- What to keep and how to lock: [Storage](./storage).
 - The reference: [the readme of the package](/dialogs/packages/dialogs).

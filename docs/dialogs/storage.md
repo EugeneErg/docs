@@ -1,76 +1,83 @@
 # Storage
 
-`DialogStorageInterface` keeps dialogs, `OutboxStorageInterface` gives messages to senders. One class can be both; they use the same tables.
+The library has no storage of its own, only contracts and tests for them:
 
-| Table | What it has |
+| | |
 |---|---|
-| messages | channel, address, id: those handled already, unique |
-| dialogs | id, chat, scenario, context, status, question, result, times |
-| outgoing | id, chat, dialog, scenario, step, data, reply to, leased until, id in the messenger, done at |
+| `StorageInterface` | dialogs, messages, events, invitations |
+| `OutboxStorageInterface` | gives messages to those who send them |
+| `ForgetInterface` | [deletes](./privacy) what is no longer needed; the engine never calls it |
+
+One class can be all three. States and messages are JSON strings, a storage does not look into them.
 
 ## What the engine relies on
 
 - **`atomically()`** is a transaction with a lock of the chat. In PostgreSQL:
 
   ```sql
-  SELECT pg_advisory_xact_lock(hashtext(:channel || '|' || :address));
+  SELECT pg_advisory_xact_lock(hashtextextended(:channel || '|' || :address, 0));
   ```
 
-- **`remember()`** is true for one of two requests only:
-
-  ```sql
-  INSERT INTO messages (channel, address, id) VALUES (:channel, :address, :id) ON CONFLICT DO NOTHING;
-  ```
-
-- **`findActive()`** has the last changed dialog first. Order by a number that grows with every change: two changes in one second are common.
+  When the database gives up because of a conflict, try again inside: an exception that comes out counts as a failure of the event.
+- **`countFailure()`** is outside of it: the count must outlive the rollback.
+- **`findActive()`** has the last saved dialog first. Order by a number that grows with every change: two changes in one moment are common.
 - **`lease()`** gives a message to one worker, and never one that has an earlier unsent message in its chat:
 
   ```sql
-  UPDATE outgoing SET leased_until = :until WHERE id = (
-      SELECT id FROM outgoing AS message
-      WHERE done_at IS NULL AND (leased_until IS NULL OR leased_until <= :now)
+  UPDATE messages SET hidden_until = :until WHERE id = (
+      SELECT id FROM messages AS message
+      WHERE finished_at IS NULL AND (hidden_until IS NULL OR hidden_until <= :now)
           AND NOT EXISTS (
-              SELECT 1 FROM outgoing AS earlier
-              WHERE earlier.done_at IS NULL AND earlier.position < message.position
+              SELECT 1 FROM messages AS earlier
+              WHERE earlier.finished_at IS NULL AND earlier.position < message.position
                   AND earlier.channel = message.channel AND earlier.address = message.address
           )
-      ORDER BY position LIMIT 1
+      ORDER BY created_at, position LIMIT 1
       FOR UPDATE SKIP LOCKED
-  ) RETURNING *;
+  ) RETURNING id;
   ```
+
+- **`takeInvitation()`** gives an invitation to one, though two may ask from two chats, where the lock of a chat does not help: `DELETE … RETURNING *`.
 
 ## Checking yours
 
-Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:
+`StoragePromises` is a trait for PHPUnit with all of it, also with four processes at the same moment (they need `pcntl` and `posix`):
 
 ```php
-use EugeneErg\Dialogs\Outbox\OutboxStorageInterface;
-use EugeneErg\Dialogs\Storage\DialogStorageInterface;
-use EugeneErg\Dialogs\Testing\DialogStoragePromises;
-use PHPUnit\Framework\TestCase;
-
 final class DatabaseDialogsTest extends TestCase
 {
-    use DialogStoragePromises;
+    use StoragePromises;
 
-    protected function storage(): DialogStorageInterface
+    protected function storage(): StorageInterface
     {
-        return $this->dialogs; // the tables are empty before every test
+        return $this->storage; // the tables are empty before every test
+    }
+
+    protected function storageOfAnotherProcess(): StorageInterface
+    {
+        return new DatabaseDialogs($this->connect()); // a connection of its own
     }
 
     protected function outbox(): OutboxStorageInterface
     {
-        return $this->dialogs;
+        return $this->storage;
+    }
+
+    protected function outboxOfAnotherProcess(): OutboxStorageInterface
+    {
+        return new DatabaseDialogs($this->connect());
+    }
+
+    protected function cleaner(): ForgetInterface
+    {
+        return $this->storage;
     }
 }
 ```
 
-The lock of a chat it cannot check, as that takes two processes: [the test of the example](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php) runs eight over the same messages.
+## Two to copy
 
-## One to copy
+- [SqliteDialogs](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php) of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot.
+- [SqlStorage](https://github.com/EugeneErg/dialogs/blob/main/tests/Support/SqlStorage.php) of our own tests: SQLite and PostgreSQL. The tests of the library run over both.
 
-[SqliteDialogs](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php) implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages.
-
-## Cleaning
-
-Messages handled need to be kept for as long as the messenger may repeat them, a few days. Sent messages are needed while their dialog is active: replies find it by them.
+We have not tried MySQL. It needs another lock and has no `RETURNING`.

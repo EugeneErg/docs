@@ -1,0 +1,216 @@
+# Joins and subqueries
+
+In SQL a value of a subquery is given a name inside, is listed there, and is read by that name outside, through every level in between. Here you name the value itself, wherever it lives, and the compiler carries it up.
+
+## Join
+
+`from()` takes a source, then a condition, then how to join. Inner is the default:
+
+```php
+use EugeneErg\Preparer\Enum\JoinType;
+use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Sql;
+
+$query = (new SelectQuery())
+    ->from($users)
+    ->from($orders, $orders->user_id->equals($users->id), JoinType::Left)
+    ->orderBy($users->id)->orderBy($orders->id)
+    ->select(['name' => $users->name, 'total' => $orders->total]);
+```
+```json
+[
+  {"name":"Ann","total":"100.00"},
+  {"name":"Ann","total":"50.00"},
+  {"name":"Ann","total":"20.00"},
+  {"name":"Bob","total":"70.00"},
+  {"name":"Eve","total":null}
+]
+```
+
+`Left`, `Right`, `Full`, `Inner`, and one more, `Correlate`, below. `FULL JOIN` works in MySQL as well.
+
+## Read a query
+
+A query is a source as a table is. Its columns need no list:
+
+::: code-group
+
+```php [Objects]
+$paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
+
+$query = (new SelectQuery())
+    ->from($users)
+    ->from($paid, $orders->user_id->equals($users->id))
+    ->orderBy($orders->id)
+    ->select(['name' => $users->name, 'total' => $orders->total]);
+```
+
+```php [A string]
+$query = Sql::select("
+    SELECT u.name, x.total
+    FROM {$users} u
+    JOIN (FROM {$orders} o WHERE o.status = 'paid') x ON x.user_id = u.id
+    ORDER BY x.id
+");
+```
+
+:::
+
+```sql [PostgreSQL]
+SELECT "t1"."name" AS "name", "t2"."c1" AS "total"
+FROM "users" AS "t1"
+INNER JOIN (SELECT "t3"."total" AS "c1", "t3"."user_id" AS "c2", "t3"."id" AS "c3" FROM "orders" AS "t3" WHERE "t3"."status" = 'paid') AS "t2" ON "t2"."c2" = "t1"."id"
+ORDER BY "t2"."c3"
+```
+
+`$orders->total` lives in the subquery and is used outside of it. The column `"c2"` was made for it by the compiler, and would be made at each level if there were three.
+
+## Values of related rows
+
+To join is to multiply: an order with five items is five rows, and a sum over them counts it five times. `correlate()` attaches the rows of each parent without that. It neither removes parents nor repeats them; what is taken of the attached rows is one value for each parent:
+
+::: code-group
+
+```php [Objects]
+$q = (new SelectQuery())->from($orders);
+$lines = $q->correlate($items, $items->order_id->equals($orders->id));
+
+$query = $q->orderBy($orders->id)->select([
+    'id' => $orders->id,
+    'lines' => $lines->count(),
+    'pieces' => $lines->sum($items->quantity),
+]);
+```
+
+```php [A string]
+$query = Sql::select("
+    SELECT o.id, i.count() AS lines, i.sum(i.quantity) AS pieces
+    FROM {$orders} o
+    CORRELATE {$items} i ON i.order_id = o.id
+    ORDER BY o.id
+");
+```
+
+:::
+
+```json
+[
+  {"id":1,"lines":2,"pieces":"15"},
+  {"id":2,"lines":1,"pieces":"1"},
+  {"id":3,"lines":1,"pieces":"2"},
+  {"id":4,"lines":0,"pieces":null}
+]
+```
+
+Take as many of them as needed: orders and items and letters of one user stand side by side and do not multiply each other.
+
+### The last one
+
+A limit of 1 makes it one row, and its columns can be read:
+
+```php
+$q = (new SelectQuery())->from($users);
+$q->correlate(
+    (new SelectQuery(limit: 1))->from($orders)->where($orders->user_id->equals($users->id))->orderBy($orders->created_at, desc: true),
+);
+
+$query = $q->orderBy($users->id)->select(['name' => $users->name, 'last' => $orders->id, 'at' => $orders->created_at]);
+```
+```sql [PostgreSQL]
+SELECT "t1"."name" AS "name", "t2"."c1" AS "last", "t2"."c2" AS "at"
+FROM "users" AS "t1"
+LEFT JOIN LATERAL (SELECT "t3"."id" AS "c1", "t3"."created_at" AS "c2" FROM "orders" AS "t3" WHERE "t3"."user_id" = "t1"."id" ORDER BY "t3"."created_at" DESC LIMIT 1) AS "t2" ON TRUE
+ORDER BY "t1"."id"
+```
+```json
+[
+  {"name":"Ann","last":4,"at":"2026-05-02 08:45:00"},
+  {"name":"Bob","last":3,"at":"2026-04-03 15:30:00"},
+  {"name":"Eve","last":null,"at":null}
+]
+```
+
+`LATERAL` was not asked for: the compiler sees that the subquery reads the user next to it.
+
+### Is there any
+
+```php
+$q = (new SelectQuery())->from($users);
+$own = $q->correlate($orders, $orders->user_id->equals($users->id));
+
+$query = $q->where($own->exists()->not())->select(['name' => $users->name]);
+```
+```sql [PostgreSQL]
+SELECT "t1"."name" AS "name"
+FROM "users" AS "t1"
+WHERE NOT EXISTS (SELECT 1 FROM "orders" AS "t3" WHERE "t3"."user_id" = "t1"."id")
+```
+
+`$own->some($condition)` and `$own->every($condition)` ask of the rows, too. Their answer is yes or no, never "unknown": a NULL is no match. SQL's `NOT IN` and `ALL` lose rows without a word there.
+
+## An aggregate of an aggregate
+
+An aggregate counts the rows of the query it is asked of. So two levels are two queries. The largest number of orders one user has:
+
+```php
+$byUser = (new SelectQuery())->from($orders)->groupBy($orders->user_id);
+$q = (new SelectQuery())->from($byUser);
+
+$query = $q->select(['most' => $q->max($byUser->count()), 'average' => $q->avg($byUser->count())->round(1)]);
+```
+```sql [PostgreSQL]
+SELECT MAX("t1"."c1") AS "most", ROUND(CAST(AVG("t1"."c1") AS numeric), 1) AS "average"
+FROM (SELECT COUNT(*) AS "c1" FROM "orders" AS "t2" GROUP BY "t2"."user_id") AS "t1"
+```
+
+## One value
+
+A query of one column stands for a value by `value()`:
+
+```php
+$all = $orders->copy();
+$q = (new SelectQuery())->from($all);
+$average = $q->select(['a' => $q->avg($all->total)])->value();
+
+$query = (new SelectQuery())->from($orders)->where($orders->total->greater($average))->select(['id' => $orders->id]);
+```
+```sql [PostgreSQL]
+SELECT "t1"."id" AS "id"
+FROM "orders" AS "t1"
+WHERE "t1"."total" > (SELECT AVG("t3"."total") AS "a" FROM "orders" AS "t3")
+```
+
+And a list for `in()` is a query of one column as it is:
+
+```php
+$paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
+
+$query = (new SelectQuery())->from($users)
+    ->where($users->id->in($paid->select(['id' => $orders->user_id])))
+    ->select(['name' => $users->name]);
+```
+
+## What is refused
+
+Where a query can be read in two ways, the compiler says so and does not choose. A column beside an aggregate:
+
+```php
+$q = (new SelectQuery())->from($orders);
+$q->select(['status' => $orders->status, 'n' => $q->count()]);
+
+$db->fetchAll($q->select(['status' => $orders->status, 'n' => $q->count()]));
+```
+```text
+[E5] Column "status". Add the value to groupBy() or aggregate it.
+```
+
+A table that is not in the query:
+
+```php
+$db->fetchAll((new SelectQuery())->from($orders)->select(['name' => $users->name]));
+```
+```text
+[E2] Field "name" belongs to a source that is not in the query. Add the source with from().
+```
+
+The codes are listed in [the rules of placement](https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md) (in Russian).

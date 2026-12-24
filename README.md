@@ -13,6 +13,7 @@ https://eugeneerg.github.io/docs/
 | Telegram Bot API client — a typed client for bots | [`docs/telegram`](docs/telegram) |
 | Auths — sign-in without a framework | [`docs/auths`](docs/auths) |
 | Dialogs — scripted dialogs in messengers | [`docs/dialogs`](docs/dialogs) |
+| Preparer — SQL queries as typed objects | [`docs/preparer`](docs/preparer) |
 
 Every product follows the same structure: [STRUCTURE.md](STRUCTURE.md). The products, their sidebars and their
 packages are listed once, in [`scripts/products.mjs`](scripts/products.mjs).
@@ -29,7 +30,9 @@ npm run structure                             # check every product against STRU
 ```
 
 Before publishing, CI also runs every PHP example of the OpenAPI pages against the released package:
-`php scripts/check-open-api-examples.php path/to/vendor/autoload.php`.
+`php scripts/check-open-api-examples.php path/to/vendor/autoload.php`. Those of the Preparer pages are run on PostgreSQL and
+MySQL, and the SQL and the rows shown under them are compared: `scripts/check-preparer-examples.php` (with `WRITE=1` it
+writes them).
 
 How the packages build on each other is never written by hand: `scripts/fetch-relations.mjs` (`npm run relations`)
 reads the `composer.json` of every package, for the panel of each package page and the map (`docs/map.md`). A

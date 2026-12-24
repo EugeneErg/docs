@@ -317,15 +317,55 @@ export const products = [
       ] },
     ],
   },
+  {
+    slug: 'preparer',
+    name: 'Preparer',
+    tagline: 'SQL queries as typed PHP objects, for PostgreSQL and MySQL',
+    repo: 'Preparer',
+    branch: 'master',
+    guide: [
+      { text: 'Queries', items: [
+        { link: 'tables', text: 'Tables' },
+        { link: 'selecting', text: 'Selecting' },
+        { link: 'subqueries', text: 'Joins and subqueries' },
+        { link: 'aggregates', text: 'Groups and windows' },
+        { link: 'combining', text: 'Combining queries' },
+        { link: 'writing', text: 'Changing rows' },
+        { link: 'strings', text: 'Queries as strings' },
+      ] },
+      { text: 'Values', items: [
+        { link: 'functions', text: 'Functions' },
+        { link: 'values', text: 'JSON, arrays and other types' },
+      ] },
+      { text: 'The database', items: [
+        { link: 'schema', text: 'The schema' },
+        { link: 'routines', text: 'Functions, procedures, triggers' },
+        { link: 'access', text: 'Users and rights' },
+      ] },
+      { text: 'In a program', items: [
+        { link: 'running', text: 'Running' },
+        { link: 'objects', text: 'Rows as objects' },
+        { link: 'databases', text: 'Two databases' },
+        { link: 'phpstan', text: 'PHPStan' },
+      ] },
+    ],
+    extras: [],
+    packages: [
+      { title: 'Core', packages: [
+        { slug: 'preparer', repo: 'Preparer', branch: 'master', name: 'eugeneerg/preparer', summary: 'A typed SQL query builder for PostgreSQL and MySQL: aliases, subqueries and correlation worked out by the compiler.' },
+      ] },
+      { title: 'Running', packages: [
+        { slug: 'preparer-pdo', guide: 'running', repo: 'preparer-pdo', name: 'eugeneerg/preparer-pdo', summary: 'Runs the queries of Preparer on PDO: PostgreSQL and MySQL, nested transactions, cursors, typed rows.' },
+        { slug: 'preparer-assert', guide: 'objects', repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
+      ] },
+    ],
+  },
 ];
 
 // Libraries with no section on the site yet. The map (docs/map.md) shows them with a link to GitHub; one that
 // gets a section moves to `products`. `core` marks a library that stands on its own, as the core of a product does;
 // `early` one that has no release yet.
 export const unlisted = [
-  { repo: 'Preparer', branch: 'master', name: 'eugeneerg/preparer', title: 'Preparer', core: true, summary: 'A typed SQL query builder for PostgreSQL and MySQL: aliases, subqueries and correlation worked out by the compiler.' },
-  { repo: 'preparer-pdo', name: 'eugeneerg/preparer-pdo', summary: 'Runs the queries of Preparer on PDO: PostgreSQL and MySQL, nested transactions, cursors, typed rows.' },
-  { repo: 'preparer-assert', branch: 'master', name: 'eugeneerg/preparer-assert', summary: 'Rows of a query as objects, built and checked by eugene-erg/assert.' },
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
   { repo: 'framework', name: 'eugene-erg/framework', summary: 'A PHP framework assembled from these libraries: explicit modules, the whole wiring checked before the first request, ready modules for the database, sync and signing in.' },

@@ -2,7 +2,7 @@
 # package pages follow the readmes of their repositories and the regex playground the latest releases. The pages
 # in other languages are written from their catalogs (i18n/), see bin/translate.php and language.yml.
 # Before the build: every product is checked against STRUCTURE.md, and every PHP example of the OpenAPI pages
-# is run against the released package.
+# and of the Preparer pages is run against the released packages.
 name: Deploy
 
 on:
@@ -36,8 +36,44 @@ jobs:
       - run: mkdir -p "$RUNNER_TEMP/open-api" && composer require --no-interaction --working-dir="$RUNNER_TEMP/open-api" eugene-erg/open-api
       - run: php scripts/check-open-api-examples.php "$RUNNER_TEMP/open-api/vendor/autoload.php"
 
+  preparer-examples:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: docs
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: docs
+          MYSQL_DATABASE: docs
+        ports: ['3306:3306']
+        options: --health-cmd "mysqladmin ping -pdocs" --health-interval 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, pdo_mysql
+          tools: composer
+      # the core from its repository: a release is there before Packagist has it
+      - run: |
+          mkdir -p "$RUNNER_TEMP/preparer" && cd "$RUNNER_TEMP/preparer"
+          composer init --no-interaction --name=docs/examples
+          composer config repositories.preparer vcs https://github.com/EugeneErg/Preparer
+          composer require --no-interaction eugeneerg/preparer eugeneerg/preparer-pdo eugeneerg/preparer-assert
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
+      - run: php scripts/check-preparer-examples.php "$RUNNER_TEMP/preparer/vendor/autoload.php"
+        env:
+          PREPARER_PG_DSN: pgsql:host=127.0.0.1;dbname=postgres;user=postgres;password=docs
+          PREPARER_MYSQL_DSN: mysql:host=127.0.0.1;dbname=docs;user=root;password=docs
+
   build:
-    needs: open-api-examples
+    needs: [open-api-examples, preparer-examples]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

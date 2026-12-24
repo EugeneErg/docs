@@ -1,0 +1,191 @@
+# Combining queries
+
+## Union
+
+`Union` puts the rows of several queries under each other. Columns meet by their names; one that a part has not is NULL there:
+
+::: code-group
+
+```php [Objects]
+use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Source\Union;
+use EugeneErg\Preparer\Sql;
+
+$all = new Union(
+    false,                    // true removes repeats, as UNION without ALL
+    (new SelectQuery())->from($users)->select(['kind' => Sql::value('user'), 'name' => $users->name]),
+    (new SelectQuery())->from($products)->select(['kind' => Sql::value('product'), 'name' => $products->name]),
+);
+
+$query = (new SelectQuery(limit: 4))->from($all)->orderBy($all->getString('name'))->select($all->all());
+```
+
+```php [A string]
+$query = Sql::select("
+    SELECT 'user' AS kind, name FROM {$users}
+    UNION ALL
+    SELECT 'product', name FROM {$products}
+    ORDER BY name
+    LIMIT 4
+");
+```
+
+:::
+
+```json
+[
+  {"kind":"user","name":"Ann"},
+  {"kind":"user","name":"Bob"},
+  {"kind":"product","name":"Coffee"},
+  {"kind":"product","name":"Cup"}
+]
+```
+
+`Union::intersect(true, $a, $b)` is what both have, `Union::except(true, $a, $b)` what only the first has.
+
+## The same rows twice
+
+You never write `WITH` for the sake of `WITH`: the compiler does, when a query is read more than once. You say what is meant:
+
+- `$q->copy()` is the same query counted once more;
+- `$q->reuse()` is the same rows read once more, for a query with something random in it.
+
+```php
+use EugeneErg\Preparer\Enum\JoinType;
+
+$paid = (new SelectQuery())->from($orders)->where($orders->status->equals('paid'));
+$next = $paid->copy();
+$later = $next->of($orders);          // the orders inside the copy
+
+$query = (new SelectQuery())
+    ->from($paid)
+    ->from($next, $later->user_id->equals($orders->user_id)->and($later->id->greater($orders->id)), JoinType::Left)
+    ->orderBy($orders->id)
+    ->select(['id' => $orders->id, 'next' => $later->id]);
+```
+```sql [PostgreSQL]
+WITH "w1" AS NOT MATERIALIZED (SELECT "t5"."id" AS "c1", "t5"."user_id" AS "c2" FROM "orders" AS "t5" WHERE "t5"."status" = 'paid') SELECT "t1"."c1" AS "id", "t3"."c1" AS "next"
+FROM "w1" AS "t1"
+LEFT JOIN "w1" AS "t3" ON ("t3"."c2" = "t1"."c2") AND ("t3"."c1" > "t1"."c1")
+ORDER BY "t1"."c1"
+```
+
+## A tree
+
+The only thing that needs `WITH RECURSIVE` has an object of its own: the first rows, and how to go from rows to the next ones.
+
+```php
+use EugeneErg\Preparer\Ddl\CreateTable;
+use EugeneErg\Preparer\Query\InsertQuery;
+use EugeneErg\Preparer\Schema\Column;
+use EugeneErg\Preparer\Source\Recursive;
+use EugeneErg\Preparer\Source\Table;
+use EugeneErg\Preparer\Source\Values;
+
+$sections = new Table('sections', columns: [
+    'id' => Column::integer()->primaryKey(),
+    'parent_id' => Column::integer()->nullable(),
+    'name' => Column::varchar(50),
+]);
+$db->execute(new CreateTable($sections));
+$db->execute(new InsertQuery($sections, new Values(
+    ['id' => 1, 'parent_id' => null, 'name' => 'Kitchen'],
+    ['id' => 2, 'parent_id' => 1, 'name' => 'Dishes'],
+    ['id' => 3, 'parent_id' => 2, 'name' => 'Cups'],
+)));
+```
+
+::: code-group
+
+```php [Objects]
+$tree = Recursive::of(
+    (new SelectQuery())->from($sections)->where($sections->id->equals(1))
+        ->select(['id' => $sections->id, 'depth' => Sql::value(0)]),
+    function (Recursive $tree) use ($sections) {
+        $child = $sections->copy();
+
+        return (new SelectQuery())->from($child)->from($tree, $child->parent_id->equals($tree->getInteger('id')))
+            ->select(['id' => $child->id, 'depth' => $tree->getInteger('depth')->plus(1)]);
+    },
+);
+$query = (new SelectQuery())->from($tree)->orderBy($tree->getInteger('depth'))
+    ->select(['id' => $tree->getInteger('id'), 'depth' => $tree->getInteger('depth')]);
+```
+
+```php [A string]
+$query = Sql::select("
+    WITH RECURSIVE tree (id, depth) AS (
+        SELECT s.id, 0 FROM {$sections} s WHERE s.id = 1
+        UNION ALL
+        SELECT c.id, t.depth + 1 FROM {$sections->copy()} c JOIN tree t ON c.parent_id = t.id
+    )
+    SELECT id, depth FROM tree ORDER BY depth
+");
+```
+
+:::
+
+```json
+[
+  {"id":1,"depth":0},
+  {"id":2,"depth":1},
+  {"id":3,"depth":2}
+]
+```
+
+## Rows of PHP
+
+An array is a source, too:
+
+```php
+$discounts = new Values(['category' => 'drinks', 'percent' => 10], ['category' => 'dishes', 'percent' => 25]);
+
+$query = (new SelectQuery())
+    ->from($products)
+    ->from($discounts, $discounts->getString('category')->equals($products->category))
+    ->orderBy($products->id)
+    ->select(['name' => $products->name, 'percent' => $discounts->getInteger('percent')]);
+```
+```json
+[
+  {"name":"Tea","percent":10},
+  {"name":"Coffee","percent":10},
+  {"name":"Cup","percent":25}
+]
+```
+
+## Days without rows
+
+A series of dates joined with the orders has the empty days as well:
+
+```php
+use EugeneErg\Preparer\Source\Series;
+
+$day = Series::dates(new DateTimeImmutable('2026-04-01'), new DateTimeImmutable('2026-04-04'), new DateInterval('P1D'));
+$q = (new SelectQuery())->from($day)->from($orders, $orders->created_at->to(Column::date())->equals($day->value()), JoinType::Left);
+
+$query = $q->groupBy($day->value())->orderBy($day->value())->select(['day' => $day->value(), 'orders' => $q->count($orders->id)]);
+```
+
+The same in a string:
+
+```php
+$query = Sql::select("
+    SELECT d.day, COUNT(o.id) AS orders
+    FROM GENERATE_SERIES(DATE '2026-04-01', DATE '2026-04-04', INTERVAL '1' DAY) AS d (day)
+    LEFT JOIN {$orders} o ON CAST(o.created_at AS date) = d.day
+    GROUP BY d.day
+    ORDER BY d.day
+");
+```
+
+```json
+[
+  {"day":"2026-04-01 00:00:00","orders":1},
+  {"day":"2026-04-02 00:00:00","orders":0},
+  {"day":"2026-04-03 00:00:00","orders":2},
+  {"day":"2026-04-04 00:00:00","orders":0}
+]
+```
+
+`Series::numbers(1, 10)` counts numbers.

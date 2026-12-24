@@ -3,6 +3,7 @@
 // browser. LIBRARY_FROM=<dir> takes them from local clones (<dir>/<repo>) instead.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { patiently } from './fetch.mjs';
 import { owner } from './products.mjs';
 
 const repos = ['RegularExpression', 'peg-parser', 'regex-grammar'];
@@ -16,7 +17,7 @@ async function json(url) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  const response = await fetch(url, { headers });
+  const response = await patiently(url, { headers });
 
   if (!response.ok) {
     throw new Error(`${url}: ${response.status}`);
@@ -49,7 +50,7 @@ async function remoteFiles(repo) {
   for (const item of tree.tree) {
     if (item.type === 'blob' && item.path.startsWith('src/') && item.path.endsWith('.php')) {
       const url = `https://raw.githubusercontent.com/${owner}/${repo}/${release.tag_name}/${item.path}`;
-      const response = await fetch(url);
+      const response = await patiently(url);
 
       if (!response.ok) {
         throw new Error(`${url}: ${response.status}`);

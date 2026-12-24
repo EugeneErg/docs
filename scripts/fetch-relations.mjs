@@ -3,6 +3,7 @@
 // the files from local clones (<dir>/<repo>) instead, as for the readmes.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { patiently } from './fetch.mjs';
 import { owner, packagesOf, products, unlisted } from './products.mjs';
 
 const local = process.env.READMES_FROM;
@@ -15,7 +16,7 @@ async function composer(repo, branch = 'main') {
   }
 
   const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/composer.json`;
-  const response = await fetch(url);
+  const response = await patiently(url);
 
   if (!response.ok) {
     throw new Error(`${url}: ${response.status}`);

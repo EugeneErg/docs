@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "The syntax tree"
+msgstr "A árvore de sintaxe"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read into a tree once, on first use, by a PEG grammar of the PCRE2 syntax."
+msgstr "Um padrão é lido em uma árvore uma única vez, no primeiro uso, por uma gramática PEG da sintaxe PCRE2."
+
+#. heading
+#, fuzzy
+msgid "Nodes"
+msgstr "Nós"
+
+#. paragraph
+#, fuzzy
+msgid "The tree is made of immutable nodes in <code>EugeneErg\\RegularExpression\\Syntax\\Nodes</code>:"
+msgstr "A árvore é composta por nós imutáveis em <code>EugeneErg\\RegularExpression\\Syntax\\Nodes</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Node"
+msgstr "Nó"
+
+#. table cell
+#, fuzzy
+msgid "Stands for"
+msgstr "Representa"
+
+#. table cell
+#, fuzzy
+msgid "the whole pattern: start options such as <code>(*UTF)</code>, the body, the groups"
+msgstr "o padrão inteiro: opções de início como <code>(*UTF)</code>, o corpo, os grupos"
+
+#. table cell
+#, fuzzy
+msgid "<code>Alternation</code> of <code>Sequence</code>s"
+msgstr "<code>Alternation</code> de <code>Sequence</code>s"
+
+#. table cell
+#, fuzzy
+msgid "one character, by code point"
+msgstr "um caractere, por ponto de código"
+
+#. table cell
+#, fuzzy
+msgid "<code>[…]</code>, with <code>Range</code> and <code>PosixClass</code> items; <code>ExtendedCharacterClass</code> for <code>(?[…])</code>"
+msgstr "<code>[…]</code>, com itens <code>Range</code> e <code>PosixClass</code>; <code>ExtendedCharacterClass</code> para <code>(?[…])</code>"
+
+#. table cell
+#, fuzzy
+msgid "a node with <code>min</code>, <code>max</code> (null for no limit) and greedy, lazy or possessive"
+msgstr "um nó com <code>min</code>, <code>max</code> (null para sem limite) e guloso, preguiçoso ou possessivo"
+
+#. table cell
+#, fuzzy
+msgid "capturing (number, name), non-capturing with options, atomic, branch reset, lookarounds, script runs, scan substrings"
+msgstr "capturando (número, nome), não capturando com opções, atômico, reset de ramificação, lookarounds, script runs, scan substrings"
+
+#. table cell
+#, fuzzy
+msgid "<code>(?(1)…|…)</code>, <code>(?(&lt;name&gt;)…)</code>, <code>(?(R)…)</code>, <code>(?(DEFINE)…)</code>, <code>(?(VERSION&gt;=10.4)…)</code>, assertion conditions"
+msgstr "<code>(?(1)…|…)</code>, <code>(?(&lt;name&gt;)…)</code>, <code>(?(R)…)</code>, <code>(?(DEFINE)…)</code>, <code>(?(VERSION&gt;=10.4)…)</code>, condições de asserção"
+
+#. paragraph
+#, fuzzy
+msgid "Each node writes itself back with <code>__toString()</code> and knows the fewest and the most characters it can match."
+msgstr "Cada nó escreve a si mesmo de volta com <code>__toString()</code> e sabe os caracteres mínimos e máximos que pode corresponder."
+
+#. heading
+#, fuzzy
+msgid "What is covered"
+msgstr "O que é coberto"
+
+#. paragraph
+#, fuzzy
+msgid "The PCRE2 syntax PHP uses: escapes in every form (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal or backreference by PCRE's rules), <code>\\Q…\\E</code>, classes with POSIX names, all quantifier forms, named groups in the three syntaxes, branch reset, relative references (resolved to numbers), recursion and subroutine calls, conditionals, verbs, callouts, start-of-pattern options, comments, and the <code>x</code> and <code>xx</code> modes — also switched on inside a pattern with <code>(?x)</code>. The <code>n</code> modifier (no auto capture) is honoured in numbering, and the PCRE2 10.43–10.47 additions are read too."
+msgstr "A sintaxe PCRE2 que o PHP usa: escapes em todas as formas (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal ou backreference pelas regras do PCRE), <code>\\Q…\\E</code>, classes com nomes POSIX, todas as formas de quantificador, grupos nomeados nas três sintaxes, reset de ramificação, referências relativas (resolvidas para números), recursão e chamadas de subrotina, condicionais, verbos, callouts, opções de início de padrão, comentários, e os modos <code>x</code> e <code>xx</code> — também ativados dentro de um padrão com <code>(?x)</code>. O modificador <code>n</code> (sem captura automática) é respeitado na numeração, e as adições do PCRE2 10.43–10.47 também são lidas."
+
+#. paragraph
+#, fuzzy
+msgid "Some syntax depends on the PCRE version: <code>{,3}</code> and spaces inside braces are quantifiers since 10.43 and text before. The installed version decides, or ask for one:"
+msgstr "Alguma sintaxe depende da versão do PCRE: <code>{,3}</code> e espaços dentro de chaves são quantificadores desde a 10.43 e texto anterior. A versão instalada decide, ou peça por uma:"
+
+#. heading
+#, fuzzy
+msgid "The canonical pattern"
+msgstr "O padrão canônico"
+
+#. paragraph
+#, fuzzy
+msgid "<code>normalize()</code> writes the pattern back from the tree: comments and extended-mode spaces dropped, escapes normalised (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), and a form that means the same in every mode:"
+msgstr "<code>normalize()</code> escreve o padrão de volta a partir da árvore: comentários e espaços do modo estendido removidos, escapes normalizados (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), e uma forma que significa o mesmo em todos os modos:"
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "Comprimentos"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters (bytes without <code>u</code>). A node alone knows little about a backreference or a recursion — 0 to unlimited — and <code>\\K</code> or <code>(*ACCEPT)</code> are not taken into account. The generator works the lengths out further, with groups' lengths for calls and backreferences."
+msgstr "Os comprimentos são em caracteres (bytes sem <code>u</code>). Um nó sozinho sabe pouco sobre uma backreference ou uma recursão — 0 a ilimitado — e <code>\\K</code> ou <code>(*ACCEPT)</code> não são levados em conta. O gerador calcula os comprimentos ainda mais, com os comprimentos dos grupos para chamadas e backreferences."
+
+#. heading
+#, fuzzy
+msgid "Checked against PCRE"
+msgstr "Verificado contra o PCRE"
+
+#. paragraph
+#, fuzzy
+msgid "The tests read the 3 000+ patterns of the PCRE2 test suite as normal and as extended patterns and check each one the installed PCRE compiles against PCRE itself:"
+msgstr "Os testes leem os 3 000+ padrões da suíte de testes do PCRE2 como padrões normais e estendidos e verificam cada um que o PCRE instalado compila contra o próprio PCRE:"
+
+#. list item
+#, fuzzy
+msgid "the groups are PCRE's groups;"
+msgstr "os grupos são os grupos do PCRE;"
+
+#. list item
+#, fuzzy
+msgid "the pattern written back compiles, reads back to itself, and matches each of the suite's 6 600 subjects exactly as the original;"
+msgstr "o padrão escrito de volta compila, lê de volta para si mesmo, e corresponde a cada um dos 6 600 assuntos da suíte exatamente como o original;"
+
+#. list item
+#, fuzzy
+msgid "every match is within the computed lengths."
+msgstr "cada correspondência está dentro dos comprimentos calculados."
+
+#. paragraph
+#, fuzzy
+msgid "They run on PCRE2 10.42 locally and on 10.47 in CI."
+msgstr "Eles rodam no PCRE2 10.42 localmente e no 10.47 no CI."
+
+#. heading
+#, fuzzy
+msgid "What a pattern matched, as a tree"
+msgstr "O que um padrão correspondeu, como uma árvore"
+
+#. paragraph
+#, fuzzy
+msgid "The tree above is of the pattern. With a recursive pattern one often wants the other tree: of the text it matched. PCRE says yes or no and forgets what the recursions found. <a href=\"/regex/packages/regex-grammar\">eugene-erg/regex-grammar</a> turns such a pattern into a parser whose named groups are the nodes:"
+msgstr "A árvore acima é do padrão. Com um padrão recursivo, muitas vezes se quer a outra árvore: do texto que ele correspondeu. O PCRE diz sim ou não e esquece o que as recursões encontraram. <a href=\"/regex/packages/regex-grammar\">eugene-erg/regex-grammar</a> transforma tal padrão em um parser cujos grupos nomeados são os nós:"
+
+#. paragraph
+#, fuzzy
+msgid "A grammar does not backtrack as PCRE does, so the two may read a text differently. <code>RegexGrammar::mismatches($pattern)</code> looks for such texts; put the longer branch first when it finds some. For a language you design from scratch, write the grammar for <a href=\"/regex/packages/peg-parser\">peg-parser</a> itself."
+msgstr "Uma gramática não faz backtrack como o PCRE faz, então as duas podem ler um texto de forma diferente. <code>RegexGrammar::mismatches($pattern)</code> procura por tais textos; coloque o ramo mais longo primeiro quando encontrar alguns. Para uma linguagem que você projeta do zero, escreva a gramática para o próprio <a href=\"/regex/packages/peg-parser\">peg-parser</a>."

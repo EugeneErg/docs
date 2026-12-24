@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "http-provider-icu-i18n-translator"
+msgstr "http-provider-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "What the HTTP translation providers of <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> share, so a fix lands in one place: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">DeepL</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">Google Cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">Azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">Amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">LibreTranslate</a>. An application takes one of them; this package comes along. It is for writing a provider of your own."
+msgstr "O que os provedores de tradução HTTP do <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> compartilham, para que uma correção seja aplicada em um só lugar: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">DeepL</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">Google Cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">Azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">Amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">LibreTranslate</a>. Um aplicativo usa um deles; este pacote acompanha. Serve para escrever um provedor próprio."
+
+#. heading
+#, fuzzy
+msgid "The HTTP client"
+msgstr "O cliente HTTP"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\HttpJsonClient</code> sends through any <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> client and decodes the JSON answer: <code>post()</code> (JSON), <code>postRaw()</code> (a body the caller signs), <code>postForm()</code>, <code>get()</code>. A provider names it after its service, so its errors say whose they are:"
+msgstr "<code>Http\\HttpJsonClient</code> envia por qualquer cliente <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> e decodifica a resposta JSON: <code>post()</code> (JSON), <code>postRaw()</code> (um corpo que o chamador assina), <code>postForm()</code>, <code>get()</code>. Um provedor o nomeia após seu serviço, para que seus erros digam de quem são:"
+
+#. list item
+#, fuzzy
+msgid "Temporary errors are asked again (<code>Http\\RetryPolicy</code>): 408, 429, 5xx and 529, and the throttling errors Amazon answers with 400 (by the error type). Waits double each time, the server's <code>Retry-After</code> wins, at most 30 s; <code>RetryPolicy::none()</code> turns retries off."
+msgstr "Erros temporários são solicitados novamente (<code>Http\\RetryPolicy</code>): 408, 429, 5xx e 529, e os erros de limitação que a Amazon responde com 400 (pelo tipo de erro). A espera dobra a cada vez, o <code>Retry-After</code> do servidor prevalece, no máximo 30 s; <code>RetryPolicy::none()</code> desativa as tentativas."
+
+#. list item
+#, fuzzy
+msgid "The message of an error answer is read in the shapes the services use (<code>Http\\ErrorAnswer</code>): Google and Azure <code>{\"error\": {\"message\"}}</code>, OAuth <code>{\"error\", \"error_description\"}</code>, LibreTranslate <code>{\"error\"}</code>, DeepL <code>{\"message\"}</code>, Amazon <code>{\"__type\", \"message\"}</code>. The type is kept in <code>TransportException::$errorType</code>."
+msgstr "A mensagem de uma resposta de erro é lida nos formatos que os serviços usam (<code>Http\\ErrorAnswer</code>): Google e Azure <code>{\"error\": {\"message\"}}</code>, OAuth <code>{\"error\", \"error_description\"}</code>, LibreTranslate <code>{\"error\"}</code>, DeepL <code>{\"message\"}</code>, Amazon <code>{\"__type\", \"message\"}</code>. O tipo é mantido em <code>TransportException::$errorType</code>."
+
+#. list item
+#, fuzzy
+msgid "Headers never get into exceptions: keys, tokens and signatures stay out of logs."
+msgstr "Cabeçalhos nunca entram em exceções: chaves, tokens e assinaturas ficam fora dos logs."
+
+#. heading
+#, fuzzy
+msgid "Placeholders"
+msgstr "Marcadores de posição"
+
+#. paragraph
+#, fuzzy
+msgid "A text provider gets arguments (and markup tags) as variables; <code>Markup\\PlaceholderCodecInterface</code> turns them into markup the service leaves untranslated, and back:"
+msgstr "Um provedor de texto recebe argumentos (e tags de marcação) como variáveis; <code>Markup\\PlaceholderCodecInterface</code> os transforma em marcação que o serviço deixa sem traduzir, e de volta:"
+
+#. table cell
+#, fuzzy
+msgid "Encodes <code>Hello, {0}!</code> as"
+msgstr "Codifica <code>Hello, {0}!</code> como"
+
+#. table cell
+#, fuzzy
+msgid "For"
+msgstr "Para"
+
+#. table cell
+#, fuzzy
+msgid "Google, Azure, Amazon, LibreTranslate (<code>translate=\"no\"</code> in HTML)"
+msgstr "Google, Azure, Amazon, LibreTranslate (<code>translate=\"no\"</code> em HTML)"
+
+#. table cell
+#, fuzzy
+msgid "DeepL (<code>tag_handling=xml</code>, <code>ignore_tags=x</code>)"
+msgstr "DeepL (<code>tag_handling=xml</code>, <code>ignore_tags=x</code>)"
+
+#. paragraph
+#, fuzzy
+msgid "The answer is read leniently: what the service did to the placeholders is checked by the translator, text by text, so one bad text of a request fails alone and goes to the next provider. The spaces around the source are kept, line breaks survive HTML, entities are decoded. <code>Markup\\Words::in($pattern)</code> tells whether a text has words at all; one of digits and punctuation is not worth a request."
+msgstr "A resposta é lida de forma tolerante: o que o serviço fez aos marcadores de posição é verificado pelo tradutor, texto por texto, então um texto ruim de uma requisição falha sozinho e vai para o próximo provedor. Os espaços ao redor da fonte são mantidos, quebras de linha sobreviv ao HTML, entidades são decodificadas. <code>Markup\\Words::in($pattern)</code> diz se um texto tem palavras ou não; um de dígitos e pontuação não vale uma requisição."
+
+#. heading
+#, fuzzy
+msgid "Languages"
+msgstr "Idiomas"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Languages\\LocaleMatcher</code> picks the closest code a service has for an ICU locale, case aside: by script (<code>sr_Latn</code> → <code>sr-Latn</code>), by region (<code>pt_PT</code> → <code>pt-PT</code>), else the language (<code>de_AT</code> → <code>de</code>), else a fallback of the service (<code>new LocaleMatcher(['en' =&gt; 'EN-US'])</code> for DeepL). Chinese is traditional in Hant or in Taiwan, Hong Kong and Macau (<code>zh-Hant</code>, else <code>zh-TW</code>), simplified otherwise (<code>zh-Hans</code>, <code>zh-CN</code>, <code>zh</code>). <code>LocaleMatcher::locale()</code> turns a code back into a locale."
+msgstr "<code>Languages\\LocaleMatcher</code> escolhe o código mais próximo que um serviço tem para um local ICU, sem diferenciar maiúsculas e minúsculas: por script (<code>sr_Latn</code> → <code>sr-Latn</code>), por região (<code>pt_PT</code> → <code>pt-PT</code>), senão o idioma (<code>de_AT</code> → <code>de</code>), senão um fallback do serviço (<code>new LocaleMatcher(['en' =&gt; 'EN-US'])</code> para DeepL). Chinês é tradicional em Hant ou em Taiwan, Hong Kong e Macau (<code>zh-Hant</code>, senão <code>zh-TW</code>), simplificado caso contrário (<code>zh-Hans</code>, <code>zh-CN</code>, <code>zh</code>). <code>LocaleMatcher::locale()</code> transforma um código de volta em um local."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Cache\\CachedValue</code> asks for a value (the language list) once per object, and once per TTL with a PSR-16 cache, so the processes of a web server share it."
+msgstr "<code>Cache\\CachedValue</code> solicita um valor (a lista de idiomas) uma vez por objeto, e uma vez por TTL com um cache PSR-16, para que os processos de um servidor web compartilhem."
+
+#. heading
+#, fuzzy
+msgid "Batches"
+msgstr "Lotes"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Batch\\Chunks</code> splits texts into requests a service takes: at most so many texts and so much size, the keys kept."
+msgstr "<code>Batch\\Chunks</code> divide textos em requisições que um serviço aceita: no máximo tantos textos e tanto tamanho, as chaves mantidas."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Batch\\Requests</code> answers a <code>TranslationRequest</code> with it, so a provider only says how to send a list of texts:"
+msgstr "<code>Batch\\Requests</code> responde a um <code>TranslationRequest</code> com ele, para que um provedor apenas diga como enviar uma lista de textos:"
+
+#. list item
+#, fuzzy
+msgid "Texts without words are not sent. With <code>contexts: true</code> (DeepL) texts of different contexts go in requests of their own."
+msgstr "Textos sem palavras não são enviados. Com <code>contexts: true</code> (DeepL) textos de contextos diferentes vão em requisições próprias."
+
+#. list item
+#, fuzzy
+msgid "When the service fails midway (its quota has run out), what it translated is kept and the rest goes to the next provider; when it translated nothing, its exception is thrown."
+msgstr "Quando o serviço falha no meio (sua cota acabou), o que ele traduziu é mantido e o restante vai para o próximo provedor; quando ele não traduziu nada, sua exceção é lançada."
+
+#. list item
+#, fuzzy
+msgid "A text missing in the answer fails alone."
+msgstr "Um texto ausente na resposta falha sozinho."
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "Testes"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versões suportadas"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versão"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Desde"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correções de bugs"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correções de segurança"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "até 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "até 2028-12-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "O que as linhas prometem, e como reportar uma vulnerabilidade: a <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">política de suporte</a> e a <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">política de segurança</a>."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licença"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

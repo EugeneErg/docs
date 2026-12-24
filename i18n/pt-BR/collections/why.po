@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Why typed collections"
+msgstr "Por que coleções tipadas"
+
+#. paragraph
+#, fuzzy
+msgid "A PHP array says nothing about what is in it. <code>array $users</code> may hold users, ids, <code>null</code>, or a user and an order, and every function that receives it either trusts the caller or checks again. PHPDoc (<code>list&lt;User&gt;</code>) helps static analysis, but nothing stops a wrong value at runtime, and nothing carries the rules of the domain: that an order has at least one line, that a cart has one line per product, that a transaction balances."
+msgstr "Um array PHP não diz nada sobre o que contém. <code>array $users</code> pode conter usuários, IDs, <code>null</code>, ou um usuário e um pedido, e toda função que o recebe confia no chamador ou verifica novamente. PHPDoc (<code>list&lt;User&gt;</code>) ajuda a análise estática, mas nada impede um valor incorreto em tempo de execução, e nada carrega as regras do domínio: que um pedido tem pelo menos um item, que um carrinho tem um item por produto, que uma transação está balanceada."
+
+#. paragraph
+#, fuzzy
+msgid "A collection class fixes both:"
+msgstr "Uma classe de coleção corrige ambos:"
+
+#. list item
+#, fuzzy
+msgid "<b>The type is checked when data enters.</b> <code>Users::of($order)</code> throws <code>InvalidElementType: Users[0] expects User, got Order.</code> The rest of the code never checks again."
+msgstr "<b>O tipo é verificado quando os dados entram.</b> <code>Users::of($order)</code> lança <code>InvalidElementType: Users[0] expects User, got Order.</code> O restante do código nunca verifica novamente."
+
+#. list item
+#, fuzzy
+msgid "<b>PHPStan knows it too.</b> <code>Users::of($order)</code> is an error before you run anything; <code>$users-&gt;first()</code> is a <code>User</code>; <code>$users-&gt;filter(...)</code> is still <code>Users</code>."
+msgstr "<b>O PHPStan também sabe.</b> <code>Users::of($order)</code> é um erro antes de executar qualquer coisa; <code>$users-&gt;first()</code> é um <code>User</code>; <code>$users-&gt;filter(...)</code> continua sendo <code>Users</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>The domain rules live with the data.</b> An invariant in <code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>remove()</code> and <code>slice()</code>, so no operation can produce a broken collection."
+msgstr "<b>As regras de domínio vivem com os dados.</b> Um invariante em <code>assertInvariants()</code> é executado para cada nova instância, incluindo os resultados de <code>filter()</code>, <code>remove()</code> e <code>slice()</code>, então nenhuma operação pode produzir uma coleção quebrada."
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing changes behind your back.</b> A collection passed to another function or stored in an object stays as it was. Every operation returns a new one."
+msgstr "<b>Nada muda às suas costas.</b> Uma coleção passada para outra função ou armazenada em um objeto permanece como estava. Toda operação retorna uma nova."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Quando não usá-lo"
+
+#. list item
+#, fuzzy
+msgid "<b>Hot loops over millions of scalars.</b> A collection is an object around an array; for raw number crunching, an array is faster. The numbers are in <a href=\"./performance\">Performance</a>."
+msgstr "<b>Laços quentes sobre milhões de scalares.</b> Uma coleção é um objeto em torno de um array; para processamento bruto de números, um array é mais rápido. Os números estão em <a href=\"./performance\">Performance</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>Data you only pass through.</b> A decoded JSON payload that goes straight into a template does not need a type."
+msgstr "<b>Dados que você apenas passa adiante.</b> Um payload JSON decodificado que vai direto para um template não precisa de um tipo."
+
+#. list item
+#, fuzzy
+msgid "<b>You need mutation.</b> These collections are immutable by design; there is no mutable variant."
+msgstr "<b>Você precisa de mutação.</b> Essas coleções são imutáveis por design; não há uma variante mutável."
+
+#. paragraph
+#, fuzzy
+msgid "How it compares with ramsey/collection, loophp/collection, noctud/collection and eboreum/collections: <a href=\"/collections/comparison\">Comparison</a>."
+msgstr "Como se compara com ramsey/collection, loophp/collection, noctud/collection e eboreum/collections: <a href=\"/collections/comparison\">Comparação</a>."

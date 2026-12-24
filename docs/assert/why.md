@@ -25,6 +25,7 @@ What it gives you:
 
 ## When not to use it
 
-- **National numbers of many countries.** Respect\Validation has more of them ready. Phone numbers, postal codes and the numbers of Russia are in [assert-countries](/assert/packages/countries).
+- **PHP below 8.3.** Assert needs it, and so do its packages.
+- **Only the arguments of functions.** If you check nothing else, webmozart/assert is enough. It depends on nothing, and it is a little faster than [assert-guard](/assert/guards).
 
 See the [comparison](/assert/comparison) with Respect\Validation, Laravel validation and webmozart/assert, with benchmarks.

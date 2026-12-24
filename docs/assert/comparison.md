@@ -17,6 +17,7 @@ Symfony Validator and Laravel validation are what most PHP applications already 
 | All failures at once | yes | yes | `assert()` | yes | no, stops at the first |
 | Failure as data | code, path, parameters | violations with path, code, parameters | a tree of exceptions | messages by field | an exception message |
 | Phone numbers and postal codes | [by country](/assert/packages/countries) | no | yes | no | no |
+| National numbers | [15, of 7 countries](./countries#national-numbers) | no | 12, of 6 countries | no | no |
 | Ready rules | ~80 | ~70 | 150+ | ~100 | ~90 |
 | Attributes on DTOs | [yes](./classes) | yes | no | no | no |
 | An object built from the data checked | [`hydrate()`](./classes#building-the-object) | with the Serializer, a second description | no | no | no |
@@ -71,4 +72,4 @@ The numbers depend on the machine; the scripts are in the repository, so you can
 ## When to pick something else
 
 - **You guard function arguments and check nothing else**: webmozart/assert depends on nothing and is faster by parts of a microsecond. [assert-guard](./guards) is for a project whose classes Assert checks already: one line too, and the same messages.
-- **You need the national numbers of many countries**: Respect\Validation has more of them. Phone numbers of any country, postal codes of 181 and the numbers of Russia are in [assert-countries](/assert/packages/countries).
+- **Your PHP is below 8.3**: Symfony Validator 7.4 runs on 8.2, and older versions of the others on older PHP.

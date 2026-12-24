@@ -3,8 +3,10 @@
 `eugene-erg/dialogs-telegram` is a channel for a bot of Telegram and a reader of its updates. It works through [our client of the Bot API](/telegram/).
 
 ```bash
-composer require eugene-erg/dialogs-telegram
+composer require eugene-erg/dialogs-telegram nyholm/psr7
 ```
+
+`nyholm/psr7` makes the requests of the client. Leave it out if your project has another implementation of PSR-17, that of Guzzle or Laminas for example.
 
 ```php
 use EugeneErg\DialogsTelegram\{TelegramChannel, TelegramReceiver, UpdateReader};

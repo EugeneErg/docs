@@ -46,7 +46,7 @@ Countries::postalCode(Assert::ref('zip'), 'DE');
 |---|---|---|
 | Phone | the length and the prefix, by Google's libphonenumber | whether somebody has the number |
 | Postal code | the form, in 181 countries and territories | whether the code is in use |
-| ИНН, ОГРН, СНИЛС | the check digits | whether the number was given to somebody |
+| National numbers | the check digits, and the date of birth where there is one | whether the number was given to somebody |
 
 A country without postal codes, or one whose codes the package does not know, takes any string: refusing a right code is worse than letting a wrong one by.
 
@@ -54,17 +54,31 @@ The value stays as it was sent. To keep phones in one form, format them with lib
 
 ## National numbers
 
-Only of Russia so far:
+Of seven countries, as attributes and as rules:
+
+| Country | Numbers |
+|---|---|
+| Brazil | `Cpf`, `Cnpj` (with the letters given since July 2026), `Cnh`, `Pis`, `NfeAccessKey` |
+| Finland | `Hetu` |
+| Netherlands | `Bsn` |
+| Poland | `Pesel`, `Nip`, `IdCard` |
+| Portugal | `Nif` |
+| Russia | `Inn`, `Ogrn`, `Snils` |
+| Spain | `Nif`: of a person (DNI, NIE) and of an entity |
 
 ```php
-use EugeneErg\AssertCountries\Attributes\Russia\{Inn, Ogrn, Snils};
+use EugeneErg\AssertCountries\Attributes\{Brazil, Spain};
+use EugeneErg\AssertCountries\Attributes\Russia\Inn;
+use EugeneErg\AssertCountries\Poland;
 use EugeneErg\AssertCountries\Russia\Holder;
 
-#[Inn(Holder::Organization)] public string $supplier,   // 10 digits; without the argument, 12 of a person too
-#[Ogrn] public string $ogrn,
-#[Snils] public string $snils,
+#[Brazil\Cnpj] public string $company,                 // "12.ABC.345/01DE-35"
+#[Spain\Nif] public string $nif,                       // "12345678Z", "A58818501"
+#[Inn(Holder::Organization)] public string $supplier,  // 10 digits; without the argument, 12 of a person too
+
+Poland::pesel(Assert::ref('pesel'));                   // the same as a rule
 ```
 
-They are strings: an ИНН may begin with a zero.
+They are strings: a number may begin with a zero. How each may be written, and what its check is based on, is in the [readme](/assert/packages/countries#other-countries).
 
 The number of another country, if its check is described somewhere, is welcome as an [issue](https://github.com/EugeneErg/assert-countries/issues). For one project, a [custom rule](./custom-rules) is enough.

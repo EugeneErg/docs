@@ -15,6 +15,7 @@ Assert alone checks data in PHP and builds objects from it. It needs no other pa
 | [Get rules or classes from an OpenAPI document](./open-api#from-a-document-to-the-code) | `assert-open-api` |
 | [Read the settings of an application from the environment](./environment) | `assert-env` |
 | [Build services and check their wiring](./container) | `assert-container` |
+| [Guard the arguments of a function in one line](./guards) | `assert-guard` |
 | [Check phone numbers, postal codes, national numbers](./countries) | `assert-countries` |
 | [Say the errors in the language of the user](./violations#machine-translation) | `assert-icu-i18n-translator` |
 | [Use rules in PHPUnit or Pest](./testing) | `assert-phpunit` |

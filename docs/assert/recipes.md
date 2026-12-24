@@ -68,7 +68,17 @@ Assert::key('roles')->some(Assert::that(Assert::value())->equal('admin'));
 
 ## Arguments of a function
 
-Rules work on literals too, so they also serve as guard clauses:
+With [assert-guard](./guards), in one line, and with the name in the message:
+
+```php
+function transfer(int $amount, int $balance): void
+{
+    Guard::between($amount, 1, $balance, 'amount');
+    // ...
+}
+```
+
+Without it: rules work on literals too, so they also serve as guard clauses.
 
 ```php
 function transfer(int $amount, int $balance): void

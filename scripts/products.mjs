@@ -378,6 +378,20 @@ export const unlisted = [
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },
 ];
 
+// Standards: what goes between programs, whoever writes them. They are not products: no packages, no comparison, only
+// their pages, docs/standards/<slug>/, and the check that each is in the sidebar.
+export const standards = [
+  {
+    slug: 'sync',
+    name: 'Sync',
+    pages: [
+      { link: '', text: 'Overview' },
+      { link: 'exchange', text: 'The exchange' },
+      { link: 'document', text: 'The document' },
+    ],
+  },
+];
+
 // The package under several libraries, shown on the map as the foundation.
 export const foundation = 'eugene-erg/peg-parser';
 

@@ -1,7 +1,7 @@
 // Checks that every product follows STRUCTURE.md: the fixed pages exist and carry their fixed headings, every page
 // is in the sidebar and every sidebar entry has a page. Runs before every build; a product that drifts fails it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { packagesOf, products } from './products.mjs';
+import { packagesOf, products, standards } from './products.mjs';
 
 const root = new URL('../docs/', import.meta.url);
 const errors = [];
@@ -100,6 +100,26 @@ for (const product of products) {
 
   if ((home.match(/^  - title: /gm) ?? []).length !== 6) {
     errors.push(`${product.slug}/index: the home page has exactly 6 features`);
+  }
+}
+
+for (const standard of standards) {
+  const dir = new URL(`standards/${standard.slug}/`, root);
+  const listed = new Set(standard.pages.map((page) => `${page.link || 'index'}.md`));
+  const there = existsSync(dir) ? readdirSync(dir).filter((file) => file.endsWith('.md')) : [];
+
+  for (const file of listed) {
+    if (!there.includes(file)) {
+      errors.push(`standards/${standard.slug}: the sidebar lists ${file}, but it is missing`);
+    } else if (headings(readFileSync(new URL(file, dir), 'utf8'), 1).length !== 1) {
+      errors.push(`standards/${standard.slug}/${file}: a page has exactly one "# " title`);
+    }
+  }
+
+  for (const file of there) {
+    if (!listed.has(file)) {
+      errors.push(`standards/${standard.slug}: ${file} is in no sidebar of scripts/products.mjs`);
+    }
   }
 }
 

@@ -15,6 +15,8 @@ https://eugeneerg.github.io/docs/
 | Dialogs — scripted dialogs in messengers | [`docs/dialogs`](docs/dialogs) |
 | Preparer — SQL queries as typed objects | [`docs/preparer`](docs/preparer) |
 
+Standards, apart from the products: [`docs/standards`](docs/standards) — the exchange of Sync and the document that describes a server.
+
 Every product follows the same structure: [STRUCTURE.md](STRUCTURE.md). The products, their sidebars and their
 packages are listed once, in [`scripts/products.mjs`](scripts/products.mjs).
 

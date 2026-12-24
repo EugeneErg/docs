@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Selecting"
+msgstr "選択"
+
+#. paragraph
+#, fuzzy
+msgid "There are two things in a <code>SELECT</code>, and here they are two classes. <code>Rows</code> is rows: where from, which of them, in what order. <code>SelectQuery</code> is the query to run: a list of what to take, then the rows it is taken of, as in SQL itself:"
+msgstr "<code>SELECT</code>には2つの要素があり、ここでは2つのクラスです。<code>Rows</code>は行（どのテーブルから、どの行を、どの順序で）を表し、<code>SelectQuery</code>は実行するクエリ（何を取得するかのリスト、そしてその行がどのテーブルから取られるか）を表します。SQLそのものと同じです："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Rows</code> has no list and is not run. So one and the same rows can be asked for two different lists, and <a href=\"./subqueries\">other queries</a> can read them:"
+msgstr "<code>Rows</code>にはリストがなく、実行もされません。そのため、同じ行セットに対して2つの異なるリストを問い合わせたり、<a href=\"./subqueries\">他のクエリ</a>がそれらを読み取ったりできます："
+
+#. paragraph
+#, fuzzy
+msgid "At the end of a chain the same is written shorter:"
+msgstr "チェーンの末尾では、同じことがより短く記述されます："
+
+#. paragraph
+#, fuzzy
+msgid "A whole table needs no <code>Rows</code> around it, and neither does <a href=\"./combining#union\">a union</a>; without rows at all it is one row:"
+msgstr "テーブル全体に<code>Rows</code>を囲む必要はなく、<a href=\"./combining#union\">結合（ユニオン）</a>も同様です。行がまったくない場合、それは1つの行となります："
+
+#. heading
+#, fuzzy
+msgid "Values"
+msgstr "値"
+
+#. paragraph
+#, fuzzy
+msgid "What a user gives never becomes a part of SQL. Every value of PHP next to a column is a parameter:"
+msgstr "ユーザーが入力した値がSQLの一部になることは決してありません。列の隣にあるPHPのすべての値はパラメータです："
+
+#. paragraph
+#, fuzzy
+msgid "In a string a value goes by a name, <code>:name</code>: see <a href=\"./strings#values\">Queries as strings</a>."
+msgstr "文字列では、値は<code>:name</code>という名前で渡されます。<a href=\"./strings#values\">クエリを文字列として記述する</a>を参照してください。"
+
+#. heading
+#, fuzzy
+msgid "Conditions"
+msgstr "条件"
+
+#. table cell
+#, fuzzy
+msgid "Objects"
+msgstr "オブジェクト"
+
+#. table cell
+#, fuzzy
+msgid "A string"
+msgstr "文字列"
+
+#. paragraph
+#, fuzzy
+msgid "Several <code>where()</code> are joined by AND. So conditions of a form are added one by one:"
+msgstr "複数の<code>where()</code>はANDで結合されます。そのため、フォームの条件は1つずつ追加されます："
+
+#. paragraph
+#, fuzzy
+msgid "An empty list is no mistake: nothing is in it, and <code>-&gt;in(...[])</code> is <code>FALSE</code>."
+msgstr "空のリストはエラーではありません。中身はなく、<code>-&gt;in(...[])</code>は<code>FALSE</code>となります。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$users-&gt;name-&gt;equals(null)</code> is refused by PHP: in SQL it would never be true. A NULL is asked for by <code>isNull()</code>, or by <code>same()</code>, for which it is a value like the others."
+msgstr "<code>$users-&gt;name-&gt;equals(null)</code> は PHP で拒否されます。SQL では決して真にはなりません。NULL を問い合わせるには <code>isNull()</code> または <code>same()</code> を使用してください。これらは NULL を他の値と同じように扱います。"
+
+#. heading
+#, fuzzy
+msgid "Several values as one"
+msgstr "複数の値を1つとして"
+
+#. heading
+#, fuzzy
+msgid "Order"
+msgstr "順序"
+
+#. paragraph
+#, fuzzy
+msgid "Where NULLs go when nothing is said is left by the standard to the database, and the two differ. Here it is as in PostgreSQL in both: last, and first when descending."
+msgstr "何も指定されていない場合にNULLがどこに配置されるかは標準ではデータベースに委ねられており、2つのデータベースで異なります。ここではどちらもPostgreSQLと同じで、降順の場合は最初に、それ以外は最後に配置されます。"
+
+#. heading
+#, fuzzy
+msgid "Pages"
+msgstr "ページネーション"
+
+#. paragraph
+#, fuzzy
+msgid "<code>limit</code> and <code>offset</code> are of the rows, so they are given to <code>Rows</code>:"
+msgstr "<code>limit</code>と<code>offset</code>は行に関するものであるため、<code>Rows</code>に指定します："
+
+#. paragraph
+#, fuzzy
+msgid "A large offset is read and thrown away. The next page after a known row is cheaper, and an index serves it:"
+msgstr "大きなオフセットは読み込まれて破棄されます。既知の行の後のページへの移動はより安価であり、インデックスがそれをサポートします："
+
+#. paragraph
+#, fuzzy
+msgid "<code>ties: true</code> adds all the rows equal to the last one, <code>FETCH FIRST 3 ROWS WITH TIES</code>."
+msgstr "<code>ties: true</code>は最後の行と等しいすべての行を追加します。<code>FETCH FIRST 3 ROWS WITH TIES</code>。"
+
+#. heading
+#, fuzzy
+msgid "Without repeats"
+msgstr "重複なし"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Rows(distinct: true)</code> is <code>SELECT DISTINCT</code>. One row for each value, whole, is <code>distinctOn()</code>: the order says which row it is. The largest order of each user:"
+msgstr "<code>new Rows(distinct: true)</code>は<code>SELECT DISTINCT</code>です。各値に対して1行（全体）を取得するには<code>distinctOn()</code>を使用します。順序によってどの行かが決まります。各ユーザーの最大順序："
+
+#. paragraph
+#, fuzzy
+msgid "<code>DISTINCT ON</code> is PostgreSQL's; MySQL gets a <code>ROW_NUMBER()</code> that means the same."
+msgstr "<code>DISTINCT ON</code>はPostgreSQL固有の機能です。MySQLでは同じ意味を持つ<code>ROW_NUMBER()</code>が取得されます。"
+
+#. heading
+#, fuzzy
+msgid "By a condition"
+msgstr "条件による"
+
+#. heading
+#, fuzzy
+msgid "Locks"
+msgstr "ロック"
+
+#. paragraph
+#, fuzzy
+msgid "It makes sense in <a href=\"./running#transactions\">a transaction</a>."
+msgstr "<a href=\"./running#transactions\">トランザクション</a>の中で意味を持ちます。"

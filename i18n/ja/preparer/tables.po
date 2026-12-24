@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "テーブル"
+
+#. paragraph
+#, fuzzy
+msgid "A table is an object. Its columns are written once, and the description serves three times: it types the values of a query, it makes <code>CREATE TABLE</code>, and it tells the compiler what it may rely on, a key or a column without NULL."
+msgstr "テーブルはオブジェクトです。その列は一度だけ記述され、説明は3回使われます。クエリの値の型を定義し、<code>CREATE TABLE</code> を生成し、コンパイラに信頼できるもの（キーまたは NULL 許容でない列）を伝えます。"
+
+#. paragraph
+#, fuzzy
+msgid "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+msgstr "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+msgstr "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+
+#. paragraph
+#, fuzzy
+msgid "A name with a word of PHP or another character in it is read as <code>$t-&gt;get…('group-id')</code>: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>."
+msgstr "PHP の単語やその他の文字を含む名前は <code>$t-&gt;get…('group-id')</code> として読み取られます: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>。"
+
+#. heading
+#, fuzzy
+msgid "Types"
+msgstr "型"
+
+#. table cell
+#, fuzzy
+msgid "Column"
+msgstr "列"
+
+#. table cell
+#, fuzzy
+msgid "In PHP"
+msgstr "PHP"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>: a float would round it"
+msgstr "<code>string</code>: 浮動小数点数は丸められます"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>; in a query a value with <a href=\"./values#json\">paths and parts</a>"
+msgstr "<code>string</code>; クエリでは <a href=\"./values#json\">パスと部分</a> を持つ値"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./values\">types of their own</a>"
+msgstr "<a href=\"./values\">独自の型</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Where one of the databases has no such type, the nearest is taken with a <code>CHECK</code>, and it means the same in a query: an address in MySQL, a <code>SET</code> in PostgreSQL. Strings tell case and accents apart in both databases, as PHP does; <code>-&gt;caseInsensitive()</code> is an option of the column."
+msgstr "いずれかのデータベースにその型がない場合、最も近い型が <code>CHECK</code> で採用され、クエリでも同じ意味になります。MySQL ではアドレス、PostgreSQL では <code>SET</code> です。両データベースとも文字列は大文字小文字とアクセントを区別します（PHP と同様）。<code>-&gt;caseInsensitive()</code> は列のオプションです。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Columns are required by default.</b> A NULL is allowed by <code>-&gt;nullable()</code> only."
+msgstr "<b>列はデフォルトで必須です。</b> NULL は <code>-&gt;nullable()</code> のみで許可されます。"
+
+#. heading
+#, fuzzy
+msgid "Keys and checks"
+msgstr "キーとチェック"
+
+#. paragraph
+#, fuzzy
+msgid "One of a single column stands at the column: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. One of several columns, and a <code>CHECK</code>, at the table:"
+msgstr "単一の列のキーは列に記述します: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>。複数の列のキーと <code>CHECK</code> はテーブルに記述します:"
+
+#. paragraph
+#, fuzzy
+msgid "How the tables are created, changed and read from a database: <a href=\"./schema\">The schema</a>."
+msgstr "テーブルの作成、変更、データベースからの読み取り方法: <a href=\"./schema\">スキーマ</a>。"
+
+#. heading
+#, fuzzy
+msgid "A computed column"
+msgstr "計算列"
+
+#. paragraph
+#, fuzzy
+msgid "The database counts it of the other columns of the row:"
+msgstr "データベースは行の他の列からこれを計算します:"
+
+#. paragraph
+#, fuzzy
+msgid "Writing into it is an error of PHP."
+msgstr "これに書き込むと PHP のエラーになります。"
+
+#. heading
+#, fuzzy
+msgid "A table without a description"
+msgstr "説明のないテーブル"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Table('logs')</code> is a name only. Its columns can be selected and compared; their values come typed by what the database says of the result. What needs a type asks for it at the column, in the same words:"
+msgstr "<code>new Table('logs')</code> は名前のみです。列を選択・比較でき、値はデータベースが結果について述べることで型付けされます。型が必要なものは列で同じ言葉で要求します:"
+
+#. heading
+#, fuzzy
+msgid "The same table twice"
+msgstr "同じテーブルを2回"
+
+#. paragraph
+#, fuzzy
+msgid "An object stands in a query once. For the second time take a copy, it is a table of its own with the same columns:"
+msgstr "オブジェクトはクエリ内で1回だけ登場します。2回目はコピーを取り、同じ列を持つ独自のテーブルとして扱います:"

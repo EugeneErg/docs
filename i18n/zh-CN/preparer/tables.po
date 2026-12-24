@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "表"
+
+#. paragraph
+#, fuzzy
+msgid "A table is an object. Its columns are written once, and the description serves three times: it types the values of a query, it makes <code>CREATE TABLE</code>, and it tells the compiler what it may rely on, a key or a column without NULL."
+msgstr "表是一个对象。它的列只定义一次，而描述会被用到三次：它为查询的值指定类型，生成 <code>CREATE TABLE</code>，并告诉编译器可以依赖什么，是一个键还是一个不允许为 NULL 的列。"
+
+#. paragraph
+#, fuzzy
+msgid "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+msgstr "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+msgstr "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+
+#. paragraph
+#, fuzzy
+msgid "A name with a word of PHP or another character in it is read as <code>$t-&gt;get…('group-id')</code>: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>."
+msgstr "带有 PHP 关键字或其他字符的名称会被读作 <code>$t-&gt;get…('group-id')</code>：<code>getInteger()</code>、<code>getNumeric()</code>、<code>getString()</code>、<code>getBoolean()</code>、<code>getDateTime()</code>。"
+
+#. heading
+#, fuzzy
+msgid "Types"
+msgstr "类型"
+
+#. table cell
+#, fuzzy
+msgid "Column"
+msgstr "列"
+
+#. table cell
+#, fuzzy
+msgid "In PHP"
+msgstr "在 PHP 中"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>: a float would round it"
+msgstr "<code>string</code>：浮点数会将其舍入"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>; in a query a value with <a href=\"./values#json\">paths and parts</a>"
+msgstr "<code>string</code>；在查询中，带有 <a href=\"./values#json\">路径和部分</a> 的值"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./values\">types of their own</a>"
+msgstr "<a href=\"./values\">各自的类型</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Where one of the databases has no such type, the nearest is taken with a <code>CHECK</code>, and it means the same in a query: an address in MySQL, a <code>SET</code> in PostgreSQL. Strings tell case and accents apart in both databases, as PHP does; <code>-&gt;caseInsensitive()</code> is an option of the column."
+msgstr "当其中一个数据库没有此类型时，会通过 <code>CHECK</code> 选取最接近的类型，并且在查询中含义相同：MySQL 中的地址，PostgreSQL 中的 <code>SET</code>。字符串在两个数据库中都区分大小写和重音，与 PHP 一致；<code>-&gt;caseInsensitive()</code> 是列的一个选项。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Columns are required by default.</b> A NULL is allowed by <code>-&gt;nullable()</code> only."
+msgstr "<b>默认情况下列是必需的。</b> 仅通过 <code>-&gt;nullable()</code> 允许 NULL。"
+
+#. heading
+#, fuzzy
+msgid "Keys and checks"
+msgstr "键和检查"
+
+#. paragraph
+#, fuzzy
+msgid "One of a single column stands at the column: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. One of several columns, and a <code>CHECK</code>, at the table:"
+msgstr "单列键在列上定义：<code>-&gt;primaryKey()</code>、<code>-&gt;unique()</code>、<code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>。多列键和 <code>CHECK</code> 在表上定义："
+
+#. paragraph
+#, fuzzy
+msgid "How the tables are created, changed and read from a database: <a href=\"./schema\">The schema</a>."
+msgstr "表如何被创建、更改和从数据库读取：<a href=\"./schema\">架构</a>。"
+
+#. heading
+#, fuzzy
+msgid "A computed column"
+msgstr "计算列"
+
+#. paragraph
+#, fuzzy
+msgid "The database counts it of the other columns of the row:"
+msgstr "数据库根据行的其他列计算它："
+
+#. paragraph
+#, fuzzy
+msgid "Writing into it is an error of PHP."
+msgstr "向其中写入是 PHP 错误。"
+
+#. heading
+#, fuzzy
+msgid "A table without a description"
+msgstr "没有描述的表"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Table('logs')</code> is a name only. Its columns can be selected and compared; their values come typed by what the database says of the result. What needs a type asks for it at the column, in the same words:"
+msgstr "<code>new Table('logs')</code> 仅是一个名称。其列可以被选择和比较；其值根据数据库对结果的说明进行类型化。需要类型的内容在列中以相同的词汇请求："
+
+#. heading
+#, fuzzy
+msgid "The same table twice"
+msgstr "同一表出现两次"
+
+#. paragraph
+#, fuzzy
+msgid "An object stands in a query once. For the second time take a copy, it is a table of its own with the same columns:"
+msgstr "对象在查询中只出现一次。第二次时取一个副本，它是一个具有相同列的独立表："

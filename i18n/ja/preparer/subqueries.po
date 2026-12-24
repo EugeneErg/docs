@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Joins and subqueries"
+msgstr "結合とサブクエリ"
+
+#. paragraph
+#, fuzzy
+msgid "In SQL a value of a subquery is given a name inside, is listed there, and is read by that name outside, through every level in between. Here you name the value itself, wherever it lives, and the compiler carries it up."
+msgstr "SQLでは、サブクエリの値は内部で名前が付けられ、そこにリストされ、外部ではその名前で読み取られます。その間のすべてのレベルを通じて。ここでは値自体に名前を付け、コンパイラがそれを上に持ち上げます。"
+
+#. heading
+#, fuzzy
+msgid "Join"
+msgstr "結合"
+
+#. paragraph
+#, fuzzy
+msgid "<code>from()</code> takes a source, then a condition, then how to join. Inner is the default:"
+msgstr "<code>from()</code> はソース、次に条件、次に結合方法を受け取ります。デフォルトは内部結合です："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Left</code>, <code>Right</code>, <code>Full</code>, <code>Inner</code>, and one more, <code>Correlate</code>, below. <code>FULL JOIN</code> works in MySQL as well."
+msgstr "<code>Left</code>、<code>Right</code>、<code>Full</code>、<code>Inner</code>、そしてもう一つ、<code>Correlate</code> は以下にあります。<code>FULL JOIN</code> は MySQL でも動作します。"
+
+#. heading
+#, fuzzy
+msgid "Read a query"
+msgstr "クエリの読み取り"
+
+#. paragraph
+#, fuzzy
+msgid "Rows are a source as a table is. What is read of them needs no list:"
+msgstr "行はテーブルと同様にソースです。それらから読み取られるものにリストは不要です："
+
+#. paragraph
+#, fuzzy
+msgid "<code>$orders-&gt;total</code> lives in the subquery and is used outside of it. The column <code>\"c2\"</code> was made for it by the compiler, and would be made at each level if there were three."
+msgstr "<code>$orders-&gt;total</code> はサブクエリ内に存在し、その外部で使用されます。列 <code>\"c2\"</code> はコンパイラによって作成され、3 つのレベルがある場合は各レベルで作成されます。"
+
+#. heading
+#, fuzzy
+msgid "Values of related rows"
+msgstr "関連行の値"
+
+#. paragraph
+#, fuzzy
+msgid "To join is to multiply: an order with five items is five rows, and a sum over them counts it five times. <code>correlate()</code> attaches the rows of each parent without that. It neither removes parents nor repeats them; what is taken of the attached rows is one value for each parent:"
+msgstr "結合とは乗算することです：5つのアイテムを持つ注文は5行となり、それらの合計はそれを5回カウントします。<code>correlate()</code> は親の各行に添付行を付加し、それを行いません。親を削除したり繰り返したりはしません。添付行から取られるものは、各親につき1つの値です："
+
+#. paragraph
+#, fuzzy
+msgid "Take as many of them as needed: orders and items and letters of one user stand side by side and do not multiply each other."
+msgstr "必要なだけ取ります：注文とアイテムと1人のユーザーの手紙は並べて配置され、互いに乗算しません。"
+
+#. heading
+#, fuzzy
+msgid "The last one"
+msgstr "最後の1つ"
+
+#. paragraph
+#, fuzzy
+msgid "A limit of 1 makes it one row, and its columns can be read:"
+msgstr "制限1は1行にし、その列を読み取ることができます："
+
+#. paragraph
+#, fuzzy
+msgid "<code>LATERAL</code> was not asked for: the compiler sees that the subquery reads the user next to it."
+msgstr "<code>LATERAL</code> は要求されていません：コンパイラはサブクエリが隣のユーザーを読み取ることを認識します。"
+
+#. heading
+#, fuzzy
+msgid "Is there any"
+msgstr "存在するか"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$own-&gt;some($condition)</code> and <code>$own-&gt;every($condition)</code> ask of the rows, too. Their answer is yes or no, never \"unknown\": a NULL is no match. SQL's <code>NOT IN</code> and <code>ALL</code> lose rows without a word there."
+msgstr "<code>$own-&gt;some($condition)</code> と <code>$own-&gt;every($condition)</code> も行に問いかけます。その答えは「はい」か「いいえ」で、「不明」はありません。NULL は一致しません。SQL の <code>NOT IN</code> と <code>ALL</code> は、何も言わずに行を失わせます。"
+
+#. heading
+#, fuzzy
+msgid "An aggregate of an aggregate"
+msgstr "集約の集約"
+
+#. paragraph
+#, fuzzy
+msgid "An aggregate counts the rows of the query it is asked of. So two levels are two queries. The largest number of orders one user has:"
+msgstr "集約は、それが問われるクエリの行をカウントします。したがって、2つのレベルは2つのクエリです。1人のユーザーが持つ注文の最大数："
+
+#. heading
+#, fuzzy
+msgid "One number for all"
+msgstr "すべてに1つの数値"
+
+#. paragraph
+#, fuzzy
+msgid "Rows attached without a condition are the same for each row. The orders above the average of all:"
+msgstr "条件なしで添付された行は、各行に対して同じです。すべての平均以上の注文："
+
+#. heading
+#, fuzzy
+msgid "Is a value among the rows"
+msgstr "行の中に値があるか"
+
+#. paragraph
+#, fuzzy
+msgid "SQL writes <code>IN (SELECT …)</code>. Here the rows are asked:"
+msgstr "SQL は <code>IN (SELECT …)</code> を記述します。ここでは行に問いかけます："
+
+#. paragraph
+#, fuzzy
+msgid "A <code>SelectQuery</code> is always the whole query: it is no source and no value, and there is no way to put it inside another one. Only the parts of <a href=\"./combining#union\">a union</a> have lists of their own: they meet by their columns."
+msgstr "<code>SelectQuery</code> は常にクエリ全体です：ソースでも値でもなく、別のクエリの中に入れる方法はありません。<a href=\"./combining#union\">結合</a> の部分のみが独自のリストを持っています：それらは列によって出会います。"
+
+#. heading
+#, fuzzy
+msgid "What is refused"
+msgstr "拒否されるもの"
+
+#. paragraph
+#, fuzzy
+msgid "Where a query can be read in two ways, the compiler says so and does not choose. A column beside an aggregate:"
+msgstr "クエリが2つの方法で読み取れる場合、コンパイラはそれを伝え、選択しません。集約の隣にある列："
+
+#. paragraph
+#, fuzzy
+msgid "A table that is not in the query:"
+msgstr "クエリに含まれていないテーブル："
+
+#. paragraph
+#, fuzzy
+msgid "The codes are listed in <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md\">the rules of placement</a> (in Russian)."
+msgstr "コードは <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/placement.md\">配置のルール</a> に記載されています（ロシア語）。"

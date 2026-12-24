@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Why a typed query builder"
+msgstr "Por qué un generador de consultas tipado"
+
+#. paragraph
+#, fuzzy
+msgid "SQL written by hand is honest, and it is a string. A column renamed in the table stays in it until the query is run. A value taken out of a subquery has to be named inside, listed, and named again outside. A join added for one number doubles another. And the same text gives 0.6667 in MySQL and 0 in PostgreSQL."
+msgstr "El SQL escrito a mano es honesto, y es una cadena. Una columna renombrada en la tabla permanece en ella hasta que se ejecuta la consulta. Un valor extraído de una subconsulta debe tener nombre dentro, listarse y tener nombre de nuevo fuera. Un join añadido para un número duplica otro. Y el mismo texto da 0.6667 en MySQL y 0 en PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "The usual builders do not change that. They glue the same strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, and know nothing of what is in them."
+msgstr "Los generadores habituales no cambian eso. Pegan las mismas cadenas, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, y no saben nada de lo que contienen."
+
+#. paragraph
+#, fuzzy
+msgid "Here tables, values and queries are objects. This is a customer with the number of orders and their sum. SQL needs a subquery, a group and aliases for it; you need to say what you want:"
+msgstr "Aquí las tablas, los valores y las consultas son objetos. Este es un cliente con el número de pedidos y su suma. SQL necesita una subconsulta, un grupo y alias para ello; tú necesitas decir lo que quieres:"
+
+#. list item
+#, fuzzy
+msgid "<b>A value knows its type.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> and <code>$users-&gt;email-&gt;plus(1)</code> are errors in the editor, in <a href=\"./phpstan\">PHPStan</a> and in PHP, not in production."
+msgstr "<b>Un valor conoce su tipo.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> y <code>$users-&gt;email-&gt;plus(1)</code> son errores en el editor, en <a href=\"./phpstan\">PHPStan</a> y en PHP, no en producción."
+
+#. list item
+#, fuzzy
+msgid "<b>You name the value, the compiler carries it.</b> Through <a href=\"./subqueries\">subqueries</a>, groupings and unions, with <code>LATERAL</code>, <code>HAVING</code> and <code>WITH</code> where they are needed."
+msgstr "<b>Tú nombras el valor, el compilador lo lleva.</b> A través de <a href=\"./subqueries\">subconsultas</a>, agrupaciones y uniones, con <code>LATERAL</code>, <code>HAVING</code> y <code>WITH</code> donde se necesiten."
+
+#. list item
+#, fuzzy
+msgid "<b>It does not guess.</b> Where a query can be read in two ways, it is <a href=\"./subqueries#what-is-refused\">refused</a> with what to add."
+msgstr "<b>No adivina.</b> Donde una consulta puede leerse de dos maneras, es <a href=\"./subqueries#what-is-refused\">rechazada</a> con lo que añadir."
+
+#. list item
+#, fuzzy
+msgid "<b>One query, one answer.</b> The same in <a href=\"./databases\">PostgreSQL and MySQL</a>: division, NULLs in an order, case of letters. What cannot be made the same is refused, not replaced."
+msgstr "<b>Una consulta, una respuesta.</b> Lo mismo en <a href=\"./databases\">PostgreSQL y MySQL</a>: división, NULLs en un orden, mayúsculas y minúsculas. Lo que no puede hacerse igual se rechaza, no se reemplaza."
+
+#. list item
+#, fuzzy
+msgid "<b>SQL is not forbidden.</b> <a href=\"./strings\">Strings</a> are parsed into the same objects and mix with them."
+msgstr "<b>SQL no está prohibido.</b> <a href=\"./strings\">Cadenas</a> se analizan en los mismos objetos y se mezclan con ellos."
+
+#. list item
+#, fuzzy
+msgid "<b>One description of a table</b> for queries, <a href=\"./schema\"><code>CREATE TABLE</code> and its changes</a>, rights, triggers."
+msgstr "<b>Una descripción de una tabla</b> para consultas, <a href=\"./schema\"><code>CREATE TABLE</code> y sus cambios</a>, derechos, disparadores."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Cuándo no usarlo"
+
+#. list item
+#, fuzzy
+msgid "<b>You want an ORM</b>: objects that load their relations and save themselves. That is <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> or <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+msgstr "<b>Quieres un ORM</b>: objetos que cargan sus relaciones y se guardan solos. Eso es <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> o <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>SQLite, SQL Server, Oracle.</b> Only PostgreSQL and MySQL 8 are here; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> has them all."
+msgstr "<b>SQLite, SQL Server, Oracle.</b> Solo PostgreSQL y MySQL 8 están aquí; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> los tiene todos."
+
+#. list item
+#, fuzzy
+msgid "<b>A handful of plain queries.</b> PDO with prepared statements is enough."
+msgstr "<b>Un puñado de consultas simples.</b> PDO con sentencias preparadas es suficiente."
+
+#. list item
+#, fuzzy
+msgid "<b>You need something settled for years.</b> The library is young, and until 1.0 a minor version may change what is public."
+msgstr "<b>Necesitas algo establecido para años.</b> La biblioteca es joven, y hasta la 1.0 una versión menor puede cambiar lo que es público."
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from other builders, feature by feature: <a href=\"/preparer/comparison\">Comparison</a>."
+msgstr "En qué se diferencia de otros generadores, característica por característica: <a href=\"/preparer/comparison\">Comparación</a>."

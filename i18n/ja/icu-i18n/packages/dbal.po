@@ -161,11 +161,6 @@ msgstr "削除はコード上でクリーンアップを行い、外部キー（
 msgid "Upgrading to 2.x"
 msgstr "2.x へのアップグレード"
 
-#. paragraph
-#, fuzzy
-msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
-msgstr "<code>eugene-erg/icu-i18n-translator</code> 5用です。テーブルはそのままの状態で、<code>DbalStorage</code>の使用も変わりません。リポジトリのメソッドは新しいインターフェースのもの（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…）です。翻訳ツールの<a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">5.xへのアップグレード</a>を参照してください。"
-
 #. table cell
 #, fuzzy
 msgid "2.x — LTS"
@@ -190,6 +185,45 @@ msgstr "1.x"
 #, fuzzy
 msgid "until 2027-12-02"
 msgstr "2027-12-02まで"
+
+#. paragraph
+#, fuzzy
+msgid "Run it again after an update of the package that changes the tables (see <a href=\"#upgrading-to-23\">Upgrading</a>)."
+msgstr "パッケージのテーブルを変更する更新の後、再度実行してください（<a href=\"#upgrading-to-23\">アップグレード</a>を参照）。"
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "トランザクション"
+
+#. paragraph
+#, fuzzy
+msgid "What belongs together is written in one transaction: the old translations of a message go only when the new ones are in, and a file changes whole. The message or the file is locked for that time (<code>SELECT … FOR UPDATE</code>; SQLite locks the database), so a translation that a person saves while a provider is still answering is not lost. Providers are asked outside of transactions. After a deadlock the work is run again, up to three times."
+msgstr "まとめて扱うべきものは一つのトランザクションに書き込まれます。メッセージの古い翻訳は新しいものが入ってからのみ削除され、ファイルは全体で変更されます。その間、メッセージまたはファイルはロックされます（<code>SELECT … FOR UPDATE</code>；SQLiteはデータベースをロックします）。これにより、プロバイダがまだ応答している間にユーザーが保存した翻訳が失われることはありません。プロバイダはトランザクションの外部で問い合わせられます。デッドロックが発生した場合、処理は最大3回まで再実行されます。"
+
+#. paragraph
+#, fuzzy
+msgid "Within a transaction of yours (<code>$connection-&gt;transactional(…)</code>) it is a savepoint."
+msgstr "あなたのトランザクション内（<code>$connection-&gt;transactional(…)</code>）では、セーブポイントとなります。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.3"
+msgstr "2.3へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "The table of paths has a new column with a unique index, so that two processes that add the same new file at once make one. Bring the tables up to date, before or after the update: <code>$storage-&gt;schema()-&gt;install($connection)</code>, the install command of your framework's package (<code>icu-i18n:install</code>), or a migration of yours. Nothing stored is changed. Until then the files already stored work, and a new one throws <code>OutdatedTablesException</code>."
+msgstr "パスのテーブルにユニークインデックスを持つ新しい列が追加されました。これにより、2つのプロセスが同時に同じ新しいファイルを追加しても、1つにまとめられます。更新の前または後にテーブルを最新の状態にしてください：<code>$storage-&gt;schema()-&gt;install($connection)</code>、フレームワークのパッケージのインストールコマンド（<code>icu-i18n:install</code>）、または独自のマイグレーションを使用してください。保存済みのデータに変更はありません。それまで、既に保存されているファイルは動作し続け、新しいファイルは <code>OutdatedTablesException</code> をスローします。"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The use of <code>DbalStorage</code> stays as it is. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5用です。<code>DbalStorage</code> の使用はそのまま維持されます。リポジトリのメソッドは新しいインターフェースのもの（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…）です。<a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">翻訳ツールの5.xへのアップグレード</a>を参照してください。"
+
+#, fuzzy
+#~ msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+#~ msgstr "<code>eugene-erg/icu-i18n-translator</code> 5用です。テーブルはそのままの状態で、<code>DbalStorage</code>の使用も変わりません。リポジトリのメソッドは新しいインターフェースのもの（<code>createMany()</code>、<code>findMany()</code>、<code>links()</code>…）です。翻訳ツールの<a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">5.xへのアップグレード</a>を参照してください。"
 
 #, fuzzy
 #~ msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message; a deleted file key takes its subtree. The translator itself never deletes messages: they are memory shared by every file."

@@ -1,0 +1,207 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugene-erg/assert-container"
+msgstr "eugene-erg/assert-container"
+
+#. paragraph
+#, fuzzy
+msgid "A container on <a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>. Services are built from what you give and what their constructors ask for, and the wiring of the whole application is checked without building any of it: every problem at once, each with who needs the service."
+msgstr "一个基于 <a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a> 的容器。服务由你提供的内容及其构造函数所需内容构建，整个应用程序的连线在不构建任何服务的情况下进行检查：一次性发现所有问题，每个问题都指明谁需要该服务。"
+
+#. paragraph
+#, fuzzy
+msgid "It is a PSR-11 container for PHP 8.3+, and knows no framework."
+msgstr "它是一个适用于 PHP 8.3+ 的 PSR-11 容器，且不依赖任何框架。"
+
+#. heading
+#, fuzzy
+msgid "Services"
+msgstr "服务"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing is said about <code>ShowBooks</code>: its constructor names all it needs. What may be given for a class:"
+msgstr "对于 <code>ShowBooks</code> 未作任何说明：其构造函数已声明所需全部内容。可为类提供的内容："
+
+#. table cell
+#, fuzzy
+msgid "Given"
+msgstr "给定"
+
+#. table cell
+#, fuzzy
+msgid "What it is"
+msgstr "含义"
+
+#. table cell
+#, fuzzy
+msgid "an array"
+msgstr "一个数组"
+
+#. table cell
+#, fuzzy
+msgid "data of the constructor, by the names Assert takes them (<code>#[From]</code>, <code>#[Keys]</code>); the services it does not name are filled in"
+msgstr "构造函数的数据，按 Assert 接收的名称（<code>#[From]</code>、<code>#[Keys]</code>）；类未命名的服务将被填充"
+
+#. table cell
+#, fuzzy
+msgid "the name of a class"
+msgstr "类的名称"
+
+#. table cell
+#, fuzzy
+msgid "the class that stands for this one"
+msgstr "代表该类的类"
+
+#. table cell
+#, fuzzy
+msgid "a closure"
+msgstr "一个闭包"
+
+#. table cell
+#, fuzzy
+msgid "makes the object; its parameters are services, each by its class, and its return type has to be declared"
+msgstr "创建对象；其参数为服务，每个按其类指定，且返回类型必须声明"
+
+#. table cell
+#, fuzzy
+msgid "an object"
+msgstr "一个对象"
+
+#. table cell
+#, fuzzy
+msgid "the service itself"
+msgstr "服务本身"
+
+#. paragraph
+#, fuzzy
+msgid "Every service is one for all who need it. An array inside the data makes an object of its own, for this service only:"
+msgstr "每个服务对所有需要它的对象都是唯一的。数据中的数组会为该服务创建一个独立的对象："
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Instance(...)</code> names a common service inside the data, where a type cannot: in a list, or for one of several types."
+msgstr "<code>new Instance(...)</code> 在数据中命名一个共享服务，而类型无法做到这一点：在列表中，或针对多种类型中的一种。"
+
+#. paragraph
+#, fuzzy
+msgid "A parameter that may do without a service (<code>?Clock $clock</code>, <code>Clock $clock = new SystemClock()</code>) gets one only when it is given to the container."
+msgstr "可选参数（<code>?Clock $clock</code>、<code>Clock $clock = new SystemClock()</code>）仅在提供给容器时才会获取服务。"
+
+#. heading
+#, fuzzy
+msgid "The check"
+msgstr "检查"
+
+#. paragraph
+#, fuzzy
+msgid "In brackets is who needs the class, and the key of its data the class is for."
+msgstr "括号中是需要该类的对象，以及其数据中类对应的键。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>inspect()</code> goes over the classes you name and everything given. It makes no object and calls no closure, so it needs no database and may run in CI. It finds:"
+msgstr "<code>inspect()</code> 遍历你指定的类及所有提供的内容。它不创建对象，也不调用闭包，因此无需数据库，可在 CI 中运行。它会发现："
+
+#. list item
+#, fuzzy
+msgid "an interface no class stands for, a class that does not implement it, a class that does not exist;"
+msgstr "没有类实现的接口、未实现接口的类、不存在的类；"
+
+#. list item
+#, fuzzy
+msgid "data that do not pass the types and the attributes of the class: <code>limit must be greater than or equal to 1 and less than or equal to 100</code>;"
+msgstr "不符合类类型和属性的数据：<code>limit must be greater than or equal to 1 and less than or equal to 100</code>；"
+
+#. list item
+#, fuzzy
+msgid "a name in the data the constructor does not take;"
+msgstr "构造函数不接受的数据名称；"
+
+#. list item
+#, fuzzy
+msgid "services that need each other in a circle: <code>It needs itself: First → Second → First.</code>;"
+msgstr "互相依赖形成循环的服务：<code>It needs itself: First → Second → First.</code>；"
+
+#. list item
+#, fuzzy
+msgid "a closure that does not say what it returns, or takes what is not a service."
+msgstr "未声明返回值的闭包，或接受非服务参数的闭包。"
+
+#. paragraph
+#, fuzzy
+msgid "The values of a class are checked once the names in its data are right and the classes it needs are there."
+msgstr "在数据名称正确且所需类存在后，会检查类的值。"
+
+#. paragraph
+#, fuzzy
+msgid "A value has to be given even when it may be null: a forgotten <code>?string $dsn</code> is a problem, <code>dsn must exist</code>. Only a service that may be null, <code>?Clock $clock</code>, is null when it is not given."
+msgstr "即使值可能为 null，也必须提供：遗漏的 <code>?string $dsn</code> 是问题，<code>dsn must exist</code>。仅可为 null 的服务，<code>?Clock $clock</code>，在未提供时为 null。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$inspection-&gt;unchecked</code> tells what only the objects can: <code>#[A\\Count(min: 1)]</code> about a collection a closure makes, or the attributes of a class a closure makes. They are checked when the service that takes it is built."
+msgstr "<code>$inspection-&gt;unchecked</code> 告知仅对象可知的内容：<code>#[A\\Count(min: 1)]</code> 关于闭包创建的集合，或闭包创建的类的属性。它们在获取该值的服务构建时检查。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$inspection-&gt;needs</code> tells who takes what: every class that was met, with the services it takes itself. With it an application checks rules of its own, such as which part may take what from another."
+msgstr "<code>$inspection-&gt;needs</code> 告知谁获取什么：每个遇到的类，以及它自身获取的服务。借此，应用程序可检查自身规则，例如哪个部分可从另一部分获取什么。"
+
+#. paragraph
+#, fuzzy
+msgid "A public property a constructor leaves with no value is seen only when the constructor is called: <code>get()</code> throws a <code>LogicException</code> that names it."
+msgstr "构造函数未赋值的公共属性，仅在调用构造函数时可见：<code>get()</code> 会抛出命名该属性的 <code>LogicException</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>get()</code> throws <code>WiringException</code> with the same list, not only with the problem met first, and <code>NotFoundException</code> for what <code>has()</code> tells there is none. An exception of a constructor or a closure passes through as it is, one of Assert too."
+msgstr "<code>get()</code> 抛出带相同列表的 <code>WiringException</code>，而非仅抛出首个遇到的问题，以及针对 <code>has()</code> 表示不存在的内容抛出 <code>NotFoundException</code>。构造函数或闭包的异常原样传递，Assert 的异常亦然。"
+
+#. heading
+#, fuzzy
+msgid "What it does not do"
+msgstr "它不做的事"
+
+#. list item
+#, fuzzy
+msgid "It is not passed to services. A class that asks for <code>ContainerInterface</code> is a problem: let it name what it needs."
+msgstr "它不会传递给服务。要求 <code>ContainerInterface</code> 的类是问题：让它声明所需内容。"
+
+#. list item
+#, fuzzy
+msgid "It has no new object for each <code>get()</code>: give a service that makes them."
+msgstr "它不会为每个 <code>get()</code> 创建新对象：提供一个创建它们的服务。"
+
+#. list item
+#, fuzzy
+msgid "It does not guess which of two classes stands for an interface, nor find classes by scanning folders."
+msgstr "它不会猜测哪个类代表接口，也不会通过扫描文件夹查找类。"
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "速度"
+
+#. paragraph
+#, fuzzy
+msgid "The classes are read by reflection once in a process. 300 services in ten layers, three dependencies each, are built in about 30 ms, and in about 15 ms by another container in the same process."
+msgstr "类在进程中通过反射读取一次。300 个服务、十层、每个三个依赖，约在 30 ms 内构建完成，同一进程中另一个容器约需 15 ms。"
+
+#. paragraph
+#, fuzzy
+msgid "Keep the dependencies of a service private, as they usually are. Assert checks the public properties of an object it is given, with all that is behind them, so with public dependencies the same 300 services take about 800 ms."
+msgstr "将服务的依赖保持私有，如常规所做。Assert 检查给定对象的公共属性及其背后的所有内容，因此公共依赖会使相同的 300 个服务耗时约 800 ms。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"

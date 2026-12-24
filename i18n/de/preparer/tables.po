@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "Tabellen"
+
+#. paragraph
+#, fuzzy
+msgid "A table is an object. Its columns are written once, and the description serves three times: it types the values of a query, it makes <code>CREATE TABLE</code>, and it tells the compiler what it may rely on, a key or a column without NULL."
+msgstr "Eine Tabelle ist ein Objekt. Ihre Spalten werden einmal definiert, und die Beschreibung dient dreifach: sie typisiert die Werte einer Abfrage, sie erstellt <code>CREATE TABLE</code> und sie teilt dem Compiler mit, worauf er sich verlassen kann, etwa einen Schlüssel oder eine Spalte ohne NULL."
+
+#. paragraph
+#, fuzzy
+msgid "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+msgstr "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+msgstr "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+
+#. paragraph
+#, fuzzy
+msgid "A name with a word of PHP or another character in it is read as <code>$t-&gt;get…('group-id')</code>: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>."
+msgstr "Ein Name, der ein PHP-Wort oder ein anderes Zeichen enthält, wird als <code>$t-&gt;get…('group-id')</code> gelesen: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>."
+
+#. heading
+#, fuzzy
+msgid "Types"
+msgstr "Typen"
+
+#. table cell
+#, fuzzy
+msgid "Column"
+msgstr "Spalte"
+
+#. table cell
+#, fuzzy
+msgid "In PHP"
+msgstr "In PHP"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>: a float would round it"
+msgstr "<code>string</code>: ein Float würde ihn runden"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>; in a query a value with <a href=\"./values#json\">paths and parts</a>"
+msgstr "<code>string</code>; in einer Abfrage ein Wert mit <a href=\"./values#json\">Pfaden und Teilen</a>"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./values\">types of their own</a>"
+msgstr "<a href=\"./values\">eigene Typen</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Where one of the databases has no such type, the nearest is taken with a <code>CHECK</code>, and it means the same in a query: an address in MySQL, a <code>SET</code> in PostgreSQL. Strings tell case and accents apart in both databases, as PHP does; <code>-&gt;caseInsensitive()</code> is an option of the column."
+msgstr "Wenn eine der Datenbanken keinen solchen Typ hat, wird der nächste mit einem <code>CHECK</code> gewählt, und in einer Abfrage bedeutet dies dasselbe: eine Adresse in MySQL, ein <code>SET</code> in PostgreSQL. Strings unterscheiden in beiden Datenbanken Groß-/Kleinschreibung und Akzente, genau wie PHP; <code>-&gt;caseInsensitive()</code> ist eine Option der Spalte."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Columns are required by default.</b> A NULL is allowed by <code>-&gt;nullable()</code> only."
+msgstr "<b>Spalten sind standardmäßig erforderlich.</b> Ein NULL ist nur durch <code>-&gt;nullable()</code> erlaubt."
+
+#. heading
+#, fuzzy
+msgid "Keys and checks"
+msgstr "Schlüssel und Prüfungen"
+
+#. paragraph
+#, fuzzy
+msgid "One of a single column stands at the column: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. One of several columns, and a <code>CHECK</code>, at the table:"
+msgstr "Ein Schlüssel für eine einzelne Spalte steht an der Spalte: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. Ein Schlüssel über mehrere Spalten sowie ein <code>CHECK</code> stehen an der Tabelle:"
+
+#. paragraph
+#, fuzzy
+msgid "How the tables are created, changed and read from a database: <a href=\"./schema\">The schema</a>."
+msgstr "Wie Tabellen in einer Datenbank erstellt, geändert und gelesen werden: <a href=\"./schema\">Das Schema</a>."
+
+#. heading
+#, fuzzy
+msgid "A computed column"
+msgstr "Eine berechnete Spalte"
+
+#. paragraph
+#, fuzzy
+msgid "The database counts it of the other columns of the row:"
+msgstr "Die Datenbank berechnet sie aus den anderen Spalten der Zeile:"
+
+#. paragraph
+#, fuzzy
+msgid "Writing into it is an error of PHP."
+msgstr "Das Schreiben in sie hinein ist ein PHP-Fehler."
+
+#. heading
+#, fuzzy
+msgid "A table without a description"
+msgstr "Eine Tabelle ohne Beschreibung"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Table('logs')</code> is a name only. Its columns can be selected and compared; their values come typed by what the database says of the result. What needs a type asks for it at the column, in the same words:"
+msgstr "<code>new Table('logs')</code> ist nur ein Name. Seine Spalten können ausgewählt und verglichen werden; ihre Werte werden so typisiert, wie die Datenbank es im Ergebnis angibt. Was einen Typ benötigt, fragt diesen an der Spalte mit denselben Worten an:"
+
+#. heading
+#, fuzzy
+msgid "The same table twice"
+msgstr "Dieselbe Tabelle zweimal"
+
+#. paragraph
+#, fuzzy
+msgid "An object stands in a query once. For the second time take a copy, it is a table of its own with the same columns:"
+msgstr "Ein Objekt steht in einer Abfrage einmal. Für das zweite Mal nehmen Sie eine Kopie; sie ist eine eigene Tabelle mit denselben Spalten:"

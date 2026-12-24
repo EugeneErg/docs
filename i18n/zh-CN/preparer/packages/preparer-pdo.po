@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/preparer-pdo"
+msgstr "eugeneerg/preparer-pdo"
+
+#. paragraph
+#, fuzzy
+msgid "Runs the queries of <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> on PDO: PostgreSQL and MySQL 8.0, nested transactions, cursors, rows with PHP types."
+msgstr "在 PDO 上运行 <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> 的查询：PostgreSQL 和 MySQL 8.0、嵌套事务、游标、带 PHP 类型的行。"
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, <code>pdo_pgsql</code> or <code>pdo_mysql</code>."
+msgstr "PHP 8.2+，<code>pdo_pgsql</code> 或 <code>pdo_mysql</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The same types come from both databases: integer → <code>int</code>, numeric → <code>string</code> (no float rounding), boolean → <code>bool</code>, date and time → <code>DateTimeImmutable</code>, interval → <code>DateInterval</code>."
+msgstr "两个数据库返回相同的类型：integer → <code>int</code>，numeric → <code>string</code>（无浮点舍入），boolean → <code>bool</code>，日期和时间 → <code>DateTimeImmutable</code>，间隔 → <code>DateInterval</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "What a database cannot do by one query is done by several, in one transaction: <code>RETURNING</code> and <code>MERGE</code> in MySQL. What to send is said by the core, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">as plans</a>; this package sends it and holds the transactions. For another driver, write your own runner instead of it."
+msgstr "数据库无法用单个查询完成的操作，通过多个查询在一个事务中完成：MySQL 中的 <code>RETURNING</code> 和 <code>MERGE</code>。核心决定发送什么，<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">作为计划</a>；此包发送并保持事务。对于其他驱动程序，请自行编写运行器来替代它。"
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "事务"
+
+#. list item
+#, fuzzy
+msgid "It is committed when the function returns, and rolled back when it throws; the exception goes on."
+msgstr "函数返回时提交，抛出异常时回滚；异常会继续抛出。"
+
+#. list item
+#, fuzzy
+msgid "A nested transaction is a savepoint: its failure undoes only its own changes."
+msgstr "嵌套事务是一个保存点：其失败仅撤销其自身的更改。"
+
+#. list item
+#, fuzzy
+msgid "<code>attempts</code>: after a deadlock or a serialization failure (SQLSTATE 40001, 40P01) the whole transaction is run again, up to so many times. Of the outermost one only: when the database aborts a transaction, a savepoint in it has nothing to return to."
+msgstr "<code>attempts</code>：在死锁或序列化失败（SQLSTATE 40001, 40P01）后，整个事务会重新运行，最多运行指定次数。仅针对最外层事务：当数据库中止事务时，其中的保存点无法回滚。"
+
+#. list item
+#, fuzzy
+msgid "A deadlock in MySQL undoes the whole transaction, not the last savepoint. If the exception is caught on the way, the next query of that transaction is an error: otherwise it would be saved alone, without what was before it."
+msgstr "MySQL 中的死锁会撤销整个事务，而不仅是最后一个保存点。如果异常在传播过程中被捕获，该事务的下一个查询将报错；否则，它将单独保存，而不包含之前的内容。"
+
+#. list item
+#, fuzzy
+msgid "The isolation level and <code>readOnly</code> are of the outermost transaction."
+msgstr "隔离级别和 <code>readOnly</code> 属于最外层事务。"
+
+#. list item
+#, fuzzy
+msgid "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code> do the same by hand."
+msgstr "<code>begin()</code>、<code>commit()</code>、<code>rollBack()</code> 手动执行相同操作。"
+
+#. list item
+#, fuzzy
+msgid "MySQL commits an open transaction at any DDL. So DDL inside one is refused; <code>$db-&gt;isTransactional($statement)</code> tells beforehand, <code>$db-&gt;isAtomic($statement)</code> — whether after an error nothing of it is left, so it can be run again."
+msgstr "MySQL 在任何 DDL 时会提交打开的事务。因此事务内部拒绝 DDL；<code>$db-&gt;isTransactional($statement)</code> 可事先判断，<code>$db-&gt;isAtomic($statement)</code> 则判断出错后是否不留任何内容，以便重新运行。"
+
+#. list item
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">variable of the connection</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>, lives as long as the connection. Set it before a transaction: undone, PostgreSQL gives its old value back and MySQL does not."
+msgstr "一个 <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">连接变量</a>，<code>$db-&gt;execute($user-&gt;set(5))</code>，随连接保持有效。在事务前设置：撤销时，PostgreSQL 会恢复其旧值，而 MySQL 不会。"
+
+#. heading
+#, fuzzy
+msgid "Many rows"
+msgstr "多行"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fetchAll()</code> holds the whole result in memory. There are two ways not to, and they mean different things:"
+msgstr "<code>fetchAll()</code> 会将整个结果保存在内存中。有两种不这样做的方法，它们含义不同："
+
+#. table cell
+#, fuzzy
+msgid "Sees"
+msgstr "看到"
+
+#. table cell
+#, fuzzy
+msgid "the rows as they were at the start"
+msgstr "开始时的行"
+
+#. table cell
+#, fuzzy
+msgid "each portion as it is when read: rows changed in between may come or go"
+msgstr "读取时的每个部分：中间更改的行可能会出现或消失"
+
+#. table cell
+#, fuzzy
+msgid "Connection"
+msgstr "连接"
+
+#. table cell
+#, fuzzy
+msgid "busy until the loop is over or left: another query through it is an error"
+msgstr "循环结束或退出前一直忙：通过它的另一个查询会报错"
+
+#. table cell
+#, fuzzy
+msgid "free between portions, no long transaction"
+msgstr "部分之间空闲，无长事务"
+
+#. table cell
+#, fuzzy
+msgid "Takes"
+msgstr "获取"
+
+#. table cell
+#, fuzzy
+msgid "any SELECT"
+msgstr "任何 SELECT"
+
+#. table cell
+#, fuzzy
+msgid "a unique NOT NULL column of a described table"
+msgstr "已描述表的唯一 NOT NULL 列"
+
+#. table cell
+#, fuzzy
+msgid "PostgreSQL"
+msgstr "PostgreSQL"
+
+#. table cell
+#, fuzzy
+msgid "<code>DECLARE … CURSOR</code>, <code>FETCH</code> in a transaction"
+msgstr "<code>DECLARE … CURSOR</code>，事务中的 <code>FETCH</code>"
+
+#. table cell
+#, fuzzy
+msgid "MySQL"
+msgstr "MySQL"
+
+#. table cell
+#, fuzzy
+msgid "an unbuffered result"
+msgstr "非缓冲结果"
+
+#. table cell
+#, fuzzy
+msgid "the same"
+msgstr "相同"
+
+#. heading
+#, fuzzy
+msgid "Rows as objects"
+msgstr "作为对象的行"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RowMapper</code> is one method, <code>map(array $row, string $class): object</code>."
+msgstr "<code>RowMapper</code> 是一个方法，<code>map(array $row, string $class): object</code>。"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "错误"
+
+#. paragraph
+#, fuzzy
+msgid "What the database refuses is <code>EugeneErg\\Preparer\\Exception\\QueryException</code>: the SQL, its parameters and <code>sqlState()</code>. Values made with <code>Sql::secret()</code> are shown as <code>'***'</code>."
+msgstr "数据库拒绝的内容是 <code>EugeneErg\\Preparer\\Exception\\QueryException</code>：SQL、其参数和 <code>sqlState()</code>。使用 <code>Sql::secret()</code> 创建的值显示为 <code>'***'</code>。"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "开发"

@@ -321,11 +321,6 @@ msgstr "<code>group</code> は翻訳テキストを直接保存しません。IC
 msgid "Setup"
 msgstr "セットアップ"
 
-#. heading
-#, fuzzy
-msgid "1. Storage: the repositories (7 interfaces)"
-msgstr "1. ストレージ: リポジトリ (7 つのインターフェース)"
-
 #. paragraph
 #, fuzzy
 msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
@@ -653,11 +648,6 @@ msgstr "機械翻訳と手動翻訳"
 
 #. paragraph
 #, fuzzy
-msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."
-msgstr "<code>getTranslates()</code> は各翻訳を誰が作成したかを示します。プロバイダには <code>machine: true</code>、<code>setTranslate()</code> で書かれた翻訳や <code>importTranslations()</code> でインポートされた翻訳（メッセージ自体も含む）には <code>false</code>、スロットに独自の翻訳がない場合は <code>null</code> です。プロバイダは空のスロットのみを埋めるため、手動翻訳を上書きすることは決してありません。"
-
-#. paragraph
-#, fuzzy
 msgid "<code>importTranslations()</code> says who the imported texts are from with <code>mode:</code>:"
 msgstr "<code>importTranslations()</code> は <code>mode:</code> でインポートされたテキストの出所を示します："
 
@@ -885,11 +875,6 @@ msgstr "ソース言語を含まないファイルの <code>addFile()</code>（�
 #, fuzzy
 msgid "Architecture"
 msgstr "アーキテクチャ"
-
-#. paragraph
-#, fuzzy
-msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only."
-msgstr "読み取りと書き込みのリポジトリは別々のインターフェースです。これにより、読み取りをリードレプリカに、書き込みをプライマリに向けたり、読み取り専用のキャッシュレイヤーを使用したりできます。"
 
 #. paragraph
 #, fuzzy
@@ -1171,11 +1156,6 @@ msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> は作成順
 msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
 msgstr "テキストは大文字小文字とスペースを含めて正確に比較されます。データベースの照合順序に注意してください。"
 
-#. paragraph
-#, fuzzy
-msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
-msgstr "テストはメモリ内リポジトリ（<code>src/Testing</code>）で翻訳者をエンドツーエンドで実行します。<code>tests/StorageCallsTest.php</code> は呼び出し回数がファイルサイズに応じて増加しないことを確認します。<code>tests/PluralSlotsTest.php</code> は php-intl（パーサーの <code>EquivalenceChecker</code>）で出力を確認します。"
-
 #. table cell
 #, fuzzy
 msgid "5.x — LTS"
@@ -1215,6 +1195,62 @@ msgstr "英語の <code>one</code> は数字 1 のみなので、数字なしで
 #, fuzzy
 msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. A variant that lost an argument of its own (a <code>{name}</code>, or the number where the form has several) is translated by itself, when there is a provider of texts. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."
 msgstr "<code>getFile()</code>, <code>updateFile()</code> および <code>translateMessage()</code> は、言語にバリアントがないメッセージについて、まずこれらのプロバイダーに問い合わせます。すべての回答はインポートされた翻訳と同様にチェックされます: 同じ引数、同じセレクタ、対象言語の複数形。独自の引数（<code>{name}</code> や、形式に複数がある場合の数字など）を失ったバリアントは、テキストを問い合わせるプロバイダーがある場合、それ自体で翻訳されます。チェックに失敗した回答、除外された回答、または例外をスローするプロバイダーからの回答は、次のメッセージプロバイダーへ、最終的には <code>TranslatorInterface</code> プロバイダーへバリアントごとに渡されます。回答は機械翻訳として保存されます; メッセージの手動翻訳はそのまま残ります。 <code>translateText()</code> はそれらを使用しません: プレーンテキストには一致させる形式がないためです。"
+
+#. heading
+#, fuzzy
+msgid "1. Storage: the repositories (7 interfaces) and the transaction"
+msgstr "1. ストレージ: リポジトリ (7 インターフェイス) とトランザクション"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+msgstr "<code>TransactionInterface</code> は同じデータベースのトランザクションです。変更するメッセージまたはファイルをロックします:"
+
+#. paragraph
+#, fuzzy
+msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+msgstr "翻訳者は外部のプロバイダに問い合わせるため、ミリ秒単位で完了します。プロバイダなし（パラメータはオプション）で、2 回の書き込みの間に停止するプロセスは置き換え中の内容を失う可能性があり、同じ瞬間に保存された人間のテキストとマシンのテキストのいずれかが失われることがあります。"
+
+#. paragraph
+#, fuzzy
+msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+msgstr "トレイト <code>Testing\\StoragePromises</code> は PHPUnit でストレージをチェックします: 一度保存されたもの、削除とともに消えるもの、途中で停止するプロセス、同時に書き込む 2 つのプロセス。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation: one that a person saves while a provider is still answering stays too."
+msgstr "<code>getTranslates()</code> は各翻訳を誰が行ったかを示します: プロバイダには <code>machine: true</code>、<code>setTranslate()</code> で書かれた翻訳や <code>importTranslations()</code> でインポートされた翻訳（メッセージ自体も含む）には <code>false</code>、スロットに独自の翻訳がない場合は <code>null</code> です。プロバイダは空のスロットのみを埋めるため、手動の翻訳を上書きすることは決してありません: プロバイダがまだ応答している間に人が保存した翻訳はそのまま残ります。"
+
+#. paragraph
+#, fuzzy
+msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+msgstr "読み取りと書き込みのリポジトリは別々のインターフェイスです。これにより、読み取りをリードレプリカに、書き込みをプライマリに向けたり、読み取り専用のキャッシュレイヤーを使用したりできます。トランザクション内では読み取りもプライマリから行う必要があります（Doctrine と Laravel は自動的に行います）。"
+
+#. list item
+#, fuzzy
+msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+msgstr "既にあるものは再作成されず、そのまま残ります: メッセージ、テキスト、ファイルのキー。"
+
+#. paragraph
+#, fuzzy
+msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>), which keep the promises of <code>StoragePromises</code> as every storage does. <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+msgstr "テストはインメモリリポジトリ (<code>src/Testing</code>) 上で翻訳者をエンドツーエンドで実行し、すべてのストレージがそうであるように <code>StoragePromises</code> の約束を守ります。<code>tests/StorageCallsTest.php</code> はファイルに伴って呼び出し回数が増えないことをチェックし、<code>tests/PluralSlotsTest.php</code> は php-intl (<code>EquivalenceChecker</code> of the parser) で出力をチェックします。"
+
+#, fuzzy
+#~ msgid "1. Storage: the repositories (7 interfaces)"
+#~ msgstr "1. ストレージ: リポジトリ (7 つのインターフェース)"
+
+#, fuzzy
+#~ msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."
+#~ msgstr "<code>getTranslates()</code> は各翻訳を誰が作成したかを示します。プロバイダには <code>machine: true</code>、<code>setTranslate()</code> で書かれた翻訳や <code>importTranslations()</code> でインポートされた翻訳（メッセージ自体も含む）には <code>false</code>、スロットに独自の翻訳がない場合は <code>null</code> です。プロバイダは空のスロットのみを埋めるため、手動翻訳を上書きすることは決してありません。"
+
+#, fuzzy
+#~ msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only."
+#~ msgstr "読み取りと書き込みのリポジトリは別々のインターフェースです。これにより、読み取りをリードレプリカに、書き込みをプライマリに向けたり、読み取り専用のキャッシュレイヤーを使用したりできます。"
+
+#, fuzzy
+#~ msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>). <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+#~ msgstr "テストはメモリ内リポジトリ（<code>src/Testing</code>）で翻訳者をエンドツーエンドで実行します。<code>tests/StorageCallsTest.php</code> は呼び出し回数がファイルサイズに応じて増加しないことを確認します。<code>tests/PluralSlotsTest.php</code> は php-intl（パーサーの <code>EquivalenceChecker</code>）で出力を確認します。"
 
 #, fuzzy
 #~ msgid "Documentation: <b>https://eugeneerg.github.io/icu-i18n-docs/</b> — itself translated by this library."

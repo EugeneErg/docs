@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "dialogs"
+msgstr "对话框"
+
+#. quote
+#, fuzzy
+msgid "<b>This page is about 0.2, the released version.</b> The library is being written anew for 0.3: the code in <code>main</code> is not finished and works in another way. What it will be is in <a href=\"https://github.com/EugeneErg/dialogs/blob/main/docs/specification.md\">the specification</a> (in Russian)."
+msgstr "<b>本页面关于 0.2 版（已发布版本）。</b> 该库正在为 0.3 版重写：<code>main</code> 分支中的代码尚未完成，且运作方式不同。其最终形态见 <a href=\"https://github.com/EugeneErg/dialogs/blob/main/docs/specification.md\">规范文档</a>（俄语）。"
+
+#. paragraph
+#, fuzzy
+msgid "Scripted dialogs with people in messengers, for PHP 8.3+: an order, a survey, a confirmation. You write the script; the package remembers where everybody has stopped, handles replies to earlier questions, and loses no message. It knows nothing of any messenger, framework or database."
+msgstr "面向 PHP 8.3+ 的消息机器人脚本化对话框：订单、调查、确认等。您编写脚本；包会记住每个人停止的位置，处理对早期问题的回复，且不丢失任何消息。它不了解任何消息机器人、框架或数据库。"
+
+#. paragraph
+#, fuzzy
+msgid "Until 1.0 a minor version may change what is public."
+msgstr "在 1.0 之前，次要版本可能会更改公开内容。"
+
+#. heading
+#, fuzzy
+msgid "A scenario"
+msgstr "场景"
+
+#. paragraph
+#, fuzzy
+msgid "A dialog stands on a <b>step</b>, a question with its data. An answer moves it along a <b>transition</b>: <code>Ask</code> the next step, <code>Finish</code>, or <code>SwitchTo</code> another scenario."
+msgstr "对话框建立在 <b>步骤</b> 之上，即带有数据的问题。回答会沿 <b>转换</b> 推进对话：<code>Ask</code> 下一步，<code>Finish</code>，或 <code>SwitchTo</code> 另一个场景。"
+
+#. paragraph
+#, fuzzy
+msgid "A step holds data, not a text: <code>ChannelInterface</code> makes a text and buttons out of it, its own for every messenger. The whole scenario is in <a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support/Pizza\">tests/Support/Pizza</a>; a bot that works, with a storage in SQLite and a channel for Telegram, is in <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in\">examples/telegram-sign-in</a>."
+msgstr "步骤持有数据，而非文本：<code>ChannelInterface</code> 根据其生成文本和按钮，每个消息机器人各不相同。整个场景位于 <a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support/Pizza\">tests/Support/Pizza</a>；一个可运行的机器人（使用 SQLite 存储和 Telegram 频道）位于 <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in\">examples/telegram-sign-in</a>。"
+
+#. heading
+#, fuzzy
+msgid "Running it"
+msgstr "运行它"
+
+#. heading
+#, fuzzy
+msgid "Where a message goes"
+msgstr "消息的去向"
+
+#. list item
+#, fuzzy
+msgid "It has come before: nowhere, <code>Duplicate</code>."
+msgstr "此前未出现过：<code>Duplicate</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>RouterInterface::command()</code> starts a scenario for it: \"/order\". The other dialogs of the chat are cancelled, or wait if the <code>Start</code> is <code>parallel</code>."
+msgstr "<code>RouterInterface::command()</code> 为其启动一个场景：\"/order\"。聊天中的其他对话框会被取消，或者如果 <code>Start</code> 是 <code>parallel</code>，则会等待。"
+
+#. list item
+#, fuzzy
+msgid "It replies to a question of an active dialog, or presses its button: to that dialog. <code>Turn::$isCurrent</code> is false when the question is not the last one."
+msgstr "它回复活跃对话框的问题，或点击其按钮：发送到该对话框。当问题不是最后一个时，<code>Turn::$isCurrent</code> 为 false。"
+
+#. list item
+#, fuzzy
+msgid "To the last dialog of the chat, unless a day has passed since its question."
+msgstr "发送到聊天的最后一个对话框，除非自其提问以来已过一天。"
+
+#. list item
+#, fuzzy
+msgid "<code>RouterInterface::fallback()</code> starts a scenario for it."
+msgstr "<code>RouterInterface::fallback()</code> 为其启动一个场景。"
+
+#. list item
+#, fuzzy
+msgid "Nowhere, <code>Ignored</code>."
+msgstr "未出现过：<code>Ignored</code>。"
+
+#. heading
+#, fuzzy
+msgid "What to know"
+msgstr "需知事项"
+
+#. list item
+#, fuzzy
+msgid "<b><code>DialogStorageInterface</code> is where correctness lives.</b> <code>atomically()</code> is a transaction with a lock of the chat; <code>(chat, message id)</code> is unique; <code>lease()</code> gives a message to one worker only."
+msgstr "<b><code>DialogStorageInterface</code> 是正确性所在。</b> <code>atomically()</code> 是带有聊天锁的事务；<code>(chat, message id)</code> 是唯一的；<code>lease()</code> 将消息仅分配给一个 worker。"
+
+#. list item
+#, fuzzy
+msgid "<b>Check your storage.</b> It is easy to write almost right: <code>Testing\\DialogStoragePromises</code> holds the tests of what both interfaces of the storage promise for PHPUnit, use the trait in a test of your own. What two processes do at the same moment it cannot check: try that by yourself."
+msgstr "<b>检查您的存储。</b> 写得几乎正确很容易：<code>Testing\\DialogStoragePromises</code> 包含两个存储接口对 PHPUnit 的承诺测试，在您自己的测试中使用该 trait。两个进程同时做什么它无法检查：请自行尝试。"
+
+#. list item
+#, fuzzy
+msgid "<b>A message may be sent twice, but is never lost</b>: when the process dies between the sending and the mark of it."
+msgstr "<b>消息可能会被发送两次，但永远不会丢失</b>：当进程在发送和标记之间死亡时。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>start()</code> and <code>answer()</code> run in the transaction.</b> What they write to the same database is saved with the dialog. Do what cannot be undone after <code>receive()</code>, by the result."
+msgstr "<b><code>start()</code> 和 <code>answer()</code> 在事务中运行。</b> 它们写入同一数据库的内容会与对话框一起保存。在 <code>receive()</code> 之后，根据结果执行无法撤销的操作。"
+
+#. list item
+#, fuzzy
+msgid "<b>Names of steps live as long as dialogs on them.</b> Keep an old step in <code>steps()</code> until its dialogs are over."
+msgstr "<b>步骤名称的生命周期与对话框在其上的生命周期相同。</b> 在 <code>steps()</code> 中保留旧步骤，直到其对话框结束。"

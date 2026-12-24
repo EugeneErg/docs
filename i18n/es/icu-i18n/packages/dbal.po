@@ -156,11 +156,6 @@ msgstr "Las eliminaciones se limpian a sí mismas en el código, no solo a trav�
 msgid "Upgrading to 2.x"
 msgstr "Actualización a 2.x"
 
-#. paragraph
-#, fuzzy
-msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
-msgstr "Para <code>eugene-erg/icu-i18n-translator</code> 5. Las tablas se mantienen como están, y también el uso de <code>DbalStorage</code>. Los métodos de los repositorios son los de las nuevas interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), consulte <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Actualización a 5.x</a> del traductor."
-
 #. table cell
 #, fuzzy
 msgid "2.x — LTS"
@@ -190,6 +185,45 @@ msgstr "hasta 2027-12-02"
 #, fuzzy
 msgid "A <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the project goes there too: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
 msgstr "Un <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glosario</a> del proyecto también va allí: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Run it again after an update of the package that changes the tables (see <a href=\"#upgrading-to-23\">Upgrading</a>)."
+msgstr "Ejecute de nuevo después de una actualización del paquete que cambie las tablas (consulte <a href=\"#upgrading-to-23\">Actualización</a>)."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Transacciones"
+
+#. paragraph
+#, fuzzy
+msgid "What belongs together is written in one transaction: the old translations of a message go only when the new ones are in, and a file changes whole. The message or the file is locked for that time (<code>SELECT … FOR UPDATE</code>; SQLite locks the database), so a translation that a person saves while a provider is still answering is not lost. Providers are asked outside of transactions. After a deadlock the work is run again, up to three times."
+msgstr "Lo que pertenece junto se escribe en una transacción: las traducciones antiguas de un mensaje se eliminan solo cuando las nuevas están, y un archivo cambia completo. El mensaje o el archivo está bloqueado durante ese tiempo (<code>SELECT … FOR UPDATE</code>; SQLite bloquea la base de datos), por lo que una traducción que una persona guarda mientras un proveedor aún responde no se pierde. Los proveedores se solicitan fuera de las transacciones. Después de un interbloqueo, el trabajo se ejecuta de nuevo, hasta tres veces."
+
+#. paragraph
+#, fuzzy
+msgid "Within a transaction of yours (<code>$connection-&gt;transactional(…)</code>) it is a savepoint."
+msgstr "Dentro de una transacción suya (<code>$connection-&gt;transactional(…)</code>) es un punto de guardado."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.3"
+msgstr "Actualización a 2.3"
+
+#. paragraph
+#, fuzzy
+msgid "The table of paths has a new column with a unique index, so that two processes that add the same new file at once make one. Bring the tables up to date, before or after the update: <code>$storage-&gt;schema()-&gt;install($connection)</code>, the install command of your framework's package (<code>icu-i18n:install</code>), or a migration of yours. Nothing stored is changed. Until then the files already stored work, and a new one throws <code>OutdatedTablesException</code>."
+msgstr "La tabla de rutas tiene una nueva columna con un índice único, de modo que dos procesos que añaden el mismo archivo nuevo a la vez crean uno. Actualice las tablas, antes o después de la actualización: <code>$storage-&gt;schema()-&gt;install($connection)</code>, el comando de instalación del paquete de su framework (<code>icu-i18n:install</code>), o una migración suya. Nada almacenado cambia. Hasta entonces, los archivos ya almacenados funcionan, y uno nuevo lanza <code>OutdatedTablesException</code>."
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The use of <code>DbalStorage</code> stays as it is. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "Para <code>eugene-erg/icu-i18n-translator</code> 5. El uso de <code>DbalStorage</code> se mantiene como está. Los métodos de los repositorios son los de las nuevas interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), consulte <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Actualización a 5.x</a> del traductor."
+
+#, fuzzy
+#~ msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The tables stay as they are, and so does the use of <code>DbalStorage</code>. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+#~ msgstr "Para <code>eugene-erg/icu-i18n-translator</code> 5. Las tablas se mantienen como están, y también el uso de <code>DbalStorage</code>. Los métodos de los repositorios son los de las nuevas interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), consulte <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Actualización a 5.x</a> del traductor."
 
 #, fuzzy
 #~ msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message; a deleted file key takes its subtree. The translator itself never deletes messages: they are memory shared by every file."

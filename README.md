@@ -14,6 +14,7 @@ https://eugeneerg.github.io/docs/
 | Auths — sign-in without a framework | [`docs/auths`](docs/auths) |
 | Dialogs — scripted dialogs in messengers | [`docs/dialogs`](docs/dialogs) |
 | Preparer — SQL queries as typed objects | [`docs/preparer`](docs/preparer) |
+| Framework — an application assembled from these libraries | [`docs/framework`](docs/framework) |
 
 Standards, apart from the products: [`docs/standards`](docs/standards) — what goes between a front and a server of Sync, and the schema of a server.
 

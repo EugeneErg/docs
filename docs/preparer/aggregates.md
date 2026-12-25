@@ -64,7 +64,10 @@ HAVING COUNT(*) > 1
 | `boolAnd()`, `boolOr()` | `EVERY(x)`, `SOME(x)` | |
 | `median($x)`, `percentileCont($x, 0.9)`, `percentileDisc($x, 0.9)` | `PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY x)` | MySQL has none: worked out there |
 | `mode($x)` | `MODE() WITHIN GROUP (ORDER BY x)` | the most frequent |
-| `corr($x, $y)`, `covariance()`, `stdDev()`, `variance()` | `CORR(x, y)`, `COVAR_SAMP`, `STDDEV_SAMP`, `VAR_SAMP` | |
+| `count([$x, $y], distinct: true)` | `COUNT(DISTINCT x, y)` | different pairs |
+| `anyValue($x)` | `ANY_VALUE(x)` | of any row |
+| `corr($x, $y)`, `covariance()`, `stdDev()`, `variance()` | `CORR(x, y)`, `COVAR_SAMP`, `STDDEV_SAMP`, `VAR_SAMP` | `population: true` is `COVAR_POP`, `STDDEV_POP`, `VAR_POP` |
+| `regression($y, $x)->slope()`, `->intercept()`, `->r2()`… | `REGR_SLOPE(y, x)`, `REGR_INTERCEPT`, `REGR_R2`… | the line through points |
 | `jsonArrayAgg()`, `jsonObjectAgg()` | `JSON_ARRAYAGG(x)`, `JSON_OBJECTAGG(k VALUE x)` | |
 
 ```php

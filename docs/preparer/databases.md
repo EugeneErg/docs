@@ -38,7 +38,9 @@ $query = Sql::select("SELECT ROUND(2 / 3, 6) AS quotient, GREATEST(1, NULL) AS l
 |---|---|---|
 | `RETURNING`, `MERGE` | MySQL | several queries of one transaction |
 | `FULL JOIN`, `DISTINCT ON`, `WITH TIES`, `CUBE`, `GROUPING SETS` | MySQL | another query with the same rows |
-| `FILTER`, `PERCENTILE_CONT`, `MODE`, `CORR` | MySQL | an expression that counts the same |
+| `CYCLE`, `SEARCH` of [a tree](./combining#a-tree) | MySQL | the way to each row, kept in columns of the tree |
+| `TABLESAMPLE` | MySQL | a condition with `RAND()` |
+| `FILTER`, `PERCENTILE_CONT`, `MODE`, `CORR`, `REGR_SLOPE` | MySQL | an expression that counts the same |
 | `UPDATE … LIMIT`, `DELETE … LIMIT` | PostgreSQL | the rows are found and locked first |
 | arrays, ranges, addresses | MySQL | a column of another type with a `CHECK` |
 | `SET` | PostgreSQL | an array of its own `ENUM` |

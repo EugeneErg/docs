@@ -214,6 +214,10 @@ $sync = new CatalogSync($translator, $root . '/', [
         $pages("docs/{$product}/{page}.md", "{$product}/{page}"),
         $pages("docs/{$product}/packages/{page}.md", "{$product}/packages/{page}"),
     ], $products)),
+    ...array_map(
+        static fn (string $index): FilePattern => $pages('docs/standards/' . basename(dirname($index)) . '/{page}.md', 'standards/' . basename(dirname($index)) . '/{page}'),
+        glob($root . '/docs/standards/*/index.md') ?: [],
+    ),
     new FilePattern(
         'i18n/{locale}/theme.xlf',
         'xliff',

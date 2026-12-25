@@ -374,6 +374,39 @@ export const products = [
       ] },
     ],
   },
+  {
+    slug: 'framework',
+    name: 'Framework',
+    tagline: 'A PHP framework assembled from independent libraries',
+    repo: 'framework',
+    guide: [
+      { text: 'An application', items: [
+        { link: 'modules', text: 'Modules' },
+        { link: 'settings', text: 'Settings' },
+        { link: 'check', text: 'The check' },
+      ] },
+      { text: 'Who asks', items: [
+        { link: 'sync', text: 'Data for the front' },
+        { link: 'http', text: 'Addresses of your own' },
+        { link: 'sign-in', text: 'Signing in' },
+      ] },
+      { text: 'Behind it', items: [
+        { link: 'database', text: 'The database' },
+        { link: 'jobs', text: 'The background' },
+        { link: 'console', text: 'The console' },
+      ] },
+      { text: 'Around it', items: [
+        { link: 'testing', text: 'Testing' },
+        { link: 'deploying', text: 'On the server' },
+      ] },
+    ],
+    extras: [{ link: 'https://github.com/EugeneErg/skeleton', text: 'The skeleton' }],
+    packages: [
+      { title: 'Core', packages: [
+        { slug: 'framework', repo: 'framework', name: 'eugene-erg/framework', summary: 'A PHP framework assembled from these libraries: explicit modules, the whole wiring checked before the first request, ready modules for the database, sync, jobs and signing in.' },
+      ] },
+    ],
+  },
 ];
 
 // Libraries with no section on the site yet. The map (docs/map.md) shows them with a link to GitHub; one that
@@ -383,7 +416,6 @@ export const unlisted = [
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
   { repo: 'sync-schema', name: 'eugene-erg/sync-schema', title: 'Sync schema', core: true, summary: 'What a sync server has, as one document: built, written, read, checked, and compared with the version a front was made for.' },
-  { repo: 'framework', name: 'eugene-erg/framework', summary: 'A PHP framework assembled from these libraries: explicit modules, the whole wiring checked before the first request, ready modules for the database, sync and signing in.' },
   { repo: 'assert-sync', name: 'eugene-erg/assert-sync', summary: 'Checks the arguments of eugene-erg/sync by the attributes of eugene-erg/assert, and tells their rules to the front.' },
   { repo: 'assert-console', name: 'eugene-erg/assert-console', summary: 'Console commands whose arguments are a class: typed and checked by eugene-erg/assert, every error at once.' },
   { repo: 'migrations', name: 'eugene-erg/migrations', title: 'Migrations', core: true, summary: 'Changes of a PostgreSQL or MySQL database, each done once; an interrupted one is told, not repeated blindly.' },

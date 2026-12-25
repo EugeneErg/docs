@@ -115,7 +115,62 @@ $query = Sql::select("
 ]
 ```
 
-What is not described is said where it is read, `$rooms->options->column('floor', Column::integer())`. The functions of the standard are there as well: `$rooms->options->path('beds')->value(SqlType::Integer)` is `JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)`.
+## Change a part of JSON
+
+`merge()` names what changes. All the rest stays as it was:
+
+::: code-group
+
+```php [Objects]
+$change = (new Rows())->from($carts)->update($carts, [
+    'data' => $carts->data->merge(['items' => [1 => ['price' => 6]]]),
+]);
+```
+
+```php [A string]
+$change = Sql::update("UPDATE {$carts} SET data.items[1].price = 6");
+```
+
+:::
+
+```php
+$db->execute($change);
+
+$query = (new Rows())->from($carts)->select([
+    'name' => $carts->data->items->at(1)->name,
+    'price' => $carts->data->items->at(1)->price,
+]);
+```
+```json
+[
+  {"name":"Tea","price":6}
+]
+```
+
+- An array goes inside; `Sql::json([…])` and a list, `['a', 'b']`, are written whole.
+- `[1 => …]` is the first element. Which one may be counted, `"{$carts->id}" => ['price' => 6]`, in a string `data.items[id].price`.
+- A member that is not there is added, an element that is not there is an error. So are a name that is not described and a value of another kind.
+
+## JSON that is not described
+
+A member is said where it is read, `$rooms->options->column('floor', Column::integer())`. The name may come from the row, a language of the user for one:
+
+```php
+$titles = new Table('titles', columns: ['lang' => Column::varchar(2), 'texts' => Column::json()]);
+$db->execute(new CreateTable($titles));
+$db->execute((new Rows())->insert($titles, ['lang' => 'de', 'texts' => Sql::json(['en' => 'Tea', 'de' => 'Tee'])]));
+
+$query = (new Rows())->from($titles)->select(['title' => $titles->texts->column($titles->lang, Column::text())]);
+```
+```json
+[
+  {"title":"Tee"}
+]
+```
+
+In a string a part of JSON is taken by an arrow, `texts -> lang`, `texts -> ('title_' || lang)`; it is JSON still. The functions of the standard are there as well: `$rooms->options->path('beds')->value(SqlType::Integer)` is `JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)`.
+
+## JSON of rows
 
 JSON can be made of rows. An order with its items as one row:
 

@@ -158,6 +158,17 @@ $query = new SelectQuery(['id' => $orders->id], (new Rows(limit: 2, offset: 1))-
 ]
 ```
 
+Both may be given when the query is run, one query for every page:
+
+```php
+$page = (new Rows(limit: Sql::param('n'), offset: Sql::param('from')))->from($orders)->orderBy($orders->id)->select(['id' => $orders->id]);
+
+echo json_encode($db->fetchAll($page, ['n' => 2, 'from' => 2]));
+```
+```text
+[{"id":3},{"id":4}]
+```
+
 A large offset is read and thrown away. The next page after a known row is cheaper, and an index serves it:
 
 ```php

@@ -45,6 +45,26 @@ $query = new SelectQuery([
 | `->trim()`, `->padLeft(5, '0')`, `->replace('a', 'b')`, `->position('a')` | `TRIM(s)`, `LPAD(s, 5, '0')`, `REPLACE`, `POSITION('a' IN s)` |
 | `->matches('^a\\d')`, `->replaceMatches('a(\\d)', '<$1>')`, `->firstMatch('\\d+')` | `s LIKE_REGEX '^a\d'`, `TRANSLATE_REGEX(…)`, `SUBSTRING_REGEX(…)` |
 | `->md5()`, `->sha2(256)` | `MD5(s)`, `SHA2(s, 256)` |
+| `->collate(Language::Swedish)` | `s COLLATE sv` |
+
+`collate()` compares and orders by the rules of a language, the same in both databases:
+
+```php
+use EugeneErg\Preparer\Enum\Language;
+use EugeneErg\Preparer\Source\Values;
+
+$letters = new Values(['s' => 'Ö'], ['s' => 'Z'], ['s' => 'A']);
+$letter = $letters->getString('s');
+
+$query = (new Rows())->from($letters)->orderBy($letter->collate(Language::Swedish))->select(['s' => $letter]);
+```
+```json
+[
+  {"s":"A"},
+  {"s":"Z"},
+  {"s":"Ö"}
+]
+```
 
 ## Any value
 
@@ -64,6 +84,7 @@ A cast of what is no value of the type fails in both databases. MySQL alone woul
 |---|---|
 | `Sql::now()`, `Sql::currentDate()` | `CURRENT_TIMESTAMP`, `CURRENT_DATE` |
 | `->year()`, `->month()`, `->day()`, `->hour()`…, `->dayOfWeek()` | `EXTRACT(YEAR FROM d)`, `EXTRACT(ISODOW FROM d)` |
+| `->extract(DatePart::Week)`, `Quarter`, `IsoYear`, `DayOfYear`, `Epoch`, `Microsecond` | `EXTRACT(WEEK FROM d)`, `QUARTER`, `ISOYEAR`, `DOY`, `EPOCH`, `MICROSECOND`: weeks are of ISO |
 | `->truncate(TimeUnit::Month)` | `DATE_TRUNC('month', d)` |
 | `->plus(1, TimeUnit::Month)`, `->minus(new DateInterval('P7D'))` | `d + INTERVAL '1' MONTH`, `d - INTERVAL '7' DAY` |
 | `->diff($other, TimeUnit::Day)` | `DATE_DIFF('day', other, d)`: whole ones passed |

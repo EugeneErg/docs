@@ -24,7 +24,7 @@ features:
   - title: Immutable by the language
     details: readonly classes, so subclasses are readonly too. Every operation returns a new collection; there is no ArrayAccess to write through by mistake.
   - title: Types flow through chains
-    details: filter() keeps Users, map() gives ImmutableList<U>, groupBy() gives ImmutableMap<K, Users>, foldBy() infers both sides. PHPStan and Psalm.
+    details: filter() keeps Users, map() gives ImmutableList<U>, groupBy() gives ImmutableMap<K, Users>, in PHPStan and Psalm. lazy() runs a chain one element at a time and stops as soon as the result is known.
   - title: Maps and sets that keep keys exact
     details: 'The string "1", the int 1, the float 1.0 and true are four keys. Objects are keys too, compared by instance or by identity() when they implement Hashable.'
   - title: Tested to the last mutant

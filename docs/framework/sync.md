@@ -59,6 +59,36 @@ A command is a transaction, together with its place in the journal: sent twice b
 - **On MySQL it locks what it reads**: those who work with the same records wait for each other. Read there no more than it needs.
 - **To refuse**, throw `Rejected('no_place', 'Tell the address or the point.')`: the front takes the change back and shows why.
 
+## Changes at once
+
+The front asks by itself every minute. To let it know at once, a module names by what it is told:
+
+```php
+$module->signals(ToBrowsers::class);     // a class with the interface SignalSender; as many as you like
+```
+
+The skeleton has one, by [Centrifugo](https://centrifugal.dev), and `docker compose up` starts it: open the page in two windows, and what is done in one is seen in the other. With the commands there is nothing more to do, `$context->changed()` is enough. What is changed by a job, the console or an address of your own says it itself:
+
+```php
+public function __construct(private Signals $signals) {}
+
+$this->signals->changed("tasks of {$owner}");     // the names are those of follow()
+```
+
+- **Say it after the transaction.** Who hears it reads at once, and would read what was before. Said inside of one, it goes nowhere, and the log tells of it.
+- **It carries no data**, only "read again". Everybody reads by his own rights.
+- **It may be lost**, and nothing breaks: the front reads again by time all the same. So it is not for messages to people.
+- **Who says it does not know who listens and by what.** For one more way write a `SignalSender` and name it: each signal goes by all of them. One that has failed is told to the log, and the others go on.
+
+In the front it is one line, and the rest of the page does not know of it:
+
+```ts
+import { Centrifuge } from 'centrifuge';
+import { centrifugo } from '@eugene-erg/sync/centrifugo';
+
+createClient<Server>({ schema, channel: centrifugo(() => new Centrifuge('wss://shop.example/connection/websocket')) });
+```
+
 ## The rules of the arguments
 
 They are the attributes of [Assert](/assert/), once the module of the site says so:
@@ -79,7 +109,7 @@ php console sync:schema
 It writes `sync.schema.json`: the types, the reads and the commands, with the rules of the arguments and the first paragraphs of your comments. Keep it in the repository. The front makes its types of it:
 
 ```bash
-npm install https://github.com/EugeneErg/sync-js/releases/download/v0.4.3/sync.tgz
+npm install https://github.com/EugeneErg/sync-js/releases/download/v0.6.0/sync.tgz
 npx @eugene-erg/sync sync.schema.json src/server.ts --name Server
 ```
 

@@ -415,6 +415,7 @@ export const products = [
 export const unlisted = [
   { repo: 'messageformat2-parser', name: 'eugene-erg/messageformat2-parser', summary: 'Unicode MessageFormat 2: messages into the data model, its errors, and messages back.' },
   { repo: 'sync', name: 'eugene-erg/sync', title: 'Sync', core: true, summary: 'The front chooses the data, gets only what changed and loses no action made offline: the server side, for any framework and storage.' },
+  { repo: 'sync-centrifugo', name: 'eugene-erg/sync-centrifugo', summary: 'Sends the signals of eugene-erg/sync through Centrifugo: whoever looks at the data reads them again at once.' },
   { repo: 'sync-schema', name: 'eugene-erg/sync-schema', title: 'Sync schema', core: true, summary: 'What a sync server has, as one document: built, written, read, checked, and compared with the version a front was made for.' },
   { repo: 'assert-sync', name: 'eugene-erg/assert-sync', summary: 'Checks the arguments of eugene-erg/sync by the attributes of eugene-erg/assert, and tells their rules to the front.' },
   { repo: 'assert-console', name: 'eugene-erg/assert-console', summary: 'Console commands whose arguments are a class: typed and checked by eugene-erg/assert, every error at once.' },

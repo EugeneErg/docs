@@ -9,6 +9,7 @@ php console migrate
 - **The web server** gives the folder `public/`, and sends the rest to `public/index.php`.
 - **The settings** are real variables of the environment, not a file.
 - **Workers**, if there are jobs: `php console jobs:work` under systemd or Supervisor, restarted after every new version. Or by cron, see [The background](./jobs#who-does-them).
+- **Centrifugo**, if the front is to see [changes at once](./sync#changes-at-once): with `centrifugo.json` of the skeleton, where `allowed_origins` names your site, and with the key of `CENTRIFUGO_SECRET`. The web server passes `/connection/websocket` to it, and nothing else. Without it the front asks every minute.
 
 Every day, for what you have:
 

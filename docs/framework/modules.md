@@ -27,6 +27,7 @@ final class TasksModule implements Module
 | `share()` | what the others may take |
 | `settings()` | classes [made of the environment](./settings) |
 | `sync()` | [data and commands for the front](./sync) |
+| `signals()` | [by what the front is told of a change](./sync#changes-at-once) |
 | `route()`, `routes()` | [addresses of its own](./http) |
 | `command()` | [commands of the console](./console) |
 | `jobs()` | [work of the background](./jobs) |

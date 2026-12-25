@@ -29,7 +29,13 @@ By what channel they go is chosen by the project; the client has an adapter for 
 A file goes apart from its command, by [tus 1.0.0](https://tus.io/protocols/resumable-upload): it can go on after a break.
 
 1. The client keeps the file and gives it a name: `file_` and 128 random bits. A command may be given with it at once.
-2. With a connection the client uploads it to `/files`, with the name in `Upload-Metadata`.
-3. The command goes after the file is whole. The server finds the file by the user, the client and the name.
+2. With a connection the client begins it by `POST /files`, with the name as `name` in `Upload-Metadata`, and sends the rest by `PATCH`. Small files may come whole with the first request.
+3. The command goes after the file is whole. The server finds the file by the user and the name.
+
+**The name begins a file once.** `POST` with a name the user has begun already gives the same file: the same `Location`, and `Upload-Offset` with how much of it is there. So after a break the client has nothing to remember but the name.
+
+**Pieces.** Let a client send less than 1 MB at a time: what stands before a server often takes no more, and gives it only whole requests. After `413` to a piece it sends smaller ones.
 
 A file that is not whole, or is too old, puts the command into `failed` with `file_missing`: the client uploads it again. A file that is not on the device either: the command is rejected with the same code.
+
+One file is for one command. A command that names the same file twice is refused with `invalid_args`.

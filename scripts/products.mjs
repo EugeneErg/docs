@@ -421,6 +421,7 @@ export const unlisted = [
   { repo: 'assert-console', name: 'eugene-erg/assert-console', summary: 'Console commands whose arguments are a class: typed and checked by eugene-erg/assert, every error at once.' },
   { repo: 'migrations', name: 'eugene-erg/migrations', title: 'Migrations', core: true, summary: 'Changes of a PostgreSQL or MySQL database, each done once; an interrupted one is told, not repeated blindly.' },
   { repo: 'jobs', name: 'eugene-erg/jobs', title: 'Jobs', core: true, summary: 'Background jobs kept beside your data: added in the same transaction, repeated when they fail, run by a schedule; the storage is a contract.' },
+  { repo: 'uploads', name: 'eugene-erg/uploads', title: 'Uploads', core: true, summary: 'Files of the users by pieces, on after a break: a file is kept in the same transaction as your data, or forgotten; the storage is a contract.' },
   { repo: 'sessions', name: 'eugene-erg/sessions', title: 'Sessions', core: true, summary: 'Remembers who has signed in: a token in a cookie, a list of the sign-ins, the end of one or of all; the storage is a contract.' },
   { repo: 'router', name: 'eugene-erg/router', title: 'Router', core: true, summary: 'Routes for PSR-7 and PSR-15: nobody forgets to say who may open an address, and the order of the routes does not matter.' },
   { repo: 'planar-graph', name: 'eugene-erg/graphs', title: 'Planar graphs', core: true, summary: 'Draws a graph to be read: without crossings where possible, by layers or with few crossings where not; SVG or coordinates.' },

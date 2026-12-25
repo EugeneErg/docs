@@ -12,12 +12,13 @@ final readonly class TasksInDatabase implements Tasks
 {
     public function __construct(private Connection $database, private TaskTable $table) {}
 
-    public function some(array $ids): array
+    public function some(string $owner, array $ids): array
     {
         $tasks = $this->table->tasks;
 
         return $this->database->fetchAll((new Rows())
             ->from($tasks)
+            ->where($tasks->owner->equals($owner))
             ->where($tasks->id->in(...$ids))
             ->select(['id' => $tasks->id, 'revision' => $tasks->revision, 'title' => $tasks->title, 'isDone' => $tasks->finished_at->isNull()->not()]), class: Task::class);
     }
@@ -32,7 +33,7 @@ It is not an ORM: nothing is loaded later, and an object is not saved back. So a
 
 ```php
 $this->database->transaction(function () use ($input): void {
-    $id = $this->tasks->add($input->title);
+    $id = $this->tasks->add($input->owner, $input->title);
     $this->jobs->add(new TellOfTask($id, $input->title));
 });
 ```

@@ -29,7 +29,7 @@ final readonly class AddByHook implements RequestHandlerInterface
 
         $this->database->transaction(function () use ($input): void {
             for ($i = 0; $i < $input->times; $i++) {
-                $id = $this->tasks->add($input->title);
+                $id = $this->tasks->add($input->owner, $input->title);
                 $this->jobs->add(new TellOfTask($id, $input->title));
             }
         });

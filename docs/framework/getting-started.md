@@ -19,7 +19,8 @@ Until 1.0 a minor version may change what is public.
 | | |
 |---|---|
 | `app.php` | the list of the modules, the only place where the application is put together |
-| `src/Site` | what is of the whole site: who asks, how the input is checked, `/health` |
+| `src/Site` | what is of the whole site: how the input is checked, `/health` |
+| `src/SignIn` | signing in by a code sent to an email |
 | `src/Tasks` | an example: a module with data for the front, a table, a command, a job |
 | `public/index.php`, `console` | the two entries |
 | `front` | a page with the tasks: TypeScript, no framework |
@@ -34,7 +35,7 @@ npm install
 npm run dev                     # http://localhost:5173
 ```
 
-Until you put [signing in](./sign-in) there, everybody who comes is one and the same user. Do not publish it so.
+Sign in with any address: no letter is sent on your computer, the code is written in the terminal of `composer serve`. On a real site say `CODES_BY=mail`.
 
 ## Add something
 
@@ -57,20 +58,22 @@ The command is a method of the class that the module has named by `$module->sync
 #[Command('renameTask')]
 public function rename(RenamedTask $task, CommandContext $context): void
 {
-    $this->tasks->rename($task->id, $task->title);
-    $context->changed(self::TOPIC);                  // who has read the list will read it again
+    $owner = $context->account->id;                  // who has signed in
+    $this->tasks->rename($owner, $task->id, $task->title);
+    $context->changed(self::topic($owner));          // who has read the list will read it again
 }
 ```
 
-And the work itself, behind the contract `Tasks`:
+And the work itself. Name it in the contract `Tasks` too:
 
 ```php
 // src/Tasks/TasksInDatabase.php
-public function rename(int $id, string $title): void
+public function rename(string $owner, int $id, string $title): void
 {
     $tasks = $this->table->tasks;
     $this->database->execute((new Rows())
         ->from($tasks)
+        ->where($tasks->owner->equals($owner))       // nobody renames what is not his
         ->where($tasks->id->equals($id))
         ->update($tasks, ['revision' => $tasks->getInteger('revision')->plus(1), 'title' => $title]));
 }
@@ -95,7 +98,7 @@ npm run server
 And gives the command, by [the client](https://github.com/EugeneErg/sync-js):
 
 ```ts
-// front/src/main.ts, in drawn()
+// front/src/tasks.ts, in drawn()
 item.append(button('Rename', () => {
   const title = prompt('What is to be done', task.title);
 
@@ -116,6 +119,6 @@ renameTask: (draft, { id, title }) => draft.update('task', id, { title }),
 
 - What a module may say, and what others see of it: [Modules](./modules).
 - Reads, commands and the schema: [Data for the front](./sync).
-- Users instead of everybody: [Signing in](./sign-in).
+- Who asks, and the other ways to let him in: [Signing in](./sign-in).
 - Tables and queries: [The database](./database).
 - How to test all this: [Testing](./testing).

@@ -138,6 +138,112 @@ $query = Sql::select("
 ]
 ```
 
+### Branch after branch
+
+To print a tree, each row is followed by all that is under it:
+
+```php
+$db->execute(new InsertQuery($sections, new Values(
+    ['id' => 4, 'parent_id' => 1, 'name' => 'Cutlery'],
+    ['id' => 5, 'parent_id' => 4, 'name' => 'Spoons'],
+)));
+```
+
+::: code-group
+
+```php [Objects]
+$tree = Recursive::of(
+    (new Rows())->from($sections)->where($sections->id->equals(1))->select(['id' => $sections->id, 'name' => $sections->name]),
+    function (Recursive $tree) use ($sections) {
+        $child = $sections->copy();
+
+        return (new Rows())->from($child)->from($tree, $child->parent_id->equals($tree->getInteger('id')))
+            ->select(['id' => $child->id, 'name' => $child->name]);
+    },
+);
+$query = (new Rows())->from($tree)->orderBy($tree->depthFirst('name'))->select(['name' => $tree->getString('name')]);
+```
+
+```php [A string]
+$query = Sql::select("
+    WITH RECURSIVE tree AS (
+        SELECT s.id, s.name FROM {$sections} s WHERE s.id = 1
+        UNION ALL
+        SELECT c.id, c.name FROM {$sections} c JOIN tree t ON c.parent_id = t.id
+    )
+    SEARCH DEPTH FIRST BY name SET ord1
+    SELECT name FROM tree ORDER BY ord1
+");
+```
+
+:::
+
+```json
+[
+  {"name":"Kitchen"},
+  {"name":"Cutlery"},
+  {"name":"Spoons"},
+  {"name":"Dishes"},
+  {"name":"Cups"}
+]
+```
+
+- `breadthFirst('name')`, `SEARCH BREADTH FIRST`, is level after level.
+- What is under two rows of one name gets mixed: name one more column, `depthFirst('name', 'id')`.
+
+### A circle
+
+If the kitchen is put into the cups, the tree has no end. Say what a row is known by, and it stops:
+
+```php
+$db->execute((new Rows())->from($sections)->where($sections->id->equals(1))->update($sections, ['parent_id' => 3]));
+```
+
+::: code-group
+
+```php [Objects]
+$tree = Recursive::of(
+    (new Rows())->from($sections)->where($sections->id->equals(1))->select(['id' => $sections->id, 'name' => $sections->name]),
+    function (Recursive $tree) use ($sections) {
+        $child = $sections->copy();
+
+        return (new Rows())->from($child)->from($tree, $child->parent_id->equals($tree->getInteger('id')))
+            ->select(['id' => $child->id, 'name' => $child->name]);
+    },
+    cycle: ['id'],
+);
+$query = (new Rows())->from($tree)->orderBy($tree->depthFirst('id'))
+    ->select(['name' => $tree->getString('name'), 'again' => $tree->looped()]);
+```
+
+```php [A string]
+$query = Sql::select("
+    WITH RECURSIVE tree AS (
+        SELECT s.id, s.name FROM {$sections} s WHERE s.id = 1
+        UNION ALL
+        SELECT c.id, c.name FROM {$sections} c JOIN tree t ON c.parent_id = t.id
+    )
+    SEARCH DEPTH FIRST BY id SET ord1
+    CYCLE id SET looped USING path
+    SELECT name, looped AS again FROM tree ORDER BY ord1
+");
+```
+
+:::
+
+```json
+[
+  {"name":"Kitchen","again":false},
+  {"name":"Dishes","again":false},
+  {"name":"Cups","again":false},
+  {"name":"Kitchen","again":true},
+  {"name":"Cutlery","again":false},
+  {"name":"Spoons","again":false}
+]
+```
+
+The row met again shows where the circle is. If it is not needed, `->where($tree->looped()->not())`.
+
 ## Rows of PHP
 
 An array is a source, too:

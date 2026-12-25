@@ -240,6 +240,25 @@ $query = new SelectQuery([
 ]
 ```
 
+## Some rows by chance
+
+About 10 percent of a big table, without sorting it:
+
+::: code-group
+
+```php [Objects]
+$some = $orders->sample(10);
+$query = (new Rows())->from($some)->select(['id' => $some->id]);
+```
+
+```php [A string]
+$query = Sql::select("SELECT o.id FROM {$orders} o TABLESAMPLE BERNOULLI (10)");
+```
+
+:::
+
+Each row is taken or not by itself, so there may be a little more or less of them. `seed: 5` gives the same ones again, `pages: true` takes whole pages of the table: faster and less even. MySQL has no `TABLESAMPLE`, there the whole table is read.
+
 ## Locks
 
 ```php

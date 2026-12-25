@@ -115,6 +115,30 @@ $query = Sql::select("
 ]
 ```
 
+## Whether JSON has another in it
+
+```php
+$query = (new Rows())->from($carts)
+    ->where($carts->data->contains(['items' => [['name' => 'Cup']]]))
+    ->select(['id' => $carts->id]);
+```
+
+In a string:
+
+```php
+$query = Sql::select("
+    SELECT id FROM {$carts} WHERE data @> CAST('{\"items\": [{\"name\": \"Cup\"}]}' AS json)
+");
+```
+
+```json
+[
+  {"id":1}
+]
+```
+
+Members that are not named do not matter, neither does the place in a list. The answers are PostgreSQL's in both databases.
+
 ## Change a part of JSON
 
 `merge()` names what changes. All the rest stays as it was:

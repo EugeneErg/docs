@@ -159,7 +159,7 @@ So a query looks the same whoever wrote it. `LIMIT n OFFSET m` is the only excep
 Sql::select("SELECT name\nFROM {$users}\nWERE id = 1");
 ```
 ```text
-Unexpected "i", expected NATURAL, ",", /correlate\b/, /(?:inner|left|right|full|cross)\b/, OUTER, JOIN, WHERE, GROUP, HAVING, WINDOW, ORDER, LIMIT, OFFSET, FETCH, FOR, UNION, INTERSECT, EXCEPT, ";" or end of input. At line 3, column 6: WERE ▸id = 1
+Unexpected "i", expected TABLESAMPLE, NATURAL, ",", /correlate\b/, /(?:inner|left|right|full|cross)\b/, OUTER, JOIN, WHERE, GROUP, HAVING, WINDOW, ORDER, LIMIT, OFFSET, FETCH, FOR, UNION, INTERSECT, EXCEPT, ";" or end of input. At line 3, column 6: WERE ▸id = 1
 ```
 
 ```php

@@ -29,6 +29,9 @@ $query = new SelectQuery([
 | `->round(2)`, `->floor(2)`, `->ceil(2)`, `->truncate(2)` | `ROUND(x, 2)`, `FLOOR(x, 2)`, `CEIL(x, 2)`, `TRUNC(x, 2)` |
 | `->abs()`, `->sign()`, `->power(2)`, `->sqrt()`, `->root(3)` | `ABS`, `SIGN`, `POWER(x, 2)`, `SQRT`, `ROOT(x, 3)` |
 | `->ln()`, `->log(10)`, `->exp()` | `LN(x)`, `LOG(10, x)`, `EXP(x)` |
+| `->widthBucket(0, 100, 5)` | `WIDTH_BUCKET(x, 0, 100, 5)`: 45 is in the 3rd of 5 equal parts |
+| `->gcd($b)`, `->lcm($b)`, `->factorial()`, `Sql::pi()` | `GCD(a, b)`, `LCM(a, b)`, `FACTORIAL(n)`, `PI()` |
+| `->bitCount()`, `->toHex()` | `BIT_COUNT(n)`, `TO_HEX(n)` |
 | `->degrees()->sin()`, `->radians()->cos()`, `->asin()->toDegrees()` | `SIN(RADIANS(x))`, `COS(x)`, `DEGREES(ASIN(x))` |
 
 - A quotient is exact, also of two whole numbers: 1 / 3 is 0.333…, not 0. By zero it fails in both databases. Where NULL is wanted: `$a->divide($b->nullIf(0))`.
@@ -44,8 +47,29 @@ $query = new SelectQuery([
 | `->substring(2, 3)`, `->left(3)`, `->right(3)` | `SUBSTRING(s FROM 2 FOR 3)`, `LEFT`, `RIGHT` |
 | `->trim()`, `->padLeft(5, '0')`, `->replace('a', 'b')`, `->position('a')` | `TRIM(s)`, `LPAD(s, 5, '0')`, `REPLACE`, `POSITION('a' IN s)` |
 | `->matches('^a\\d')`, `->replaceMatches('a(\\d)', '<$1>')`, `->firstMatch('\\d+')` | `s LIKE_REGEX '^a\d'`, `TRANSLATE_REGEX(…)`, `SUBSTRING_REGEX(…)` |
+| `->splitPart('@', 2)`, `->overlay('***', 5, 3)`, `->repeat(3)` | `SPLIT_PART(s, '@', 2)`, `OVERLAY(s PLACING '***' FROM 5 FOR 3)`, `REPEAT(s, 3)` |
+| `->split(',')`, `$array->toString(', ')` | `STRING_TO_ARRAY(s, ',')`, `ARRAY_TO_STRING(a, ', ')` |
+| `Sql::concatWs(' ', $a, $b)` | `CONCAT_WS(' ', a, b)`: NULLs are left out |
+| `->translate('+ ()', '')`, `->initcap()` | `TRANSLATE(s, '+ ()', '')`, `INITCAP(s)` |
+| `->encode(Encoding::Hex)`, `->decode(Encoding::Base64)`, `->octetLength()` | `ENCODE(s, 'hex')`, `DECODE(s, 'base64')`, `OCTET_LENGTH(s)` |
+| `->ascii()`, `Sql::chr(1046)` | `ASCII(s)`, `CHR(1046)`: codes of Unicode |
 | `->md5()`, `->sha2(256)` | `MD5(s)`, `SHA2(s, 256)` |
 | `->collate(Language::Swedish)` | `s COLLATE sv` |
+
+```php
+$query = (new Rows())->from($users)->orderBy($users->id)->select([
+    'login' => $users->email->splitPart('@', 1),
+    'hidden' => $users->email->overlay('***', 2, 2),
+    'card' => Sql::concatWs(', ', $users->name->upper(), $users->email->splitPart('@', 2)),
+]);
+```
+```json
+[
+  {"login":"ann","hidden":"a***@example.com","card":"ANN, example.com"},
+  {"login":"bob","hidden":"b***@example.com","card":"BOB, example.com"},
+  {"login":"eve","hidden":"e***@example.com","card":"EVE, example.com"}
+]
+```
 
 `collate()` compares and orders by the rules of a language, the same in both databases:
 
@@ -90,6 +114,10 @@ A cast of what is no value of the type fails in both databases. MySQL alone woul
 | `->diff($other, TimeUnit::Day)` | `DATE_DIFF('day', other, d)`: whole ones passed |
 | `->atTimeZone('Europe/Berlin')` | `d AT TIME ZONE 'Europe/Berlin'` |
 | `->format('d.m.Y')` | `CAST(d AS text FORMAT 'DD.MM.YYYY')` |
+| `$text->toDateTime('d.m.Y')` | `CAST(s AS date FORMAT 'DD.MM.YYYY')`: the other way |
+| `Sql::makeDate(2026, 2, 28)`, `Sql::makeTimestamp(…)`, `$seconds->toTimestamp()` | `MAKE_DATE(2026, 2, 28)`, `MAKE_TIMESTAMP(…)`, `TO_TIMESTAMP(n)` |
+| `->lastDay()` | `LAST_DAY(d)`: of its month |
+| `->dateBin(new DateInterval('PT15M'))` | `DATE_BIN(INTERVAL '15' MINUTE, d, TIMESTAMP '2001-01-01 00:00:00')`: 10:38 is 10:30 |
 
 ```php
 $q = (new Rows())->from($orders);
@@ -108,6 +136,8 @@ $query = new SelectQuery([
 ```
 
 A month later than January 31 is a day that does not exist. It is an error, not February 28: so `minus()` of what was added always gives the date back.
+
+A text is read exactly by its format. `25/12-2026` by `d.m.Y` and February 30 are errors in both databases, where `TO_DATE` of PostgreSQL would read the first and MySQL give NULL.
 
 A date of PHP has a zone. Next to a column without one it is the time on its clock; next to `timestampTz()` it is the moment, whatever the zone of the session.
 

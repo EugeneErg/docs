@@ -175,6 +175,57 @@ $query = (new Rows())->from($carts)->select([
 - `[1 => …]` is the first element. Which one may be counted, `"{$carts->id}" => ['price' => 6]`, in a string `data.items[id].price`.
 - A member that is not there is added, an element that is not there is an error. So are a name that is not described and a value of another kind.
 
+## Take away, count, go through
+
+```php
+$prices = Sql::json(['tea' => 5, 'milk' => 2, 'old' => null]);
+
+$query = (new Rows())->from($carts)->select([
+    'left' => $prices->remove('old')->remove('milk'),
+    'items' => $carts->data->get('items')->length(),
+    'keys' => $prices->keys(),
+    'whole' => $prices->stripNulls(),
+]);
+```
+```json
+[
+  {"left":"{\"tea\": 5}","items":2,"keys":["old","tea","milk"],"whole":"{\"tea\": 5, \"milk\": 2}"}
+]
+```
+
+- `remove('to', 'zip')` goes inside, `remove('items', 0)` takes an element, from 0. What is not there changes nothing. In a string it is `JSON_REMOVE(data, '$.to.zip')`.
+- `length()` is `JSON_ARRAY_LENGTH(…)`, `keys()` is `JSON_KEYS(…)`, `stripNulls()` is `JSON_STRIP_NULLS(…)`.
+- `length()` of what is no list and `keys()` of what is no object fail in both databases.
+
+When the names are not known beforehand, the members are made rows:
+
+::: code-group
+
+```php [Objects]
+$item = Unnest::members($carts->data->get('items', 0));
+
+$query = (new Rows())->from($carts)->from($item)
+    ->orderBy($item->key())
+    ->select(['key' => $item->key(), 'value' => $item->value()]);
+```
+
+```php [A string]
+$query = Sql::select("
+    SELECT i.key, i.value
+    FROM {$carts} c, JSON_EACH(c.data -> 'items' -> 0) AS i
+    ORDER BY i.key
+");
+```
+
+:::
+
+```json
+[
+  {"key":"name","value":"\"Tea\""},
+  {"key":"price","value":"6"}
+]
+```
+
 ## JSON that is not described
 
 A member is said where it is read, `$rooms->options->column('floor', Column::integer())`. The name may come from the row, a language of the user for one:

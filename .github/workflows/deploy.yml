@@ -99,7 +99,10 @@ jobs:
       # the translator the browser runs for any other language: PHP compiled to WebAssembly, with this PHAR
       - run: composer install --working-dir=wasm --no-dev --no-interaction --no-progress
       - run: php -d phar.readonly=0 wasm/build.php
+      # Node stops at 4 GB by itself, and all the languages of the site do not fit into that any more; the machine has 16
       - run: npx vitepress build docs
+        env:
+          NODE_OPTIONS: --max-old-space-size=10240
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

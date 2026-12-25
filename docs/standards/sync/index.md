@@ -85,4 +85,4 @@ The [stories](https://github.com/EugeneErg/sync/tree/main/protocol): a request, 
 
 - [the reasons of a rejection](./schema#commands) in the schema.
 
-**The PHP server does not do yet**: the topic `own` in an answer, `Sync-Schema` and `GET /schema` (the file is made), files, a channel of signals (there is a contract for it), and the codes `forbidden` and `slow_down`.
+**The PHP server does not do yet**: the topic `own` in an answer, `Sync-Schema` and `GET /schema` (the file is made), and the codes `forbidden` and `slow_down`.

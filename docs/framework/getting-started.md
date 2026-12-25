@@ -5,7 +5,7 @@
 ```bash
 composer create-project eugene-erg/skeleton shop
 cd shop
-docker compose up -d --wait     # PostgreSQL; or name your own database in .env
+docker compose up -d --wait     # PostgreSQL and Centrifugo; or name your own in .env
 php console migrate
 composer serve                  # http://127.0.0.1:8000/health answers 204
 ```
@@ -21,6 +21,7 @@ Until 1.0 a minor version may change what is public.
 | `app.php` | the list of the modules, the only place where the application is put together |
 | `src/Site` | what is of the whole site: how the input is checked, `/health` |
 | `src/SignIn` | signing in by a code sent to an email |
+| `src/Live` | how the open pages learn at once that something has changed |
 | `src/Tasks` | an example: a module with data for the front, a table, a command, a job |
 | `public/index.php`, `console` | the two entries |
 | `front` | a page with the tasks: TypeScript, no framework |
@@ -35,7 +36,7 @@ npm install
 npm run dev                     # http://localhost:5173
 ```
 
-Sign in with any address: no letter is sent on your computer, the code is written in the terminal of `composer serve`. On a real site say `CODES_BY=mail`.
+Open it in two windows: what is done in one is seen in the other at once. Sign in with any address: no letter is sent on your computer, the code is written in the terminal of `composer serve`. On a real site say `CODES_BY=mail`.
 
 ## Add something
 
@@ -60,7 +61,7 @@ public function rename(RenamedTask $task, CommandContext $context): void
 {
     $owner = $context->account->id;                  // who has signed in
     $this->tasks->rename($owner, $task->id, $task->title);
-    $context->changed(self::topic($owner));          // who has read the list will read it again
+    $context->changed(TasksTopic::of($owner));          // who has read the list will read it again
 }
 ```
 

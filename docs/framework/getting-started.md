@@ -22,8 +22,17 @@ Until 1.0 a minor version may change what is public.
 | `src/Site` | what is of the whole site: who asks, how the input is checked, `/health` |
 | `src/Tasks` | an example: a module with data for the front, a table, a command, a job |
 | `public/index.php`, `console` | the two entries |
+| `front` | a page with the tasks: TypeScript, no framework |
 | `.env` | the settings of this computer |
 | `sync.schema.json` | what the front may ask for |
+
+To see the page, leave `composer serve` running and open another terminal:
+
+```bash
+cd front
+npm install
+npm run dev                     # http://localhost:5173
+```
 
 Until you put [signing in](./sign-in) there, everybody who comes is one and the same user. Do not publish it so.
 
@@ -76,10 +85,31 @@ php console check           # is it put together right?
 php console sync:schema     # what the front may ask for now
 ```
 
-`sync.schema.json` has `renameTask` now, with its rules and the words of your comments. [The client](https://github.com/EugeneErg/sync-js) makes the types of TypeScript of it, and calls the command:
+`sync.schema.json` has `renameTask` now, with its rules and the words of your comments. The front makes its types of it:
+
+```bash
+cd front
+npm run server
+```
+
+And gives the command, by [the client](https://github.com/EugeneErg/sync-js):
 
 ```ts
-sync.run('renameTask', { id: task.id, title: 'Another title' });
+// front/src/main.ts, in drawn()
+item.append(button('Rename', () => {
+  const title = prompt('What is to be done', task.title);
+
+  if (title) {
+    sync.run('renameTask', { id: task.$key, title });
+  }
+}));
+```
+
+The page shows the new title when the server has answered. To see it at once, tell the effect:
+
+```ts
+// front/src/client.ts, in effects
+renameTask: (draft, { id, title }) => draft.update('task', id, { title }),
 ```
 
 ## Next

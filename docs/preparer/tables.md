@@ -85,6 +85,8 @@ $items->check($items->quantity->greater(0));
 $products->unique(['name', 'category']);
 ```
 
+Several rows may have NULL in a unique key: it equals nothing. `->unique(nullsEqual: true)`, of a column, a table or an index, takes a second one for a duplicate, `NULLS NOT DISTINCT`; PostgreSQL from version 15.
+
 How the tables are created, changed and read from a database: [The schema](./schema).
 
 ## A computed column

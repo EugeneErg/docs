@@ -43,16 +43,16 @@ Rows of nothing, `new Rows()`, are one row. Of a query as many are inserted as i
 ## Insert or update
 
 ```php
-$insert = (new Rows())->insert($products, ['id' => 1, 'name' => 'Tea', 'category' => 'drinks', 'price' => '4.80', 'stock' => 20]);
-
-$upsert = $insert->onConflictUpdate(['id'], [
-    'price' => $insert->excluded($products->price),                          // the new one
-    'stock' => $products->stock->plus($insert->excluded($products->stock)),  // the old and the new
-]);
+$upsert = (new Rows())
+    ->insert($products, ['id' => 1, 'name' => 'Tea', 'category' => 'drinks', 'price' => '4.80', 'stock' => 20])
+    ->onConflictUpdate(['id'], [
+        'price' => $products->excluded()->price,                          // the new one
+        'stock' => $products->stock->plus($products->excluded()->stock),  // the old and the new
+    ]);
 $db->execute($upsert);
 ```
 
-`$products->stock` is the row that is there, `excluded()` the one that did not get in. `onConflictDoNothing(['id'])` leaves it as it was. A string says it as PostgreSQL does, `ON CONFLICT (id) DO UPDATE SET …`; MySQL gets `ON DUPLICATE KEY UPDATE`.
+`$products->stock` is the row that is there, `$products->excluded()` the one that did not get in. `onConflictDoNothing(['id'])` leaves it as it was. A string says it as PostgreSQL does, `ON CONFLICT (id) DO UPDATE SET …`; MySQL gets `ON DUPLICATE KEY UPDATE`.
 
 The first list says by which unique key the row is found: columns or expressions.
 
@@ -149,6 +149,23 @@ echo json_encode($db->fetchAll($query));
 
 `INSERT` and `UPDATE` give the new values, `DELETE` what was there. MySQL has no `RETURNING`: there the rows are found, locked, changed and read, all in one transaction. The table needs a key for that.
 
+What the row was before is `old()` of the table:
+
+```php
+$more = (new Rows())->from($products)
+    ->where($products->id->equals(3))
+    ->update($products, ['stock' => $products->stock->plus(5)]);
+
+$query = $more->select(['was' => $products->old()->stock, 'now' => $products->stock]);
+
+echo json_encode($db->fetchAll($query));
+```
+```text
+[{"was":10,"now":15}]
+```
+
+In a string it is `RETURNING old.stock AS was, stock AS now`. PostgreSQL has it from version 18; before it, and in MySQL, the rows are locked and read first. Of "insert or update" only PostgreSQL 18 tells it.
+
 ## One change after another
 
 A change stands in `from()` as a table does. One statement deletes, the other inserts what was deleted, and there is no moment between them:
@@ -238,11 +255,10 @@ One table is brought in line with another: what is in both is updated or deleted
 ::: code-group
 
 ```php [Objects]
-use EugeneErg\Preparer\Query\MergeQuery;
-
 $delivery = new Values(['name' => 'Tea', 'amount' => 30], ['name' => 'Sugar', 'amount' => 10]);
 
-$merge = (new MergeQuery($products, $delivery, $delivery->getString('name')->equals($products->name)))
+$merge = (new Rows())->from($delivery)
+    ->merge($products, $delivery->getString('name')->equals($products->name))
     ->whenMatchedUpdate(['stock' => $products->stock->plus($delivery->getInteger('amount'))])
     ->whenNotMatchedInsert([
         'name' => $delivery->getString('name'),
@@ -270,4 +286,24 @@ echo $db->execute($merge);
 2
 ```
 
-MySQL has no `MERGE`; it is made of several queries of one transaction there. For "insert or update" by a key [`onConflictUpdate()`](#insert-or-update) is shorter.
+The second argument says which rows are a pair. For each row the clauses are tried from the top, the first that fits is done, and no other; a condition is the last argument: `->whenMatchedDelete($delivery->getInteger('amount')->equals(0))`.
+
+When the source is a full list, what it has not is deleted or changed, and the rows changed are read as of any change:
+
+```php
+$list = new Values(['name' => 'Tea', 'amount' => 7]);
+
+$merge = (new Rows())->from($list)
+    ->merge($products, $list->getString('name')->equals($products->name))
+    ->whenMatchedUpdate(['stock' => $list->getInteger('amount')])
+    ->whenNotMatchedBySourceUpdate(['stock' => 0], $products->category->equals('other'));
+
+echo json_encode($db->fetchAll($merge->select(['name' => $products->name, 'stock' => $products->stock])));
+```
+```text
+[{"name":"Tea","stock":7},{"name":"Sugar","stock":0}]
+```
+
+`whenNotMatchedBySourceDelete()` deletes them, `WHEN NOT MATCHED BY SOURCE THEN DELETE` in a string. With an empty source that is the whole table. A condition in the pairing does not save the others, they have no pair then; it goes into the clause: `->whenNotMatchedBySourceDelete($products->category->equals('other'))`.
+
+MySQL has no `MERGE`; it is made of several queries of one transaction there. PostgreSQL has `MERGE` from version 15, rows without a pair in the source and the returned rows from 17. For "insert or update" by a key [`onConflictUpdate()`](#insert-or-update) is shorter.

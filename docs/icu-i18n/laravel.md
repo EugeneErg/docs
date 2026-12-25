@@ -16,6 +16,8 @@ php artisan i18n:sync --locale=de --locale=fr   # writes lang/de and lang/fr fro
 as a provider, no key needed: good for drafts. It refuses addresses it takes for a data centre (CI runners, some
 servers): there, and for production, put another provider first.
 
+After an update of the package run `php artisan migrate` again: a new version may bring a migration.
+
 ## Providers and formats
 
 The `php` and `json` formatters are registered by default, with the Laravel syntax. Register your providers in a

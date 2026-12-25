@@ -52,7 +52,19 @@ $upsert = $insert->onConflictUpdate(['id'], [
 $db->execute($upsert);
 ```
 
-`$products->stock` is the row that is there, `excluded()` the one that did not get in. `onConflictDoNothing('id')` leaves it as it was. A string says it as PostgreSQL does, `ON CONFLICT (id) DO UPDATE SET …`; MySQL gets `ON DUPLICATE KEY UPDATE`.
+`$products->stock` is the row that is there, `excluded()` the one that did not get in. `onConflictDoNothing(['id'])` leaves it as it was. A string says it as PostgreSQL does, `ON CONFLICT (id) DO UPDATE SET …`; MySQL gets `ON DUPLICATE KEY UPDATE`.
+
+The first list says by which unique key the row is found: columns or expressions.
+
+```php
+$insert = (new Rows())->insert($users, ['name' => 'Ann', 'email' => 'Ann@example.com']);
+
+$byText = $insert->onConflictUpdate([$users->email->lower()], ['name' => 'Ann']);           // ON CONFLICT (LOWER(email))
+$byActive = $insert->onConflictUpdate(['email'], ['name' => 'Ann'], among: $users->active);  // ON CONFLICT (email) WHERE active
+```
+
+- `among` is the condition of the index itself, when it is not of every row; MySQL has no such indexes.
+- MySQL finds a row by any unique key. If it is another one, a new e-mail with the phone of somebody else, the query fails and changes nothing, as in PostgreSQL.
 
 ## Update
 

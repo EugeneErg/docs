@@ -109,7 +109,7 @@ php console sync:schema
 It writes `sync.schema.json`: the types, the reads and the commands, with the rules of the arguments and the first paragraphs of your comments. Keep it in the repository. The front makes its types of it:
 
 ```bash
-npm install https://github.com/EugeneErg/sync-js/releases/download/v0.6.0/sync.tgz
+npm install https://github.com/EugeneErg/sync-js/releases/download/v0.7.0/sync.tgz
 npx @eugene-erg/sync sync.schema.json src/server.ts --name Server
 ```
 

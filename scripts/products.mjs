@@ -387,6 +387,7 @@ export const products = [
       ] },
       { text: 'Who asks', items: [
         { link: 'sync', text: 'Data for the front' },
+        { link: 'files', text: 'Files' },
         { link: 'http', text: 'Addresses of your own' },
         { link: 'sign-in', text: 'Signing in' },
       ] },

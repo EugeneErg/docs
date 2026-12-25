@@ -75,56 +75,6 @@ final class DatabaseDialogsTest extends TestCase
 }
 ```
 
-## Two to copy
+## One to look at
 
-- [DatabaseStorage](https://github.com/EugeneErg/dialogs/blob/main/tests/Support/DatabaseStorage.php) of our own tests: PostgreSQL and MySQL by one code. It is written on [Preparer](/preparer/), which knows how the two differ. The tests of the library run over both.
-- [SqliteDialogs](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php) of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot.
-
-What the first one looks like, two methods of it:
-
-<!-- not run -->
-```php
-public function atomically(Chat $chat, callable $work): mixed
-{
-    return $this->database->transaction(function () use ($chat, $work): mixed {
-        $this->database->execute(
-            (new Rows())->insert($this->chats, $this->chat($chat))->onConflictDoNothing('channel', 'address'),
-        );
-        // the lock of the chat
-        $this->database->fetchAll(Sql::select(
-            "SELECT channel FROM {$this->chats} WHERE channel = :channel AND address = :address FOR UPDATE",
-            $this->chat($chat),
-        ));
-
-        return $work();
-    }, IsolationLevel::ReadCommitted, attempts: 5);
-}
-
-public function takeInvitation(string $hash, DateTimeImmutable $now): InvitationRecord|null
-{
-    $row = $this->database->fetchOne(Sql::delete(
-        <<<SQL
-            DELETE FROM {$this->invitations}
-            WHERE hash = :hash AND {$this->invitations->getDateTime('expires_at')->greater($now)}
-            RETURNING hash, scenario, start, expires_at
-            SQL,
-        ['hash' => $hash],
-    ));
-
-    return $row === null
-        ? null
-        : new InvitationRecord($row['hash'], $row['scenario'], $row['start'], $row['expires_at']);
-}
-```
-
-MySQL has no `RETURNING`: Preparer makes it of several queries. A query takes about a millisecond to be built; where that matters, [compile it once](/preparer/running#compile-once).
-
-## MySQL by hand
-
-If you write its SQL yourself:
-
-- **Take `READ COMMITTED` and try again after error 1213.** With the default isolation level our own SQL, written by hand, lost up to 6 events of 1200 under load, when new people came at the same moment.
-- **Compare ids by `utf8mb4_0900_bin`.** The default collation takes "a" for "A", and `utf8mb4_bin` does not see a space at the end.
-- **`LONGTEXT` for states and messages:** `TEXT` ends at 64 KB.
-
-`StoragePromises` finds the first two.
+[SqliteDialogs](https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php) of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot. With another database lock the chat, and let `StoragePromises` tell what is missing.

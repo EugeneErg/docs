@@ -2,7 +2,7 @@
 
 Every stored translation knows who made it: a **provider** (a machine translation) or a **person** (written with
 `setTranslate()`, imported, or approved). Providers only fill what is empty, so they never overwrite a person's
-text.
+text, not even one saved while the provider was still answering.
 
 ## In files
 

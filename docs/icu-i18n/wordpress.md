@@ -18,7 +18,8 @@ wp icu-i18n sync wp-content/plugins/shop --locale=de_DE,fr_FR
 - **With Composer:** `composer require eugene-erg/wordpress-icu-i18n-translator`.
 
 Activation makes the tables — on every site of a network when activated for it, and on sites made later;
-`wp icu-i18n install` makes or updates them where the plugin is loaded without activation. It needs MySQL or
+`wp icu-i18n sync` makes them where the plugin is loaded without activation, and brings them up to date after an
+update of the plugin. It needs MySQL or
 MariaDB, as WordPress does.
 
 ## Providers

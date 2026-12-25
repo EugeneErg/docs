@@ -16,7 +16,9 @@ only what is missing is translated. [Laravel](/icu-i18n/laravel) has its own pac
 | Tables | `bin/console icu-i18n:install` | `php spark icu-i18n:install` | `./yii icu-i18n:install` |
 | Translate the files | `bin/console icu-i18n:sync` | `php spark icu-i18n:sync` | `./yii icu-i18n:sync` |
 
-Each command takes `--source`, `--locale`, `--dry-run` (which files would be written), `--show-machine` (which
+After an update of the package run the command of the tables again: it brings them up to date.
+
+The command that translates takes `--source`, `--locale`, `--dry-run` (which files would be written), `--show-machine` (which
 keys a provider translated, to review them) and `--retranslate` (a word of the [glossary](/icu-i18n/glossary), to translate
 its messages again); `install --dump-sql` prints the statements for a migration of yours.
 

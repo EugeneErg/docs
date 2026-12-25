@@ -44,6 +44,27 @@ self::assertSame('/title', $refusal->violations[0]->pointer);
 
 Two of them are two browsers. Without the header it is a guest. In the skeleton all this is `$this->front('anna')`.
 
+## What the front hears
+
+`Heard` of sync listens instead of [the channels](./sync#changes-at-once), and tells how many times it was said that a topic has changed:
+
+```php
+$heard = new Heard(new Topics('a secret of the test'));
+$old = new OldTasks($tasks, $heard->signals(), $clock);
+$old->forget(days: 0);
+
+self::assertSame(1, $heard->times(TasksTopic::of('anna')));
+```
+
+For the whole application give it as the service, by a module of the tests. Take the topics with the same `SYNC_SECRET`, and the commands are heard too:
+
+```php
+$module->bind(Signals::class, $heard->signals());
+$module->share(Signals::class);
+```
+
+This is needed where a test is one transaction that is rolled back: inside of a transaction the real signals go nowhere.
+
 ## By an address
 
 ```php

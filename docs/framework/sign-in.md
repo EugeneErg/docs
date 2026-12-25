@@ -8,7 +8,7 @@ new SignInModule(),
 new CodeModule(),      // yours, below
 ```
 
-In the skeleton remove `src/Site/Everybody.php` and its two lines in `SiteModule`: who asks is told by the session now. A guest gives no commands, so the tests of the example will need [a user](./testing#as-the-front-does). Then `php console migrate`.
+[The skeleton](https://github.com/EugeneErg/skeleton) has all this: the module is `src/SignIn`, and the forms are in `front`. Take it from there, or read below how it is made.
 
 ## A code by email
 
@@ -57,7 +57,7 @@ if ($user === null) {                                    // a new one: here a ro
     $user = $this->identities->ownerOf($proof) ?? throw new WrongCode();
 }
 
-return $this->answers->write(Output::of(new Entrance($this->sessions->start($user->value)->token)));
+return $this->answers->write(Output::of(new Entrance($user->value, $this->sessions->start($user->value)->token)));
 ```
 
 `Identities` and `Sessions` are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: [OAuth](/auths/oauth), [a bot](/auths/bots), [a password](/auths/passwords).

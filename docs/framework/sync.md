@@ -31,8 +31,9 @@ It is a view for the front and not a row of the table: what is not here is not s
 #[Read('tasks', TaskView::class)]
 public function tasks(Page $page, Context $context): Slice
 {
-    $context->follow('tasks');
-    $tasks = $this->tasks->take($page->size + 1, self::cursor($page->after), self::cursor($page->until));
+    $owner = $context->account->id ?? throw new Denied('Sign in to see your tasks.');
+    $context->follow("tasks of {$owner}");
+    $tasks = $this->tasks->take($owner, $page->size + 1, self::cursor($page->after), self::cursor($page->until));
 
     return Slice::of(array_map(TaskView::of(...), $tasks), $page, static fn(TaskView $task): string => (string) $task->id);
 }
@@ -46,8 +47,9 @@ public function tasks(Page $page, Context $context): Slice
 #[Command('addTask')]
 public function add(NewTask $new, CommandContext $context): void
 {
-    $context->created($new->id, $this->tasks->add($new->title));
-    $context->changed('tasks');
+    $owner = $context->account->id;
+    $context->created($new->id, $this->tasks->add($owner, $new->title));
+    $context->changed("tasks of {$owner}");
 }
 ```
 

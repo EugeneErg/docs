@@ -24,7 +24,8 @@ The skeleton has this class already, for a database whose name ends with `_test`
 `Front` of sync asks as a browser does, and gives back plain arrays:
 
 ```php
-$front = new Front($this->app->http($this->environment), new Psr17Factory());
+$token = $this->app->start($this->environment)->get(Sessions::class)->start('anna')->token;
+$front = new Front($this->app->http($this->environment), new Psr17Factory(), ['Authorization' => "Bearer {$token}"]);
 
 $id = Front::newId();
 $front->run('addTask', ['id' => $id, 'title' => 'Write a module']);
@@ -41,7 +42,7 @@ $refusal = $front->refusal('addTask', ['id' => Front::newId(), 'title' => '']);
 self::assertSame('/title', $refusal->violations[0]->pointer);
 ```
 
-Two of them are two browsers. A user is a header: `new Front($site, $factory, ['Authorization' => "Bearer {$token}"])`.
+Two of them are two browsers. Without the header it is a guest. In the skeleton all this is `$this->front('anna')`.
 
 ## By an address
 

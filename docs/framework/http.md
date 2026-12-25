@@ -57,7 +57,11 @@ A class says where every field is and what it may be, by the attributes of [asse
 ```php
 final readonly class HookedTask
 {
-    public function __construct(#[Path, A\Between(1, 9)] public int $times, #[A\Length(min: 1, max: 200)] public string $title) {}
+    public function __construct(
+        #[Path, A\Between(1, 9)] public int $times,
+        public string $owner,
+        #[A\Length(min: 1, max: 200)] public string $title,
+    ) {}
 }
 ```
 

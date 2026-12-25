@@ -77,8 +77,11 @@ php console sync:schema
 It writes `sync.schema.json`: the types, the reads and the commands, with the rules of the arguments and the first paragraphs of your comments. Keep it in the repository. The front makes its types of it:
 
 ```bash
-npx @eugene-erg/sync sync.schema.json src/server.ts
+npm install https://github.com/EugeneErg/sync-js/releases/download/v0.4.3/sync.tgz
+npx @eugene-erg/sync sync.schema.json src/server.ts --name Server
 ```
+
+The client is not on npm yet, so it is taken from its release. A page that uses it is in [the skeleton](https://github.com/EugeneErg/skeleton/tree/main/front).
 
 - **What would break a front that is out there is not written**: a field that is gone, a rule that is stricter. The command tells what it is; `--accept` says that you mean it.
 - **In CI**, `php console sync:schema --check` fails when the file is behind the code.

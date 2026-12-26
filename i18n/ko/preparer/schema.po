@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "The schema"
+msgstr "스키마"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./tables\">The description of a table</a> makes the table. DDL is statements like the others: objects or strings, compiled for both databases, run by <code>execute()</code>."
+msgstr "<a href=\"./tables\">테이블 설명</a>이 테이블을 만듭니다. DDL은 다른 문장과 같은 문장입니다: 객체나 문자열이며, 두 데이터베이스 모두에 대해 컴파일되고 <code>execute()</code>로 실행됩니다."
+
+#. heading
+#, fuzzy
+msgid "Create"
+msgstr "생성"
+
+#. paragraph
+#, fuzzy
+msgid "In a string <code>NULL</code> or <code>NOT NULL</code> is written at every column: SQL allows a NULL when nothing is said and the objects do not, so nothing is left to guess."
+msgstr "문자열에서 <code>NULL</code> 또는 <code>NOT NULL</code>은 모든 열에 작성됩니다: SQL은何も 말하지 않으면 NULL을 허용하고 객체는 그렇지 않으므로 추측할 여지가 없습니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>ifNotExists: true</code>, <code>new DropTable([$letters], ifExists: true)</code>, <code>TruncateTable</code>, <code>RenameTable($letters, 'mail')</code>, <code>CreateTableAs($table, $query)</code>, <code>CreateSchema</code>, <code>CreateDatabase</code> are there too."
+msgstr "<code>ifNotExists: true</code>, <code>new DropTable([$letters], ifExists: true)</code>, <code>TruncateTable</code>, <code>RenameTable($letters, 'mail')</code>, <code>CreateTableAs($table, $query)</code>, <code>CreateSchema</code>, <code>CreateDatabase</code>도 있습니다."
+
+#. heading
+#, fuzzy
+msgid "Indexes"
+msgstr "인덱스"
+
+#. paragraph
+#, fuzzy
+msgid "They stand with the table, by short names. In the database it is <code>&lt;table&gt;_&lt;name&gt;_idx</code>:"
+msgstr "그들은 테이블과 함께 짧은 이름으로 존재합니다. 데이터베이스에서는 <code>&lt;table&gt;_&lt;name&gt;_idx</code>입니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>-&gt;unique()</code>, <code>-&gt;fulltext()</code>, <code>-&gt;spatial()</code>, <code>-&gt;gin()</code> for what is inside arrays and JSON, <code>-&gt;include('total')</code> for columns read from the index itself (PostgreSQL), <code>-&gt;where(…)</code> for a part of the rows (PostgreSQL). An index of a table in use is built aside, without stopping those who write: <code>new CreateIndex('letters_sent', $letters, [$letters-&gt;sent_at], concurrently: true)</code>."
+msgstr "<code>-&gt;unique()</code>, <code>-&gt;fulltext()</code>, <code>-&gt;spatial()</code>, <code>-&gt;gin()</code>은 배열과 JSON 내부를 위한 것이며, <code>-&gt;include('total')</code>는 인덱스 자체에서 읽는 열을 위한 것입니다(PostgreSQL), <code>-&gt;where(…)</code>는 행의 일부를 위한 것입니다(PostgreSQL). 사용 중인 테이블의 인덱스는 기록하는 사람을 멈추지 않고 별도로 구축됩니다: <code>new CreateIndex('letters_sent', $letters, [$letters-&gt;sent_at], concurrently: true)</code>."
+
+#. heading
+#, fuzzy
+msgid "Change"
+msgstr "변경"
+
+#. paragraph
+#, fuzzy
+msgid "Columns are said in the same form. A new one is described; for the others it is said what to do with them:"
+msgstr "열은 같은 형식으로 말합니다. 새로운 열은 설명되고, 다른 열에는 그것들에 대해 무엇을 할지가 말됩니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::varchar(100)-&gt;change()</code> makes a column exactly so, <code>Column::drop()</code> removes it."
+msgstr "<code>Column::varchar(100)-&gt;change()</code>는 열을 정확히 그렇게 만들고, <code>Column::drop()</code>는 그것을 제거합니다."
+
+#. paragraph
+#, fuzzy
+msgid "When the old values do not turn into the new type by themselves, <code>using:</code> says how:"
+msgstr "기존 값이 새 타입으로 자동 변환되지 않을 때, <code>using:</code>가 방법을 말합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "One value that does not go, and nothing is changed, in either database."
+msgstr "하나의 값이 변환되지 않으면, 두 데이터베이스 모두에서 아무것도 변경되지 않습니다."
+
+#. paragraph
+#, fuzzy
+msgid "What one database does by one statement may take the other several. <code>$db-&gt;isAtomic($statement)</code> tells beforehand whether nothing of it is left if one of them fails."
+msgstr "한 데이터베이스가 하나의 문장으로 하는 일은 다른 데이터베이스에는 여러 개가 걸릴 수 있습니다. <code>$db-&gt;isAtomic($statement)</code>는 그 중 하나가 실패할 경우 아무것도 남지 않는지 미리 알려줍니다."
+
+#. heading
+#, fuzzy
+msgid "Rules and comments"
+msgstr "규칙과 주석"
+
+#. paragraph
+#, fuzzy
+msgid "A room is not given twice for the same day, however many ask for it at once. PostgreSQL has a constraint for it, and needs an extension that comes with it, once for a database: <code>CREATE EXTENSION btree_gist</code>. In MySQL triggers do the same."
+msgstr "한 방은 같은 날에 두 번 주어지지 않으며, 얼마나 많은 사람이 동시에 요청하든 상관없습니다. PostgreSQL에는 이를 위한 제약 조건이 있으며, 데이터베이스당 한 번 제공되는 확장이 필요합니다: <code>CREATE EXTENSION btree_gist</code>. MySQL에서는 트리거가 같은 일을 합니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::integer()-&gt;references($users-&gt;id)-&gt;deferrable()</code> puts the check off to the end of the transaction, for rows that refer to one another. PostgreSQL's."
+msgstr "<code>Column::integer()-&gt;references($users-&gt;id)-&gt;deferrable()</code>는 서로를 참조하는 행에 대해 검사를 트랜잭션 끝으로 미룹니다. PostgreSQL 전용입니다."
+
+#. heading
+#, fuzzy
+msgid "Numbers from a sequence"
+msgstr "시퀀스의 숫자"
+
+#. paragraph
+#, fuzzy
+msgid "One count for several tables, or for numbers of documents:"
+msgstr "여러 테이블이나 문서 번호에 대한 하나의 카운트:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::integer()-&gt;default($numbers-&gt;next())</code> gives it to each new row. MySQL has no sequences: a table and a function are made there, and they do the same."
+msgstr "<code>Column::integer()-&gt;default($numbers-&gt;next())</code>는 각 새 행에 그것을 제공합니다. MySQL에는 시퀀스가 없습니다: 그곳에서 테이블과 함수가 만들어지고, 같은 일을 합니다."
+
+#. heading
+#, fuzzy
+msgid "Partitions"
+msgstr "파티션"
+
+#. paragraph
+#, fuzzy
+msgid "A big table lies in parts. A query by the column of the parts reads only those it needs, and a year goes at once, without a long <code>DELETE</code>:"
+msgstr "큰 테이블은 부분으로 나뉩니다. 부분의 열로 쿼리하면 필요한 부분만 읽히고, 연도는 긴 <code>DELETE</code> 없이 한 번에 처리됩니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>partitionByList('country', ['cis' =&gt; ['ru', 'by']])</code> and <code>partitionByHash('id', 4)</code> are there too. Each key of such a table includes the column of the parts. In MySQL it has no foreign keys, and a part is added after the last one only."
+msgstr "<code>partitionByList('country', ['cis' =&gt; ['ru', 'by']])</code>와 <code>partitionByHash('id', 4)</code>도 있습니다. 이러한 테이블의 각 키는 부분의 열을 포함합니다. MySQL에서는 외래 키가 없으며, 부분은 마지막 부분 뒤에만 추가됩니다."
+
+#. heading
+#, fuzzy
+msgid "Temporary tables"
+msgstr "임시 테이블"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new CreateTable($table, temporary: true)</code> is seen by its connection alone and goes with it; <code>onCommit: OnCommit::Drop</code> takes it away at the end of the transaction (PostgreSQL)."
+msgstr "<code>new CreateTable($table, temporary: true)</code>는 해당 연결에서만 보이며それと 함께 사라집니다; <code>onCommit: OnCommit::Drop</code>는 트랜잭션 끝에서 그것을 제거합니다(PostgreSQL)."
+
+#. heading
+#, fuzzy
+msgid "Read"
+msgstr "읽기"
+
+#. paragraph
+#, fuzzy
+msgid "It is the same <code>Table</code>, with types, keys and checks: queries can be built on it, and the same table created from it in either database. <code>$db-&gt;schema()-&gt;tables()</code>, <code>-&gt;indexes('letters')</code>, <code>-&gt;views()</code>, <code>-&gt;functions()</code>, <code>-&gt;procedures()</code>, <code>-&gt;sequences()</code>."
+msgstr "같은 <code>Table</code>이며, 타입, 키 및 검사가 있습니다: 쿼리를 그 위에 구축할 수 있으며, 두 데이터베이스 모두에서 동일한 테이블을 그것으로부터 만들 수 있습니다. <code>$db-&gt;schema()-&gt;tables()</code>, <code>-&gt;indexes('letters')</code>, <code>-&gt;views()</code>, <code>-&gt;functions()</code>, <code>-&gt;procedures()</code>, <code>-&gt;sequences()</code>."
+
+#. heading
+#, fuzzy
+msgid "Views"
+msgstr "뷰"
+
+#. paragraph
+#, fuzzy
+msgid "A view is a source, as a table is:"
+msgstr "뷰는 테이블이 그렇듯이 소스입니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>materialized: true</code> is PostgreSQL's."
+msgstr "<code>materialized: true</code>는 PostgreSQL 전용입니다."
+
+#. paragraph
+#, fuzzy
+msgid "Migrations, which change is done and which is not, are <a href=\"https://github.com/EugeneErg/migrations\">another package</a>."
+msgstr "마이그레이션, 어떤 변경이 수행되고 수행되지 않는지는 <a href=\"https://github.com/EugeneErg/migrations\">다른 패키지</a>입니다."
+
+#. paragraph
+#, fuzzy
+msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/ddl.md\">ddl.md</a> (in Russian)."
+msgstr "더 보기: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/ddl.md\">ddl.md</a> (러시아어)."

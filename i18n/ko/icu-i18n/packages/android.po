@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Android resources formatter"
+msgstr "Android 리소스 포매터"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> files for <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: import the strings of an app, export translations that the app uses natively, with <code>getString()</code> and <code>getQuantityString()</code>."
+msgstr "<a href=\"https://developer.android.com/guide/topics/resources/string-resource\"><code>strings.xml</code></a> 파일용 <a href=\"https://github.com/EugeneErg/ICU-i18n-translator\">eugene-erg/icu-i18n-translator</a>: 앱의 문자열을 가져오고 앱이 네이티브로 사용하는 번역을 <code>getString()</code> 및 <code>getQuantityString()</code>으로 내보냅니다."
+
+#. heading
+#, fuzzy
+msgid "Two formatters"
+msgstr "두 가지 포매터"
+
+#. table cell
+#, fuzzy
+msgid "Strings in the file"
+msgstr "파일의 문자열"
+
+#. table cell
+#, fuzzy
+msgid "printf: <code>Hi %1$s, %2$d new</code>"
+msgstr "printf: <code>Hi %1$s, %2$d new</code>"
+
+#. table cell
+#, fuzzy
+msgid "ICU: <code>Hi {name}, {count, plural, …}</code>"
+msgstr "ICU: <code>Hi {name}, {count, plural, …}</code>"
+
+#. table cell
+#, fuzzy
+msgid "The app formats with"
+msgstr "앱이 포매팅하는 방식"
+
+#. table cell
+#, fuzzy
+msgid "<code>android.icu.text.MessageFormat</code> (API 24+)"
+msgstr "<code>android.icu.text.MessageFormat</code> (API 24+)"
+
+#. table cell
+#, fuzzy
+msgid "Plurals"
+msgstr "복수형"
+
+#. table cell
+#, fuzzy
+msgid "an ICU plural inside a <code>&lt;string&gt;</code>"
+msgstr "<code>&lt;string&gt;</code> 내의 ICU 복수형"
+
+#. table cell
+#, fuzzy
+msgid "<code>select</code>, <code>selectordinal</code>, two plurals"
+msgstr "<code>select</code>, <code>selectordinal</code>, 두 개의 복수형"
+
+#. table cell
+#, fuzzy
+msgid "refused: native resources have none"
+msgstr "거절됨: 네이티브 리소스에 없음"
+
+#. table cell
+#, fuzzy
+msgid "yes"
+msgstr "예"
+
+#. paragraph
+#, fuzzy
+msgid "Native Android resources have no <code>select</code>: a message with one fails in <code>AndroidXmlFormatter</code> with the resource name. Write such strings as ICU with <code>AndroidIcuXmlFormatter</code>, as Google advises for gender and other selects. The grammatical gender of the user (Android 14, <code>values-fr-feminine/</code>) is a set of resource folders, not a select, and is not supported yet."
+msgstr "네이티브 Android 리소스에는 <code>select</code>가 없습니다: select가 있는 메시지는 리소스 이름과 함께 <code>AndroidXmlFormatter</code>에서 실패합니다. 이러한 문자열은 Google이 성별 및 기타 select에 권장하는 대로 <code>AndroidIcuXmlFormatter</code>를 사용한 ICU로 작성하세요. 사용자의 문법적 성별(Android 14, <code>values-fr-feminine/</code>)은 선택이 아닌 리소스 폴더 집합이며 아직 지원되지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "What is handled"
+msgstr "처리되는 내용"
+
+#. list item
+#, fuzzy
+msgid "<b>Escapes</b> are resolved on import and written back on export: <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. An apostrophe is always escaped on export, because an unescaped one breaks the build. Whitespace collapses as aapt collapses it, and <code>\"quoted\"</code> spans keep their spaces. Spaces that aapt would drop are written as <code>\\u0020</code>."
+msgstr "<b>이스케이프</b>는 가져오기 시 해결되고 내보내기 시 다시 작성됩니다: <code>\\'</code> <code>\\\"</code> <code>\\\\</code> <code>\\n</code> <code>\\t</code> <code>\\@</code> <code>\\?</code> <code>\\uXXXX</code>. 아포스트로피는 내보내기 시 항상 이스케이프됩니다. 이스케이프되지 않은 아포스트로피는 빌드를 깨뜨리기 때문입니다. 공백은 aapt가 축소하는 대로 축소되며, <code>\"quoted\"</code> 스팬은 공백을 유지합니다. aapt가 제거할 공백은 <code>\\u0020</code>로 작성됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Markup</b> stays in the text: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. Both formatters implement <code>MarkupFormatterInterface</code> (core 4.4), so the translator keeps it: providers see only the words, every tag is a placeholder that must come back once and nest, <code>&lt;xliff:g&gt;</code> with its content (<code>%1$s</code>, an example) is not translated, and a translation with other markup is not imported. CDATA is words: its HTML is text, and a translation writes it escaped (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), which is the same string to Android. If a provider breaks a tag, the text is written escaped, so the app still builds."
+msgstr "<b>마크업</b>은 텍스트에 그대로 유지됩니다: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;xliff:g&gt;</code>, CDATA, <code>&amp;amp;</code>. 두 포매터 모두 <code>MarkupFormatterInterface</code> (코어 4.4)를 구현하므로 번역자가 이를 유지합니다: 제공자는 단어만 보고, 모든 태그는 한 번 돌아와 중첩되어야 하는 자리표시자이며, <code>&lt;xliff:g&gt;</code>는 내용 (<code>%1$s</code>, 예시)을 번역하지 않으며, 다른 마크업이 있는 번역은 가져오지 않습니다. CDATA는 단어입니다: HTML은 텍스트이며, 번역은 이스케이프된 상태로 작성됩니다 (<code>&amp;lt;a href=\\\"…\\\"&amp;gt;</code>), 이는 Android에 동일한 문자열입니다. 제공자가 태그를 깨뜨리면 텍스트는 이스케이프된 상태로 작성되므로 앱이 여전히 빌드됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Not imported</b>: <code>translatable=\"false\"</code>, references (<code>@string/other</code>, <code>?attr/x</code>) and other resource types (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). These are not texts to translate."
+msgstr "<b>가져오지 않음</b>: <code>translatable=\"false\"</code>, 참조 (<code>@string/other</code>, <code>?attr/x</code>) 및 기타 리소스 유형 (<code>dimen</code>, <code>color</code>, <code>integer-array</code>). 이들은 번역할 텍스트가 아닙니다."
+
+#. list item
+#, fuzzy
+msgid "<b>printf ↔ ICU</b> comes from <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a> in its Java dialect. <code>%1$.2f</code> becomes <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>, which prints exactly what Android prints. Formats without an exact ICU counterpart (<code>%x</code>, <code>%5d</code>, <code>%e</code>) fail with the resource name, not silently."
+msgstr "<b>printf ↔ ICU</b>는 <a href=\"https://github.com/EugeneErg/printf-format-parser\">printf-format-parser</a>의 Java 방언에서 가져옵니다. <code>%1$.2f</code>는 <code>{0, number, ::.00 group-off rounding-mode-half-up}</code>이 되며, Android가 출력하는 것과 정확히 동일하게 출력됩니다. 정확한 ICU 대응 형식이 없는 형식 (<code>%x</code>, <code>%5d</code>, <code>%e</code>)은 리소스 이름과 함께 실패하며, 조용히 실패하지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Plain text</b>: <code>50% off</code>, or <code>formatted=\"false\"</code>, is not a format. It is imported as text, and a text with <code>%</code> and no arguments is exported with <code>formatted=\"false\"</code>."
+msgstr "<b>일반 텍스트</b>: <code>50% off</code> 또는 <code>formatted=\"false\"</code>는 형식이 아닙니다. 텍스트로 가져오며, <code>%</code>가 있고 인수가 없는 텍스트는 <code>formatted=\"false\"</code>로 내보냅니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Plurals</b>: <code>&lt;plurals name=\"files\"&gt;</code> becomes <code>{files, plural, one {…} other {…}}</code>. In Android the quantity is a separate argument of <code>getQuantityString()</code>, so the selector is named after the resource and the items keep their own <code>%1$d</code>. All CLDR categories (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) map one to one."
+msgstr "<b>복수형</b>: <code>&lt;plurals name=\"files\"&gt;</code>는 <code>{files, plural, one {…} other {…}}</code>가 됩니다. Android에서 수량은 <code>getQuantityString()</code>의 별도 인수이므로 선택자는 리소스 이름을 따르고 항목은 자체 <code>%1$d</code>를 유지합니다. 모든 CLDR 카테고리 (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>)가 1대 1로 매핑됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>A plural inside a sentence</b> (<code>You have {0, plural, …} in {1}</code>) is moved to the top on export, since <code>&lt;plurals&gt;</code> covers a whole string. <code>#</code> of a numbered selector becomes <code>%1$d</code>."
+msgstr "<b>문장 내 복수형</b> (<code>You have {0, plural, …} in {1}</code>)는 <code>&lt;plurals&gt;</code>가 전체 문자열을 다루므로 내보내기 시 최상위로 이동합니다. 번호가 매겨진 선택자의 <code>#</code>는 <code>%1$d</code>가 됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "What Android cannot express fails with the resource name instead of being changed: <code>select</code>, <code>selectordinal</code>, two plurals in one string, exact numbers (<code>=0</code>), an offset, named variables, and <code>#</code> of a named selector."
+msgstr "Android가 표현할 수 없는 것은 변경되지 않고 리소스 이름과 함께 실패합니다: <code>select</code>, <code>selectordinal</code>, 하나의 문자열에 두 개의 복수형, 정확한 숫자 (<code>=0</code>), 오프셋, 명명된 변수, 그리고 명명된 선택자의 <code>#</code>."
+
+#. heading
+#, fuzzy
+msgid "Version 1.0.0"
+msgstr "버전 1.0.0"
+
+#. paragraph
+#, fuzzy
+msgid "Do not use 1.0.0. It passed messages to the translator as strings, which the translator stores as plain text, so <code>Hello %1$s</code> came back as <code>Hello {0}</code>. 2.0 works with translator 3.0, and a test runs the whole import and export path through the real translator."
+msgstr "1.0.0을 사용하지 마십시오. 메시지를 문자열로 번역자에게 전달했으며, 번역자는 이를 일반 텍스트로 저장하므로 <code>Hello %1$s</code>가 <code>Hello {0}</code>로 돌아왔습니다. 2.0은 번역자 3.0과 함께 작동하며, 테스트는 실제 번역자를 통해 전체 가져오기 및 내보내기 경로를 실행합니다."
+
+#. heading
+#, fuzzy
+msgid "Updating a file"
+msgstr "파일 업데이트"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> (core 3.1) writes the texts into the file as it is:"
+msgstr "<code>updateFile()</code> (코어 3.1)은 파일을 그대로 유지하면서 텍스트를 작성합니다:"
+
+#. list item
+#, fuzzy
+msgid "a resource that already says the same is not touched: its escaping, CDATA and printf form (<code>%s</code> rather than <code>%1$s</code>) stay;"
+msgstr "이미 동일한 내용을 말하는 리소스는 건드리지 않습니다: 이스케이프, CDATA 및 printf 형식 (<code>%s</code>이 <code>%1$s</code>이 아닌 경우)이 유지됩니다;"
+
+#. list item
+#, fuzzy
+msgid "a changed resource keeps its element and attributes (<code>tools:ignore</code>…); one that changed its kind (a string that became plurals) is replaced;"
+msgstr "변경된 리소스는 요소와 속성 (<code>tools:ignore</code>…)을 유지하며, 종류가 변경된 리소스 (문자열이 복수형이 된 경우)는 교체됩니다;"
+
+#. list item
+#, fuzzy
+msgid "comments, <code>translatable=\"false\"</code> strings, references and other resources (<code>dimen</code>, <code>integer-array</code>…) stay;"
+msgstr "주석, <code>translatable=\"false\"</code> 문자열, 참조 및 기타 리소스 (<code>dimen</code>, <code>integer-array</code>…)는 그대로 유지됩니다;"
+
+#. list item
+#, fuzzy
+msgid "resources no longer in the source are removed; new ones are written after the resource before them in the source, in its order."
+msgstr "소스에 더 이상 없는 리소스는 제거되며, 새로운 리소스는 소스에 있는 이전 리소스 뒤에, 그 순서대로 작성됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code> builds the file from the translator's tree: comments, <code>tools:</code> attributes and the resources that are not strings are not in it."
+msgstr "<code>getFile()</code>은 번역자의 트리에서 파일을 빌드합니다: 주석, <code>tools:</code> 속성 및 문자열이 아닌 리소스는 포함되지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "지원되는 버전"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "버전"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "시작 버전"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "버그 수정"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "보안 수정"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "3.0까지"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-01"
+msgstr "2028-12-01까지"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-06-01"
+msgstr "2027-06-01까지"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "행이 약속하는 내용과 취약점 보고 방법: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">지원 정책</a> 및 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">보안 정책</a>입니다."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "라이선스"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Why a typed query builder"
+msgstr "타입이 지정된 쿼리 빌더를 사용하는 이유"
+
+#. paragraph
+#, fuzzy
+msgid "SQL written by hand is honest, and it is a string. A column renamed in the table stays in it until the query is run. A value taken out of a subquery has to be named inside, listed, and named again outside. A join added for one number doubles another. And the same text gives 0.6667 in MySQL and 0 in PostgreSQL."
+msgstr "직접 작성한 SQL은 정직하며, 문자열입니다. 테이블에서 이름이 바뀐 컬럼은 쿼리가 실행될 때까지 문자열에 남아 있습니다. 서브쿼리에서 꺼낸 값은 내부에서 이름이 지정되고, 나열되고, 외부에서도 다시 이름이 지정되어야 합니다. 하나의 숫자를 위해 추가된 조인이 다른 숫자를 두 배로 만듭니다. 그리고 같은 텍스트가 MySQL에서는 0.6667을, PostgreSQL에서는 0을 반환합니다."
+
+#. paragraph
+#, fuzzy
+msgid "The usual builders do not change that. They glue the same strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, and know nothing of what is in them."
+msgstr "일반적인 빌더는 이를 바꾸지 않습니다. 같은 문자열을 붙여서 <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>를 만들고, 그 안에 무엇이 있는지 알지 못합니다."
+
+#. paragraph
+#, fuzzy
+msgid "Here tables, values and queries are objects. This is a customer with the number of orders and their sum. SQL needs a subquery, a group and aliases for it; you need to say what you want:"
+msgstr "여기서 테이블, 값, 쿼리는 객체입니다. 주문 수와 그 합계를 가진 고객의 예시입니다. SQL에는 서브쿼리, 그룹화, 별칭이 필요합니다. 원하는 것을 명시해야 합니다:"
+
+#. list item
+#, fuzzy
+msgid "<b>A value knows its type.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> and <code>$users-&gt;email-&gt;plus(1)</code> are errors in the editor, in <a href=\"./phpstan\">PHPStan</a> and in PHP, not in production."
+msgstr "<b>값은 자신의 타입을 알고 있습니다.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a>와 <code>$users-&gt;email-&gt;plus(1)</code>는 프로덕션이 아닌 편집기, <a href=\"./phpstan\">PHPStan</a>, PHP에서 오류입니다."
+
+#. list item
+#, fuzzy
+msgid "<b>You name the value, the compiler carries it.</b> Through <a href=\"./subqueries\">subqueries</a>, groupings and unions, with <code>LATERAL</code>, <code>HAVING</code> and <code>WITH</code> where they are needed."
+msgstr "<b>값의 이름을 지정하면, 컴파일러가 이를 전달합니다.</b> <a href=\"./subqueries\">서브쿼리</a>, 그룹화, 유니온을 통해, 필요한 곳에 <code>LATERAL</code>, <code>HAVING</code>, <code>WITH</code>를 사용합니다."
+
+#. list item
+#, fuzzy
+msgid "<b>It does not guess.</b> Where a query can be read in two ways, it is <a href=\"./subqueries#what-is-refused\">refused</a> with what to add."
+msgstr "<b>추측하지 않습니다.</b> 쿼리를 두 가지 방식으로 읽을 수 있는 경우, 추가해야 할 사항과 함께 <a href=\"./subqueries#what-is-refused\">거부</a>됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>One query, one answer.</b> The same in <a href=\"./databases\">PostgreSQL and MySQL</a>: division, NULLs in an order, case of letters. What cannot be made the same is refused, not replaced."
+msgstr "<b>하나의 쿼리, 하나의 답변.</b> <a href=\"./databases\">PostgreSQL과 MySQL</a>에서 동일하게: 나눗셈, 정렬 시 NULL, 대소문자. 동일하게 만들 수 없는 것은 대체되지 않고 거부됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>SQL is not forbidden.</b> <a href=\"./strings\">Strings</a> are parsed into the same objects and mix with them."
+msgstr "<b>SQL은 금지되지 않습니다.</b> <a href=\"./strings\">문자열</a>는 동일한 객체로 파싱되어 그들과 혼합됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>One description of a table</b> for queries, <a href=\"./schema\"><code>CREATE TABLE</code> and its changes</a>, rights, triggers."
+msgstr "<b>하나의 테이블 설명</b>이 쿼리, <a href=\"./schema\"><code>CREATE TABLE</code> 및 변경 사항</a>, 권한, 트리거에 사용됩니다."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "사용하지 말아야 할 경우"
+
+#. list item
+#, fuzzy
+msgid "<b>You want an ORM</b>: objects that load their relations and save themselves. That is <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> or <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+msgstr "<b>ORM을 원하신다면</b>: 관계를 로드하고 스스로 저장하는 객체입니다. 이는 <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> 또는 <a href=\"https://cycle-orm.dev/\">Cycle</a>입니다."
+
+#. list item
+#, fuzzy
+msgid "<b>SQLite, SQL Server, Oracle.</b> Only PostgreSQL and MySQL 8 are here; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> has them all."
+msgstr "<b>SQLite, SQL Server, Oracle.</b> 여기에는 PostgreSQL과 MySQL 8만 있습니다; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>에는 모두 있습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>A handful of plain queries.</b> PDO with prepared statements is enough."
+msgstr "<b>소수의 일반 쿼리.</b> 준비된 문을 사용한 PDO면 충분합니다."
+
+#. list item
+#, fuzzy
+msgid "<b>You need something settled for years.</b> The library is young, and until 1.0 a minor version may change what is public."
+msgstr "<b>수년간 확립된 것이 필요하신가요.</b> 라이브러리는 젊으며, 1.0 이전에는 마이너 버전이 공개 API를 변경할 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from other builders, feature by feature: <a href=\"/preparer/comparison\">Comparison</a>."
+msgstr "다른 빌더와의 차이점, 기능별로: <a href=\"/preparer/comparison\">비교</a>."

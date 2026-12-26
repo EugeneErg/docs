@@ -1,0 +1,312 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "sync-icu-i18n-translator"
+msgstr "sync-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Keeps a folder of translation files in step with its source language, through <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>: every file of the source language is given to the translator, and the file of every other language is written — a new one from the translator, an existing one over itself, so what a person wrote there is kept and only what is missing is translated."
+msgstr "소스 언어와 번역 파일 폴더를 동기화합니다. <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>를 통해: 소스 언어의 모든 파일이 번역자에게 전달되며, 다른 언어의 모든 파일은 작성됩니다 — 번역자로부터 새로운 파일이거나, 기존 파일에 덮어쓰기되어, 사람이 그곳에 적은 내용은 보존되고 누락된 내용만 번역됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "It knows nothing of frameworks: a layout is a list of path templates. The Laravel and Symfony packages are built on it."
+msgstr "프레임워크에 대해 아무것도 모릅니다: 레이아웃은 경로 템플릿 목록입니다. Laravel 및 Symfony 패키지는 이를 기반으로 구축되었습니다."
+
+#. heading
+#, fuzzy
+msgid "Patterns"
+msgstr "패턴"
+
+#. paragraph
+#, fuzzy
+msgid "A template is a path relative to the folder, with placeholders:"
+msgstr "템플릿은 폴더에 상대적인 경로이며, 자리 표시자가 있습니다:"
+
+#. table cell
+#, fuzzy
+msgid "Placeholder"
+msgstr "자리 표시자"
+
+#. table cell
+#, fuzzy
+msgid "Matches"
+msgstr "일치"
+
+#. table cell
+#, fuzzy
+msgid "the language; every template has it once"
+msgstr "언어; 모든 템플릿에 한 번씩 포함됨"
+
+#. table cell
+#, fuzzy
+msgid "any part of a path, folders included: <code>admin/users</code>"
+msgstr "경로의 모든 부분, 폴더 포함: <code>admin/users</code>"
+
+#. table cell
+#, fuzzy
+msgid "any other, e.g. <code>{domain}</code>"
+msgstr "기타 모든 것, 예: <code>{domain}</code>"
+
+#. table cell
+#, fuzzy
+msgid "one part of a file or folder name, without <code>/</code>"
+msgstr "파일 또는 폴더 이름의 한 부분, <code>/</code> 제외"
+
+#. paragraph
+#, fuzzy
+msgid "The second argument is the name of the formatter in the translator (<code>formatters: ['php' =&gt; …]</code>). The third is the name the translator keeps the file under — the same for every language, so it has every placeholder of the template but <code>{locale}</code>. By default it is the template with <code>*</code> for the locale (<code>translations/messages+intl-icu.*.yaml</code>). Keep it stable: the translator keeps the keys of a file under its name."
+msgstr "두 번째 인자는 번역자의 포매터 이름입니다 (<code>formatters: ['php' =&gt; …]</code>). 세 번째 인자는 번역자가 파일을 저장하는 이름입니다 — 모든 언어에 동일하므로 템플릿의 모든 자리 표시자를 포함하지만 <code>{locale}</code>는 제외합니다. 기본값은 로케일에 <code>*</code>를 사용한 템플릿입니다 (<code>translations/messages+intl-icu.*.yaml</code>). 안정적으로 유지하세요: 번역자는 파일 이름 아래의 키를 유지합니다."
+
+#. paragraph
+#, fuzzy
+msgid "Only the folder before the first placeholder is scanned (<code>lang/</code>, <code>translations/</code>). A file that matches several patterns belongs to the first."
+msgstr "첫 번째 자리 표시자 앞의 폴더만 스캔됩니다 (<code>lang/</code>, <code>translations/</code>). 여러 패턴과 일치하는 파일은 첫 번째 패턴에 속합니다."
+
+#. heading
+#, fuzzy
+msgid "A source of its own"
+msgstr "자체 소스"
+
+#. paragraph
+#, fuzzy
+msgid "When the source language has a file of its own, not where the template puts the others — a gettext <code>.pot</code> beside the <code>.po</code> files — the fourth argument is its template, with the placeholders of the template but <code>{locale}</code>:"
+msgstr "소스 언어가 자체 파일을 가지고 있을 때, 템플릿이 다른 언어를 배치하는 위치가 아닌 경우 — <code>.po</code> 파일 옆에 있는 gettext <code>.pot</code> — 네 번째 인자는 그 템플릿이며, 템플릿의 자리 표시자 중 <code>{locale}</code>를 제외한 것을 포함합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "The source file is read and never written; the files of the other languages are written from it. A new file is written over it, as <code>msginit</code> makes a <code>.po</code> of a <code>.pot</code>: the references, notes for translators and flags of the template stay, in its layout (a format that cannot write over a file writes it anew). A file already there is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the references, notes and flags are taken anew from the template, the translator's comments and the header of the file stay (<code>updateFileFromTemplate()</code>; a format without templates is written over the file alone)."
+msgstr "소스 파일은 읽히지만 절대 쓰이지 않으며, 다른 언어의 파일은 소스 파일로부터 작성됩니다. 새로운 파일은 덮어쓰여지며, <code>msginit</code>이 <code>.pot</code>에서 <code>.po</code>를 만드는 것처럼: 템플릿의 참조, 번역자 메모 및 플래그가 그대로 유지되며, 레이아웃에 따라 (파일에 덮어쓸 수 없는 형식은 새로 작성됨). 이미 존재하는 파일은 <code>msgmerge</code>가 <code>.pot</code>에서 <code>.po</code>를 업데이트하는 것처럼 업데이트됩니다: 참조, 메모 및 플래그가 템플릿에서 새로 가져오며, 번역자의 댓글과 파일 헤더는 유지됩니다 (<code>updateFileFromTemplate()</code>; 템플릿이 없는 형식은 파일 자체에만 덮어씀)."
+
+#. heading
+#, fuzzy
+msgid "A source in another format"
+msgstr "다른 형식의 소스"
+
+#. paragraph
+#, fuzzy
+msgid "Documents are translated as po4a translates them: the source page is read into its texts, a person corrects the translations in a catalog (PO), and the page in a language is the source page with its texts translated. The source is in its own format (<code>sourceFormat</code>), the catalog is the pattern's, and the page is a derived file written over the source (<code>overSource</code>, <code>updateFile()</code> over the source file):"
+msgstr "문서는 po4a가 번역하는 것처럼 번역됩니다: 소스 페이지는 텍스트로 읽히고, 사람이 카탈로그(PO)에서 번역을 수정하며, 언어별 페이지는 소스 페이지에 텍스트가 번역된 것입니다. 소스는 자체 형식(<code>sourceFormat</code>)에 있으며, 카탈로그는 패턴의 형식을 따르고, 페이지는 소스 위에 작성된 파생 파일입니다 (<code>overSource</code>, 소스 파일 위의 <code>updateFile()</code>):"
+
+#. paragraph
+#, fuzzy
+msgid "The texts are translated as the source format reads them, before the catalog is written: the markup of that format (inline code of Markdown) is kept from providers, while the catalog's format may have none. The source is not a template of the catalog: a new catalog is written anew, an existing one over itself (<code>updateFile()</code>), and a <code>DerivedFiles</code> gets no template."
+msgstr "텍스트는 소스 형식이 읽는 대로 번역되며, 카탈로그가 작성되기 전에: 해당 형식의 마크업(마크다운 인라인 코드)은 제공자로부터 유지되며, 카탈로그의 형식은 없을 수 있습니다. 소스는 카탈로그의 템플릿이 아닙니다: 새로운 카탈로그는 새로 작성되고, 기존 것은 그 위에 작성됩니다 (<code>updateFile()</code>), 그리고 <code>DerivedFiles</code>는 템플릿을 받지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "Derived files"
+msgstr "파생 파일"
+
+#. paragraph
+#, fuzzy
+msgid "A file made from another one for a program to read — a gettext <code>.mo</code> beside its <code>.po</code>, WordPress's <code>.l10n.php</code> — is a <code>DerivedFile</code> of the pattern, with the placeholders of its template:"
+msgstr "프로그램이 읽기 위해 다른 파일로부터 만들어진 파일 — <code>.po</code> 옆에 있는 gettext <code>.mo</code>, WordPress의 <code>.l10n.php</code> — 는 패턴의 <code>DerivedFile</code>이며, 템플릿의 자리 표시자를 포함합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "It is written anew from the translator after its file in every language, and never read back: a compiled format may not say which texts a person checked, so reading it would take machine texts for theirs. An edit of it is replaced on the next sync; edit its file instead."
+msgstr "모든 언어의 파일 이후 번역자로부터 새로 작성되며, 절대 다시 읽히지 않습니다: 컴파일된 형식은 사람이 확인한 텍스트를 명시하지 않을 수 있으므로, 읽는 것은 기계 텍스트를 사람의 것으로 간주하게 됩니다. 이에 대한 편집은 다음 동기화 시 대체되므로, 대신 파일을 편집하세요."
+
+#. paragraph
+#, fuzzy
+msgid "Files made from one file as many as it holds — WordPress's JSON translations of scripts, one per script the texts of a <code>.po</code> come from — are made by a <code>DerivedFiles</code> among the derived files. After the file is written in a language, <code>files()</code> gets its path, what it holds and the template of the pattern (<code>null</code> without one) and gives the files by their paths relative to the folder:"
+msgstr "하나의 파일이 보유하는 만큼 많은 파일로 만들어진 파일 — WordPress의 스크립트 JSON 번역, <code>.po</code>의 텍스트가 나오는 각 스크립트당 하나 — 는 파생 파일 중 <code>DerivedFiles</code>에 의해 만들어집니다. 언어별로 파일이 작성된 후, <code>files()</code>는 경로, 내용 및 패턴의 템플릿(<code>null</code> 없음)을 가져와 패턴의 폴더에 상대적인 경로로 파일을 제공합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "They are written like a <code>DerivedFile</code>: anew, never read back. A path outside the folder is an error. A dry run plans them from the file as it is, so none for a file that is not there yet. A file no longer made (a script that is gone) stays: a sync does not delete files."
+msgstr "<code>DerivedFile</code>처럼 작성됩니다: 새로, 절대 다시 읽히지 않음. 폴더 외부의 경로는 오류입니다. 드라이 런은 파일이 현재 상태대로 계획하므로, 아직 존재하지 않는 파일에는 해당 없음. 더 이상 만들어지지 않는 파일(사라진 스크립트)은 그대로 유지됩니다: 동기화는 파일을 삭제하지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "Contexts"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Open\" of a menu and \"Open\" of an order. PHP arrays, JSON and YAML have no place to say it; the sync takes it by keys:"
+msgstr "하나의 텍스트는 두 가지 번역이 필요할 수 있습니다: 메뉴의 \"Open\"과 주문의 \"Open\". PHP 배열, JSON 및 YAML은 이를 명시할 장소가 없으며, 동기화는 키로 이를 처리합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>keys</code> of a pattern is what stands before the keys of its files. <code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. Patterns no message has come back in <code>SyncResult::$unusedContexts</code>: a typo, perhaps."
+msgstr "패턴의 <code>keys</code>는 파일 키 앞에 오는 것입니다. <code>*</code>는 점 포함 키의 모든 부분을 나타내며, 키에 맞는 첫 번째 패턴이 적용됩니다. 메시지가 돌아오지 않은 패턴은 <code>SyncResult::$unusedContexts</code>에 있습니다: 오타일 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again: a translation a provider made without it is not taken back from the file. With a translator that remembers nothing between runs, nothing tells who made that text, and it is kept: delete its line from the translated files once."
+msgstr "새로운 컨텍스트를 받는 메시지는 다시 번역됩니다: 제공자가 컨텍스트 없이 만든 번역은 파일에서 다시 가져오지 않습니다. 실행 간에 아무것도 기억하지 않는 번역자는 누가 그 텍스트를 만들었는지 알 수 없으며, 그대로 유지됩니다: 번역된 파일에서 해당 줄을 한 번 삭제하세요."
+
+#. heading
+#, fuzzy
+msgid "What a sync does"
+msgstr "동기화의 작동 방식"
+
+#. paragraph
+#, fuzzy
+msgid "For each file of the source language:"
+msgstr "소스 언어의 각 파일에 대해:"
+
+#. list item
+#, fuzzy
+msgid "the file is given to the translator (<code>addFile()</code>): its messages are what the translator keeps for the name;"
+msgstr "파일이 번역자에게 전달됩니다 (<code>addFile()</code>): 메시지는 번역자가 이름으로 유지하는 내용입니다;"
+
+#. list item
+#, fuzzy
+msgid "for each language:"
+msgstr "각 언어에 대해:"
+
+#. list item
+#, fuzzy
+msgid "<b>no file yet:</b> it is written from the translator (<code>getFile()</code>), missing texts translated first;"
+msgstr "<b>파일이 아직 없음:</b> 번역자로부터 작성됩니다 (<code>getFile()</code>), 누락된 텍스트가 먼저 번역됨;"
+
+#. list item
+#, fuzzy
+msgid "<b>a file:</b> what a person changed in it is read in first (<code>importTranslations()</code> with <code>ImportMode::Changes</code>), so it becomes theirs and is never sent to a provider; then the file is written over itself (<code>updateFile()</code>): comments, order and layout stay. With a template of its own (a <code>.pot</code>), it is brought up to date with it instead (<code>updateFileFromTemplate()</code>), as <code>msgmerge</code> does. A format that cannot write over a file is written anew, its texts kept."
+msgstr "<b>파일이 있음:</b> 사람이 변경한 내용이 먼저 읽힙니다 (<code>importTranslations()</code>와 <code>ImportMode::Changes</code>와 함께), 따라서 그 사람의 것이 되어 제공자에게 전송되지 않음; 그런 다음 파일은 그 위에 작성됩니다 (<code>updateFile()</code>): 주석, 순서 및 레이아웃이 유지됨. 자체 템플릿이 있는 경우 (<code>.pot</code>), 대신 그것에 맞춰 업데이트됩니다 (<code>updateFileFromTemplate()</code>), <code>msgmerge</code>처럼. 파일에 덮어쓸 수 없는 형식은 새로 작성되며, 텍스트는 유지됨."
+
+#. paragraph
+#, fuzzy
+msgid "The result, a <code>SyncResult</code>, has <code>files</code>. Each <code>SyncedFile</code> says its <code>path</code>, its <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) and the <code>machineKeys</code>: keys (joined with dots) whose text a provider made and no person has approved — review them before you commit."
+msgstr "결과인 <code>SyncResult</code>는 <code>files</code>를 가집니다. 각 <code>SyncedFile</code>는 <code>path</code>, <code>action</code> (<code>Created</code>, <code>Updated</code>, <code>Unchanged</code>) 및 <code>machineKeys</code>를 말합니다: 제공자가 만든 텍스트를 가진 키(점으로 연결됨)로, 사람이 승인하지 않은 것 — 커밋하기 전에 검토하세요."
+
+#. paragraph
+#, fuzzy
+msgid "A translation the format cannot write (a provider put <code>|</code> into a Laravel line, say) does not stop the sync: it is left out of its file, as if it were not translated yet, the rest of the file is written, and it is listed in <code>unwritten</code> (<code>UnwrittenMessage</code>: <code>key()</code>, <code>locale</code>, <code>reason</code>). The next sync asks again. A tool should report them and fail, so CI sees it."
+msgstr "형식이 쓸 수 없는 번역(제공자가 Laravel 줄에 <code>|</code>을 넣은 경우 등)은 동기화를 멈추지 않습니다: 해당 파일에서 제외되며, 번역되지 않은 것처럼 처리되고, 파일의 나머지는 작성되며, <code>unwritten</code>에 나열됩니다 (<code>UnwrittenMessage</code>: <code>key()</code>, <code>locale</code>, <code>reason</code>). 다음 동기화에서 다시 요청합니다. 도구는 이를 보고하고 실패해야 하므로 CI가 이를 확인할 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "Messages of a source file that cannot be taken (broken markup in an XLIFF) are in <code>SyncResult::$skipped</code>, by file and key, with the reason: what was stored for them before stays."
+msgstr "가져올 수 없는 소스 파일의 메시지(XLIFF의 손상된 마크업)는 <code>SyncResult::$skipped</code>에 있으며, 파일과 키별로 이유와 함께: 이전에 저장된 내용은 그대로 유지됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>sync($source, $locales, dryRun: true)</code> only says which files would be created or updated: nothing is read into the translator and nothing is written."
+msgstr "<code>sync($source, $locales, dryRun: true)</code>는 생성되거나 업데이트될 파일만 말합니다: 번역자에 읽히거나 작성되는 것은 아무것도 없습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A command prints it with <code>SyncReport</code>, so none forgets what was left out:"
+msgstr "명령어는 <code>SyncReport</code>로 이를 출력하므로, 제외된 내용을 잊지 않습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Errors are a <code>SyncException</code> naming the file or the pattern: no files of the source language, a file that cannot be read or written, a format the translator has no formatter for."
+msgstr "오류는 파일이나 패턴을 지칭하는 <code>SyncException</code>입니다: 소스 언어 파일이 없음, 읽거나 쓸 수 없는 파일, 번역자가 포매터를 가지고 있지 않은 형식."
+
+#. heading
+#, fuzzy
+msgid "Translating again"
+msgstr "다시 번역하기"
+
+#. paragraph
+#, fuzzy
+msgid "A changed <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> changes nothing that is translated already. <code>retranslate</code> has the machine translations of the messages with some words in their source text made again:"
+msgstr "변경된 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">용어집</a>은 이미 번역된 내용을 변경하지 않습니다. <code>retranslate</code>는 소스 텍스트에 일부 단어가 있는 메시지의 기계 번역을 다시 만듭니다:"
+
+#. list item
+#, fuzzy
+msgid "Words are whole and in any case. What people wrote stays."
+msgstr "단어는 전체이며 대소문자를 구분하지 않습니다. 사람이 적은 내용은 그대로 유지됩니다."
+
+#. list item
+#, fuzzy
+msgid "The providers are asked before any file is written. What none of them translates keeps its old translation, and when they are down, everything does."
+msgstr "파일이 쓰이기 전에 제공자에게 요청됩니다. 어떤 제공자도 번역하지 않는 내용은 이전 번역을 유지하며, 제공자가 다운되면 모든 것이 유지됩니다."
+
+#. list item
+#, fuzzy
+msgid "Who made a text is what the translator remembers between runs: with an empty storage every text of the files is a person's, and nothing is translated again."
+msgstr "누가 텍스트를 만들었는지는 번역자가 실행 간에 기억하는 내용입니다: 빈 저장소의 경우 파일의 모든 텍스트는 사람의 것이며, 다시 번역되는 것은 없습니다."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "2.x로 업그레이드"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. <code>sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5용. <code>sync()</code>는 <code>SyncResult</code>를 반환합니다: 반환된 내용은 <code>files</code>에 있습니다."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "지원되는 버전"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "버전"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "시작 버전"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "버그 수정"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "보안 수정"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "3.0까지"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22까지"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "2027-12-02까지"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "행이 약속하는 내용과 취약점 보고 방법: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">지원 정책</a> 및 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">보안 정책</a>입니다."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "라이선스"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

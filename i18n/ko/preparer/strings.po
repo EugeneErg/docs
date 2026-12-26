@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Queries as strings"
+msgstr "문자열 형태의 쿼리"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Sql::select()</code> takes SQL and gives the same objects that you would build by hand. The string is parsed, so a mistake in it has a line and a column, and it goes to both databases: each gets it in its own words."
+msgstr "<code>Sql::select()</code>는 SQL을 받아 직접 작성할 때와 같은 객체를 제공합니다. 문자열이 파싱되므로 실수가 있으면 줄과 열이 있으며, 두 데이터베이스에 모두 전달되어 각각 고유한 방식으로 처리됩니다."
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "제공"
+
+#. table cell
+#, fuzzy
+msgid "a query to run"
+msgstr "실행할 쿼리"
+
+#. table cell
+#, fuzzy
+msgid "rows for <a href=\"./subqueries#read-a-query\">another query</a>, without a list"
+msgstr "<a href=\"./subqueries#read-a-query\">다른 쿼리</a>를 위한 행, 목록 없음"
+
+#. table cell
+#, fuzzy
+msgid "a change"
+msgstr "변경 사항"
+
+#. table cell
+#, fuzzy
+msgid "any of them, and DDL, rights, <code>MERGE</code>"
+msgstr "그 중 하나, DDL, 권한, <code>MERGE</code>"
+
+#. heading
+#, fuzzy
+msgid "Objects in a string"
+msgstr "문자열 내 객체"
+
+#. paragraph
+#, fuzzy
+msgid "An object goes into the string as it is, <code>{$users}</code>. No name is made up for it: a column is <code>{$users}.name</code>. A name can be given as usual, and a table without a description can be named by a word:"
+msgstr "객체는 문자열에 있는 그대로 들어갑니다: <code>{$users}</code>. 이름이 만들어지지 않습니다: 열은 <code>{$users}.name</code>입니다. 이름을 일반대로 지정할 수 있으며, 설명이 없는 테이블은 단어로 이름을 지정할 수 있습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A part built of objects, as the condition here, and a part written in SQL are of one query."
+msgstr "객체로 구성된 부분(예: 조건)과 SQL로 작성된 부분은 하나의 쿼리입니다."
+
+#. paragraph
+#, fuzzy
+msgid "A table may stand twice, under two names:"
+msgstr "테이블은 두 이름으로 두 번 나타날 수 있습니다:"
+
+#. heading
+#, fuzzy
+msgid "Values"
+msgstr "값"
+
+#. paragraph
+#, fuzzy
+msgid "A value is a parameter by its name, never a part of the text:"
+msgstr "값은 이름으로 매개변수이며, 텍스트의 일부가 아닙니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A name that is not given is asked for when the query is run. So one query is compiled once and run many times:"
+msgstr "이름이 주어지지 않은 이름은 쿼리 실행 시 요청됩니다. 따라서 하나의 쿼리를 한 번 컴파일하고 여러 번 실행할 수 있습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A list for <code>IN</code> goes by the object, for its length changes the text of the query: <code>WHERE {$orders-&gt;id-&gt;in(...$ids)}</code>."
+msgstr "<code>IN</code>을 위한 목록은 객체로 전달되며, 길이가 변경되면 쿼리 텍스트가 변경됩니다: <code>WHERE {$orders-&gt;id-&gt;in(...$ids)}</code>."
+
+#. paragraph
+#, fuzzy
+msgid "PHP puts an ordinary variable into a string before anyone sees it: <code>\"… WHERE name = '$name'\"</code> is an injection here as anywhere. <a href=\"./phpstan\">The rule for PHPStan</a> finds these places."
+msgstr "PHP는 일반 변수를 문자열에 넣기 전에 누구나 볼 수 있게 합니다: <code>\"… WHERE name = '$name'\"</code>는 다른 곳과 마찬가지로 주입 취약점입니다. <a href=\"./phpstan\">PHPStan 규칙</a>이 이러한 위치를 찾습니다."
+
+#. heading
+#, fuzzy
+msgid "What is added to SQL"
+msgstr "SQL에 추가되는 내용"
+
+#. paragraph
+#, fuzzy
+msgid "A nested query stands where rows stand, in <code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code> and <code>WITH</code>, and has no <code>SELECT</code>: what is needed of it is seen from outside."
+msgstr "중첩 쿼리는 행이 나타나는 위치(<code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code>, <code>WITH</code>)에 서며, <code>SELECT</code>가 없습니다: 필요한 것은 외부에서 확인됩니다."
+
+#. table cell
+#, fuzzy
+msgid "Instead of"
+msgstr "대신"
+
+#. table cell
+#, fuzzy
+msgid "Write"
+msgstr "작성"
+
+#. table cell
+#, fuzzy
+msgid "<code>(SELECT MAX(total) FROM orders WHERE …)</code> as a value"
+msgstr "값으로서의 <code>(SELECT MAX(total) FROM orders WHERE …)</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o ON o.user_id = u.id</code>, then <code>o.max(o.total)</code>"
+msgstr "<code>CORRELATE orders o ON o.user_id = u.id</code>, 그 다음 <code>o.max(o.total)</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>(FROM orders o WHERE …) x</code>, then <code>x.total</code>"
+msgstr "<code>(FROM orders o WHERE …) x</code>, 그 다음 <code>x.total</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o</code>, then <code>u.id IN o.user_id</code>"
+msgstr "<code>CORRELATE orders o</code>, 그 다음 <code>u.id IN o.user_id</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>EXISTS (FROM orders o WHERE …)</code>, or <code>EXISTS o</code>"
+msgstr "<code>EXISTS (FROM orders o WHERE …)</code>, 또는 <code>EXISTS o</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A nested <code>SELECT</code> is an error that says what to write:"
+msgstr "중첩 <code>SELECT</code>는 작성해야 할 내용을 알려주는 오류입니다:"
+
+#. heading
+#, fuzzy
+msgid "One spelling"
+msgstr "하나의 철자법"
+
+#. paragraph
+#, fuzzy
+msgid "For each operation there is one: the standard's; if it has none, PostgreSQL's; if that has none, ours. The others are known and refused with the right one:"
+msgstr "각 연산에 대해 하나씩: 표준의 것; 표준에 없으면 PostgreSQL의 것; 그것도 없으면 ours. 나머지는 알려진 것으로 올바른 것과 함께 거부됩니다:"
+
+#. paragraph
+#, fuzzy
+msgid "So a query looks the same whoever wrote it. <code>LIMIT n OFFSET m</code> is the only exception: it is taken beside <code>FETCH FIRST n ROWS ONLY</code>."
+msgstr "따라서 쿼리는 누가 작성하든 동일하게 보입니다. <code>LIMIT n OFFSET m</code>이 유일한 예외이며, <code>FETCH FIRST n ROWS ONLY</code>와 함께 사용됩니다."
+
+#. heading
+#, fuzzy
+msgid "Mistakes"
+msgstr "실수"
+
+#. paragraph
+#, fuzzy
+msgid "Comments are <code>-- to the end of the line</code> and <code>/* … */</code>."
+msgstr "댓글은 <code>-- to the end of the line</code>이고 <code>/* … */</code>입니다."
+
+#. paragraph
+#, fuzzy
+msgid "The whole list of what is added, spelling by spelling: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (in Russian)."
+msgstr "추가된 전체 목록, 철자법별로: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (러시아어)."

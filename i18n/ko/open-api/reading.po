@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Reading documents"
+msgstr "문서 읽기"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader</code> does the opposite of <code>Builder</code>: it takes a finished document and gives the objects back, so a document from another tool can be changed and written again."
+msgstr "<code>Reader</code>는 <code>Builder</code>의 반대 역할을 합니다: 완성된 문서를 가져와 객체들을 반환하므로, 다른 도구의 문서를 수정하고 다시 쓸 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "<b>One reference, one object.</b> Every <code>$ref</code> to <code>Pet</code> gives the same instance, so writing the document back gives references again, not copies. A recursive schema comes back as a real cycle, through <code>DeferredSchema</code>. A component that only refers to another one (<code>PetBase: {$ref: Pet}</code>) stays a component of its own."
+msgstr "<b>하나의 참조, 하나의 객체.</b> <code>Pet</code>에 대한 모든 <code>$ref</code>는 동일한 인스턴스를 제공하므로, 문서를 다시 쓸 때 사본이 아닌 참조가 생성됩니다. 재귀 스키마는 <code>DeferredSchema</code>를 통해 실제 순환 구조로 돌아옵니다. 다른 하나만을 참조하는 컴포넌트(<code>PetBase: {$ref: Pet}</code>)는 자체 컴포넌트로 유지됩니다."
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "여러 파일"
+
+#. paragraph
+#, fuzzy
+msgid "<code>readAll()</code> takes the documents by file name, as <code>Builder</code> does — the names are what the references between them carry:"
+msgstr "<code>readAll()</code>는 <code>Builder</code>처럼 파일 이름으로 문서를 가져옵니다 — 이름들이 문서 간의 참조를 담고 있습니다:"
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "객체당 하나의 파일"
+
+#. paragraph
+#, fuzzy
+msgid "A description split into files of one object each — as <code>redocly split</code> writes it — is read the same way. <code>readDescription()</code> gives every file: the documents as <code>Openapi</code>, the other files as the objects they hold, ready to go back into <code>Builder</code>:"
+msgstr "하나의 객체씩 파일로 분할된 설명 — <code>redocly split</code>이 작성하는 방식 — 은 같은 방식으로 읽힙니다. <code>readDescription()</code>는 모든 파일을 제공합니다: 문서는 <code>Openapi</code>로, 다른 파일들은 그들이 담고 있는 객체로, <code>Builder</code>로 다시 넣을 준비가 된 상태입니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A file without the <code>openapi</code> field is read as what the place that refers to it expects — a schema, a response, a path item — and in the version of the document that does. References are resolved relative to the file they stand in, as RFC 3986 resolves any. A file nothing refers to is read by its directory (<code>components/schemas/</code>, <code>components/responses/</code> and so on — <code>redocly split</code> leaves unused components so); elsewhere that is an error, and so is a file one place takes for a schema and another for a response."
+msgstr "<code>openapi</code> 필드가 없는 파일은 그것을 참조하는 위치가 기대하는 대로 읽힙니다 — 스키마, 응답, 경로 항목 — 그리고 문서의 해당 버전으로 읽힙니다. 참조는 RFC 3986이 모든 것을 해결하듯, 참조가 있는 파일을 기준으로 해결됩니다. 아무것도 참조하지 않는 파일은 디렉터리(<code>components/schemas/</code>, <code>components/responses/</code> 등 — <code>redocly split</code>는 사용되지 않는 컴포넌트를 그대로 둡니다)에 따라 읽힙니다; 그 외의 경우는 오류이며, 한 곳에서는 스키마로, 다른 곳에서는 응답으로 취급하는 파일도 오류입니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Builder(...$files)</code> writes the same layout back. <code>readAll()</code> keeps only the documents: the objects of the other files live on inside them, so writing those back bundles the description into self-contained documents:"
+msgstr "<code>new Builder(...$files)</code>는 같은 레이아웃을 다시 씁니다. <code>readAll()</code>은 문서들만 유지합니다: 다른 파일들의 객체들은 문서 안에 살아남으므로, 그것들을 다시 쓰면 설명을 자체 포함 문서로 묶습니다:"
+
+#. heading
+#, fuzzy
+msgid "YAML"
+msgstr "YAML"
+
+#. paragraph
+#, fuzzy
+msgid "JSON is parsed by <code>ext-json</code>. For YAML pass a <code>YamlDecoder</code>, which needs <code>ext-yaml</code>:"
+msgstr "JSON은 <code>ext-json</code>으로 파싱됩니다. YAML을 위해 <code>YamlDecoder</code>를 전달하세요, 이는 <code>ext-yaml</code>이 필요합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>YamlDecoder</code> reads by the YAML 1.2 core schema, as OpenAPI requires; ext-yaml itself follows YAML 1.1, where <code>no</code> and <code>on</code> are booleans and <code>12:30</code> is a number. One limitation remains: ext-yaml hands <code>1e3</code> and <code>0o17</code> over as strings before the decoder sees them."
+msgstr "<code>YamlDecoder</code>는 OpenAPI가 요구하는 대로 YAML 1.2 코어 스키마로 읽습니다; ext-yaml 자체는 YAML 1.1을 따르며, <code>no</code>와 <code>on</code>은 불리언이고 <code>12:30</code>는 숫자입니다. 한 가지 제한이 남아 있습니다: ext-yaml은 디코더가 보기 전에 <code>1e3</code>과 <code>0o17</code>을 문자열로 전달합니다."
+
+#. paragraph
+#, fuzzy
+msgid "Without ext-yaml — or with <code>symfony/yaml</code> already in the project — a decoder is a few lines over <code>DecoderInterface</code>:"
+msgstr "ext-yaml 없이 — 또는 프로젝트에 이미 <code>symfony/yaml</code>이 있는 경우 — 디코더는 <code>DecoderInterface</code>를 통해 몇 줄로 작성할 수 있습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+msgstr "final readonly class SymfonyYamlDecoder implements DecoderInterface { public function decode(string $content): \\stdClass { return Structure::toObject(Yaml::parse($content)); } }"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reader::read($content, strict: false)</code> reads the document and drops such fields. Real documents have them: NestJS, for one, writes <code>in</code> and <code>name</code> on a security scheme of type <code>http</code>, where the specification defines them only for <code>apiKey</code>."
+msgstr "<code>Reader::read($content, strict: false)</code>는 문서를 읽고 그러한 필드를 제거합니다. 실제 문서에는 그것들이 있습니다: NestJS는 예를 들어, <code>http</code> 타입의 보안 스킴에 <code>in</code>과 <code>name</code>을 작성하는데, 사양은 그것들을 <code>apiKey</code>에 대해서만 정의합니다."
+
+#. paragraph
+#, fuzzy
+msgid "A document that contradicts itself is refused in either mode, with the place — a path parameter that the template does not have, a requirement for a scope no flow declares, an enumeration value that its own <code>maxLength</code> excludes."
+msgstr "자체 모순되는 문서는 두 모드 모두에서 거부되며, 그 위치 — 템플릿에 없는 경로 매개변수, 어떤 흐름도 선언하지 않는 스코프에 대한 요구사항, 자체 <code>maxLength</code>가 배제하는 열거형 값 — 이 표시됩니다."
+
+#. heading
+#, fuzzy
+msgid "Changing and writing back"
+msgstr "변경하고 다시 쓰기"
+
+#. paragraph
+#, fuzzy
+msgid "Every object is readonly, so a change is a new object made of the old parts. The parts are public: <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, and each map's <code>items</code>."
+msgstr "모든 객체는 readonly이므로, 변경은 기존 부분들로 만든 새로운 객체입니다. 부분들은 공개됩니다: <code>$openapi-&gt;info</code>, <code>-&gt;components</code>, <code>-&gt;paths</code>, 그리고 각 맵의 <code>items</code>입니다."
+
+#. paragraph
+#, fuzzy
+msgid "The <a href=\"./recipes\">recipes</a> split a document into files, merge two, and upgrade 3.0 to 3.1 the same way."
+msgstr "<a href=\"./recipes\">레시피</a>는 문서를 파일로 분할하고, 두 개를 병합하며, 3.0을 3.1로 같은 방식으로 업그레이드합니다."
+
+#. paragraph
+#, fuzzy
+msgid "The package's round trip is tested on seventeen large public descriptions — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes and documents from FastAPI, NestJS, drf-spectacular, Spring Boot and other generators — comparing meaning before and after."
+msgstr "이 패키지의 왕복 테스트는 열일곱 개의 큰 공개 설명 — GitHub, Stripe, Twilio, Asana, Discord, Kubernetes 및 FastAPI, NestJS, drf-spectacular, Spring Boot 및 기타 생성기의 문서들 — 에 대해 이전과 이후의 의미를 비교하여 수행됩니다."

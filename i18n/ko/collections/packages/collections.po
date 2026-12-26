@@ -1,0 +1,327 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/collections"
+msgstr "eugeneerg/collections"
+
+#. paragraph
+#, fuzzy
+msgid "<b>English</b> | <a href=\"https://github.com/EugeneErg/Collections/blob/main/README.ru.md\">Русский</a>"
+msgstr "<b>English</b> | <a href=\"https://github.com/EugeneErg/Collections/blob/main/README.ru.md\">Русский</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Immutable typed collections for PHP 8.2+. The element type is checked twice:"
+msgstr "PHP 8.2+용 불변 타입 컬렉션입니다. 요소 타입은 두 번 검사됩니다:"
+
+#. list item
+#, fuzzy
+msgid "<b>at runtime</b>: <code>Users::of($order)</code> throws <code>InvalidElementType</code>;"
+msgstr "<b>런타임 시</b>: <code>Users::of($order)</code>가 <code>InvalidElementType</code>을 던집니다;"
+
+#. list item
+#, fuzzy
+msgid "<b>statically</b>: PHPStan knows that <code>Users</code> holds <code>User</code> objects, and it checks the declared type against <code>@extends</code> on its own."
+msgstr "<b>정적 분석 시</b>: PHPStan은 <code>Users</code>가 <code>User</code> 객체를 보유하고 있으며, 자체적으로 <code>@extends</code>에 대해 선언된 타입을 검사합니다."
+
+#. paragraph
+#, fuzzy
+msgid "The main use case is domain collections such as <code>Users</code>, <code>OrderLines</code> or <code>Tags</code>, each with its own type and invariants."
+msgstr "주요 사용 사례는 <code>Users</code>, <code>OrderLines</code> 또는 <code>Tags</code>와 같은 도메인 컬렉션으로, 각각 자체 타입과 불변 조건을 가집니다."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> <a href=\"https://eugeneerg.github.io/docs/collections/\">https://eugeneerg.github.io/docs/collections/</a> — guides, recipes and this reference."
+msgstr "<b>문서:</b> <a href=\"https://eugeneerg.github.io/docs/collections/\">https://eugeneerg.github.io/docs/collections/</a> — 가이드, 레시피 및 이 참조 문서."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "설치"
+
+#. paragraph
+#, fuzzy
+msgid "It requires PHP 8.2+. If your project uses PHPStan, you need version 2.3.7 or newer. Older versions report false errors for the <code>TYPE</code> check, so Composer refuses to install the package next to them."
+msgstr "PHP 8.2+가 필요합니다. 프로젝트에서 PHPStan을 사용하는 경우 버전 2.3.7 이상이 필요합니다. 이전 버전은 <code>TYPE</code> 검사에 대해 잘못된 오류를 보고하므로 Composer가 해당 버전 옆에 패키지를 설치하지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "A domain list"
+msgstr "도메인 목록"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TYPE</code> is a class, interface or enum name, or one of <code>'int'</code>, <code>'float'</code>, <code>'string'</code>, <code>'bool'</code> and <code>'null'</code>. For a union, use a non-empty list:"
+msgstr "<code>TYPE</code>는 클래스, 인터페이스 또는 열거형 이름, 또는 <code>'int'</code>, <code>'float'</code>, <code>'string'</code>, <code>'bool'</code> 및 <code>'null'</code> 중 하나입니다. 합치기 타입의 경우 비어 있지 않은 목록을 사용하세요:"
+
+#. paragraph
+#, fuzzy
+msgid "With the library's PHPStan extension (see <a href=\"#static-analysis\">Static analysis</a>), PHPStan checks that <code>TYPE</code> matches <code>@extends</code>: <code>TYPE = Order::class</code> with <code>@extends ImmutableList&lt;User&gt;</code> is a <code>classConstant.phpDocType</code> error, and a class without <code>@extends</code> is a <code>missingType.generics</code> error. A subclass that forgets <code>TYPE</code> throws <code>InvalidTypeDeclaration</code> the first time it is created."
+msgstr "라이브러리의 PHPStan 확장(참조: <a href=\"#static-analysis\">정적 분석</a>)을 사용하면 PHPStan이 <code>TYPE</code>가 <code>@extends</code>와 일치하는지 확인합니다: <code>TYPE = Order::class</code>와 <code>@extends ImmutableList&lt;User&gt;</code>는 <code>classConstant.phpDocType</code> 오류이며, <code>@extends</code>가 없는 클래스는 <code>missingType.generics</code> 오류입니다. <code>TYPE</code>를 잊어버린 하위 클래스는 처음 생성될 때 <code>InvalidTypeDeclaration</code>을 던집니다."
+
+#. paragraph
+#, fuzzy
+msgid "For types that <code>TYPE</code> cannot express, override <code>elementType()</code>:"
+msgstr "<code>TYPE</code>가 표현할 수 없는 타입의 경우 <code>elementType()</code>을 재정의하세요:"
+
+#. heading
+#, fuzzy
+msgid "Invariants"
+msgstr "불변 조건"
+
+#. paragraph
+#, fuzzy
+msgid "<code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>slice()</code> and <code>remove()</code>, so no operation can produce a broken collection:"
+msgstr "<code>assertInvariants()</code>는 <code>filter()</code>, <code>slice()</code> 및 <code>remove()</code>의 결과를 포함한 모든 새 인스턴스에 대해 실행되므로, 어떤 연산도 손상된 컬렉션을 생성할 수 없습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Invariants may use the collection's own operations; see <a href=\"https://eugeneerg.github.io/docs/collections/domain-collections\">Domain collections</a>."
+msgstr "불변 조건은 컬렉션 자체의 연산을 사용할 수 있습니다. 참조: <a href=\"https://eugeneerg.github.io/docs/collections/domain-collections\">도메인 컬렉션</a>."
+
+#. heading
+#, fuzzy
+msgid "Immutability"
+msgstr "불변성"
+
+#. paragraph
+#, fuzzy
+msgid "The classes are <code>readonly</code>, and so are their subclasses. Every operation returns a new instance; there is no <code>ArrayAccess</code>. Operations check only what they add, and invariants run for every new instance. To build a collection in a loop, use <code>X::builder()</code>: it is O(n) where <code>append()</code> in a loop is O(n²). See <a href=\"https://eugeneerg.github.io/docs/collections/lists-sets-maps\">Lists, sets and maps</a>."
+msgstr "클래스는 <code>readonly</code>이며, 하위 클래스도 마찬가지입니다. 모든 연산은 새 인스턴스를 반환하며 <code>ArrayAccess</code>는 없습니다. 연산은 추가하는 항목만 검사하고, 불변 조건은 모든 새 인스턴스에 대해 실행됩니다. 루프에서 컬렉션을 빌드하려면 <code>X::builder()</code>를 사용하세요: O(n)이며, 루프에서 <code>append()</code>를 사용하는 것은 O(n²)입니다. 참조: <a href=\"https://eugeneerg.github.io/docs/collections/lists-sets-maps\">목록, 세트 및 맵</a>."
+
+#. heading
+#, fuzzy
+msgid "JSON, serialization and frameworks"
+msgstr "JSON, 직렬화 및 프레임워크"
+
+#. paragraph
+#, fuzzy
+msgid "Collections implement <code>JsonSerializable</code>; <code>serialize()</code>/<code>unserialize()</code> work and check the data. To build collections from JSON, use <a href=\"https://github.com/CuyZ/Valinor\">Valinor</a> (works out of the box), <a href=\"https://github.com/EugeneErg/collections-symfony\">eugeneerg/collections-symfony</a> for Symfony Serializer, or <code>Hydrator</code> with any mapper; <code>CollectionShape</code> describes a collection class for your own bridge. See <a href=\"https://eugeneerg.github.io/docs/collections/json-and-frameworks\">JSON and frameworks</a>."
+msgstr "컬렉션은 <code>JsonSerializable</code>를 구현하며, <code>serialize()</code>/<code>unserialize()</code>가 작동하고 데이터를 검사합니다. JSON에서 컬렉션을 빌드하려면 <a href=\"https://github.com/CuyZ/Valinor\">Valinor</a>(별도 설정 없이 작동), Symfony Serializer용 <a href=\"https://github.com/EugeneErg/collections-symfony\">eugeneerg/collections-symfony</a>, 또는 모든 매퍼와 함께 <code>Hydrator</code>를 사용하세요; <code>CollectionShape</code>는 자체 브리지를 위한 컬렉션 클래스를 설명합니다. 참조: <a href=\"https://eugeneerg.github.io/docs/collections/json-and-frameworks\">JSON 및 프레임워크</a>."
+
+#. heading
+#, fuzzy
+msgid "ImmutableList"
+msgstr "ImmutableList"
+
+#. table cell
+#, fuzzy
+msgid "Create"
+msgstr "생성"
+
+#. table cell
+#, fuzzy
+msgid "Read"
+msgstr "읽기"
+
+#. table cell
+#, fuzzy
+msgid "Same class"
+msgstr "동일 클래스"
+
+#. table cell
+#, fuzzy
+msgid "Other type"
+msgstr "다른 타입"
+
+#. paragraph
+#, fuzzy
+msgid "<code>sort()</code>, <code>sortBy()</code> keys, and <code>sortByKey()</code>/<code>sortByValue()</code> without a comparator use natural order (<code>&lt;=&gt;</code>). It is allowed only for scalars, <code>null</code>, dates and arrays of them; for enums and other objects <code>&lt;=&gt;</code> gives no meaningful order, so these methods throw <code>NotComparable</code>. Sort by a scalar key instead: <code>sortBy(fn(Status $s) =&gt; $s-&gt;value)</code>."
+msgstr "<code>sort()</code>, <code>sortBy()</code> 키, 그리고 비교자 없는 <code>sortByKey()</code>/<code>sortByValue()</code>는 자연 순서(<code>&lt;=&gt;</code>)를 사용합니다. 스칼라, <code>null</code>, 날짜 및 이들 배열에 대해서만 허용됩니다. 열거형 및 기타 객체의 경우 <code>&lt;=&gt;</code>가 의미 있는 순서를 제공하지 않으므로 이러한 메서드는 <code>NotComparable</code>을 던집니다. 스칼라 키로 정렬하세요: <code>sortBy(fn(Status $s) =&gt; $s-&gt;value)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Ready-made scalar lists: <code>IntList</code> and <code>FloatList</code> (<code>sum</code>, <code>average</code>, <code>min</code>, <code>max</code>), and <code>StringList</code> (<code>join</code>)."
+msgstr "기본 제공 스칼라 목록: <code>IntList</code> 및 <code>FloatList</code> (<code>sum</code>, <code>average</code>, <code>min</code>, <code>max</code>), 그리고 <code>StringList</code> (<code>join</code>)."
+
+#. heading
+#, fuzzy
+msgid "ImmutableSet"
+msgstr "ImmutableSet"
+
+#. paragraph
+#, fuzzy
+msgid "Unique elements in order of first appearance. Adding an element that is already there changes nothing."
+msgstr "처음 나타난 순서대로 고유한 요소입니다. 이미 있는 요소를 추가해도 아무 변화가 없습니다."
+
+#. paragraph
+#, fuzzy
+msgid "Equality is the same as everywhere in the library: strict, and by <code>identity()</code> for objects that implement <code>Hashable</code>. Elements must be hashable: int, string, float, bool, null or objects, not arrays."
+msgstr "동등성은 라이브러리 전체와 동일합니다: 엄격하며, <code>Hashable</code>을 구현하는 객체의 경우 <code>identity()</code>에 따릅니다. 요소는 해시 가능해야 합니다: int, string, float, bool, null 또는 객체, 배열은 제외."
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>of</code>, <code>fromIterable</code>, <code>empty</code>, <code>builder</code>, <code>contains</code>, <code>containsAll</code>, <code>containsAny</code>, <code>isSubsetOf</code>, <code>equals</code>, <code>with</code>, <code>without</code>, <code>union</code>, <code>intersect</code>, <code>diff</code>, <code>filter</code>, <code>reject</code>, <code>map</code> → <code>ImmutableSet&lt;U&gt;</code>, <code>mapInto</code>, <code>find</code>, <code>findOrNull</code>, <code>any</code>, <code>all</code>, <code>reduce</code>, <code>lazy</code>, <code>toList</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+msgstr "메서드: <code>of</code>, <code>fromIterable</code>, <code>empty</code>, <code>builder</code>, <code>contains</code>, <code>containsAll</code>, <code>containsAny</code>, <code>isSubsetOf</code>, <code>equals</code>, <code>with</code>, <code>without</code>, <code>union</code>, <code>intersect</code>, <code>diff</code>, <code>filter</code>, <code>reject</code>, <code>map</code> → <code>ImmutableSet&lt;U&gt;</code>, <code>mapInto</code>, <code>find</code>, <code>findOrNull</code>, <code>any</code>, <code>all</code>, <code>reduce</code>, <code>lazy</code>, <code>toList</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+
+#. heading
+#, fuzzy
+msgid "ImmutableMap"
+msgstr "ImmutableMap"
+
+#. paragraph
+#, fuzzy
+msgid "Keys keep their exact type: <code>\"1\"</code>, <code>1</code>, <code>1.0</code> and <code>true</code> are four different keys, and an object can be a key."
+msgstr "키는 정확한 타입을 유지합니다: <code>\"1\"</code>, <code>1</code>, <code>1.0</code> 및 <code>true</code>는 네 개의 서로 다른 키이며, 객체도 키가 될 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by instance, and objects that implement <code>Hashable</code> are compared by <code>identity()</code>. The same rule applies in sets and in <code>contains()</code>, <code>indexOf()</code>, <code>unique()</code>, <code>uniqueBy()</code> and <code>equals()</code>."
+msgstr "객체는 인스턴스별로 비교되며, <code>Hashable</code>을 구현하는 객체는 <code>identity()</code>로 비교됩니다. 동일한 규칙이 세트와 <code>contains()</code>, <code>indexOf()</code>, <code>unique()</code>, <code>uniqueBy()</code> 및 <code>equals()</code>에 적용됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>fromIterable</code>, <code>fromPairs</code>, <code>empty</code>, <code>builder</code>, <code>get</code>, <code>getOrNull</code>, <code>has</code>, <code>keys</code>, <code>values</code>, <code>pairs</code>, <code>with</code>, <code>withMerged</code>, <code>withAll</code>, <code>without</code>, <code>merge</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>mapInto</code>, <code>mapKeys</code>, <code>sortByKey</code>, <code>sortByValue</code>, <code>reduce</code>, <code>any</code>, <code>all</code>, <code>equals</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+msgstr "메서드: <code>fromIterable</code>, <code>fromPairs</code>, <code>empty</code>, <code>builder</code>, <code>get</code>, <code>getOrNull</code>, <code>has</code>, <code>keys</code>, <code>values</code>, <code>pairs</code>, <code>with</code>, <code>withMerged</code>, <code>withAll</code>, <code>without</code>, <code>merge</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>mapInto</code>, <code>mapKeys</code>, <code>sortByKey</code>, <code>sortByValue</code>, <code>reduce</code>, <code>any</code>, <code>all</code>, <code>equals</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>toArray()</code> and <code>json_encode()</code> throw <code>UnsupportedKey</code> when a key is not <code>int|string</code>, or when two keys merge into one array key (<code>1</code> and <code>\"1\"</code>)."
+msgstr "<code>toArray()</code> 및 <code>json_encode()</code>는 키가 <code>int|string</code>이 아니거나 두 키가 하나의 배열 키로 병합될 때(<code>1</code> 및 <code>\"1\"</code>) <code>UnsupportedKey</code>을 던집니다."
+
+#. heading
+#, fuzzy
+msgid "LazyList"
+msgstr "LazyList"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$users-&gt;lazy()</code> starts a chain that runs only when its result is read, one element at a time. It keeps no intermediate lists and stops as soon as the result is known:"
+msgstr "<code>$users-&gt;lazy()</code>는 결과가 읽힐 때만 실행되는 체인을 시작하며, 한 번에 하나의 요소씩 처리합니다. 중간 목록을 유지하지 않으며 결과가 알려지는 즉시 중지합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>from</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>flatMap</code>, <code>take</code>, <code>takeWhile</code>, <code>drop</code>, <code>first</code>, <code>firstOrNull</code>, <code>reduce</code>, <code>into</code>, <code>toList</code>, <code>toArray</code>. It checks no types until <code>into()</code>, and reading it again runs the chain again. A generator can be read once; pass a closure that makes a new one to read it again."
+msgstr "메서드: <code>from</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>flatMap</code>, <code>take</code>, <code>takeWhile</code>, <code>drop</code>, <code>first</code>, <code>firstOrNull</code>, <code>reduce</code>, <code>into</code>, <code>toList</code>, <code>toArray</code>. <code>into()</code>까지 타입을 검사하지 않으며, 다시 읽으면 체인이 다시 실행됩니다. 제너레이터는 한 번만 읽을 수 있으므로, 다시 읽으려면 새로운 제너레이터를 만드는 클로저를 전달하세요."
+
+#. heading
+#, fuzzy
+msgid "Exceptions"
+msgstr "예외"
+
+#. paragraph
+#, fuzzy
+msgid "All of them implement <code>EugeneErg\\Collections\\Exception\\CollectionException</code>:"
+msgstr "모두 <code>EugeneErg\\Collections\\Exception\\CollectionException</code>을 구현합니다:"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidElementType</code>: an element or key has the wrong type;"
+msgstr "<code>InvalidElementType</code>: 요소 또는 키의 타입이 잘못됨;"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidTypeDeclaration</code>: <code>TYPE</code> is wrong (a programming error);"
+msgstr "<code>InvalidTypeDeclaration</code>: <code>TYPE</code>이 잘못됨(프로그래밍 오류);"
+
+#. list item
+#, fuzzy
+msgid "<code>ElementNotFound</code>: no such index or key, the collection is empty, or <code>find()</code> found no match;"
+msgstr "<code>ElementNotFound</code>: 해당 인덱스 또는 키가 없음, 컬렉션이 비어 있음, 또는 <code>find()</code>가 일치하는 항목을 찾지 못함;"
+
+#. list item
+#, fuzzy
+msgid "<code>UnsupportedKey</code>: the key cannot be used, or cannot be converted to an array key;"
+msgstr "<code>UnsupportedKey</code>: 키를 사용할 수 없거나 배열 키로 변환할 수 없음;"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidSerializedData</code>: <code>unserialize()</code> got data that is not a serialized collection;"
+msgstr "<code>InvalidSerializedData</code>: <code>unserialize()</code>가 직렬화된 컬렉션이 아닌 데이터를 받음;"
+
+#. list item
+#, fuzzy
+msgid "<code>NotComparable</code>: natural order was requested for values that have none;"
+msgstr "<code>NotComparable</code>: 순서가 없는 값에 대해 자연 순서가 요청됨;"
+
+#. list item
+#, fuzzy
+msgid "<code>UncheckedInstanceEscaped</code>: <code>assertInvariants()</code> kept a temporary of its own class;"
+msgstr "<code>UncheckedInstanceEscaped</code>: <code>assertInvariants()</code>가 자체 클래스의 임시 인스턴스를 유지함;"
+
+#. list item
+#, fuzzy
+msgid "<code>NotACollection</code>: <code>CollectionShape::of()</code> got a class that is not a collection;"
+msgstr "<code>NotACollection</code>: <code>CollectionShape::of()</code>가 컬렉션이 아닌 클래스를 받음;"
+
+#. list item
+#, fuzzy
+msgid "<code>HydrationFailed</code>: <code>Hydrator</code> got data that is not iterable."
+msgstr "<code>HydrationFailed</code>: <code>Hydrator</code>가 반복 가능한 데이터가 아닌 데이터를 받음."
+
+#. heading
+#, fuzzy
+msgid "Static analysis"
+msgstr "정적 분석"
+
+#. paragraph
+#, fuzzy
+msgid "Generics work in PHPStan and Psalm. The PHPStan extension also checks <code>TYPE</code>, <code>KEY_TYPE</code> and <code>VALUE_TYPE</code> against <code>@extends</code>; include it by hand:"
+msgstr "제너릭은 PHPStan과 Psalm에서 작동합니다. PHPStan 확장은 <code>TYPE</code>, <code>KEY_TYPE</code> 및 <code>VALUE_TYPE</code>을 <code>@extends</code>에 대해 확인합니다; 수동으로 포함하세요:"
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"https://eugeneerg.github.io/docs/collections/static-analysis\">Static analysis</a>."
+msgstr "참조: <a href=\"https://eugeneerg.github.io/docs/collections/static-analysis\">정적 분석</a>."
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "버전 관리"
+
+#. paragraph
+#, fuzzy
+msgid "The package follows <a href=\"https://semver.org/\">Semantic Versioning</a>; changes are listed in <a href=\"https://github.com/EugeneErg/Collections/blob/main/CHANGELOG.md\">CHANGELOG.md</a>."
+msgstr "패키지는 <a href=\"https://semver.org/\">의미적 버전 관리</a>를 따르며, 변경 사항은 <a href=\"https://github.com/EugeneErg/Collections/blob/main/CHANGELOG.md\">CHANGELOG.md</a>에 나열되어 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "The public API, which does not break within a major version, is everything in the <code>EugeneErg\\Collections</code> namespace except:"
+msgstr "주요 버전 내에서 깨지지 않는 공개 API는 <code>EugeneErg\\Collections</code> 네임스페이스의 모든 항목이며, 다음은 제외합니다:"
+
+#. list item
+#, fuzzy
+msgid "the <code>EugeneErg\\Collections\\Internal</code> namespace;"
+msgstr "<code>EugeneErg\\Collections\\Internal</code> 네임스페이스;"
+
+#. list item
+#, fuzzy
+msgid "elements marked <code>@internal</code>, such as the builder constructors (get builders from <code>X::builder()</code>)."
+msgstr "<code>@internal</code>로 표시된 요소, 예를 들어 빌더 생성자(빌더는 <code>X::builder()</code>에서 가져옴)."
+
+#. paragraph
+#, fuzzy
+msgid "The extension points are part of the public API: the <code>TYPE</code>, <code>KEY_TYPE</code> and <code>VALUE_TYPE</code> constants, and the protected <code>elementType()</code>, <code>keyType()</code>, <code>valueType()</code> and <code>assertInvariants()</code> methods."
+msgstr "확장 지점은 공개 API의 일부입니다: <code>TYPE</code>, <code>KEY_TYPE</code> 및 <code>VALUE_TYPE</code> 상수, 그리고 보호된 <code>elementType()</code>, <code>keyType()</code>, <code>valueType()</code> 및 <code>assertInvariants()</code> 메서드."
+
+#. paragraph
+#, fuzzy
+msgid "Not covered: the wording of exception messages, and more precise PHPStan/Psalm types, which a minor version may add. The minimum PHP version is raised only in a major version."
+msgstr "포함되지 않음: 예외 메시지의 표현, 그리고 더 정확한 PHPStan/Psalm 타입(마이너 버전에서 추가될 수 있음). 최소 PHP 버전은 주요 버전에서만 상향됩니다."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs the tests on PHP 8.2–8.5, including a run with the lowest dependencies, and measures coverage. Mutation testing with Infection must reach 100% MSI."
+msgstr "CI는 PHP 8.2–8.5에서 테스트를 실행하며, 최저 의존성으로 실행하는 경우도 포함하고 커버리지를 측정합니다. Infection을 사용한 변이 테스트는 100% MSI에 도달해야 합니다."
+
+#. paragraph
+#, fuzzy
+msgid "The <code>tests/PHPStan</code> test runs PHPStan on fixtures and compares its errors with the <code>// error: &lt;identifier&gt;</code> markers in them. This protects the <code>TYPE</code> ↔ <code>@extends</code> check and generics inference from regressions when PHPStan is upgraded."
+msgstr "<code>tests/PHPStan</code> 테스트는 픽스처에 대해 PHPStan을 실행하고, 해당 픽스처의 <code>// error: &lt;identifier&gt;</code> 마커와 오류를 비교합니다. 이는 PHPStan이 업그레이드될 때 <code>TYPE</code> ↔ <code>@extends</code> 검사와 제너릭 추론이 회귀하는 것을 방지합니다."
+
+#. paragraph
+#, fuzzy
+msgid "The design and the decision log are in <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/concept.md\">docs/concept.md</a> and <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/decisions.md\">docs/decisions.md</a> (in Russian)."
+msgstr "설계와 결정 로그는 <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/concept.md\">docs/concept.md</a> 및 <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/decisions.md\">docs/decisions.md</a>에 있습니다(러시아어)."

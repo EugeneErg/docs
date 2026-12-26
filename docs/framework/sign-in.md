@@ -1,68 +1,94 @@
 # Signing in
 
-`SignInModule` keeps in your database what [Auths](/auths/) and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours.
+A code goes to an address, and whoever enters it is let in; a new address is a new user.
 
 ```php
 // app.php
-new SignInModule(),
-new CodeModule(),      // yours, below
+new SignInModule(),          // keeps in your database what has to be remembered
+new SignInByCodeModule(),
 ```
 
-[The skeleton](https://github.com/EugeneErg/skeleton) has all this: the module is `src/SignIn`, and the forms are in `front`. Take it from there, or read below how it is made.
+```
+CODE_SECRET="…"              # at least 32 random bytes
+CODES_BY=log                 # or mail: by mail() of PHP, from MAIL_FROM
+```
 
-## A code by email
+| | |
+|---|---|
+| `POST /sign-in/code` | sends a code to the `address`, answers by its `id`. It never says whether it knows the address |
+| `POST /sign-in` | takes the `id` and the `code`, answers by the `user` and his `token` |
+| `POST /sign-out` | ends the session of the token |
 
-A module binds the ways to sign in that it has. This one sends a code:
+The front sends the token back with every request, `Authorization: Bearer …`. The forms for it are in `front` of [the skeleton](https://github.com/EugeneErg/skeleton).
+
+`CODES_BY=log` writes the codes to the log of the server, so that you need no mail while you make the site. It has no default: nobody publishes such a site by an accident.
+
+## Users of your own
+
+By default there is no table of users: an id is made up, and everybody is let in. When you have one, tell the module of it:
 
 ```php
-final class CodeModule implements Module
+final readonly class Buyers implements Users
 {
-    public function define(Definition $module): void
+    public function __construct(private BuyersTable $buyers) {}
+
+    public function register(Proof $proof): UserId
     {
-        $module->uses(SignInModule::class, WebModule::class);
-        $module->settings(CodeSettings::class);
-        $module->bind(CodeSenderInterface::class, CodesByMail::class);
-        $module->bind(Otp::class, static fn(CodeSenderInterface $sender, ChallengeRepositoryInterface $challenges, ClockInterface $clock, CodeSettings $settings): Otp
-            => new Otp(new ProviderType('email'), $sender, $challenges, $clock, $settings->secret->reveal()));
-        $module->routes(new ForEveryone(), new SignInRoutes());
-        $module->route('POST', '/sign-out', LetOut::class, SignedIn::class);
+        return new UserId((string) $this->buyers->add($proof->address->value));
+    }
+
+    public function mayEnter(UserId $user): bool
+    {
+        return !$this->buyers->isBlocked((int) $user->value);
     }
 }
 ```
 
-`CODE_SECRET` is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:
-
 ```php
-$asked = $this->requests->read($request, AskedCode::class);
-$sent = $this->otp->start(new ChannelAddress(strtolower($asked->email)), new Action('sign-in'));
-
-return $this->answers->write(Output::of(new SentCode($sent->id->value)));
+$module->uses(SignInByCodeModule::class);
+$module->bind(Users::class, Buyers::class);
 ```
 
-The second one checks it, and starts a session:
+- **`register()` is in one transaction** with writing down whose the address is. When something breaks, there is neither the user nor his address. When one new person signs in twice at the same moment, there is one user.
+- **It may return `null`**, and then strangers are not registered: they get 403, after they have proved that the address is theirs.
+- **When you block somebody**, end his sessions too: `$this->sessions->endAll($user)`. `mayEnter()` is asked only at the entrance.
+
+## Another way for the code
+
+A service of letters, an SMS or a messenger is a `CodeSenderInterface`:
 
 ```php
-$entered = $this->requests->read($request, EnteredCode::class);
+$module->bind(CodeSenderInterface::class, CodesBySms::class);
+$module->share(CodeSenderInterface::class);
+```
 
-try {
-    $proof = $this->otp->verify(new ChallengeId($entered->id), $entered->code, new Action('sign-in'));
-} catch (VerificationFailedException) {
-    throw new WrongCode('The code is wrong or out of date.');   // #[Status(403)]
-}
+`CODES_BY` is not asked for then. What else may be yours:
 
+| | By default |
+|---|---|
+| `Addresses` | emails, in small letters. It gives one form to an address however it is written, for by it a user is found. Bind it, there is no need to share |
+| `OtpPolicy` | 6 digits for 5 minutes, 5 attempts, 5 codes an hour to one address. Bind and share: `['digits' => 8]` |
+| `new SignInByCodeModule('phone')` | the kind of the addresses, `email` |
+| `new SignInByCodeModule(in: '/in', out: '/out')` | the paths |
+
+The limits are for an address. How many one computer may ask for is limited by the web server, `limit_req` of nginx.
+
+## By Google, a bot or a password
+
+A route of your own ends with the same lines, whatever the proof is:
+
+```php
 $user = $this->identities->ownerOf($proof);
 
-if ($user === null) {                                    // a new one: here a row of your table of users is made
-    $this->identities->attach(new UserId(bin2hex(random_bytes(16))), $proof);
-    $user = $this->identities->ownerOf($proof) ?? throw new WrongCode();
+if ($user === null) {
+    $user = new UserId(bin2hex(random_bytes(16)));
+    $this->identities->attach($user, $proof);
 }
 
 return $this->answers->write(Output::of(new Entrance($user->value, $this->sessions->start($user->value)->token)));
 ```
 
-`Identities` and `Sessions` are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: [OAuth](/auths/oauth), [a bot](/auths/bots), [a password](/auths/passwords).
-
-The front sends the token back with every request, `Authorization: Bearer …`.
+`Identities` and `Sessions` are taken in the constructor, and `SignInModule` is enough for them. How a proof is got: [OAuth](/auths/oauth), [a bot](/auths/bots), [a password](/auths/passwords).
 
 ## Who asks
 
@@ -91,7 +117,7 @@ An address looks for the token in one place, and its access says where:
 | | |
 |---|---|
 | `SignedIn` | `Authorization: Bearer …`, for any client |
-| `SignedInByCookie` | a cookie that the scripts of a page do not see. The address that lets in writes it: `$this->cookie->write($response, $started)`, with `SessionCookie $cookie` |
+| `SignedInByCookie` | a cookie that the scripts of a page do not see. `new SignInByCodeModule(isByCookie: true)` writes it, and a route of your own by `$this->cookie->write($response, $started)`, with `SessionCookie $cookie` |
 
 Sync has one place too, the header. For the cookie bind and share `TokenSource`:
 
@@ -101,6 +127,8 @@ $module->share(TokenSource::class);
 ```
 
 ## Out
+
+`POST /sign-out` does it. In a handler of yours:
 
 ```php
 $session = Caller::of($request, Session::class);

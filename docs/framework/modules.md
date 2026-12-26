@@ -75,6 +75,7 @@ The check sees what constructors and closures take. That a method calls `new` or
 | `Jobs\JobsModule` | [the queue](./jobs) in your database | |
 | `Uploads\UploadsModule` | takes [the files](./files) of the users | `UPLOADS_FOLDER` |
 | `SignIn\SignInModule` | the storage of [signing in](./sign-in) and of sessions | |
+| `SignInByCode\SignInByCodeModule` | [signing in](./sign-in) by a code sent to an address | `CODE_SECRET`, `CODES_BY`, `MAIL_FROM` |
 
 `SYNC_SECRET` is needed as soon as a module has something for sync, with this module or without it.
 

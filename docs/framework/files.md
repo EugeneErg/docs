@@ -10,7 +10,7 @@ new UploadsModule(),                     // app.php; or new UploadsModule(new Li
 UPLOADS_FOLDER="/srv/shop/files"
 ```
 
-`php console migrate` makes its table. The files come to `/files`, and only those who have signed in may bring them.
+`php console migrate` makes its table. The files come to `/files`, and only those who have signed in may bring them. Who they are, the `Accounts` of sync tell: `SignInModule` has them, and one of your own must be shared, `$module->share(Accounts::class)`.
 
 ## In a command
 
@@ -87,6 +87,32 @@ public function handle(ServerRequestInterface $request): ResponseInterface
 
 An `<img>` does not send the token. So a page takes a closed photo by `fetch()` with it, and shows what has come by `URL.createObjectURL()`: see [`photos.ts`](https://github.com/EugeneErg/skeleton/blob/main/front/src/photos.ts) of the skeleton. With [a cookie](./sign-in#a-header-or-a-cookie) a plain `<img>` is enough.
 
+## Smaller copies
+
+A phone takes photos of several megabytes, and a list of them is too heavy. `SmallerCopies` gives a copy that fits into a square:
+
+```bash
+composer require intervention/image
+```
+
+```php
+$small = $this->copies->of($photo, 400) ?? throw new NoSuchPhoto('There is no such photo.');
+
+return $this->files->give($request, $small);
+```
+
+- **It is made when it is asked for first**, 0.2 s for a photo of 12 megapixels. Then it is a file like others, and `uploads:forget` removes it in a week; when it is asked for again, it is made again. So there is nothing to do when the photo goes.
+- **To strangers give copies only.** A phone may write into the photo where it was taken, and that may be the home of your user. In a copy there is nothing of it: `of($photo, 1600)` is good for a whole screen.
+- **Choose a few sizes yourself**, and do not take a number from the request: each is a work and a file.
+- **Ask `canBeOf($photo)` before `keep()`.** It is `false` for what is no image, and for one of more than 50 megapixels: unpacked, such a one takes over 220 MB, and `memory_limit` does not count them.
+
+The copies are WebP, made by `ext-gd`. For ImageMagick, another quality or another limit bind a `Shrinker`:
+
+```php
+$module->bind(Shrinker::class, static fn(): Shrinker => new InterventionShrinker(quality: 70, driver: new Driver()));
+$module->share(Shrinker::class);
+```
+
 ## Without sync
 
 Any client of [tus](https://tus.io) brings a file to `/files`. Then your address gets its name, the `name` of its `Upload-Metadata` or the last part of its `Location`:
@@ -113,6 +139,5 @@ $module->share(Bytes::class);
 
 ## What there is not
 
-- **Smaller copies** of a picture: make them in [a job](./jobs).
 - **Parts of a file** by `Range`: Safari does not play a video without them.
 - **A way past PHP**, straight into a cloud: every byte goes by your server. It is enough for photos, and is heavy for long videos.

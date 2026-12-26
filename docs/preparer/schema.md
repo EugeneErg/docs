@@ -138,7 +138,7 @@ $db->execute((new Rows())->insert($rooms, ['id' => 2, 'room' => 7, 'nights' => 1
 conflicting key value violates exclusion constraint "bookings_room_days_excl"
 ```
 
-A room is not given twice for the same day, however many ask for it at once. PostgreSQL has a constraint for it, in MySQL triggers do the same.
+A room is not given twice for the same day, however many ask for it at once. PostgreSQL has a constraint for it, and needs an extension that comes with it, once for a database: `CREATE EXTENSION btree_gist`. In MySQL triggers do the same.
 
 `Column::integer()->references($users->id)->deferrable()` puts the check off to the end of the transaction, for rows that refer to one another. PostgreSQL's.
 

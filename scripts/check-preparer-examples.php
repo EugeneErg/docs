@@ -32,7 +32,7 @@ $connect = static function (string $family): Connection {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     if ($family === 'PostgreSQL') {
-        $pdo->exec('DROP SCHEMA IF EXISTS preparer_docs CASCADE; CREATE SCHEMA preparer_docs; SET search_path TO preparer_docs, public');
+        $pdo->exec('CREATE EXTENSION IF NOT EXISTS btree_gist; DROP SCHEMA IF EXISTS preparer_docs CASCADE; CREATE SCHEMA preparer_docs; SET search_path TO preparer_docs, public');
     } else {
         $pdo->exec('DROP DATABASE IF EXISTS preparer_docs');
         $pdo->exec('CREATE DATABASE preparer_docs');

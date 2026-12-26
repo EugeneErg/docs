@@ -73,6 +73,7 @@ The check sees what constructors and closures take. That a method calls `new` or
 | `Cors\CorsModule` | [a front on another domain](./http#a-front-on-another-domain) | `CORS_ORIGINS` |
 | `Sync\SyncModule` | the memory of [sync](./sync) in your database | `SYNC_SECRET` |
 | `Jobs\JobsModule` | [the queue](./jobs) in your database | |
+| `Uploads\UploadsModule` | takes [the files](./files) of the users | `UPLOADS_FOLDER` |
 | `SignIn\SignInModule` | the storage of [signing in](./sign-in) and of sessions | |
 
 `SYNC_SECRET` is needed as soon as a module has something for sync, with this module or without it.
@@ -87,4 +88,4 @@ $module->uses(WebModule::class);                          // a contract of the r
 $module->bind(ProblemWriter::class, OurProblems::class);
 ```
 
-Nothing of it suits you? Leave it out, and write a module that shares the same contracts. In a module that you write for others say `offer()` where you would say `bind()`, and they will be able to do the same.
+Nothing of it suits you? Leave it out, and write a module that shares the same contracts. In a module that you write for others say `offer()` where you would say `bind()`, and they will be able to do the same. The settings that only your offer needs go with it, `$module->offer(Mail::class, MailBySmtp::class, SmtpSettings::class)`: who has a service of their own is not asked for the variables.

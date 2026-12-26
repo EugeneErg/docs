@@ -44,6 +44,17 @@ self::assertSame('/title', $refusal->violations[0]->pointer);
 
 Two of them are two browsers. Without the header it is a guest. In the skeleton all this is `$this->front('anna')`.
 
+## With a file
+
+```php
+$front = $this->front('anna');
+$photo = $front->file(file_get_contents(__DIR__ . '/cat.png'));
+
+$front->run('addTask', ['id' => Front::newId(), 'title' => 'Paint it', 'photo' => $photo]);
+```
+
+It brings the file to `/files`, as a page does. Give the tests an `UPLOADS_FOLDER` of their own.
+
 ## What the front hears
 
 `Heard` of sync listens instead of [the channels](./sync#changes-at-once), and tells how many times it was said that a topic has changed:

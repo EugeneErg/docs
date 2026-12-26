@@ -11,35 +11,10 @@ msgstr ""
 msgid "Channels and delivery"
 msgstr "渠道和投递"
 
-#. paragraph
-#, fuzzy
-msgid "A channel makes a message out of a step and sends it. All the texts are here."
-msgstr "频道根据步骤生成消息并发送。所有文本均在此处。"
-
-#. paragraph
-#, fuzzy
-msgid "It returns the id of the message in the messenger: by it a reply finds its question."
-msgstr "它返回消息在信使中的 ID：通过它，回复能找到其问题。"
-
 #. heading
 #, fuzzy
 msgid "Saved first, sent after"
 msgstr "先保存，后发送"
-
-#. paragraph
-#, fuzzy
-msgid "<code>Engine</code> sends nothing. It writes the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
-msgstr "<code>Engine</code> 不发送任何内容。它将消息写入对话的事务中，由 <code>Outbox</code> 发送："
-
-#. list item
-#, fuzzy
-msgid "<b>The network fails:</b> the exception reaches you, the message is sent again after a minute, and the later ones of the chat wait for it."
-msgstr "<b>网络失败：</b> 异常到达您处，消息在一分钟后重新发送，该聊天中稍后的消息会等待它。"
-
-#. list item
-#, fuzzy
-msgid "<b><code>UndeliverableException</code>:</b> the message is given up, the rest go on."
-msgstr "<b><code>UndeliverableException</code>：</b> 消息被放弃，其余消息继续。"
 
 #. list item
 #, fuzzy
@@ -61,12 +36,225 @@ msgstr "多个信使"
 msgid "The name is that of <code>Chat::$channel</code>. Scenarios do not change."
 msgstr "名称即为 <code>Chat::$channel</code>。场景不变。"
 
-#. heading
+#. paragraph
 #, fuzzy
-msgid "Before <code>receive()</code>"
-msgstr "在 <code>receive()</code> 之前"
+msgid "A channel sends to one messenger. For <a href=\"./telegram\">Telegram</a> there is one ready, for others write yours. It knows nothing of what is said:"
+msgstr "一个频道发送到一个信使。对于 <a href=\"./telegram\">Telegram</a> 已有现成的，其他则需自行编写。它不知道所说的内容："
 
 #. paragraph
 #, fuzzy
-msgid "Check that the webhook comes from the messenger. The library believes what you give it."
-msgstr "检查 Webhook 是否来自信使。该库信任您提供的内容。"
+msgid "An <code>Outgoing</code> is exactly one message of the messenger, already within its limits."
+msgstr "一个 <code>Outgoing</code> 正好是信使中的一条消息，已在其限制范围内。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Sent</code></b> has the id of the message: by it a reply finds its question."
+msgstr "<b><code>Sent</code></b> 拥有消息的 ID：通过它，回复找到其问题。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Later</code></b>: the messenger asks to wait. Other chats do not wait."
+msgstr "<b><code>Later</code></b>：信使要求等待。其他聊天不等待。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Rejected</code></b>: there is no sense to try again. The scenario <a href=\"./time#a-question-that-has-not-come\">is told</a>."
+msgstr "<b><code>Rejected</code></b>：再试也没有意义。场景 <a href=\"./time#a-question-that-has-not-come\">已讲述</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>An exception</b>: nobody knows whether it has come. It is sent again, for a day."
+msgstr "<b>异常</b>：无人知晓是否已到达。它会再次发送，持续一天。"
+
+#. paragraph
+#, fuzzy
+msgid "A channel for <a href=\"./telegram\">Telegram</a> is a package of its own."
+msgstr "一个面向 <a href=\"./telegram\">Telegram</a> 的频道是一个独立的包。"
+
+#. heading
+#, fuzzy
+msgid "What comes from a messenger"
+msgstr "来自信使的内容"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReceiverInterface</code> reads a webhook into events. One request may bring several:"
+msgstr "<code>ReceiverInterface</code> 将 webhook 读取为事件。一个请求可能带来多个："
+
+#. paragraph
+#, fuzzy
+msgid "A press of a button has <code>button</code>, the mark the channel was given, and no <code>messageId</code>. A mark is at most 29 bytes and cannot be guessed."
+msgstr "按钮点击带有 <code>button</code>，即频道被赋予的标记，且没有 <code>messageId</code>。标记最多 29 字节且不可猜测。"
+
+#. paragraph
+#, fuzzy
+msgid "Check that it is the messenger who has sent the request, and throw <code>ForgedRequestException</code> if it is not: the library believes what you give it."
+msgstr "检查请求是否由信使发送，若不是则抛出 <code>ForgedRequestException</code>：库信任你提供的内容。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Engine</code> sends nothing. It saves the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+msgstr "<code>Engine</code> 不发送任何内容。它将消息保存在对话的事务中，由 <code>Outbox</code> 发送："
+
+#. list item
+#, fuzzy
+msgid "<b>The network fails:</b> the message goes again after a minute, and the later ones of the chat wait for it. Other chats do not. The exceptions are in <code>Delivery::$exceptions</code>, for a log."
+msgstr "<b>网络失败：</b> 消息在一分钟后重新发送，该聊天的后续消息等待它。其他聊天不等待。异常位于 <code>Delivery::$exceptions</code> 中，用于日志。"
+
+#. list item
+#, fuzzy
+msgid "<b>It fails in the middle of a long text:</b> the parts that have gone are not sent again."
+msgstr "<b>长文本中途失败：</b> 已发送的部分不会重新发送。"
+
+#. heading
+#, fuzzy
+msgid "A scenario that fails"
+msgstr "场景失败"
+
+#. paragraph
+#, fuzzy
+msgid "A method throws: all is rolled back, <code>receive()</code> throws too, and the messenger repeats the webhook. After the third failure the event is put aside with <code>OutcomeStatus::Failed</code> and the last exception, so that one bad message does not lock the bot for ever. The dialog stays on its question."
+msgstr "方法抛出异常：所有内容回滚，<code>receive()</code> 也抛出异常，信使重复 webhook。第三次失败后，事件连同 <code>OutcomeStatus::Failed</code> 和最后的异常被搁置，以免一条错误消息永久锁定机器人。对话停留在其问题上。"
+
+#. heading
+#, fuzzy
+msgid "What to look at"
+msgstr "查看内容"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing of it is thrown, so write it to a log yourself:"
+msgstr "这些都不会抛出，请自行写入日志："
+
+#. table cell
+#, fuzzy
+msgid "it will be tried again by itself"
+msgstr "它会自行重试"
+
+#. table cell
+#, fuzzy
+msgid "pairs of a message and a <code>Rejected</code>: it will never come to the person, and <code>Rejected::$details</code> says why"
+msgstr "消息与 <code>Rejected</code> 的配对：它永远不会送达对方，<code>Rejected::$details</code> 说明原因"
+
+#. table cell
+#, fuzzy
+msgid "the event was put aside, or a model has failed"
+msgstr "事件被搁置，或模型失败"
+
+#. paragraph
+#, fuzzy
+msgid "What is thrown has <code>DialogsExceptionInterface</code>:"
+msgstr "抛出的内容具有 <code>DialogsExceptionInterface</code>："
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "异常"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "时间"
+
+#. table cell
+#, fuzzy
+msgid "What to do"
+msgstr "处理方式"
+
+#. table cell
+#, fuzzy
+msgid "<code>Scenarios</code> is created"
+msgstr "<code>Scenarios</code> 被创建"
+
+#. table cell
+#, fuzzy
+msgid "correct the scenarios: all mistakes are in the text"
+msgstr "修正场景：所有错误都在文本中"
+
+#. table cell
+#, fuzzy
+msgid "a question has a button no method takes"
+msgstr "问题有一个按钮，但没有方法处理它"
+
+#. table cell
+#, fuzzy
+msgid "add a method, or take the button away"
+msgstr "添加方法，或移除按钮"
+
+#. table cell
+#, fuzzy
+msgid "the data of a step, a start or a result cannot be stored or read"
+msgstr "步骤、开始或结果的数据无法存储或读取"
+
+#. table cell
+#, fuzzy
+msgid "see <a href=\"./versions\">Changing a scenario</a>"
+msgstr "参见 <a href=\"./versions\">更改场景</a>"
+
+#. table cell
+#, fuzzy
+msgid "there is no class for a start or for a stored name"
+msgstr "没有用于开始或存储名称的类"
+
+#. table cell
+#, fuzzy
+msgid "add the scenario to <code>Scenarios</code>, or name the old one in <code>was</code>"
+msgstr "将场景添加到 <code>Scenarios</code>，或在 <code>was</code> 中命名旧场景"
+
+#. table cell
+#, fuzzy
+msgid "scenarios pass a person to each other without end"
+msgstr "场景将人员无休止地相互传递"
+
+#. table cell
+#, fuzzy
+msgid "break the circle"
+msgstr "打破循环"
+
+#. table cell
+#, fuzzy
+msgid "<code>Outbox</code> has no channel with the name of <code>Chat::$channel</code>"
+msgstr "<code>Outbox</code> 没有名为 <code>Chat::$channel</code> 的频道"
+
+#. table cell
+#, fuzzy
+msgid "add it"
+msgstr "添加它"
+
+#. table cell
+#, fuzzy
+msgid "a receiver does not trust a request"
+msgstr "接收器不信任请求"
+
+#. table cell
+#, fuzzy
+msgid "answer 403"
+msgstr "返回 403"
+
+#, fuzzy
+#~ msgid "A channel makes a message out of a step and sends it. All the texts are here."
+#~ msgstr "频道根据步骤生成消息并发送。所有文本均在此处。"
+
+#, fuzzy
+#~ msgid "It returns the id of the message in the messenger: by it a reply finds its question."
+#~ msgstr "它返回消息在信使中的 ID：通过它，回复能找到其问题。"
+
+#, fuzzy
+#~ msgid "<code>Engine</code> sends nothing. It writes the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+#~ msgstr "<code>Engine</code> 不发送任何内容。它将消息写入对话的事务中，由 <code>Outbox</code> 发送："
+
+#, fuzzy
+#~ msgid "<b>The network fails:</b> the exception reaches you, the message is sent again after a minute, and the later ones of the chat wait for it."
+#~ msgstr "<b>网络失败：</b> 异常到达您处，消息在一分钟后重新发送，该聊天中稍后的消息会等待它。"
+
+#, fuzzy
+#~ msgid "<b><code>UndeliverableException</code>:</b> the message is given up, the rest go on."
+#~ msgstr "<b><code>UndeliverableException</code>：</b> 消息被放弃，其余消息继续。"
+
+#, fuzzy
+#~ msgid "Before <code>receive()</code>"
+#~ msgstr "在 <code>receive()</code> 之前"
+
+#, fuzzy
+#~ msgid "Check that the webhook comes from the messenger. The library believes what you give it."
+#~ msgstr "检查 Webhook 是否来自信使。该库信任您提供的内容。"

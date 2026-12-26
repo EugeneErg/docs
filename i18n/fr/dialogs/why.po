@@ -11,41 +11,6 @@ msgstr ""
 msgid "Why a library for dialogs"
 msgstr "Pourquoi une bibliothèque pour les dialogues"
 
-#. paragraph
-#, fuzzy
-msgid "A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second; the messenger repeats a webhook; the process dies after the state was saved and before the question was sent. Each of them is a small thing, and each breaks a bot that keeps \"the current step\" in a cache."
-msgstr "Un bot qui répond à un message est une fonction. Un bot qui pose deux questions doit se souvenir, entre deux requêtes, de qui a été interrogé de quoi. Puis une personne répond à nouveau à la première question, appuie sur un bouton d'hier, écrit deux messages en une seconde ; le messager répète un webhook ; le processus meurt après que l'état a été enregistré et avant que la question ne soit envoyée. Chacun de ces éléments est un détail, et chacun casse un bot qui garde \"l'étape actuelle\" dans un cache."
-
-#. paragraph
-#, fuzzy
-msgid "With Dialogs you write the talk:"
-msgstr "Avec Dialogs, vous écrivez la conversation :"
-
-#. list item
-#, fuzzy
-msgid "<b>The state is a value, not a script in the middle.</b> What is stored is the <a href=\"./scenarios\">name of a step and its data</a> as JSON, not a serialized object or closure: a new version of your code reads it."
-msgstr "<b>L'état est une valeur, pas un script au milieu.</b> Ce qui est stocké est le <a href=\"./scenarios\">nom d'une étape et ses données</a> au format JSON, et non un objet sérialisé ou une fermeture : une nouvelle version de votre code le lit."
-
-#. list item
-#, fuzzy
-msgid "<b>Every message has one place to go.</b> <a href=\"./routing\">Six rules in a fixed order</a>: a repeated one, a command, a reply, the current dialog, a fallback, nowhere."
-msgstr "<b>Chaque message a une seule destination.</b> <a href=\"./routing\">Six règles dans un ordre fixe</a> : une répétition, une commande, une réponse, le dialogue actuel, une solution de repli, nulle part."
-
-#. list item
-#, fuzzy
-msgid "<b>Saved first, sent after.</b> The dialog and <a href=\"./channels\">what it says</a> are written in one transaction."
-msgstr "<b>Enregistré d'abord, envoyé après.</b> Le dialogue et <a href=\"./channels\">ce qu'il dit</a> sont écrits dans une seule transaction."
-
-#. list item
-#, fuzzy
-msgid "<b>One chat, one at a time.</b> The <a href=\"./storage\">storage</a> holds a lock of the chat, so two quick messages do not start two dialogs."
-msgstr "<b>Un chat, un à la fois.</b> Le <a href=\"./storage\">stockage</a> détient un verrou du chat, de sorte que deux messages rapides ne lancent pas deux dialogues."
-
-#. list item
-#, fuzzy
-msgid "<b>You can test a talk without a messenger.</b> Give it a storage in memory and a channel that writes down what was said."
-msgstr "<b>Vous pouvez tester une conversation sans messager.</b> Donnez-lui un stockage en mémoire et un canal qui écrit ce qui a été dit."
-
 #. heading
 #, fuzzy
 msgid "When not to use it"
@@ -73,5 +38,87 @@ msgstr "<b>Un long processus d'entreprise,</b> avec des personnes, des délais e
 
 #. paragraph
 #, fuzzy
-msgid "How it differs from conversations in bot frameworks: <a href=\"/dialogs/comparison\">Comparison</a>."
-msgstr "Comment cela diffère des conversations dans les frameworks de bots : <a href=\"/dialogs/comparison\">Comparaison</a>."
+msgid "A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second, or says nothing at all. The messenger repeats a webhook. The process dies after the state was saved and before the question was sent. You deploy a version where the step is gone, and four hundred people stand on it. Each of these is a small thing, and each breaks a bot that keeps \"the current step\" in a cache."
+msgstr "Un bot qui répond à un message est une fonction. Un bot qui pose deux questions doit se souvenir, entre deux requêtes, de qui a été interrogé de quoi. Puis une personne répond à nouveau à la première question, appuie sur un bouton d'hier, écrit deux messages en une seconde, ou ne dit rien du tout. Le messager répète un webhook. Le processus meurt après que l'état a été sauvegardé et avant que la question ne soit envoyée. Vous déployez une version où l'étape a disparu, et quatre cents personnes se tiennent dessus. Chacune de ces choses est petite, et chacune casse un bot qui garde \"l'étape actuelle\" dans un cache."
+
+#. paragraph
+#, fuzzy
+msgid "With Dialogs you write only the talk:"
+msgstr "Avec Dialogs, vous n'écrivez que la conversation :"
+
+#. list item
+#, fuzzy
+msgid "<b>The scheme cannot lie.</b> It is read <a href=\"./scenarios\">from the types of the methods</a>, there is no second list of transitions to forget. PHPStan checks them as any other code."
+msgstr "<b>Le schéma ne ment pas.</b> Il est lu <a href=\"./scenarios\">à partir des types des méthodes</a>, il n'y a pas de seconde liste de transitions à oublier. PHPStan les vérifie comme tout autre code."
+
+#. list item
+#, fuzzy
+msgid "<b>Saved first, sent after.</b> The answer, the new step and <a href=\"./channels\">what is said</a> are one transaction; the messages of a chat are handled one after another."
+msgstr "<b>Sauvegardé d'abord, envoyé après.</b> La réponse, la nouvelle étape et <a href=\"./channels\">ce qui est dit</a> forment une seule transaction ; les messages d'un chat sont traités les uns après les autres."
+
+#. list item
+#, fuzzy
+msgid "<b>Time is a part of the talk.</b> <a href=\"./time\">Silence, a payment, a message that has not come</a> are answers like the others: a method for each."
+msgstr "<b>Le temps fait partie de la conversation.</b> <a href=\"./time\">Le silence, un paiement, un message qui n'est pas arrivé</a> sont des réponses comme les autres : une méthode pour chacune."
+
+#. list item
+#, fuzzy
+msgid "<b>A new version reads old dialogs.</b> What is stored is the name of a step and its data. <a href=\"./versions\">A test</a> fails before you deploy a version that cannot read them."
+msgstr "<b>Une nouvelle version lit les anciens dialogs.</b> Ce qui est stocké est le nom d'une étape et ses données. <a href=\"./versions\">Un test</a> échoue avant que vous ne déployiez une version qui ne peut pas les lire."
+
+#. list item
+#, fuzzy
+msgid "<b>You see it before people do.</b> <a href=\"./testing\">Explorer</a> presses every button and tells what it has found, a model can play a person in a hurry."
+msgstr "<b>Vous le voyez avant les gens.</b> <a href=\"./testing\">Explorateur</a> appuie sur chaque bouton et dit ce qu'il a trouvé, un modèle peut jouer une personne pressée."
+
+#. list item
+#, fuzzy
+msgid "<b>A model helps to understand, not to decide.</b> \"The bigger one\" becomes <a href=\"./ai\">an answer of your list</a>, or nothing."
+msgstr "<b>Un modèle aide à comprendre, pas à décider.</b> \"Le plus grand\" devient <a href=\"./ai\">une réponse de votre liste</a>, ou rien."
+
+#. list item
+#, fuzzy
+msgid "<b>You want storages, commands and middleware ready.</b> <a href=\"https://github.com/chatflowphp/core\">ChatFlow</a> is an engine of the same kind with all of them; <a href=\"/dialogs/comparison\">what differs</a>."
+msgstr "<b>Vous voulez des stockages, des commandes et des middlewares prêts.</b> <a href=\"https://github.com/chatflowphp/core\">ChatFlow</a> est un moteur du même genre avec tous ceux-ci ; <a href=\"/dialogs/comparison\">ce qui diffère</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>Many messengers must work today.</b> Here only Telegram is ready, and a channel for another is yours to write. <a href=\"https://github.com/bootdesk/chat-sdk-core\">Chat SDK for PHP</a> and <a href=\"https://botman.io/\">BotMan</a> have adapters."
+msgstr "<b>Plusieurs messagers doivent fonctionner aujourd'hui.</b> Ici, seul Telegram est prêt, et un canal pour un autre est à vous d'écrire. <a href=\"https://github.com/bootdesk/chat-sdk-core\">Chat SDK for PHP</a> et <a href=\"https://botman.io/\">BotMan</a> ont des adaptateurs."
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from the conversations of bot frameworks: <a href=\"/dialogs/comparison\">Comparison</a>."
+msgstr "En quoi cela diffère des conversations des frameworks de bots : <a href=\"/dialogs/comparison\">Comparaison</a>."
+
+#, fuzzy
+#~ msgid "A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second; the messenger repeats a webhook; the process dies after the state was saved and before the question was sent. Each of them is a small thing, and each breaks a bot that keeps \"the current step\" in a cache."
+#~ msgstr "Un bot qui répond à un message est une fonction. Un bot qui pose deux questions doit se souvenir, entre deux requêtes, de qui a été interrogé de quoi. Puis une personne répond à nouveau à la première question, appuie sur un bouton d'hier, écrit deux messages en une seconde ; le messager répète un webhook ; le processus meurt après que l'état a été enregistré et avant que la question ne soit envoyée. Chacun de ces éléments est un détail, et chacun casse un bot qui garde \"l'étape actuelle\" dans un cache."
+
+#, fuzzy
+#~ msgid "With Dialogs you write the talk:"
+#~ msgstr "Avec Dialogs, vous écrivez la conversation :"
+
+#, fuzzy
+#~ msgid "<b>The state is a value, not a script in the middle.</b> What is stored is the <a href=\"./scenarios\">name of a step and its data</a> as JSON, not a serialized object or closure: a new version of your code reads it."
+#~ msgstr "<b>L'état est une valeur, pas un script au milieu.</b> Ce qui est stocké est le <a href=\"./scenarios\">nom d'une étape et ses données</a> au format JSON, et non un objet sérialisé ou une fermeture : une nouvelle version de votre code le lit."
+
+#, fuzzy
+#~ msgid "<b>Every message has one place to go.</b> <a href=\"./routing\">Six rules in a fixed order</a>: a repeated one, a command, a reply, the current dialog, a fallback, nowhere."
+#~ msgstr "<b>Chaque message a une seule destination.</b> <a href=\"./routing\">Six règles dans un ordre fixe</a> : une répétition, une commande, une réponse, le dialogue actuel, une solution de repli, nulle part."
+
+#, fuzzy
+#~ msgid "<b>Saved first, sent after.</b> The dialog and <a href=\"./channels\">what it says</a> are written in one transaction."
+#~ msgstr "<b>Enregistré d'abord, envoyé après.</b> Le dialogue et <a href=\"./channels\">ce qu'il dit</a> sont écrits dans une seule transaction."
+
+#, fuzzy
+#~ msgid "<b>One chat, one at a time.</b> The <a href=\"./storage\">storage</a> holds a lock of the chat, so two quick messages do not start two dialogs."
+#~ msgstr "<b>Un chat, un à la fois.</b> Le <a href=\"./storage\">stockage</a> détient un verrou du chat, de sorte que deux messages rapides ne lancent pas deux dialogues."
+
+#, fuzzy
+#~ msgid "<b>You can test a talk without a messenger.</b> Give it a storage in memory and a channel that writes down what was said."
+#~ msgstr "<b>Vous pouvez tester une conversation sans messager.</b> Donnez-lui un stockage en mémoire et un canal qui écrit ce qui a été dit."
+
+#, fuzzy
+#~ msgid "How it differs from conversations in bot frameworks: <a href=\"/dialogs/comparison\">Comparison</a>."
+#~ msgstr "Comment cela diffère des conversations dans les frameworks de bots : <a href=\"/dialogs/comparison\">Comparaison</a>."

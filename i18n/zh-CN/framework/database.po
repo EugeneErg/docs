@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "The database"
+msgstr "数据库"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DatabaseModule</code> gives one <code>Connection</code> to PostgreSQL or MySQL 8.0, opened when it is needed first. Queries are objects of <a href=\"/preparer/\">Preparer</a>, the same for both."
+msgstr "<code>DatabaseModule</code> 为 PostgreSQL 或 MySQL 8.0 提供一个 <code>Connection</code>，在首次需要时打开。查询是 <a href=\"/preparer/\">Preparer</a> 的对象，两者相同。"
+
+#. paragraph
+#, fuzzy
+msgid "With <code>class:</code> the rows are objects, built by the names of the constructor and <a href=\"/preparer/objects\">checked by Assert</a>. Without it they are arrays."
+msgstr "使用 <code>class:</code> 时，行是对象，由构造函数的名称构建，并由 <a href=\"/preparer/objects\">Assert 检查</a>。否则它们是数组。"
+
+#. paragraph
+#, fuzzy
+msgid "It is not an ORM: nothing is loaded later, and an object is not saved back. So a module has a contract, <code>Tasks</code>, and one class that knows its tables."
+msgstr "它不是 ORM：不会稍后加载任何内容，对象也不会被保存回去。因此模块有一个契约 <code>Tasks</code>，以及一个了解其表的类。"
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "事务"
+
+#. paragraph
+#, fuzzy
+msgid "The connection is one for all the modules, so what they do inside is done together: the rows, the job, the journal of sync. A command of sync is in a transaction already."
+msgstr "连接对所有模块都是同一个，因此它们内部所做的操作是一起完成的：行、任务、同步日志。同步命令已在事务中。"
+
+#. heading
+#, fuzzy
+msgid "Migrations"
+msgstr "迁移"
+
+#. paragraph
+#, fuzzy
+msgid "All of them stay in the list, the old ones too, in the order they are to be done. Those of the modules this one uses are done before, because its tables may refer to theirs. A migration takes services in its constructor, and describes the table by itself, not by the class the code reads with: that one will change."
+msgstr "所有迁移都保留在列表中，包括旧的，按执行顺序排列。此模块使用的模块的迁移会先执行，因为其表可能引用它们的表。迁移在其构造函数中获取服务，并自行描述表，而不是由代码读取的类描述：那个类会改变。"
+
+#. table cell
+#, fuzzy
+msgid "does what is not done yet"
+msgstr "执行尚未完成的操作"
+
+#. table cell
+#, fuzzy
+msgid "tells what is done"
+msgstr "告知已完成的操作"
+
+#. table cell
+#, fuzzy
+msgid "writes down as done what the database has already: for a base that is older than the application"
+msgstr "将数据库已完成的操作标记为已完成：适用于比应用程序旧的基础"
+
+#. table cell
+#, fuzzy
+msgid "tells about a step that was interrupted; <code>--done=false</code> to do it again"
+msgstr "告知中断的步骤；使用 <code>--done=false</code> 重新执行"
+
+#. paragraph
+#, fuzzy
+msgid "MySQL does not undo a changed table, so a migration that broke in the middle is not begun again blindly: you look, and tell what is there. The rest is in <a href=\"https://github.com/EugeneErg/migrations\">the library</a>."
+msgstr "MySQL 不会撤销更改的表，因此中途失败的迁移不会盲目重新开始：你查看，并告知当前状态。其余内容在 <a href=\"https://github.com/EugeneErg/migrations\">该库</a> 中。"
+
+#. heading
+#, fuzzy
+msgid "Another connection"
+msgstr "另一个连接"
+
+#. paragraph
+#, fuzzy
+msgid "Bind and share <code>Connection</code> in a module of yours instead of <code>DatabaseModule</code>. The ready modules take whatever is shared. To make the objects of the rows in another way, bind and share <code>RowMapper</code> only."
+msgstr "在你自己的模块中绑定并共享 <code>Connection</code>，而不是 <code>DatabaseModule</code>。现成的模块会使用共享的内容。要以另一种方式创建行对象，仅绑定并共享 <code>RowMapper</code>。"

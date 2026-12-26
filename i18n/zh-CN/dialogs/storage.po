@@ -11,51 +11,6 @@ msgstr ""
 msgid "Storage"
 msgstr "存储"
 
-#. paragraph
-#, fuzzy
-msgid "<code>DialogStorageInterface</code> keeps dialogs, <code>OutboxStorageInterface</code> gives messages to senders. One class can be both; they use the same tables."
-msgstr "<code>DialogStorageInterface</code> 保存对话，<code>OutboxStorageInterface</code> 提供给发送者的消息。一个类可以同时是两者；它们使用相同的表。"
-
-#. table cell
-#, fuzzy
-msgid "Table"
-msgstr "表"
-
-#. table cell
-#, fuzzy
-msgid "What it has"
-msgstr "包含内容"
-
-#. table cell
-#, fuzzy
-msgid "messages"
-msgstr "消息"
-
-#. table cell
-#, fuzzy
-msgid "channel, address, id: those handled already, unique"
-msgstr "频道、地址、ID：已处理的，唯一"
-
-#. table cell
-#, fuzzy
-msgid "dialogs"
-msgstr "对话框"
-
-#. table cell
-#, fuzzy
-msgid "id, chat, scenario, context, status, question, result, times"
-msgstr "ID、聊天、场景、上下文、状态、问题、结果、次数"
-
-#. table cell
-#, fuzzy
-msgid "outgoing"
-msgstr "外发"
-
-#. table cell
-#, fuzzy
-msgid "id, chat, dialog, scenario, step, data, reply to, leased until, id in the messenger, done at"
-msgstr "ID、聊天、对话、场景、步骤、数据、回复对象、租约至、信使中的 ID、完成于"
-
 #. heading
 #, fuzzy
 msgid "What the engine relies on"
@@ -65,16 +20,6 @@ msgstr "引擎依赖的内容"
 #, fuzzy
 msgid "<b><code>atomically()</code></b> is a transaction with a lock of the chat. In PostgreSQL:"
 msgstr "<b><code>atomically()</code></b> 是带有聊天锁的事务。在 PostgreSQL 中："
-
-#. list item
-#, fuzzy
-msgid "<b><code>remember()</code></b> is true for one of two requests only:"
-msgstr "<b><code>remember()</code></b> 仅对两个请求中的一个为真："
-
-#. list item
-#, fuzzy
-msgid "<b><code>findActive()</code></b> has the last changed dialog first. Order by a number that grows with every change: two changes in one second are common."
-msgstr "<b><code>findActive()</code></b> 将最近更改的对话排在前面。按随每次更改而增长的数字排序：一秒内两次更改很常见。"
 
 #. list item
 #, fuzzy
@@ -88,30 +33,128 @@ msgstr "检查你的"
 
 #. paragraph
 #, fuzzy
-msgid "Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:"
-msgstr "自 0.2 起，库提供了作为 PHPUnit 特性的存储承诺测试："
+msgid "The library has no storage of its own, only contracts and tests for them:"
+msgstr "该库本身没有存储，只有针对存储的契约和测试："
+
+#. table cell
+#, fuzzy
+msgid "dialogs, messages, events, invitations"
+msgstr "对话、消息、事件、邀请"
+
+#. table cell
+#, fuzzy
+msgid "gives messages to those who send them"
+msgstr "将消息发送给发送者"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./privacy\">deletes</a> what is no longer needed; the engine never calls it"
+msgstr "<a href=\"./privacy\">删除</a>不再需要的内容；引擎永远不会调用它"
 
 #. paragraph
 #, fuzzy
-msgid "The lock of a chat it cannot check, as that takes two processes: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">the test of the example</a> runs eight over the same messages."
-msgstr "聊天锁无法检查，因为这需要两个进程：<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">示例的测试</a> 在相同消息上运行八个进程。"
+msgid "One class can be all three. States and messages are JSON strings, a storage does not look into them."
+msgstr "一个类可以同时具备这三种功能。状态和消息是 JSON 字符串，存储不会查看其内容。"
+
+#. paragraph
+#, fuzzy
+msgid "When the database gives up because of a conflict, try again inside: an exception that comes out counts as a failure of the event."
+msgstr "当数据库因冲突而放弃时，在内部重试：抛出的异常被视为事件失败。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>countFailure()</code></b> is outside of it: the count must outlive the rollback."
+msgstr "<b><code>countFailure()</code></b> 在其之外：计数必须超出回滚。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>findActive()</code></b> has the last saved dialog first. Order by a number that grows with every change: two changes in one moment are common."
+msgstr "<b><code>findActive()</code></b> 将最后保存的对话排在第一位。按一个随每次变化而增长的数字排序：同一时刻发生两次变化是常见的。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>takeInvitation()</code></b> gives an invitation to one, though two may ask from two chats, where the lock of a chat does not help: <code>DELETE … RETURNING *</code>."
+msgstr "<b><code>takeInvitation()</code></b> 将邀请给予一人，尽管可能有两人从两个聊天中请求，而聊天的锁对此无帮助：<code>DELETE … RETURNING *</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>StoragePromises</code> is a trait for PHPUnit with all of it, also with four processes at the same moment (they need <code>pcntl</code> and <code>posix</code>):"
+msgstr "<code>StoragePromises</code> 是一个用于 PHPUnit 的 trait，包含所有功能，也支持四个进程同时运行（它们需要 <code>pcntl</code> 和 <code>posix</code>）："
 
 #. heading
 #, fuzzy
-msgid "One to copy"
-msgstr "可复制的一个"
+msgid "One to look at"
+msgstr "一个值得一看的示例"
 
 #. paragraph
 #, fuzzy
-msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages."
-msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> 同时实现两者。SQLite 一次只有一个写入者，这比需要的更严格，但对小型机器人足够；其测试在相同消息上运行八个进程。"
+msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot. With another database lock the chat, and let <code>StoragePromises</code> tell what is missing."
+msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> 示例。SQLite 一次只有一个写入者，这比需要的更严格，但对于小型机器人来说足够了。使用另一个数据库时，锁定聊天，并让 <code>StoragePromises</code> 告诉缺少什么。"
 
-#. heading
 #, fuzzy
-msgid "Cleaning"
-msgstr "清理"
+#~ msgid "<code>DialogStorageInterface</code> keeps dialogs, <code>OutboxStorageInterface</code> gives messages to senders. One class can be both; they use the same tables."
+#~ msgstr "<code>DialogStorageInterface</code> 保存对话，<code>OutboxStorageInterface</code> 提供给发送者的消息。一个类可以同时是两者；它们使用相同的表。"
 
-#. paragraph
 #, fuzzy
-msgid "Messages handled need to be kept for as long as the messenger may repeat them, a few days. Sent messages are needed while their dialog is active: replies find it by them."
-msgstr "已处理的消息需要保留到信使可能重复它们为止，即几天。已发送的消息在对话活跃期间需要：回复通过它们找到对话。"
+#~ msgid "Table"
+#~ msgstr "表"
+
+#, fuzzy
+#~ msgid "What it has"
+#~ msgstr "包含内容"
+
+#, fuzzy
+#~ msgid "messages"
+#~ msgstr "消息"
+
+#, fuzzy
+#~ msgid "channel, address, id: those handled already, unique"
+#~ msgstr "频道、地址、ID：已处理的，唯一"
+
+#, fuzzy
+#~ msgid "dialogs"
+#~ msgstr "对话框"
+
+#, fuzzy
+#~ msgid "id, chat, scenario, context, status, question, result, times"
+#~ msgstr "ID、聊天、场景、上下文、状态、问题、结果、次数"
+
+#, fuzzy
+#~ msgid "outgoing"
+#~ msgstr "外发"
+
+#, fuzzy
+#~ msgid "id, chat, dialog, scenario, step, data, reply to, leased until, id in the messenger, done at"
+#~ msgstr "ID、聊天、对话、场景、步骤、数据、回复对象、租约至、信使中的 ID、完成于"
+
+#, fuzzy
+#~ msgid "<b><code>remember()</code></b> is true for one of two requests only:"
+#~ msgstr "<b><code>remember()</code></b> 仅对两个请求中的一个为真："
+
+#, fuzzy
+#~ msgid "<b><code>findActive()</code></b> has the last changed dialog first. Order by a number that grows with every change: two changes in one second are common."
+#~ msgstr "<b><code>findActive()</code></b> 将最近更改的对话排在前面。按随每次更改而增长的数字排序：一秒内两次更改很常见。"
+
+#, fuzzy
+#~ msgid "Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:"
+#~ msgstr "自 0.2 起，库提供了作为 PHPUnit 特性的存储承诺测试："
+
+#, fuzzy
+#~ msgid "The lock of a chat it cannot check, as that takes two processes: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">the test of the example</a> runs eight over the same messages."
+#~ msgstr "聊天锁无法检查，因为这需要两个进程：<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">示例的测试</a> 在相同消息上运行八个进程。"
+
+#, fuzzy
+#~ msgid "One to copy"
+#~ msgstr "可复制的一个"
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> 同时实现两者。SQLite 一次只有一个写入者，这比需要的更严格，但对小型机器人足够；其测试在相同消息上运行八个进程。"
+
+#, fuzzy
+#~ msgid "Cleaning"
+#~ msgstr "清理"
+
+#, fuzzy
+#~ msgid "Messages handled need to be kept for as long as the messenger may repeat them, a few days. Sent messages are needed while their dialog is active: replies find it by them."
+#~ msgstr "已处理的消息需要保留到信使可能重复它们为止，即几天。已发送的消息在对话活跃期间需要：回复通过它们找到对话。"

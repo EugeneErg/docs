@@ -11,35 +11,10 @@ msgstr ""
 msgid "Channels and delivery"
 msgstr "チャンネルと配信"
 
-#. paragraph
-#, fuzzy
-msgid "A channel makes a message out of a step and sends it. All the texts are here."
-msgstr "チャンネルはステップからメッセージを作成し、送信します。すべてのテキストはここにあります。"
-
-#. paragraph
-#, fuzzy
-msgid "It returns the id of the message in the messenger: by it a reply finds its question."
-msgstr "メッセンジャー内のメッセージのIDを返します。それによって返信がその質問を見つけます。"
-
 #. heading
 #, fuzzy
 msgid "Saved first, sent after"
 msgstr "保存してから送信"
-
-#. paragraph
-#, fuzzy
-msgid "<code>Engine</code> sends nothing. It writes the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
-msgstr "<code>Engine</code>は何も送信しません。ダイアログのトランザクションにメッセージを書き込み、<code>Outbox</code>がそれを送信します："
-
-#. list item
-#, fuzzy
-msgid "<b>The network fails:</b> the exception reaches you, the message is sent again after a minute, and the later ones of the chat wait for it."
-msgstr "<b>ネットワークが失敗します：</b>例外があなたに届き、メッセージは1分後に再送信され、その後のチャットのメッセージはそれを待ちます。"
-
-#. list item
-#, fuzzy
-msgid "<b><code>UndeliverableException</code>:</b> the message is given up, the rest go on."
-msgstr "<b><code>UndeliverableException</code>：</b>メッセージは諦められ、残りは続行されます。"
 
 #. list item
 #, fuzzy
@@ -61,12 +36,225 @@ msgstr "複数のメッセンジャー"
 msgid "The name is that of <code>Chat::$channel</code>. Scenarios do not change."
 msgstr "名前は<code>Chat::$channel</code>のものです。シナリオは変更されません。"
 
-#. heading
+#. paragraph
 #, fuzzy
-msgid "Before <code>receive()</code>"
-msgstr "<code>receive()</code>の前"
+msgid "A channel sends to one messenger. For <a href=\"./telegram\">Telegram</a> there is one ready, for others write yours. It knows nothing of what is said:"
+msgstr "チャンネルは1つのメッセンジャーに送信します。<a href=\"./telegram\">Telegram</a> には既に用意されたものがあり、他のものは自分で作成してください。送信内容については何も知りません："
 
 #. paragraph
 #, fuzzy
-msgid "Check that the webhook comes from the messenger. The library believes what you give it."
-msgstr "Webhookがメッセンジャーから来たものであることを確認してください。ライブラリはあなたが与えるものを信じます。"
+msgid "An <code>Outgoing</code> is exactly one message of the messenger, already within its limits."
+msgstr "<code>Outgoing</code> は、メッセンジャーの制限内にある、ちょうど1つのメッセージです。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Sent</code></b> has the id of the message: by it a reply finds its question."
+msgstr "<b><code>Sent</code></b> にはメッセージの ID があり、それによって返信が元の質問を見つけます。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Later</code></b>: the messenger asks to wait. Other chats do not wait."
+msgstr "<b><code>Later</code></b>：メッセンジャーが待機を求めています。他のチャットは待機しません。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>Rejected</code></b>: there is no sense to try again. The scenario <a href=\"./time#a-question-that-has-not-come\">is told</a>."
+msgstr "<b><code>Rejected</code></b>：再試行する意味はありません。シナリオ <a href=\"./time#a-question-that-has-not-come\">は語られています</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>An exception</b>: nobody knows whether it has come. It is sent again, for a day."
+msgstr "<b>例外</b>：誰もそれが届いたかどうかを知りません。1日間、再送信されます。"
+
+#. paragraph
+#, fuzzy
+msgid "A channel for <a href=\"./telegram\">Telegram</a> is a package of its own."
+msgstr "<a href=\"./telegram\">Telegram</a> 用のチャンネルは、独自のパッケージです。"
+
+#. heading
+#, fuzzy
+msgid "What comes from a messenger"
+msgstr "メッセンジャーから届くもの"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReceiverInterface</code> reads a webhook into events. One request may bring several:"
+msgstr "<code>ReceiverInterface</code> はウェブフックをイベントとして読み取ります。1つのリクエストで複数のイベントが届く場合があります："
+
+#. paragraph
+#, fuzzy
+msgid "A press of a button has <code>button</code>, the mark the channel was given, and no <code>messageId</code>. A mark is at most 29 bytes and cannot be guessed."
+msgstr "ボタンの押下には <code>button</code>（チャンネルに与えられたマーク）があり、<code>messageId</code> はありません。マークは最大 29 バイトで、推測できません。"
+
+#. paragraph
+#, fuzzy
+msgid "Check that it is the messenger who has sent the request, and throw <code>ForgedRequestException</code> if it is not: the library believes what you give it."
+msgstr "リクエストを送信したのがメッセンジャーであることを確認し、そうでない場合は <code>ForgedRequestException</code> をスローしてください。ライブラリは提供された情報を信頼します。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Engine</code> sends nothing. It saves the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+msgstr "<code>Engine</code> は何も送信しません。ダイアログのトランザクションにメッセージを保存し、<code>Outbox</code> が送信します："
+
+#. list item
+#, fuzzy
+msgid "<b>The network fails:</b> the message goes again after a minute, and the later ones of the chat wait for it. Other chats do not. The exceptions are in <code>Delivery::$exceptions</code>, for a log."
+msgstr "<b>ネットワークが失敗しました：</b>メッセージは1分後に再送信され、そのチャットの後のメッセージはそれを待ちます。他のチャットは待機しません。例外はログ用に <code>Delivery::$exceptions</code> にあります。"
+
+#. list item
+#, fuzzy
+msgid "<b>It fails in the middle of a long text:</b> the parts that have gone are not sent again."
+msgstr "<b>長いテキストの途中で失敗しました：</b>すでに送信された部分は再送信されません。"
+
+#. heading
+#, fuzzy
+msgid "A scenario that fails"
+msgstr "シナリオの失敗"
+
+#. paragraph
+#, fuzzy
+msgid "A method throws: all is rolled back, <code>receive()</code> throws too, and the messenger repeats the webhook. After the third failure the event is put aside with <code>OutcomeStatus::Failed</code> and the last exception, so that one bad message does not lock the bot for ever. The dialog stays on its question."
+msgstr "メソッドが例外をスローすると、すべてがロールバックされ、<code>receive()</code> も例外をスローし、メッセンジャーがウェブフックを繰り返します。3回目の失敗後、イベントは <code>OutcomeStatus::Failed</code> と最後の例外とともに保留にされ、1つの不正なメッセージがボットを永久にロックしないようにします。ダイアログはその質問のままです。"
+
+#. heading
+#, fuzzy
+msgid "What to look at"
+msgstr "確認すべき点"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing of it is thrown, so write it to a log yourself:"
+msgstr "何もスローされないため、自分でログに書き込んでください："
+
+#. table cell
+#, fuzzy
+msgid "it will be tried again by itself"
+msgstr "自動的に再試行されます"
+
+#. table cell
+#, fuzzy
+msgid "pairs of a message and a <code>Rejected</code>: it will never come to the person, and <code>Rejected::$details</code> says why"
+msgstr "メッセージと <code>Rejected</code> のペア：相手に届くことはなく、<code>Rejected::$details</code> が理由を示します"
+
+#. table cell
+#, fuzzy
+msgid "the event was put aside, or a model has failed"
+msgstr "イベントが保留にされたか、モデルが失敗しました"
+
+#. paragraph
+#, fuzzy
+msgid "What is thrown has <code>DialogsExceptionInterface</code>:"
+msgstr "スローされるものは <code>DialogsExceptionInterface</code> を持っています："
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "例外"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "タイミング"
+
+#. table cell
+#, fuzzy
+msgid "What to do"
+msgstr "対処法"
+
+#. table cell
+#, fuzzy
+msgid "<code>Scenarios</code> is created"
+msgstr "<code>Scenarios</code> が作成されたとき"
+
+#. table cell
+#, fuzzy
+msgid "correct the scenarios: all mistakes are in the text"
+msgstr "シナリオを修正する：すべてのミスはテキストにあります"
+
+#. table cell
+#, fuzzy
+msgid "a question has a button no method takes"
+msgstr "質問にボタンがあるが、それを受け取るメソッドがない"
+
+#. table cell
+#, fuzzy
+msgid "add a method, or take the button away"
+msgstr "メソッドを追加するか、ボタンを削除する"
+
+#. table cell
+#, fuzzy
+msgid "the data of a step, a start or a result cannot be stored or read"
+msgstr "ステップ、開始、または結果のデータを保存または読み取ることができない"
+
+#. table cell
+#, fuzzy
+msgid "see <a href=\"./versions\">Changing a scenario</a>"
+msgstr "<a href=\"./versions\">シナリオの変更</a>を参照してください"
+
+#. table cell
+#, fuzzy
+msgid "there is no class for a start or for a stored name"
+msgstr "開始または保存された名前のクラスがない"
+
+#. table cell
+#, fuzzy
+msgid "add the scenario to <code>Scenarios</code>, or name the old one in <code>was</code>"
+msgstr "シナリオを <code>Scenarios</code> に追加するか、古いものを <code>was</code> で名前を指定する"
+
+#. table cell
+#, fuzzy
+msgid "scenarios pass a person to each other without end"
+msgstr "シナリオが人を無限に渡り合う"
+
+#. table cell
+#, fuzzy
+msgid "break the circle"
+msgstr "ループを断つ"
+
+#. table cell
+#, fuzzy
+msgid "<code>Outbox</code> has no channel with the name of <code>Chat::$channel</code>"
+msgstr "<code>Outbox</code> に <code>Chat::$channel</code> の名前のチャンネルがない"
+
+#. table cell
+#, fuzzy
+msgid "add it"
+msgstr "追加する"
+
+#. table cell
+#, fuzzy
+msgid "a receiver does not trust a request"
+msgstr "レシーバーがリクエストを信頼しない"
+
+#. table cell
+#, fuzzy
+msgid "answer 403"
+msgstr "403 を返す"
+
+#, fuzzy
+#~ msgid "A channel makes a message out of a step and sends it. All the texts are here."
+#~ msgstr "チャンネルはステップからメッセージを作成し、送信します。すべてのテキストはここにあります。"
+
+#, fuzzy
+#~ msgid "It returns the id of the message in the messenger: by it a reply finds its question."
+#~ msgstr "メッセンジャー内のメッセージのIDを返します。それによって返信がその質問を見つけます。"
+
+#, fuzzy
+#~ msgid "<code>Engine</code> sends nothing. It writes the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+#~ msgstr "<code>Engine</code>は何も送信しません。ダイアログのトランザクションにメッセージを書き込み、<code>Outbox</code>がそれを送信します："
+
+#, fuzzy
+#~ msgid "<b>The network fails:</b> the exception reaches you, the message is sent again after a minute, and the later ones of the chat wait for it."
+#~ msgstr "<b>ネットワークが失敗します：</b>例外があなたに届き、メッセージは1分後に再送信され、その後のチャットのメッセージはそれを待ちます。"
+
+#, fuzzy
+#~ msgid "<b><code>UndeliverableException</code>:</b> the message is given up, the rest go on."
+#~ msgstr "<b><code>UndeliverableException</code>：</b>メッセージは諦められ、残りは続行されます。"
+
+#, fuzzy
+#~ msgid "Before <code>receive()</code>"
+#~ msgstr "<code>receive()</code>の前"
+
+#, fuzzy
+#~ msgid "Check that the webhook comes from the messenger. The library believes what you give it."
+#~ msgstr "Webhookがメッセンジャーから来たものであることを確認してください。ライブラリはあなたが与えるものを信じます。"

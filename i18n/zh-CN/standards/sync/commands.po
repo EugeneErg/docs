@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Commands"
+msgstr "命令"
+
+#. paragraph
+#, fuzzy
+msgid "A command is known by three things: the user, the client and the number. Sent again, it is not done again, and the same outcome comes."
+msgstr "命令由三个要素标识：用户、客户端和编号。重复发送不会重复执行，结果相同。"
+
+#. heading
+#, fuzzy
+msgid "The request"
+msgstr "请求"
+
+#. list item
+#, fuzzy
+msgid "<code>client</code> — 128 random bits, made once for a storage of a device: 22 to 64 letters, digits, <code>_</code> and <code>-</code>."
+msgstr "<code>client</code> — 128 个随机比特，为设备存储生成一次：22 到 64 个字母、数字、<code>_</code> 和 <code>-</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>seq</code> — an integer that grows; gaps are allowed."
+msgstr "<code>seq</code> — 递增的整数，允许有间隔。"
+
+#. list item
+#, fuzzy
+msgid "<code>seen</code> — which versions of the records the user saw. The client fills it by itself for the keys among the arguments, when the type has a version."
+msgstr "<code>seen</code> — 用户看到的记录版本。客户端会自行填充参数中对应的键，前提是类型有版本。"
+
+#. list item
+#, fuzzy
+msgid "<b>A saved command never changes.</b> A temporary id stays in it even when the real one is known, or the repeat would differ from the first sending. Another command under a used number is rejected with <code>seq_reused</code>."
+msgstr "<b>已保存的命令永不更改。</b> 即使已知真实 ID，临时 ID 仍保留在其中，否则重复发送的结果会与首次不同。使用过的编号的另一条命令会被拒绝，返回 <code>seq_reused</code>。"
+
+#. heading
+#, fuzzy
+msgid "The answer"
+msgstr "响应"
+
+#. table cell
+#, fuzzy
+msgid "What it means"
+msgstr "含义"
+
+#. table cell
+#, fuzzy
+msgid "What the client does"
+msgstr "客户端的操作"
+
+#. table cell
+#, fuzzy
+msgid "it is done, for good"
+msgstr "已执行，永久生效"
+
+#. table cell
+#, fuzzy
+msgid "reads again the portions that follow its <code>topics</code>"
+msgstr "重新读取 <code>topics</code> 之后的部分"
+
+#. table cell
+#, fuzzy
+msgid "it is refused, for good"
+msgstr "被拒绝，永久生效"
+
+#. table cell
+#, fuzzy
+msgid "takes its effect back and tells the user"
+msgstr "撤销其效果并告知用户"
+
+#. table cell
+#, fuzzy
+msgid "in <code>failed</code>"
+msgstr "在 <code>failed</code> 中"
+
+#. table cell
+#, fuzzy
+msgid "nothing is saved"
+msgstr "不保存任何内容"
+
+#. table cell
+#, fuzzy
+msgid "sends it again after a growing pause"
+msgstr "在逐渐增长的间隔后重新发送"
+
+#. table cell
+#, fuzzy
+msgid "in neither"
+msgstr "都不在"
+
+#. table cell
+#, fuzzy
+msgid "it is at work, or waits for a linked one"
+msgstr "正在执行，或等待关联的命令"
+
+#. table cell
+#, fuzzy
+msgid "the same"
+msgstr "相同"
+
+#. paragraph
+#, fuzzy
+msgid "<code>outcomes</code> are those of <a href=\"./reading#outcomes-of-commands\">reading</a>, given at once. If this answer is lost, they come there."
+msgstr "<code>outcomes</code> 是 <a href=\"./reading#outcomes-of-commands\">读取</a> 中的结果，一次性给出。如果此响应丢失，它们会出现在那里。"
+
+#. heading
+#, fuzzy
+msgid "The reasons"
+msgstr "原因"
+
+#. table cell
+#, fuzzy
+msgid "<code>code</code> of a rejection"
+msgstr "<code>code</code> 拒绝的代码"
+
+#. table cell
+#, fuzzy
+msgid "there is no such command: the front is older than the server"
+msgstr "不存在这样的命令：前端比服务器旧"
+
+#. table cell
+#, fuzzy
+msgid "the arguments are wrong, <code>errors</code> tells where"
+msgstr "参数错误，<code>errors</code> 指出位置"
+
+#. table cell
+#, fuzzy
+msgid "not for this user"
+msgstr "不属于此用户"
+
+#. table cell
+#, fuzzy
+msgid "somebody else has changed the record since the user saw it"
+msgstr "其他人在用户看到记录后更改了它"
+
+#. table cell
+#, fuzzy
+msgid "the record it needs was never created"
+msgstr "所需的记录从未创建"
+
+#. table cell
+#, fuzzy
+msgid "another command had this number"
+msgstr "另一条命令已使用此编号"
+
+#. table cell
+#, fuzzy
+msgid "any other"
+msgstr "其他原因"
+
+#. table cell
+#, fuzzy
+msgid "of the project"
+msgstr "项目的"
+
+#. paragraph
+#, fuzzy
+msgid "In <code>failed</code>: <code>internal</code>; <code>unresolved_id</code>, the command that creates the record has not come yet; <code>file_missing</code>, the <a href=\"./signals#files\">file</a> is not there."
+msgstr "在 <code>failed</code> 中：<code>internal</code>；<code>unresolved_id</code>，创建记录的命令尚未到达；<code>file_missing</code>，<a href=\"./signals#files\">文件</a>不存在。"
+
+#. heading
+#, fuzzy
+msgid "Temporary ids"
+msgstr "临时 ID"
+
+#. paragraph
+#, fuzzy
+msgid "A record the server names itself is named by the client first: <code>tmp_</code> and 128 random bits. The next commands use it at once, in the same request or later, and the server puts the real key in its place <i>before</i> it checks the arguments. The pair comes in <code>ids</code>."
+msgstr "由服务器命名的记录，先由客户端命名：<code>tmp_</code> 加 128 个随机比特。后续命令立即使用它，在同一请求或稍后使用，服务器在检查参数 <i>之前</i> 将真实键替换它。该对在 <code>ids</code> 中返回。"
+
+#. paragraph
+#, fuzzy
+msgid "A project whose keys are UUIDs lets the client make the real key. Then there are no temporary ids, and a key that is taken is rejected by the project."
+msgstr "键为 UUID 的项目允许客户端生成真实键。此时没有临时 ID，已被占用的键会被项目拒绝。"
+
+#. heading
+#, fuzzy
+msgid "Who has changed it"
+msgstr "谁更改了它"
+
+#. paragraph
+#, fuzzy
+msgid "The user saw version 3 of a record and gave it commands 17 and 18, whose results that version does not hold yet. The client sends <code>\"version\": 3, \"own\": [17, 18]</code>, and the server follows the chain: from 3 through what 17 and 18 have done to the present version. If a stranger is in it, or it does not end at the present version, the command is rejected with <code>conflict</code> and is not even called."
+msgstr "用户看到了记录的版本 3，并给出了命令 17 和 18，但该版本尚未包含其结果。客户端发送 <code>\"version\": 3, \"own\": [17, 18]</code>，服务器沿链条追踪：从版本 3 经过 17 和 18 的操作到当前版本。如果其中有陌生人，或未以当前版本结束，命令会被拒绝并返回 <code>conflict</code>，甚至不会被调用。"
+
+#. list item
+#, fuzzy
+msgid "The version was never seen, <code>null</code> with no own commands: there is nothing to compare, the command is done."
+msgstr "版本从未见过，<code>null</code> 且无自有命令：无可比较，命令执行。"
+
+#. list item
+#, fuzzy
+msgid "A command that suits any version, like \"add one\", is not compared: <a href=\"./schema#commands\">the schema</a> says so."
+msgstr "适用于任何版本的命令，如“加一”，不进行比较：<a href=\"./schema#commands\">架构</a> 如此规定。"
+
+#. heading
+#, fuzzy
+msgid "The order"
+msgstr "顺序"
+
+#. paragraph
+#, fuzzy
+msgid "Commands go in the order of their numbers. One that has failed holds back only those linked with it."
+msgstr "命令按编号顺序执行。失败的命令只阻塞与其关联的命令。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Linked</b> are two commands with one key of one type among their arguments. A key that is only mentioned links with nothing but the command that creates the record. A link goes on through a chain. Commands without keys are linked if they have one name. A temporary id and its real key are one key."
+msgstr "<b>关联</b> 是指两个命令在其参数中拥有同一类型的同一键。仅被提及的键只与创建记录的命令关联。关联会沿链条延伸。没有键的命令如果名称相同则关联。临时 ID 及其真实键视为同一键。"
+
+#. paragraph
+#, fuzzy
+msgid "The client holds to the same rule: while an earlier one waits for its repeat, the linked ones wait too."
+msgstr "客户端遵循相同规则：在较早的命令等待重复期间，关联的命令也会等待。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Replaceable.</b> A card was dragged 300 times without a connection, and only the last place matters. When the last command linked with a new one has the same name and the same keys and was never sent, the new one takes its place, under its own number. It is for commands whose last value undoes the previous ones, and <a href=\"./schema#commands\">the schema</a> names them."
+msgstr "<b>可替换。</b> 一张卡片在无连接状态下被拖动了 300 次，只有最后位置重要。当与新命令关联的最后一条命令名称和键相同且从未发送过，新命令会以自己的编号取代它。适用于最后值撤销先前值的命令，<a href=\"./schema#commands\">架构</a> 会命名它们。"
+
+#. heading
+#, fuzzy
+msgid "For how long"
+msgstr "保留多久"
+
+#. paragraph
+#, fuzzy
+msgid "The server remembers outcomes for a time told by <a href=\"./schema#limits\">the schema</a>, 30 days by default. A command first sent earlier than that and never answered is not repeated: nobody knows whether it was done, and the client says so to the user."
+msgstr "服务器会按 <a href=\"./schema#limits\">架构</a> 规定的时间保留结果，默认 30 天。早于该时间首次发送且从未得到响应的命令不会重复：无人知晓它是否已执行，客户端会向用户说明。"

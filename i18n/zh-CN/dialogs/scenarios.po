@@ -11,41 +11,6 @@ msgstr ""
 msgid "Scenarios and steps"
 msgstr "场景和步骤"
 
-#. paragraph
-#, fuzzy
-msgid "A dialog stands on a step and waits. An answer gives a transition:"
-msgstr "对话停留在某个步骤并等待。一个回答给出一个转换："
-
-#. table cell
-#, fuzzy
-msgid "says the step and waits for an answer"
-msgstr "步骤说出并等待一个回答"
-
-#. table cell
-#, fuzzy
-msgid "ends the dialog; the last words are optional"
-msgstr "结束对话；最后的话是可选的"
-
-#. table cell
-#, fuzzy
-msgid "ends this dialog and starts another scenario"
-msgstr "结束此对话并启动另一个场景"
-
-#. paragraph
-#, fuzzy
-msgid "A dialog that has ended never opens again."
-msgstr "已结束的对话永远不会再次打开。"
-
-#. heading
-#, fuzzy
-msgid "A wrong answer"
-msgstr "错误的回答"
-
-#. paragraph
-#, fuzzy
-msgid "Ask again. Put the reason into the step, so that the channel can say it:"
-msgstr "再问一次。把原因放在步骤中，以便频道可以说出它："
-
 #. heading
 #, fuzzy
 msgid "An answer to an earlier question"
@@ -53,60 +18,291 @@ msgstr "对先前问题的回答"
 
 #. paragraph
 #, fuzzy
-msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
-msgstr "人们向上滚动并按下一个已回答问题的按钮。<code>$turn-&gt;step</code> 是他们回答的步骤；<code>$turn-&gt;isCurrent</code> 在不是最后一个时为 false："
+msgid "A scenario is a class with the attribute <code>#[Scenario]</code>. Each public method takes a step, an answer and, if it wants, a <code>Turn</code>: who, where and when. What it returns is what comes next."
+msgstr "场景是带有属性 <code>#[Scenario]</code> 的类。每个公共方法接收一个步骤、一个答案，以及（如果需要）一个 <code>Turn</code>：谁、在哪里、何时。它返回的内容即为接下来的内容。"
 
 #. paragraph
 #, fuzzy
-msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
-msgstr "不查看 <code>isCurrent</code> 的场景将从已回答的步骤继续。"
+msgid "Dependencies come by the constructor. Give <code>Scenarios</code> a factory, and a container makes them:"
+msgstr "依赖项通过构造函数注入。为 <code>Scenarios</code> 提供一个工厂，容器即可创建它们："
+
+#. paragraph
+#, fuzzy
+msgid "All that is wrong is told at once, when <code>Scenarios</code> is created: a step without a way out, two methods for one answer, a result nobody takes, data that cannot be stored."
+msgstr "所有问题在创建 <code>Scenarios</code> 时一次性告知：一个步骤没有出口、两个方法对应一个答案、没有人获取的结果、无法存储的数据。"
 
 #. heading
 #, fuzzy
-msgid "What a scenario may do"
-msgstr "场景可能做的事情"
+msgid "Answers"
+msgstr "答案"
 
 #. paragraph
 #, fuzzy
-msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
-msgstr "<code>start()</code> 和 <code>answer()</code> 在存储的事务中运行。它们写入同一数据库的内容会随对话一起保存，或者根本不保存：这是放置订单行的好地方。"
+msgid "The type of the second parameter says what suits:"
+msgstr "第二个参数的类型说明了什么适用："
+
+#. table cell
+#, fuzzy
+msgid "Type"
+msgstr "类型"
+
+#. table cell
+#, fuzzy
+msgid "What suits"
+msgstr "什么适用"
+
+#. table cell
+#, fuzzy
+msgid "an enum with labels"
+msgstr "带标签的枚举"
+
+#. table cell
+#, fuzzy
+msgid "its button, the number or the text of the button"
+msgstr "其按钮、按钮的数字或按钮的文本"
+
+#. table cell
+#, fuzzy
+msgid "the same for answers from a database: <code>new Option('7', 'Margherita')</code>"
+msgstr "来自数据库的答案亦同：<code>new Option('7', 'Margherita')</code>"
+
+#. table cell
+#, fuzzy
+msgid "any text, also what is written under a file"
+msgstr "任何文本，也包括文件下方的文本"
+
+#. table cell
+#, fuzzy
+msgid "a text that reads so: <code>31.12.2026</code>, <code>2026-12-31 18:30</code>"
+msgstr "读起来如此的文本：<code>31.12.2026</code>、<code>2026-12-31 18:30</code>"
+
+#. table cell
+#, fuzzy
+msgid "a class with <code>ParsedInterface</code>"
+msgstr "带有 <code>ParsedInterface</code> 的类"
+
+#. table cell
+#, fuzzy
+msgid "a text its <code>parse()</code> takes, an e-mail for example"
+msgstr "其 <code>parse()</code> 接受的文本，例如电子邮件"
+
+#. table cell
+#, fuzzy
+msgid "that part of a message"
+msgstr "消息的那部分"
+
+#. table cell
+#, fuzzy
+msgid "any class of yours"
+msgstr "你自己的任何类"
+
+#. table cell
+#, fuzzy
+msgid "a part your channel makes, or <a href=\"./time#events\">an event</a>"
+msgstr "你的频道生成的部分，或 <a href=\"./time#events\">一个事件</a>"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./time\">nobody has answered, the question has not come</a>"
+msgstr "<a href=\"./time\">无人回答，问题未到来</a>"
+
+#. table cell
+#, fuzzy
+msgid "an answer <a href=\"#an-answer-to-an-earlier-question\">to an earlier question</a>"
+msgstr "一个答案 <a href=\"#an-answer-to-an-earlier-question\">对早前问题的回答</a>"
+
+#. table cell
+#, fuzzy
+msgid "nothing of the above has suited"
+msgstr "以上均不适用"
 
 #. paragraph
 #, fuzzy
-msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
-msgstr "不要在那里调用无法撤销的操作，例如付款或发送信件。完成结果并在 <code>receive()</code> 之后执行："
+msgid "Types may be joined: <code>Size|string</code> is a button or words of one's own. The exact type is tried first, <code>string</code> the last. Without a method for <code>Unclear</code> the question is asked again."
+msgstr "类型可以组合：<code>Size|string</code> 是一个按钮或自己的话。精确类型优先尝试，<code>string</code> 最后尝试。没有针对 <code>Unclear</code> 的方法时，问题会再次询问。"
 
 #. heading
 #, fuzzy
-msgid "Context"
-msgstr "上下文"
+msgid "What comes next"
+msgstr "接下来的内容"
+
+#. table cell
+#, fuzzy
+msgid "a step"
+msgstr "一个步骤"
+
+#. table cell
+#, fuzzy
+msgid "its question is asked"
+msgstr "其问题被询问"
+
+#. table cell
+#, fuzzy
+msgid "a result"
+msgstr "一个结果"
+
+#. table cell
+#, fuzzy
+msgid "the dialog is over, <code>message()</code> of the result is the farewell; <code>null</code> ends it in silence"
+msgstr "对话结束，结果的 <code>message()</code> 是告别语；<code>null</code> 使其静默结束"
+
+#. table cell
+#, fuzzy
+msgid "a start of another scenario"
+msgstr "另一个场景的开始"
+
+#. table cell
+#, fuzzy
+msgid "this one ends, that one begins"
+msgstr "此一结束，彼一开始"
+
+#. table cell
+#, fuzzy
+msgid "the same question, with a remark"
+msgstr "相同的问题，带一条备注"
+
+#. table cell
+#, fuzzy
+msgid "the step before, with its data"
+msgstr "之前的步骤，带其数据"
+
+#. table cell
+#, fuzzy
+msgid "\"it is not for me\": the message goes to <a href=\"./routing\">the router</a>, and this question waits"
+msgstr "“这与我无关”：消息转至 <a href=\"./routing\">路由器</a>，此问题等待"
 
 #. paragraph
 #, fuzzy
-msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
-msgstr "场景从一开始就必须知道其上下文。它作为 JSON 存储，并在每个回合中作为 <code>$turn-&gt;context</code> 返回；库不会查看它。"
+msgid "People scroll up and press a button of a question that has been passed. By default nothing happens: an old \"Pay\" pays nothing. To let them back, add a method:"
+msgstr "人们向上滚动并点击已跳过问题的按钮。默认情况下无事发生：旧的“支付”不会支付任何东西。要让他们返回，添加一个方法："
 
 #. heading
 #, fuzzy
-msgid "Changing a scenario in production"
-msgstr "在生产环境中更改场景"
+msgid "A consent"
+msgstr "同意"
 
 #. paragraph
 #, fuzzy
-msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
-msgstr "对话的生命周期长于一个发布。存储的是来自 <code>steps()</code> 的步骤名称及其数据："
+msgid "A step with <code>#[ExactAnswer]</code> takes only what is on a button, pressed or written. Neither a free text nor <a href=\"./ai\">a guess of a model</a> gets there: \"well, maybe\" is not \"pay\"."
+msgstr "带有 <code>#[ExactAnswer]</code> 的步骤仅接受按钮上的内容，无论是按下还是输入。自由文本或 <a href=\"./ai\">模型的猜测</a> 都无法到达：“好吧，也许”不等于“支付”。"
 
-#. list item
+#. heading
 #, fuzzy
-msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
-msgstr "在 <code>steps()</code> 中保留已移除的步骤，直到其对话结束：没有它，对它们的回答将是一个 <code>UnknownStepException</code>；"
+msgid "One scenario inside another"
+msgstr "场景中的场景"
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "rename the class as you like, the name in <code>steps()</code> stays;"
-msgstr "随意重命名类，<code>steps()</code> 中的名称保持不变；"
+msgid "An address is asked in an order and in a profile. A step may ask not by a question but by a whole scenario:"
+msgstr "地址在订单和个人资料中都会被询问。一个步骤可以不通过问题，而是通过整个场景来询问："
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "in <code>fromArray()</code> expect data written by the previous version."
-msgstr "在 <code>fromArray()</code> 中期望由先前版本写入的数据。"
+msgid "Its result comes as any other answer:"
+msgstr "其结果如同任何其他答案一样到来："
+
+#. paragraph
+#, fuzzy
+msgid "A method is needed for every result it may end with; a forgotten one is told at the start. <code>Unfinished</code> comes when it has ended without a result."
+msgstr "每个可能结束的结果都需要一个方法；遗漏的一个会在开始时被告知。<code>Unfinished</code> 在没有结果时结束时出现。"
+
+#. heading
+#, fuzzy
+msgid "What a method may do"
+msgstr "方法可能做的事情"
+
+#. paragraph
+#, fuzzy
+msgid "Methods run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+msgstr "方法在存储的事务中运行。它们写入同一数据库的内容会与对话一起保存，或者根本不保存：这是放置订单行的好地方。"
+
+#. paragraph
+#, fuzzy
+msgid "Do not call there what is slow or cannot be undone. Go to a step that waits, do the work in a queue and tell the dialog <a href=\"./time#events\">by an event</a>."
+msgstr "不要在那里调用缓慢或无法撤销的操作。转到等待的步骤，在队列中完成工作，并通过 <a href=\"./time#events\">事件</a> 告知对话。"
+
+#. heading
+#, fuzzy
+msgid "What a step may hold"
+msgstr "步骤可能持有的内容"
+
+#. paragraph
+#, fuzzy
+msgid "Scalars, <code>DateTimeImmutable</code>, enums with values, lists and simple objects of the same. A list of objects names their class:"
+msgstr "标量、<code>DateTimeImmutable</code>、带值的枚举、列表和简单对象。对象列表命名其类："
+
+#, fuzzy
+#~ msgid "A dialog stands on a step and waits. An answer gives a transition:"
+#~ msgstr "对话停留在某个步骤并等待。一个回答给出一个转换："
+
+#, fuzzy
+#~ msgid "says the step and waits for an answer"
+#~ msgstr "步骤说出并等待一个回答"
+
+#, fuzzy
+#~ msgid "ends the dialog; the last words are optional"
+#~ msgstr "结束对话；最后的话是可选的"
+
+#, fuzzy
+#~ msgid "ends this dialog and starts another scenario"
+#~ msgstr "结束此对话并启动另一个场景"
+
+#, fuzzy
+#~ msgid "A dialog that has ended never opens again."
+#~ msgstr "已结束的对话永远不会再次打开。"
+
+#, fuzzy
+#~ msgid "A wrong answer"
+#~ msgstr "错误的回答"
+
+#, fuzzy
+#~ msgid "Ask again. Put the reason into the step, so that the channel can say it:"
+#~ msgstr "再问一次。把原因放在步骤中，以便频道可以说出它："
+
+#, fuzzy
+#~ msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
+#~ msgstr "人们向上滚动并按下一个已回答问题的按钮。<code>$turn-&gt;step</code> 是他们回答的步骤；<code>$turn-&gt;isCurrent</code> 在不是最后一个时为 false："
+
+#, fuzzy
+#~ msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
+#~ msgstr "不查看 <code>isCurrent</code> 的场景将从已回答的步骤继续。"
+
+#, fuzzy
+#~ msgid "What a scenario may do"
+#~ msgstr "场景可能做的事情"
+
+#, fuzzy
+#~ msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+#~ msgstr "<code>start()</code> 和 <code>answer()</code> 在存储的事务中运行。它们写入同一数据库的内容会随对话一起保存，或者根本不保存：这是放置订单行的好地方。"
+
+#, fuzzy
+#~ msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
+#~ msgstr "不要在那里调用无法撤销的操作，例如付款或发送信件。完成结果并在 <code>receive()</code> 之后执行："
+
+#, fuzzy
+#~ msgid "Context"
+#~ msgstr "上下文"
+
+#, fuzzy
+#~ msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
+#~ msgstr "场景从一开始就必须知道其上下文。它作为 JSON 存储，并在每个回合中作为 <code>$turn-&gt;context</code> 返回；库不会查看它。"
+
+#, fuzzy
+#~ msgid "Changing a scenario in production"
+#~ msgstr "在生产环境中更改场景"
+
+#, fuzzy
+#~ msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
+#~ msgstr "对话的生命周期长于一个发布。存储的是来自 <code>steps()</code> 的步骤名称及其数据："
+
+#, fuzzy
+#~ msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
+#~ msgstr "在 <code>steps()</code> 中保留已移除的步骤，直到其对话结束：没有它，对它们的回答将是一个 <code>UnknownStepException</code>；"
+
+#, fuzzy
+#~ msgid "rename the class as you like, the name in <code>steps()</code> stays;"
+#~ msgstr "随意重命名类，<code>steps()</code> 中的名称保持不变；"
+
+#, fuzzy
+#~ msgid "in <code>fromArray()</code> expect data written by the previous version."
+#~ msgstr "在 <code>fromArray()</code> 中期望由先前版本写入的数据。"

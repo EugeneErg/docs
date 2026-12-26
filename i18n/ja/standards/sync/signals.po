@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Signals and files"
+msgstr "シグナルとファイル"
+
+#. heading
+#, fuzzy
+msgid "Signals"
+msgstr "シグナル"
+
+#. paragraph
+#, fuzzy
+msgid "A signal carries no data, it only says \"read again\". So one that is lost, or one too many, breaks nothing, and the rights are checked in one place, by reading."
+msgstr "シグナルはデータを運ばず、「再読み込み」を伝えるだけです。失われたシグナルや余分なシグナルがあっても何も壊れず、権限は読み取りによって1箇所でチェックされます。"
+
+#. list item
+#, fuzzy
+msgid "Reading names topics: an answer has <code>topics</code> of every portion. A command names those it has changed."
+msgstr "トピックは名前で指定されます: 回答にはすべての部分の <code>topics</code> が含まれます。コマンドは変更したトピックを指定します。"
+
+#. list item
+#, fuzzy
+msgid "What goes out is not the name but HMAC-SHA256 of it with a secret of the project, the first 128 bits in base64url. Whoever knows it learns only that something has changed."
+msgstr "送信されるのは名前ではなく、プロジェクトの秘密鍵による HMAC-SHA256 の最初の 128 ビットを base64url でエンコードしたものです。それを知る者は、何かが変更されたことだけを知ります。"
+
+#. list item
+#, fuzzy
+msgid "A client that has a signal waits for a moment and for a random while, up to half a second, so that a popular topic does not bring everybody at once."
+msgstr "シグナルを持つクライアントは、一瞬とランダムな時間（最大 0.5 秒）待ちます。これにより、人気のトピックで全員が同時にアクセスするのを防ぎます。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>A change while an answer is on its way.</b> The client learns topics from the answer, so a signal that came earlier cannot be told to be of this read. It remembers the topics that come while a request is in the air, and reads again if the answer names one of them. It reads again, too, when a subscription to a new topic is confirmed. As a rule that is a short <code>same</code>."
+msgstr "<b>回答が途中のときに変更が発生した場合。</b> クライアントは回答からトピックを学習するため、以前に来たシグナルがこの読み取りに関連するものかどうかを判断できません。リクエストが飛んでいる間に来たトピックを記憶し、回答にそれらのいずれかが含まれていれば再読み込みします。新しいトピックへの購読が確認されたときも再読み込みします。原則としてこれは短い <code>same</code> です。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>After a break</b> the client reads everything again, unless the channel confirms that no signal was lost."
+msgstr "<b>中断後</b>、クライアントはすべてを再読み込みします。ただし、チャンネルがシグナルが失われていないことを確認した場合は除きます。"
+
+#. paragraph
+#, fuzzy
+msgid "By what channel they go is chosen by the project; the client has an adapter for it."
+msgstr "どのチャネルで送信するかはプロジェクトが選択し、クライアントはそれに対応するアダプターを持っています。"
+
+#. table cell
+#, fuzzy
+msgid "Channel"
+msgstr "チャンネル"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://centrifugal.dev/\">Centrifugo</a>"
+msgstr "<a href=\"https://centrifugal.dev/\">Centrifugo</a>"
+
+#. table cell
+#, fuzzy
+msgid "the first adapter: WebSocket and SSE, and it can confirm that nothing was lost"
+msgstr "最初のアダプター: WebSocket と SSE で、何も失われていないことを確認できます"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://mercure.rocks/\">Mercure</a>"
+msgstr "<a href=\"https://mercure.rocks/\">Mercure</a>"
+
+#. table cell
+#, fuzzy
+msgid "the next one"
+msgstr "次のもの"
+
+#. table cell
+#, fuzzy
+msgid "none"
+msgstr "なし"
+
+#. table cell
+#, fuzzy
+msgid "the client reads again every 60 seconds"
+msgstr "クライアントは 60 秒ごとに再読み込みします"
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "ファイル"
+
+#. paragraph
+#, fuzzy
+msgid "A file goes apart from its command, by <a href=\"https://tus.io/protocols/resumable-upload\">tus 1.0.0</a>: it can go on after a break."
+msgstr "ファイルはコマンドから分離され、<a href=\"https://tus.io/protocols/resumable-upload\">tus 1.0.0</a> で送信されます。中断後も続行できます。"
+
+#. list item
+#, fuzzy
+msgid "The client keeps the file and gives it a name: <code>file_</code> and 128 random bits. A command may be given with it at once."
+msgstr "クライアントはファイルを保持し、<code>file_</code> と 128 ビットのランダム値で名前を付けます。コマンドは同時に指定できます。"
+
+#. list item
+#, fuzzy
+msgid "With a connection the client begins it by <code>POST /files</code>, with the name as <code>name</code> in <code>Upload-Metadata</code>, and sends the rest by <code>PATCH</code>. Small files may come whole with the first request."
+msgstr "接続でクライアントは <code>POST /files</code> で開始し、名前を <code>Upload-Metadata</code> の <code>name</code> として指定し、残りを <code>PATCH</code> で送信します。小さなファイルは最初のリクエストでまとめて送信できます。"
+
+#. list item
+#, fuzzy
+msgid "The command goes after the file is whole. The server finds the file by the user and the name."
+msgstr "コマンドはファイルが完全になった後に送信されます。サーバーはユーザーと名前でファイルを特定します。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>The name begins a file once.</b> <code>POST</code> with a name the user has begun already gives the same file: the same <code>Location</code>, and <code>Upload-Offset</code> with how much of it is there. So after a break the client has nothing to remember but the name."
+msgstr "<b>名前はファイルを一度だけ開始します。</b> ユーザーがすでに開始した名前で <code>POST</code> すると同じファイルが返されます: 同じ <code>Location</code> と、どれだけあるかを示す <code>Upload-Offset</code> です。中断後、クライアントは名前だけを覚えていればよいです。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Pieces.</b> Let a client send less than 1 MB at a time: what stands before a server often takes no more, and gives it only whole requests. After <code>413</code> to a piece it sends smaller ones."
+msgstr "<b>分割。</b> クライアントは一度に 1 MB 未満を送信します: サーバーの前で立つものは多くないことが多く、完全なリクエストのみを受け付けます。<code>413</code> が返ってきた場合、より小さな分割を送信します。"
+
+#. paragraph
+#, fuzzy
+msgid "A file that is not whole, or is too old, puts the command into <code>failed</code> with <code>file_missing</code>: the client uploads it again. A file that is not on the device either: the command is rejected with the same code."
+msgstr "不完全なファイル、または古すぎるファイルはコマンドを <code>failed</code> にし <code>file_missing</code> とします: クライアントは再アップロードします。デバイスにファイルがない場合も同様です: コマンドは同じコードで拒否されます。"
+
+#. paragraph
+#, fuzzy
+msgid "One file is for one command. A command that names the same file twice is refused with <code>invalid_args</code>."
+msgstr "1 つのファイルは 1 つのコマンドに対応します。同じファイルを 2 回指定するコマンドは <code>invalid_args</code> で拒否されます。"

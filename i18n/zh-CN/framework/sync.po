@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Data for the front"
+msgstr "前端数据"
+
+#. paragraph
+#, fuzzy
+msgid "The back gives an API, and the front takes what it needs from it by <a href=\"/standards/sync/\">sync</a>. You write what may be read and what may be done; which fields, how many records and when to ask again the front decides."
+msgstr "后端提供 API，前端通过 <a href=\"/standards/sync/\">同步</a> 从中获取所需内容。你编写可读取和可执行的内容；哪些字段、多少条记录以及何时再次询问，由前端决定。"
+
+#. paragraph
+#, fuzzy
+msgid "The module names the classes. They are answered under <code>/sync/</code>, whatever module they are of, and there is not a single route to write."
+msgstr "模块命名类。它们在 <code>/sync/</code> 下响应，无论属于哪个模块，且没有单一的写入路由。"
+
+#. heading
+#, fuzzy
+msgid "A record"
+msgstr "记录"
+
+#. paragraph
+#, fuzzy
+msgid "It is a view for the front and not a row of the table: what is not here is not seen. By <code>#[Version]</code> the server knows that somebody else has changed the record since this user saw it."
+msgstr "它是前端的视图，而不是表格的一行：不在此处的内容不可见。通过 <code>#[Version]</code>，服务器知道自用户查看记录以来，记录已被他人修改。"
+
+#. heading
+#, fuzzy
+msgid "A read"
+msgstr "读取"
+
+#. paragraph
+#, fuzzy
+msgid "<code>follow()</code> names a topic. When a command says that the topic has changed, those who follow it ask again. Who asks is in <code>$context-&gt;account</code>; <code>null</code> is a guest."
+msgstr "<code>follow()</code> 指定一个主题。当命令指出主题已更改时，关注它的人会再次询问。谁询问在 <code>$context-&gt;account</code> 中；<code>null</code> 是访客。"
+
+#. heading
+#, fuzzy
+msgid "A command"
+msgstr "命令"
+
+#. paragraph
+#, fuzzy
+msgid "A command is a transaction, together with its place in the journal: sent twice by a bad connection, it is done once. A guest gives no commands."
+msgstr "命令是一个事务，连同其在日志中的位置：因连接不佳而发送两次，也只执行一次。访客不发出命令。"
+
+#. list item
+#, fuzzy
+msgid "<b>It may begin again</b>, when what it has read was changed meanwhile: up to five times. So it changes only the database. What is for the world outside, a letter or a payment, is ordered as <a href=\"./jobs\">a job</a>, or left to <code>$context-&gt;afterwards()</code>."
+msgstr "<b>它可能再次开始</b>，当它读取的内容在此期间发生了变化：最多五次。因此它只更改数据库。对外部世界而言，一封信或一笔付款，会作为 <a href=\"./jobs\">作业</a> 排序，或留给 <code>$context-&gt;afterwards()</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>On MySQL it locks what it reads</b>: those who work with the same records wait for each other. Read there no more than it needs."
+msgstr "<b>在 MySQL 上，它锁定读取的内容</b>：处理相同记录的人会相互等待。只读取所需的内容。"
+
+#. list item
+#, fuzzy
+msgid "<b>To refuse</b>, throw <code>Rejected('no_place', 'Tell the address or the point.')</code>: the front takes the change back and shows why."
+msgstr "<b>拒绝</b>，抛出 <code>Rejected('no_place', 'Tell the address or the point.')</code>：前端会撤销更改并显示原因。"
+
+#. heading
+#, fuzzy
+msgid "Changes at once"
+msgstr "立即更改"
+
+#. paragraph
+#, fuzzy
+msgid "The front asks by itself every minute. To let it know at once, a module names by what it is told:"
+msgstr "前端每分钟自动询问一次。为了让它立即知道，模块会命名其被告知的内容："
+
+#. paragraph
+#, fuzzy
+msgid "The skeleton has one, by <a href=\"https://centrifugal.dev\">Centrifugo</a>, and <code>docker compose up</code> starts it: open the page in two windows, and what is done in one is seen in the other. With the commands there is nothing more to do, <code>$context-&gt;changed()</code> is enough. What is changed by a job, the console or an address of your own says it itself:"
+msgstr "骨架有一个，由 <a href=\"https://centrifugal.dev\">Centrifugo</a> 提供，且 <code>docker compose up</code> 会启动它：在两个窗口中打开页面，一个窗口中所做的会在另一个窗口中看到。使用命令时无需做更多操作，<code>$context-&gt;changed()</code> 就足够了。由作业、控制台或您自己的地址更改的内容，由其自身说明："
+
+#. list item
+#, fuzzy
+msgid "<b>Say it after the transaction.</b> Who hears it reads at once, and would read what was before. Said inside of one, it goes nowhere, and the log tells of it."
+msgstr "<b>在事务后声明。</b> 听到的人会立即读取，并会读取之前的内容。在事务内声明，它不会传递，日志会记录此事。"
+
+#. list item
+#, fuzzy
+msgid "<b>It carries no data</b>, only \"read again\". Everybody reads by his own rights."
+msgstr "<b>它不携带数据</b>，只表示“再次读取”。每个人按自己的权限读取。"
+
+#. list item
+#, fuzzy
+msgid "<b>It may be lost</b>, and nothing breaks: the front reads again by time all the same. So it is not for messages to people."
+msgstr "<b>它可能会丢失</b>，但不会出错：前端无论如何都会按时间再次读取。因此它不适用于发送给人的消息。"
+
+#. list item
+#, fuzzy
+msgid "<b>Who says it does not know who listens and by what.</b> For one more way write a <code>SignalSender</code> and name it: each signal goes by all of them. One that has failed is told to the log, and the others go on."
+msgstr "<b>发出者不知道谁在监听以及通过什么监听。</b> 为了另一种方式，编写一个 <code>SignalSender</code> 并命名它：每个信号会通过所有信号发送者。失败的会被告知日志，其余的会继续。"
+
+#. paragraph
+#, fuzzy
+msgid "In the front it is one line, and the rest of the page does not know of it:"
+msgstr "在前端，它是一行，页面的其余部分对此一无所知："
+
+#. heading
+#, fuzzy
+msgid "The rules of the arguments"
+msgstr "参数的规则"
+
+#. paragraph
+#, fuzzy
+msgid "They are the attributes of <a href=\"/assert/\">Assert</a>, once the module of the site says so:"
+msgstr "它们是 <a href=\"/assert/\">Assert</a> 的属性，一旦网站模块如此声明："
+
+#. paragraph
+#, fuzzy
+msgid "The skeleton has it already. Without it only the types are checked."
+msgstr "骨架已包含它。没有它，只检查类型。"
+
+#. heading
+#, fuzzy
+msgid "The schema"
+msgstr "架构"
+
+#. paragraph
+#, fuzzy
+msgid "It writes <code>sync.schema.json</code>: the types, the reads and the commands, with the rules of the arguments and the first paragraphs of your comments. Keep it in the repository. The front makes its types of it:"
+msgstr "它写入 <code>sync.schema.json</code>：类型、读取和命令，连同参数的规则和你注释的首段。将其保留在仓库中。前端据此生成其类型："
+
+#. paragraph
+#, fuzzy
+msgid "The client is not on npm yet, so it is taken from its release. A page that uses it is in <a href=\"https://github.com/EugeneErg/skeleton/tree/main/front\">the skeleton</a>."
+msgstr "客户端尚未在 npm 上，因此从其发行版中获取。使用它的页面在 <a href=\"https://github.com/EugeneErg/skeleton/tree/main/front\">骨架</a> 中。"
+
+#. list item
+#, fuzzy
+msgid "<b>What would break a front that is out there is not written</b>: a field that is gone, a rule that is stricter. The command tells what it is; <code>--accept</code> says that you mean it."
+msgstr "<b>会破坏外部前端的内容不予编写</b>：已删除的字段、更严格的规则。命令会说明是什么；<code>--accept</code> 表示你确定。"
+
+#. list item
+#, fuzzy
+msgid "<b>In CI</b>, <code>php console sync:schema --check</code> fails when the file is behind the code."
+msgstr "<b>在 CI 中</b>，<code>php console sync:schema --check</code> 在文件落后于代码时失败。"
+
+#. heading
+#, fuzzy
+msgid "Every day"
+msgstr "每天"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php console sync:forget</code> removes what need not be remembered. A command is remembered for 30 days; <code>--days</code> says otherwise."
+msgstr "<code>php console sync:forget</code> 删除无需记住的内容。命令会被记住 30 天；<code>--days</code> 另有说明。"

@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "Signing in"
+msgstr "Anmeldung"
+
+#. paragraph
+#, fuzzy
+msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+msgstr "<code>SignInModule</code> speichert in Ihrer Datenbank, was <a href=\"/auths/\">Auths</a> und Sitzungen sich merken müssen. Wie ein Code versendet wird, wer sich registrieren darf und wie die Seiten aussehen, bleibt Ihnen überlassen."
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">Das Skeleton</a> enthält all dies: das Modul ist <code>src/SignIn</code>, und die Formulare befinden sich in <code>front</code>. Gehen Sie von dort aus, oder lesen Sie weiter, wie es aufgebaut ist."
+
+#. heading
+#, fuzzy
+msgid "A code by email"
+msgstr "Ein Code per E-Mail"
+
+#. paragraph
+#, fuzzy
+msgid "A module binds the ways to sign in that it has. This one sends a code:"
+msgstr "Ein Modul bündelt die Anmeldearten, die es besitzt. Dieses sendet einen Code:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+msgstr "<code>CODE_SECRET</code> besteht aus mindestens 32 zufälligen Bytes. Die erste Adresse sendet den Code und gibt dasselbe zurück, ob sie die E-Mail kennt oder nicht:"
+
+#. paragraph
+#, fuzzy
+msgid "The second one checks it, and starts a session:"
+msgstr "Die zweite prüft ihn und startet eine Sitzung:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code> und <code>Sessions</code> werden im Konstruktor übergeben, und im Modul wird nichts über sie gesagt. Die anderen Arten enden mit denselben Zeilen: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">ein Bot</a>, <a href=\"/auths/passwords\">ein Passwort</a>."
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+msgstr "Das Frontend sendet das Token mit jeder Anfrage zurück, <code>Authorization: Bearer …</code>."
+
+#. heading
+#, fuzzy
+msgid "Who asks"
+msgstr "Wer fragt"
+
+#. paragraph
+#, fuzzy
+msgid "A guest gives no commands: sync answers him with 401. A read he may ask, and you decide what he sees."
+msgstr "Ein Gast gibt keine Befehle: sync antwortet ihm mit 401. Eine Leseanfrage darf er stellen, und Sie entscheiden, was er sieht."
+
+#. paragraph
+#, fuzzy
+msgid "To tell sync more than the id, the roles for example, bind and share <code>Accounts</code> of your own."
+msgstr "Um sync mehr als die ID mitzuteilen, zum Beispiel die Rollen, binden und teilen Sie <code>Accounts</code> Ihrer eigenen."
+
+#. heading
+#, fuzzy
+msgid "A header or a cookie"
+msgstr "Ein Header oder ein Cookie"
+
+#. paragraph
+#, fuzzy
+msgid "An address looks for the token in one place, and its access says where:"
+msgstr "Eine Adresse sucht das Token an einer Stelle, und ihr Zugriff sagt, wo:"
+
+#. table cell
+#, fuzzy
+msgid "<code>Authorization: Bearer …</code>, for any client"
+msgstr "<code>Authorization: Bearer …</code>, für jeden Client"
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "ein Cookie, das die Skripte einer Seite nicht sehen. Die Adresse, die den Zugriff gewährt, schreibt es: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, mit <code>SessionCookie $cookie</code>"
+
+#. paragraph
+#, fuzzy
+msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
+msgstr "Sync hat ebenfalls eine Stelle, den Header. Für den Cookie binden und teilen Sie <code>TokenSource</code>:"
+
+#. heading
+#, fuzzy
+msgid "Out"
+msgstr "Ausloggen"
+
+#. paragraph
+#, fuzzy
+msgid "<code>endAll()</code> ends all of them: do it when a password is changed."
+msgstr "<code>endAll()</code> beendet alle: tun Sie dies, wenn ein Passwort geändert wird."
+
+#. heading
+#, fuzzy
+msgid "What to remember"
+msgstr "Was zu beachten ist"
+
+#. list item
+#, fuzzy
+msgid "<b>Check a code or a password outside of a transaction.</b> Rolled back, it would forget the attempt, and one could guess without end. The storage refuses it; so signing in is a route and not a command of sync."
+msgstr "<b>Prüfen Sie einen Code oder ein Passwort außerhalb einer Transaktion.</b> Wird sie zurückgerollt, würde sie den Versuch vergessen, und man könnte endlos raten. Der Speicher verweigert dies; daher ist das Anmelden eine Route und kein Befehl von sync."
+
+#. list item
+#, fuzzy
+msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
+msgstr "<b><code>php console sign-in:forget</code></b> entfernt täglich alte Codes, Versuche und Sitzungen."

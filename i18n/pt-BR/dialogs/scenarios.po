@@ -11,41 +11,6 @@ msgstr ""
 msgid "Scenarios and steps"
 msgstr "Cenários e etapas"
 
-#. paragraph
-#, fuzzy
-msgid "A dialog stands on a step and waits. An answer gives a transition:"
-msgstr "Um diálogo fica em uma etapa e espera. Uma resposta dá uma transição:"
-
-#. table cell
-#, fuzzy
-msgid "says the step and waits for an answer"
-msgstr "diz a etapa e espera por uma resposta"
-
-#. table cell
-#, fuzzy
-msgid "ends the dialog; the last words are optional"
-msgstr "encerra o diálogo; as últimas palavras são opcionais"
-
-#. table cell
-#, fuzzy
-msgid "ends this dialog and starts another scenario"
-msgstr "encerra este diálogo e inicia outro cenário"
-
-#. paragraph
-#, fuzzy
-msgid "A dialog that has ended never opens again."
-msgstr "Um diálogo que terminou nunca se abre novamente."
-
-#. heading
-#, fuzzy
-msgid "A wrong answer"
-msgstr "Uma resposta errada"
-
-#. paragraph
-#, fuzzy
-msgid "Ask again. Put the reason into the step, so that the channel can say it:"
-msgstr "Pergunte novamente. Coloque o motivo na etapa, para que o canal possa dizê-lo:"
-
 #. heading
 #, fuzzy
 msgid "An answer to an earlier question"
@@ -53,60 +18,291 @@ msgstr "Uma resposta a uma pergunta anterior"
 
 #. paragraph
 #, fuzzy
-msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
-msgstr "As pessoas rolam para cima e pressionam o botão de uma pergunta já respondida. <code>$turn-&gt;step</code> é a etapa à qual respondem; <code>$turn-&gt;isCurrent</code> é falso quando não é a última:"
+msgid "A scenario is a class with the attribute <code>#[Scenario]</code>. Each public method takes a step, an answer and, if it wants, a <code>Turn</code>: who, where and when. What it returns is what comes next."
+msgstr "Um cenário é uma classe com o atributo <code>#[Scenario]</code>. Cada método público recebe um passo, uma resposta e, se quiser, um <code>Turn</code>: quem, onde e quando. O que ele retorna é o que vem a seguir."
 
 #. paragraph
 #, fuzzy
-msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
-msgstr "Um cenário que não olha para <code>isCurrent</code> continua a partir da etapa que foi respondida."
+msgid "Dependencies come by the constructor. Give <code>Scenarios</code> a factory, and a container makes them:"
+msgstr "As dependências vêm pelo construtor. Dê a <code>Scenarios</code> uma fábrica, e um contêiner as cria:"
+
+#. paragraph
+#, fuzzy
+msgid "All that is wrong is told at once, when <code>Scenarios</code> is created: a step without a way out, two methods for one answer, a result nobody takes, data that cannot be stored."
+msgstr "Tudo o que está errado é informado de uma vez, quando <code>Scenarios</code> é criado: um passo sem saída, dois métodos para uma resposta, um resultado que ninguém pega, dados que não podem ser armazenados."
 
 #. heading
 #, fuzzy
-msgid "What a scenario may do"
-msgstr "O que um cenário pode fazer"
+msgid "Answers"
+msgstr "Respostas"
 
 #. paragraph
 #, fuzzy
-msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
-msgstr "<code>start()</code> e <code>answer()</code> são executados dentro da transação do armazenamento. O que eles escrevem no mesmo banco de dados é salvo com o diálogo ou não é salvo: um bom lugar para uma linha de um pedido."
+msgid "The type of the second parameter says what suits:"
+msgstr "O tipo do segundo parâmetro diz o que serve:"
+
+#. table cell
+#, fuzzy
+msgid "Type"
+msgstr "Tipo"
+
+#. table cell
+#, fuzzy
+msgid "What suits"
+msgstr "O que serve"
+
+#. table cell
+#, fuzzy
+msgid "an enum with labels"
+msgstr "um enum com rótulos"
+
+#. table cell
+#, fuzzy
+msgid "its button, the number or the text of the button"
+msgstr "seu botão, o número ou o texto do botão"
+
+#. table cell
+#, fuzzy
+msgid "the same for answers from a database: <code>new Option('7', 'Margherita')</code>"
+msgstr "o mesmo para respostas de um banco de dados: <code>new Option('7', 'Margherita')</code>"
+
+#. table cell
+#, fuzzy
+msgid "any text, also what is written under a file"
+msgstr "qualquer texto, inclusive o que está escrito abaixo de um arquivo"
+
+#. table cell
+#, fuzzy
+msgid "a text that reads so: <code>31.12.2026</code>, <code>2026-12-31 18:30</code>"
+msgstr "um texto que lê assim: <code>31.12.2026</code>, <code>2026-12-31 18:30</code>"
+
+#. table cell
+#, fuzzy
+msgid "a class with <code>ParsedInterface</code>"
+msgstr "uma classe com <code>ParsedInterface</code>"
+
+#. table cell
+#, fuzzy
+msgid "a text its <code>parse()</code> takes, an e-mail for example"
+msgstr "um texto que seu <code>parse()</code> recebe, um e-mail por exemplo"
+
+#. table cell
+#, fuzzy
+msgid "that part of a message"
+msgstr "essa parte de uma mensagem"
+
+#. table cell
+#, fuzzy
+msgid "any class of yours"
+msgstr "qualquer classe sua"
+
+#. table cell
+#, fuzzy
+msgid "a part your channel makes, or <a href=\"./time#events\">an event</a>"
+msgstr "uma parte que seu canal cria, ou <a href=\"./time#events\">um evento</a>"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./time\">nobody has answered, the question has not come</a>"
+msgstr "<a href=\"./time\">ninguém respondeu, a pergunta não chegou</a>"
+
+#. table cell
+#, fuzzy
+msgid "an answer <a href=\"#an-answer-to-an-earlier-question\">to an earlier question</a>"
+msgstr "uma resposta <a href=\"#an-answer-to-an-earlier-question\">a uma pergunta anterior</a>"
+
+#. table cell
+#, fuzzy
+msgid "nothing of the above has suited"
+msgstr "nada do acima serviu"
 
 #. paragraph
 #, fuzzy
-msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
-msgstr "Não chame lá o que não pode ser desfeito, como um pagamento ou uma carta. Termine com um resultado e faça isso após <code>receive()</code>:"
+msgid "Types may be joined: <code>Size|string</code> is a button or words of one's own. The exact type is tried first, <code>string</code> the last. Without a method for <code>Unclear</code> the question is asked again."
+msgstr "Os tipos podem ser unidos: <code>Size|string</code> é um botão ou palavras próprias. O tipo exato é tentado primeiro, <code>string</code> por último. Sem um método para <code>Unclear</code> a pergunta é feita novamente."
 
 #. heading
 #, fuzzy
-msgid "Context"
-msgstr "Contexto"
+msgid "What comes next"
+msgstr "O que vem a seguir"
+
+#. table cell
+#, fuzzy
+msgid "a step"
+msgstr "um passo"
+
+#. table cell
+#, fuzzy
+msgid "its question is asked"
+msgstr "sua pergunta é feita"
+
+#. table cell
+#, fuzzy
+msgid "a result"
+msgstr "um resultado"
+
+#. table cell
+#, fuzzy
+msgid "the dialog is over, <code>message()</code> of the result is the farewell; <code>null</code> ends it in silence"
+msgstr "o diálogo acabou, <code>message()</code> do resultado é a despedida; <code>null</code> o encerra em silêncio"
+
+#. table cell
+#, fuzzy
+msgid "a start of another scenario"
+msgstr "o início de outro cenário"
+
+#. table cell
+#, fuzzy
+msgid "this one ends, that one begins"
+msgstr "este termina, aquele começa"
+
+#. table cell
+#, fuzzy
+msgid "the same question, with a remark"
+msgstr "a mesma pergunta, com um comentário"
+
+#. table cell
+#, fuzzy
+msgid "the step before, with its data"
+msgstr "o passo anterior, com seus dados"
+
+#. table cell
+#, fuzzy
+msgid "\"it is not for me\": the message goes to <a href=\"./routing\">the router</a>, and this question waits"
+msgstr "\"não é para mim\": a mensagem vai para <a href=\"./routing\">o roteador</a>, e esta pergunta espera"
 
 #. paragraph
 #, fuzzy
-msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
-msgstr "O que o cenário deve saber desde o início é seu contexto. Ele é armazenado como JSON e retorna a cada turno como <code>$turn-&gt;context</code>; a biblioteca não olha para ele."
+msgid "People scroll up and press a button of a question that has been passed. By default nothing happens: an old \"Pay\" pays nothing. To let them back, add a method:"
+msgstr "As pessoas rolam para cima e pressionam um botão de uma pergunta que já foi passada. Por padrão nada acontece: um antigo \"Pagar\" não paga nada. Para deixá-las voltar, adicione um método:"
 
 #. heading
 #, fuzzy
-msgid "Changing a scenario in production"
-msgstr "Alterando um cenário em produção"
+msgid "A consent"
+msgstr "Um consentimento"
 
 #. paragraph
 #, fuzzy
-msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
-msgstr "Os diálogos vivem mais do que um release. O que é armazenado é o nome de uma etapa de <code>steps()</code> e seus dados:"
+msgid "A step with <code>#[ExactAnswer]</code> takes only what is on a button, pressed or written. Neither a free text nor <a href=\"./ai\">a guess of a model</a> gets there: \"well, maybe\" is not \"pay\"."
+msgstr "Um passo com <code>#[ExactAnswer]</code> aceita apenas o que está em um botão, pressionado ou escrito. Nem um texto livre nem <a href=\"./ai\">um palpite de um modelo</a> chega lá: \"bem, talvez\" não é \"pagar\"."
 
-#. list item
+#. heading
 #, fuzzy
-msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
-msgstr "mantenha uma etapa removida em <code>steps()</code> até que seus diálogos terminem: sem ela, uma resposta a eles é um <code>UnknownStepException</code>;"
+msgid "One scenario inside another"
+msgstr "Um cenário dentro de outro"
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "rename the class as you like, the name in <code>steps()</code> stays;"
-msgstr "renomeie a classe como quiser, o nome em <code>steps()</code> permanece;"
+msgid "An address is asked in an order and in a profile. A step may ask not by a question but by a whole scenario:"
+msgstr "Um endereço é perguntado em um pedido e em um perfil. Um passo pode perguntar não por uma pergunta, mas por um cenário inteiro:"
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "in <code>fromArray()</code> expect data written by the previous version."
-msgstr "em <code>fromArray()</code> espere dados escritos pela versão anterior."
+msgid "Its result comes as any other answer:"
+msgstr "Seu resultado vem como qualquer outra resposta:"
+
+#. paragraph
+#, fuzzy
+msgid "A method is needed for every result it may end with; a forgotten one is told at the start. <code>Unfinished</code> comes when it has ended without a result."
+msgstr "Um método é necessário para cada resultado com o qual ele pode terminar; um esquecido é informado no início. <code>Unfinished</code> vem quando ele terminou sem um resultado."
+
+#. heading
+#, fuzzy
+msgid "What a method may do"
+msgstr "O que um método pode fazer"
+
+#. paragraph
+#, fuzzy
+msgid "Methods run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+msgstr "Os métodos rodam dentro da transação do armazenamento. O que eles escrevem no mesmo banco de dados é salvo com o diálogo ou não é salvo de jeito nenhum: um bom lugar para uma linha de um pedido."
+
+#. paragraph
+#, fuzzy
+msgid "Do not call there what is slow or cannot be undone. Go to a step that waits, do the work in a queue and tell the dialog <a href=\"./time#events\">by an event</a>."
+msgstr "Não chame lá o que é lento ou não pode ser desfeito. Vá para um passo que espera, faça o trabalho em uma fila e avise o diálogo <a href=\"./time#events\">por um evento</a>."
+
+#. heading
+#, fuzzy
+msgid "What a step may hold"
+msgstr "O que um passo pode conter"
+
+#. paragraph
+#, fuzzy
+msgid "Scalars, <code>DateTimeImmutable</code>, enums with values, lists and simple objects of the same. A list of objects names their class:"
+msgstr "Escalares, <code>DateTimeImmutable</code>, enums com valores, listas e objetos simples do mesmo tipo. Uma lista de objetos nomeia a classe deles:"
+
+#, fuzzy
+#~ msgid "A dialog stands on a step and waits. An answer gives a transition:"
+#~ msgstr "Um diálogo fica em uma etapa e espera. Uma resposta dá uma transição:"
+
+#, fuzzy
+#~ msgid "says the step and waits for an answer"
+#~ msgstr "diz a etapa e espera por uma resposta"
+
+#, fuzzy
+#~ msgid "ends the dialog; the last words are optional"
+#~ msgstr "encerra o diálogo; as últimas palavras são opcionais"
+
+#, fuzzy
+#~ msgid "ends this dialog and starts another scenario"
+#~ msgstr "encerra este diálogo e inicia outro cenário"
+
+#, fuzzy
+#~ msgid "A dialog that has ended never opens again."
+#~ msgstr "Um diálogo que terminou nunca se abre novamente."
+
+#, fuzzy
+#~ msgid "A wrong answer"
+#~ msgstr "Uma resposta errada"
+
+#, fuzzy
+#~ msgid "Ask again. Put the reason into the step, so that the channel can say it:"
+#~ msgstr "Pergunte novamente. Coloque o motivo na etapa, para que o canal possa dizê-lo:"
+
+#, fuzzy
+#~ msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
+#~ msgstr "As pessoas rolam para cima e pressionam o botão de uma pergunta já respondida. <code>$turn-&gt;step</code> é a etapa à qual respondem; <code>$turn-&gt;isCurrent</code> é falso quando não é a última:"
+
+#, fuzzy
+#~ msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
+#~ msgstr "Um cenário que não olha para <code>isCurrent</code> continua a partir da etapa que foi respondida."
+
+#, fuzzy
+#~ msgid "What a scenario may do"
+#~ msgstr "O que um cenário pode fazer"
+
+#, fuzzy
+#~ msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+#~ msgstr "<code>start()</code> e <code>answer()</code> são executados dentro da transação do armazenamento. O que eles escrevem no mesmo banco de dados é salvo com o diálogo ou não é salvo: um bom lugar para uma linha de um pedido."
+
+#, fuzzy
+#~ msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
+#~ msgstr "Não chame lá o que não pode ser desfeito, como um pagamento ou uma carta. Termine com um resultado e faça isso após <code>receive()</code>:"
+
+#, fuzzy
+#~ msgid "Context"
+#~ msgstr "Contexto"
+
+#, fuzzy
+#~ msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
+#~ msgstr "O que o cenário deve saber desde o início é seu contexto. Ele é armazenado como JSON e retorna a cada turno como <code>$turn-&gt;context</code>; a biblioteca não olha para ele."
+
+#, fuzzy
+#~ msgid "Changing a scenario in production"
+#~ msgstr "Alterando um cenário em produção"
+
+#, fuzzy
+#~ msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
+#~ msgstr "Os diálogos vivem mais do que um release. O que é armazenado é o nome de uma etapa de <code>steps()</code> e seus dados:"
+
+#, fuzzy
+#~ msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
+#~ msgstr "mantenha uma etapa removida em <code>steps()</code> até que seus diálogos terminem: sem ela, uma resposta a eles é um <code>UnknownStepException</code>;"
+
+#, fuzzy
+#~ msgid "rename the class as you like, the name in <code>steps()</code> stays;"
+#~ msgstr "renomeie a classe como quiser, o nome em <code>steps()</code> permanece;"
+
+#, fuzzy
+#~ msgid "in <code>fromArray()</code> expect data written by the previous version."
+#~ msgstr "em <code>fromArray()</code> espere dados escritos pela versão anterior."

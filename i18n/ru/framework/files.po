@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "Файлы"
+
+#. paragraph
+#, fuzzy
+msgid "A photo of a user is two things: the file and the row that speaks of it. The framework keeps them together: both are there, or none. The file comes by pieces and goes on after a break, by <a href=\"https://github.com/EugeneErg/uploads\">uploads</a>."
+msgstr "Фото пользователя — это две вещи: файл и строка, которая о нём говорит. Фреймворк держит их вместе: либо оба на месте, либо ни одного. Файл приходит по частям и продолжает загрузку после перерыва, через <a href=\"https://github.com/EugeneErg/uploads\">uploads</a>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>php console migrate</code> makes its table. The files come to <code>/files</code>, and only those who have signed in may bring them. Who they are, the <code>Accounts</code> of sync tell: <code>SignInModule</code> has them, and one of your own must be shared, <code>$module-&gt;share(Accounts::class)</code>."
+msgstr "<code>php console migrate</code> создаёт свою таблицу. Файлы попадают в <code>/files</code>, и только вошедшие в систему могут их загружать. Кто они, сообщают <code>Accounts</code> синхронизации: <code>SignInModule</code> имеет их, и один из ваших должен быть разшарен, <code>$module-&gt;share(Accounts::class)</code>."
+
+#. heading
+#, fuzzy
+msgid "In a command"
+msgstr "В команде"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$this-&gt;uploads</code> is <code>EugeneErg\\Uploads\\Uploads</code>, and <code>$new-&gt;photo</code> is the id of the file: keep it in your table, 32 characters."
+msgstr "<code>$this-&gt;uploads</code> — это <code>EugeneErg\\Uploads\\Uploads</code>, а <code>$new-&gt;photo</code> — это id файла: храните его в своей таблице, 32 символа."
+
+#. list item
+#, fuzzy
+msgid "<b>The file is here already.</b> While it is not, the command waits, and your code is not called."
+msgstr "<b>Файл уже здесь.</b> Пока его нет, команда ждёт, и ваш код не вызывается."
+
+#. list item
+#, fuzzy
+msgid "<b><code>type()</code> tells what the file is by its content.</b> What its sender says of it is not to be believed."
+msgstr "<b><code>type()</code> определяет тип файла по его содержимому.</b> То, что говорит об этом отправитель, не стоит принимать на веру."
+
+#. list item
+#, fuzzy
+msgid "<b><code>keep()</code> is a part of the transaction.</b> When the command is refused, the file is not kept."
+msgstr "<b><code>keep()</code> является частью транзакции.</b> Если команда отклоняется, файл не сохраняется."
+
+#. list item
+#, fuzzy
+msgid "<b>What nobody has kept in a week</b> is removed by <code>php console uploads:forget</code>: run it every day."
+msgstr "<b>То, что никто не сохранил в течение недели</b>, удаляется через <code>php console uploads:forget</code>: запускайте её каждый день."
+
+#. paragraph
+#, fuzzy
+msgid "When the row goes, let the file go in the same transaction: <code>$this-&gt;uploads-&gt;drop($task-&gt;photo)</code>. It is removed by the same command, not sooner than in an hour, for somebody may be looking at it."
+msgstr "Когда строка удаляется, пусть файл уйдёт в той же транзакции: <code>$this-&gt;uploads-&gt;drop($task-&gt;photo)</code>. Он удаляется той же командой, не раньше чем через час, так как кто-то может смотреть на него."
+
+#. heading
+#, fuzzy
+msgid "In the front"
+msgstr "На клиенте"
+
+#. paragraph
+#, fuzzy
+msgid "The name of the file is there at once, so the command is given without waiting, and without a connection too. The file goes by itself, and the command after it. How much is there tells <code>upload: { sent, size }</code> of a waiting command in <code>sync.queue</code>. More: <a href=\"https://github.com/EugeneErg/sync-js#files\">the client</a>."
+msgstr "Имя файла есть сразу, поэтому команда отправляется без ожидания, и без подключения тоже. Файл уходит сам, а команда — за ним. Сколько там есть, говорит <code>upload: { sent, size }</code> ожидающей команды в <code>sync.queue</code>. Подробнее: <a href=\"https://github.com/EugeneErg/sync-js#files\">клиент</a>."
+
+#. heading
+#, fuzzy
+msgid "To show it"
+msgstr "Показать его"
+
+#. paragraph
+#, fuzzy
+msgid "Only you know who may see it, so it is an address of yours:"
+msgstr "Только вы знаете, кто может его видеть, поэтому это ваш адрес:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>give()</code> shows images, and lets a browser only save anything else: a page of a stranger opened at your domain would do all that its reader may. For a photo that all may see say <code>ForEveryone</code>, and <code>give($request, $photo, isPublic: true)</code>."
+msgstr "<code>give()</code> показывает изображения и позволяет браузеру только сохранять всё остальное: страница незнакомца, открытая на вашем домене, могла бы сделать всё, что может её читатель. Для фото, которое видят все, скажите <code>ForEveryone</code>, и <code>give($request, $photo, isPublic: true)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "An <code>&lt;img&gt;</code> does not send the token. So a page takes a closed photo by <code>fetch()</code> with it, and shows what has come by <code>URL.createObjectURL()</code>: see <a href=\"https://github.com/EugeneErg/skeleton/blob/main/front/src/photos.ts\"><code>photos.ts</code></a> of the skeleton. With <a href=\"./sign-in#a-header-or-a-cookie\">a cookie</a> a plain <code>&lt;img&gt;</code> is enough."
+msgstr "<code>&lt;img&gt;</code> не отправляет токен. Поэтому страница берёт закрытое фото через <code>fetch()</code> с ним и показывает то, что пришло, через <code>URL.createObjectURL()</code>: см. <a href=\"https://github.com/EugeneErg/skeleton/blob/main/front/src/photos.ts\"><code>photos.ts</code></a> скелета. С <a href=\"./sign-in#a-header-or-a-cookie\">куки</a> обычного <code>&lt;img&gt;</code> достаточно."
+
+#. heading
+#, fuzzy
+msgid "Smaller copies"
+msgstr "Меньшие копии"
+
+#. paragraph
+#, fuzzy
+msgid "A phone takes photos of several megabytes, and a list of them is too heavy. <code>SmallerCopies</code> gives a copy that fits into a square:"
+msgstr "Телефон делает фото размером в несколько мегабайт, и список из них слишком тяжёл. <code>SmallerCopies</code> даёт копию, которая помещается в квадрат:"
+
+#. list item
+#, fuzzy
+msgid "<b>It is made when it is asked for first</b>, 0.2 s for a photo of 12 megapixels. Then it is a file like others, and <code>uploads:forget</code> removes it in a week; when it is asked for again, it is made again. So there is nothing to do when the photo goes."
+msgstr "<b>Она создаётся при первом запросе</b>, 0.2 с для фото в 12 мегапикселей. Затем это файл как и другие, и <code>uploads:forget</code> удаляет его через неделю; когда его запрашивают снова, он создаётся снова. Так что ничего делать не нужно, когда фото удаляется."
+
+#. list item
+#, fuzzy
+msgid "<b>To strangers give copies only.</b> A phone may write into the photo where it was taken, and that may be the home of your user. In a copy there is nothing of it: <code>of($photo, 1600)</code> is good for a whole screen."
+msgstr "<b>Незнакомцам отдавайте только копии.</b> Телефон может записать в фото, где оно было сделано, и это может быть дом вашего пользователя. В копии этого нет: <code>of($photo, 1600)</code> подходит для всего экрана."
+
+#. list item
+#, fuzzy
+msgid "<b>Choose a few sizes yourself</b>, and do not take a number from the request: each is a work and a file."
+msgstr "<b>Выберите несколько размеров сами</b> и не берите число из запроса: каждый — это работа и файл."
+
+#. list item
+#, fuzzy
+msgid "<b>Ask <code>canBeOf($photo)</code> before <code>keep()</code>.</b> It is <code>false</code> for what is no image, and for one of more than 50 megapixels: unpacked, such a one takes over 220 MB, and <code>memory_limit</code> does not count them."
+msgstr "<b>Спросите <code>canBeOf($photo)</code> перед <code>keep()</code>.</b> Это <code>false</code> для того, что не является изображением, и для одного из более чем 50 мегапикселей: распакованный, такой занимает более 220 МБ, и <code>memory_limit</code> их не учитывает."
+
+#. paragraph
+#, fuzzy
+msgid "The copies are WebP, made by <code>ext-gd</code>. For ImageMagick, another quality or another limit bind a <code>Shrinker</code>:"
+msgstr "Копии в формате WebP, созданные с помощью <code>ext-gd</code>. Для ImageMagick, другое качество или другой лимит привяжите <code>Shrinker</code>:"
+
+#. heading
+#, fuzzy
+msgid "Without sync"
+msgstr "Без синхронизации"
+
+#. paragraph
+#, fuzzy
+msgid "Any client of <a href=\"https://tus.io\">tus</a> brings a file to <code>/files</code>. Then your address gets its name, the <code>name</code> of its <code>Upload-Metadata</code> or the last part of its <code>Location</code>:"
+msgstr "Любой клиент <a href=\"https://tus.io\">tus</a> приносит файл в <code>/files</code>. Затем ваш адрес получает его имя, <code>name</code> из его <code>Upload-Metadata</code> или последнюю часть его <code>Location</code>:"
+
+#. heading
+#, fuzzy
+msgid "Another storage"
+msgstr "Другое хранилище"
+
+#. paragraph
+#, fuzzy
+msgid "Where the files are is a contract, <code>Bytes</code>: write a piece, read, delete. Bind a class of yours to it, and nothing else changes:"
+msgstr "Где находятся файлы — это контракт, <code>Bytes</code>: запишите часть, прочитайте, удалите. Привяжите к нему свой класс, и ничего больше не меняется:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>UPLOADS_FOLDER</code> is not needed then. <code>BytesPromises</code> of the library holds the tests for it."
+msgstr "<code>UPLOADS_FOLDER</code> тогда не нужен. <code>BytesPromises</code> библиотеки содержит тесты для него."
+
+#. heading
+#, fuzzy
+msgid "What there is not"
+msgstr "Чего нет"
+
+#. list item
+#, fuzzy
+msgid "<b>Parts of a file</b> by <code>Range</code>: Safari does not play a video without them."
+msgstr "<b>Части файла</b> по <code>Range</code>: Safari не проигрывает видео без них."
+
+#. list item
+#, fuzzy
+msgid "<b>A way past PHP</b>, straight into a cloud: every byte goes by your server. It is enough for photos, and is heavy for long videos."
+msgstr "<b>Обход PHP</b>, прямо в облако: каждый байт проходит через ваш сервер. Для фото этого достаточно, и это тяжело для длинных видео."

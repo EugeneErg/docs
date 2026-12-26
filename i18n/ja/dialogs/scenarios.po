@@ -11,41 +11,6 @@ msgstr ""
 msgid "Scenarios and steps"
 msgstr "シナリオとステップ"
 
-#. paragraph
-#, fuzzy
-msgid "A dialog stands on a step and waits. An answer gives a transition:"
-msgstr "ダイアログはステップに立ち、答えを待つ。答えが遷移を与える："
-
-#. table cell
-#, fuzzy
-msgid "says the step and waits for an answer"
-msgstr "ステップが言い、答えを待つ"
-
-#. table cell
-#, fuzzy
-msgid "ends the dialog; the last words are optional"
-msgstr "ダイアログを終了する；最後の言葉は任意"
-
-#. table cell
-#, fuzzy
-msgid "ends this dialog and starts another scenario"
-msgstr "このダイアログを終了し、別のシナリオを開始する"
-
-#. paragraph
-#, fuzzy
-msgid "A dialog that has ended never opens again."
-msgstr "終了したダイアログは二度と開かれない。"
-
-#. heading
-#, fuzzy
-msgid "A wrong answer"
-msgstr "間違った答え"
-
-#. paragraph
-#, fuzzy
-msgid "Ask again. Put the reason into the step, so that the channel can say it:"
-msgstr "もう一度尋ねる。理由をステップに入れ、チャンネルがそれを言えるようにする："
-
 #. heading
 #, fuzzy
 msgid "An answer to an earlier question"
@@ -53,60 +18,291 @@ msgstr "以前の質問への答え"
 
 #. paragraph
 #, fuzzy
-msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
-msgstr "人はスクロールアップし、すでに答えられた質問のボタンを押す。<code>$turn-&gt;step</code> は彼らが答えるステップであり、<code>$turn-&gt;isCurrent</code> は最後でないとき false である："
+msgid "A scenario is a class with the attribute <code>#[Scenario]</code>. Each public method takes a step, an answer and, if it wants, a <code>Turn</code>: who, where and when. What it returns is what comes next."
+msgstr "シナリオとは、属性 <code>#[Scenario]</code> を持つクラスです。各パブリックメソッドはステップ、回答、そして必要に応じて <code>Turn</code>（誰が、どこで、いつ）を受け取ります。返り値が次に来るものです。"
 
 #. paragraph
 #, fuzzy
-msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
-msgstr "<code>isCurrent</code> を見ないシナリオは、答えられたステップから続行する。"
+msgid "Dependencies come by the constructor. Give <code>Scenarios</code> a factory, and a container makes them:"
+msgstr "依存関係はコンストラクタで注入します。<code>Scenarios</code> にファクトリを渡すと、コンテナがそれらを生成します："
+
+#. paragraph
+#, fuzzy
+msgid "All that is wrong is told at once, when <code>Scenarios</code> is created: a step without a way out, two methods for one answer, a result nobody takes, data that cannot be stored."
+msgstr "問題のあるすべては、<code>Scenarios</code> の作成時に一度に報告されます：出口のないステップ、1つの回答に対する2つのメソッド、誰も取らない結果、保存できないデータ。"
 
 #. heading
 #, fuzzy
-msgid "What a scenario may do"
-msgstr "シナリオができること"
+msgid "Answers"
+msgstr "回答"
 
 #. paragraph
 #, fuzzy
-msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
-msgstr "<code>start()</code> と <code>answer()</code> はストレージのトランザクション内で実行される。同じデータベースに書き込まれたものは、ダイアログとともに保存されるか、まったく保存されない：注文の行に適した場所である。"
+msgid "The type of the second parameter says what suits:"
+msgstr "2番目のパラメータの型が、何が適切かを示します："
+
+#. table cell
+#, fuzzy
+msgid "Type"
+msgstr "型"
+
+#. table cell
+#, fuzzy
+msgid "What suits"
+msgstr "適切なもの"
+
+#. table cell
+#, fuzzy
+msgid "an enum with labels"
+msgstr "ラベル付きの列挙型"
+
+#. table cell
+#, fuzzy
+msgid "its button, the number or the text of the button"
+msgstr "そのボタン、番号、またはボタンのテキスト"
+
+#. table cell
+#, fuzzy
+msgid "the same for answers from a database: <code>new Option('7', 'Margherita')</code>"
+msgstr "データベースからの回答と同じ：<code>new Option('7', 'Margherita')</code>"
+
+#. table cell
+#, fuzzy
+msgid "any text, also what is written under a file"
+msgstr "任意のテキスト、ファイルの下に書かれたものも含む"
+
+#. table cell
+#, fuzzy
+msgid "a text that reads so: <code>31.12.2026</code>, <code>2026-12-31 18:30</code>"
+msgstr "次のように読めるテキスト：<code>31.12.2026</code>、<code>2026-12-31 18:30</code>"
+
+#. table cell
+#, fuzzy
+msgid "a class with <code>ParsedInterface</code>"
+msgstr "<code>ParsedInterface</code> を持つクラス"
+
+#. table cell
+#, fuzzy
+msgid "a text its <code>parse()</code> takes, an e-mail for example"
+msgstr "その <code>parse()</code> が受け取るテキスト、メールなど"
+
+#. table cell
+#, fuzzy
+msgid "that part of a message"
+msgstr "メッセージのその部分"
+
+#. table cell
+#, fuzzy
+msgid "any class of yours"
+msgstr "任意のクラス"
+
+#. table cell
+#, fuzzy
+msgid "a part your channel makes, or <a href=\"./time#events\">an event</a>"
+msgstr "チャンネルが作成する部分、または <a href=\"./time#events\">イベント</a>"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./time\">nobody has answered, the question has not come</a>"
+msgstr "<a href=\"./time\">誰も回答していない、質問が来ていない</a>"
+
+#. table cell
+#, fuzzy
+msgid "an answer <a href=\"#an-answer-to-an-earlier-question\">to an earlier question</a>"
+msgstr "<a href=\"#an-answer-to-an-earlier-question\">以前の質問への回答</a>"
+
+#. table cell
+#, fuzzy
+msgid "nothing of the above has suited"
+msgstr "上記のいずれにも適合しない"
 
 #. paragraph
 #, fuzzy
-msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
-msgstr "そこで、元に戻せないもの、例えば支払いや手紙を呼び出さないでください。結果で終了し、<code>receive()</code> の後にそれを行ってください："
+msgid "Types may be joined: <code>Size|string</code> is a button or words of one's own. The exact type is tried first, <code>string</code> the last. Without a method for <code>Unclear</code> the question is asked again."
+msgstr "型は結合できます：<code>Size|string</code> はボタンまたは独自の言葉です。正確な型が最初に試され、<code>string</code> が最後に試されます。<code>Unclear</code> 用のメソッドがない場合、質問は再度行われます。"
 
 #. heading
 #, fuzzy
-msgid "Context"
-msgstr "コンテキスト"
+msgid "What comes next"
+msgstr "次に来るもの"
+
+#. table cell
+#, fuzzy
+msgid "a step"
+msgstr "ステップ"
+
+#. table cell
+#, fuzzy
+msgid "its question is asked"
+msgstr "その質問が尋ねられる"
+
+#. table cell
+#, fuzzy
+msgid "a result"
+msgstr "結果"
+
+#. table cell
+#, fuzzy
+msgid "the dialog is over, <code>message()</code> of the result is the farewell; <code>null</code> ends it in silence"
+msgstr "ダイアログは終了し、結果の <code>message()</code> が別れの言葉となります；<code>null</code> は沈黙のうちに終了させます"
+
+#. table cell
+#, fuzzy
+msgid "a start of another scenario"
+msgstr "別のシナリオの開始"
+
+#. table cell
+#, fuzzy
+msgid "this one ends, that one begins"
+msgstr "これは終了し、あれが始まる"
+
+#. table cell
+#, fuzzy
+msgid "the same question, with a remark"
+msgstr "同じ質問、備考付き"
+
+#. table cell
+#, fuzzy
+msgid "the step before, with its data"
+msgstr "前のステップ、そのデータとともに"
+
+#. table cell
+#, fuzzy
+msgid "\"it is not for me\": the message goes to <a href=\"./routing\">the router</a>, and this question waits"
+msgstr "「私には関係ない」：メッセージは <a href=\"./routing\">ルーター</a> に送られ、この質問は待機します"
 
 #. paragraph
 #, fuzzy
-msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
-msgstr "シナリオが最初から知らなければならないのはそのコンテキストである。それは JSON として保存され、すべてのターンで <code>$turn-&gt;context</code> として戻ってくる；ライブラリはその中身を見ない。"
+msgid "People scroll up and press a button of a question that has been passed. By default nothing happens: an old \"Pay\" pays nothing. To let them back, add a method:"
+msgstr "ユーザーはスクロールして、すでに通過した質問のボタンを押します。デフォルトでは何も起こりません：古い「支払い」は何も支払いません。戻れるようにするには、メソッドを追加します："
 
 #. heading
 #, fuzzy
-msgid "Changing a scenario in production"
-msgstr "本番環境でのシナリオの変更"
+msgid "A consent"
+msgstr "同意"
 
 #. paragraph
 #, fuzzy
-msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
-msgstr "ダイアログはリリースより長く生きる。保存されるのは <code>steps()</code> からのステップ名とそのデータである："
+msgid "A step with <code>#[ExactAnswer]</code> takes only what is on a button, pressed or written. Neither a free text nor <a href=\"./ai\">a guess of a model</a> gets there: \"well, maybe\" is not \"pay\"."
+msgstr "<code>#[ExactAnswer]</code> を持つステップは、ボタン上のもの（押されたか書かれたか）のみを受け取ります。自由なテキストも <a href=\"./ai\">モデルの推測</a> もそこに届きません：「まあ、たぶん」は「支払い」ではありません。"
 
-#. list item
+#. heading
 #, fuzzy
-msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
-msgstr "削除されたステップをそのダイアログが終わるまで <code>steps()</code> に残しておく：なければ、それらへの答えは <code>UnknownStepException</code> になる；"
+msgid "One scenario inside another"
+msgstr "シナリオの中のシナリオ"
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "rename the class as you like, the name in <code>steps()</code> stays;"
-msgstr "クラス名は好きなように変更してもよい，<code>steps()</code> 内の名前は変わらない；"
+msgid "An address is asked in an order and in a profile. A step may ask not by a question but by a whole scenario:"
+msgstr "住所は注文とプロフィールの両方で尋ねられます。ステップは質問ではなく、丸ごとシナリオによって尋ねることができます："
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "in <code>fromArray()</code> expect data written by the previous version."
-msgstr "<code>fromArray()</code> では、前のバージョンによって書き込まれたデータを想定する。"
+msgid "Its result comes as any other answer:"
+msgstr "その結果は他の回答と同じように来ます："
+
+#. paragraph
+#, fuzzy
+msgid "A method is needed for every result it may end with; a forgotten one is told at the start. <code>Unfinished</code> comes when it has ended without a result."
+msgstr "終了しうるすべての結果に対してメソッドが必要です；忘れられたものは開始時に報告されます。<code>Unfinished</code> は、結果なしで終了したときに来ます。"
+
+#. heading
+#, fuzzy
+msgid "What a method may do"
+msgstr "メソッドができること"
+
+#. paragraph
+#, fuzzy
+msgid "Methods run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+msgstr "メソッドはストレージのトランザクション内で実行されます。同じデータベースに書き込まれたものは、ダイアログとともに保存されるか、まったく保存されません：注文の行に適した場所です。"
+
+#. paragraph
+#, fuzzy
+msgid "Do not call there what is slow or cannot be undone. Go to a step that waits, do the work in a queue and tell the dialog <a href=\"./time#events\">by an event</a>."
+msgstr "遅いものや元に戻せないものをそこで呼び出さないでください。待機するステップに進み、作業をキューで行い、イベントでダイアログに通知してください <a href=\"./time#events\">イベントによる</a>。"
+
+#. heading
+#, fuzzy
+msgid "What a step may hold"
+msgstr "ステップが保持できるもの"
+
+#. paragraph
+#, fuzzy
+msgid "Scalars, <code>DateTimeImmutable</code>, enums with values, lists and simple objects of the same. A list of objects names their class:"
+msgstr "スカラー、<code>DateTimeImmutable</code>、値付きの列挙型、リスト、および同じ種類の単純なオブジェクト。オブジェクトのリストはそのクラス名を指定します："
+
+#, fuzzy
+#~ msgid "A dialog stands on a step and waits. An answer gives a transition:"
+#~ msgstr "ダイアログはステップに立ち、答えを待つ。答えが遷移を与える："
+
+#, fuzzy
+#~ msgid "says the step and waits for an answer"
+#~ msgstr "ステップが言い、答えを待つ"
+
+#, fuzzy
+#~ msgid "ends the dialog; the last words are optional"
+#~ msgstr "ダイアログを終了する；最後の言葉は任意"
+
+#, fuzzy
+#~ msgid "ends this dialog and starts another scenario"
+#~ msgstr "このダイアログを終了し、別のシナリオを開始する"
+
+#, fuzzy
+#~ msgid "A dialog that has ended never opens again."
+#~ msgstr "終了したダイアログは二度と開かれない。"
+
+#, fuzzy
+#~ msgid "A wrong answer"
+#~ msgstr "間違った答え"
+
+#, fuzzy
+#~ msgid "Ask again. Put the reason into the step, so that the channel can say it:"
+#~ msgstr "もう一度尋ねる。理由をステップに入れ、チャンネルがそれを言えるようにする："
+
+#, fuzzy
+#~ msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
+#~ msgstr "人はスクロールアップし、すでに答えられた質問のボタンを押す。<code>$turn-&gt;step</code> は彼らが答えるステップであり、<code>$turn-&gt;isCurrent</code> は最後でないとき false である："
+
+#, fuzzy
+#~ msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
+#~ msgstr "<code>isCurrent</code> を見ないシナリオは、答えられたステップから続行する。"
+
+#, fuzzy
+#~ msgid "What a scenario may do"
+#~ msgstr "シナリオができること"
+
+#, fuzzy
+#~ msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+#~ msgstr "<code>start()</code> と <code>answer()</code> はストレージのトランザクション内で実行される。同じデータベースに書き込まれたものは、ダイアログとともに保存されるか、まったく保存されない：注文の行に適した場所である。"
+
+#, fuzzy
+#~ msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
+#~ msgstr "そこで、元に戻せないもの、例えば支払いや手紙を呼び出さないでください。結果で終了し、<code>receive()</code> の後にそれを行ってください："
+
+#, fuzzy
+#~ msgid "Context"
+#~ msgstr "コンテキスト"
+
+#, fuzzy
+#~ msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
+#~ msgstr "シナリオが最初から知らなければならないのはそのコンテキストである。それは JSON として保存され、すべてのターンで <code>$turn-&gt;context</code> として戻ってくる；ライブラリはその中身を見ない。"
+
+#, fuzzy
+#~ msgid "Changing a scenario in production"
+#~ msgstr "本番環境でのシナリオの変更"
+
+#, fuzzy
+#~ msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
+#~ msgstr "ダイアログはリリースより長く生きる。保存されるのは <code>steps()</code> からのステップ名とそのデータである："
+
+#, fuzzy
+#~ msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
+#~ msgstr "削除されたステップをそのダイアログが終わるまで <code>steps()</code> に残しておく：なければ、それらへの答えは <code>UnknownStepException</code> になる；"
+
+#, fuzzy
+#~ msgid "rename the class as you like, the name in <code>steps()</code> stays;"
+#~ msgstr "クラス名は好きなように変更してもよい，<code>steps()</code> 内の名前は変わらない；"
+
+#, fuzzy
+#~ msgid "in <code>fromArray()</code> expect data written by the previous version."
+#~ msgstr "<code>fromArray()</code> では、前のバージョンによって書き込まれたデータを想定する。"

@@ -70,7 +70,7 @@ $letters = new Table('letters', columns: $letters->getColumns(), indexes: [
 $db->execute(new CreateTable($letters));
 ```
 
-`->unique()`, `->fulltext()`, `->spatial()`, `->where(…)` for a part of the rows (PostgreSQL). An index of a table in use is built aside, without stopping those who write: `new CreateIndex('letters_sent', $letters, [$letters->sent_at], concurrently: true)`.
+`->unique()`, `->fulltext()`, `->spatial()`, `->gin()` for what is inside arrays and JSON, `->include('total')` for columns read from the index itself (PostgreSQL), `->where(…)` for a part of the rows (PostgreSQL). An index of a table in use is built aside, without stopping those who write: `new CreateIndex('letters_sent', $letters, [$letters->sent_at], concurrently: true)`.
 
 ## Change
 
@@ -90,7 +90,117 @@ $db->execute(new AlterTable($letters, [
 ]));
 ```
 
-`Column::varchar(100)->change()` makes a column exactly so, `Column::drop()` removes it. What one database does by one statement may take the other several. `$db->isAtomic($statement)` tells beforehand whether nothing of it is left if one of them fails.
+`Column::varchar(100)->change()` makes a column exactly so, `Column::drop()` removes it.
+
+When the old values do not turn into the new type by themselves, `using:` says how:
+
+```php
+use EugeneErg\Preparer\Source\Rows;
+
+$files = new Table('files', columns: ['id' => Column::integer()->primaryKey(), 'size' => Column::text()]);
+$db->execute(new CreateTable($files));
+$db->execute((new Rows())->insert($files, ['id' => 1, 'size' => '15 kb']));
+
+$db->execute(new AlterTable($files, [
+    'size' => Column::integer()->change(using: fn ($old) => $old->replace(' kb', '')->toInteger()),
+]));
+
+$query = Sql::select('SELECT id, size FROM files');
+```
+```json
+[
+  {"id":1,"size":15}
+]
+```
+
+One value that does not go, and nothing is changed, in either database.
+
+ What one database does by one statement may take the other several. `$db->isAtomic($statement)` tells beforehand whether nothing of it is left if one of them fails.
+
+## Rules and comments
+
+```php
+use EugeneErg\Preparer\Range;
+
+$rooms = (new Table('bookings', columns: [
+    'id' => Column::integer()->primaryKey(),
+    'room' => Column::integer()->comment('The number on the door'),
+    'nights' => Column::integer()->check(fn ($nights) => $nights->greater(0)),
+    'days' => Column::range(Column::date()),
+]))->unique(['room'], withoutOverlaps: 'days')->comment('Who sleeps where');
+
+$db->execute(new CreateTable($rooms));
+$db->execute((new Rows())->insert($rooms, ['id' => 1, 'room' => 7, 'nights' => 3, 'days' => Range::of('2026-05-01', '2026-05-04')]));
+
+$db->execute((new Rows())->insert($rooms, ['id' => 2, 'room' => 7, 'nights' => 1, 'days' => Range::of('2026-05-03', '2026-05-04')]));
+```
+```text
+conflicting key value violates exclusion constraint "bookings_room_days_excl"
+```
+
+A room is not given twice for the same day, however many ask for it at once. PostgreSQL has a constraint for it, and needs an extension that comes with it, once for a database: `CREATE EXTENSION btree_gist`. In MySQL triggers do the same.
+
+`Column::integer()->references($users->id)->deferrable()` puts the check off to the end of the transaction, for rows that refer to one another. PostgreSQL's.
+
+## Numbers from a sequence
+
+One count for several tables, or for numbers of documents:
+
+```php
+use EugeneErg\Preparer\Ddl\CreateSequence;
+use EugeneErg\Preparer\Query\SelectQuery;
+use EugeneErg\Preparer\Schema\Sequence;
+
+$numbers = new Sequence('doc_numbers', start: 100, step: 5);
+$db->execute(new CreateSequence($numbers));
+$db->fetchAll(new SelectQuery(['number' => $numbers->next()]));
+
+$query = new SelectQuery(['number' => $numbers->next()]);
+```
+```json
+[
+  {"number":110}
+]
+```
+
+`Column::integer()->default($numbers->next())` gives it to each new row. MySQL has no sequences: a table and a function are made there, and they do the same.
+
+## Partitions
+
+A big table lies in parts. A query by the column of the parts reads only those it needs, and a year goes at once, without a long `DELETE`:
+
+```php
+use EugeneErg\Preparer\Schema\Partition;
+
+$events = (new Table('events', columns: [
+    'id' => Column::integer()->primaryKey(),
+    'day' => Column::date()->primaryKey(),
+]))->partitionByRange('day', [
+    'y2025' => Range::of('2025-01-01', '2026-01-01'),
+    'y2026' => Range::of('2026-01-01', '2027-01-01'),
+]);
+$db->execute(new CreateTable($events));
+$db->execute((new Rows())->insert($events, ['id' => 1, 'day' => '2025-06-01']));
+$db->execute((new Rows())->insert($events, ['id' => 2, 'day' => '2026-06-01']));
+
+$db->execute(new AlterTable($events, partitions: [
+    'y2027' => Range::of('2027-01-01', '2028-01-01'),
+    'y2025' => Partition::drop(),                      // detach() keeps it as a table of its own
+]));
+
+$query = Sql::select('SELECT id FROM events');
+```
+```json
+[
+  {"id":2}
+]
+```
+
+`partitionByList('country', ['cis' => ['ru', 'by']])` and `partitionByHash('id', 4)` are there too. Each key of such a table includes the column of the parts. In MySQL it has no foreign keys, and a part is added after the last one only.
+
+## Temporary tables
+
+`new CreateTable($table, temporary: true)` is seen by its connection alone and goes with it; `onCommit: OnCommit::Drop` takes it away at the end of the transaction (PostgreSQL).
 
 ## Read
 
@@ -103,7 +213,7 @@ echo implode(', ', array_keys($read->getColumns()));
 id, user_id, subject, text, sent_at, draft
 ```
 
-It is the same `Table`, with types, keys and checks: queries can be built on it, and the same table created from it in either database. `$db->schema()->tables()`, `->indexes('letters')`, `->views()`, `->functions()`, `->procedures()`.
+It is the same `Table`, with types, keys and checks: queries can be built on it, and the same table created from it in either database. `$db->schema()->tables()`, `->indexes('letters')`, `->views()`, `->functions()`, `->procedures()`, `->sequences()`.
 
 ## Views
 

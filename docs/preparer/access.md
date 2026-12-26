@@ -40,6 +40,32 @@ $db->execute(new DropUser([$site, $shop]));
 
 `AlterUser`, `RenameUser`, `RevokeRole`, `ChangeOwner` are there as well.
 
+## Rights on rows
+
+Which rows are whose, the database can see to itself: a `WHERE user_id = …` that was forgotten shows no one else's. PostgreSQL's.
+
+<!-- PostgreSQL only -->
+```php
+use EugeneErg\Preparer\Ddl\AlterTable;
+use EugeneErg\Preparer\Ddl\CreatePolicy;
+use EugeneErg\Preparer\Enum\RowSecurity;
+use EugeneErg\Preparer\Schema\Column;
+use EugeneErg\Preparer\Schema\SessionVariable;
+
+$current = new SessionVariable('app.user_id', Column::integer());
+
+$db->execute(new CreatePolicy('own', $orders, fn ($orders) => $orders->user_id->equals($current())));
+$db->execute(new AlterTable($orders, rowSecurity: RowSecurity::Forced));
+
+$db->execute($current->set(1)); // at the start of each request
+```
+
+**The owner of the table passes by its policies**, without a word, until `RowSecurity::Forced`; and a site often signs in as the one who made the tables. A superuser passes by them always.
+
+Others see no row that no policy lets through. `check:` says apart what a row may become, `for: Privilege::Select` is of one action, `to: [$app]` of some roles, `restrictive: true` must hold beside the others.
+
+MySQL has none. There a view with `checkOption: CheckOption::Cascaded` does it, with the rights on the view and none on the table: [an example](https://github.com/EugeneErg/Preparer/blob/master/docs/policies.md).
+
 ## Where the same words differ
 
 | | PostgreSQL | MySQL |

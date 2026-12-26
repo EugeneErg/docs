@@ -161,6 +161,36 @@ $query = new SelectQuery($log->all(), $log);
 
 In `before:` a trigger can correct the row, `$body->set($new->name, $new->name->trim())`, or forbid the change by `$body->fail('…')`.
 
+### Once for a statement
+
+A trigger above is run for each row. With `forStatement: true` it is run once, and the rows are tables: a thousand of them make one change of a sum, not a thousand. PostgreSQL's.
+
+<!-- PostgreSQL only -->
+```php
+use EugeneErg\Preparer\Routine\TriggerBody;
+
+$sums = new Table('price_sums', columns: ['rows' => Column::integer(), 'became' => Column::decimal(10, 2)]);
+$db->execute(new CreateTable($sums));
+
+$db->execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true,
+    body: function (Table $new, Table $old, TriggerBody $body) use ($sums) {
+        $q = new Rows();
+        $rows = $q->correlate($new);
+        $body->execute($q->insert($sums, ['rows' => $rows->count(), 'became' => $rows->sum($new->price)]));
+    },
+));
+$db->execute((new Rows())->from($products)->update($products, ['price' => 2]));
+
+$query = new SelectQuery($sums->all(), $sums);
+```
+```json
+[
+  {"rows":3,"became":"6.00"}
+]
+```
+
+In a string: `CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …`.
+
 ## Variables of the connection
 
 What every query of the connection, and every function it calls, can read: who works now, which tenant.

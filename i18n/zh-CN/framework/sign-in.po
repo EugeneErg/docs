@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Signing in"
+msgstr "登录"
+
+#. paragraph
+#, fuzzy
+msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+msgstr "<code>SignInModule</code> 在你的数据库中保存 <a href=\"/auths/\">Auths</a> 和会话需要记住的内容。代码如何发送、谁可以注册以及页面长什么样，都由你决定。"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">骨架</a> 包含所有这些内容：模块是 <code>src/SignIn</code>，表单在 <code>front</code> 中。从那里开始，或阅读下文了解它是如何构建的。"
+
+#. heading
+#, fuzzy
+msgid "A code by email"
+msgstr "通过电子邮件发送代码"
+
+#. paragraph
+#, fuzzy
+msgid "A module binds the ways to sign in that it has. This one sends a code:"
+msgstr "一个模块绑定其拥有的登录方式。这个模块发送一个代码："
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+msgstr "<code>CODE_SECRET</code> 至少为 32 个随机字节。第一个地址发送代码，并无论是否知道电子邮件都说同样的话："
+
+#. paragraph
+#, fuzzy
+msgid "The second one checks it, and starts a session:"
+msgstr "第二个检查它，并启动一个会话："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code> 和 <code>Sessions</code> 在构造函数中获取，模块中未对其做任何说明。其他方式以相同的行结束：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">机器人</a>、<a href=\"/auths/passwords\">密码</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+msgstr "前端在每个请求中返回令牌，<code>Authorization: Bearer …</code>。"
+
+#. heading
+#, fuzzy
+msgid "Who asks"
+msgstr "发起者"
+
+#. paragraph
+#, fuzzy
+msgid "A guest gives no commands: sync answers him with 401. A read he may ask, and you decide what he sees."
+msgstr "访客不发出任何命令：sync 用 401 响应他。他可以请求读取，你决定他能看到什么。"
+
+#. paragraph
+#, fuzzy
+msgid "To tell sync more than the id, the roles for example, bind and share <code>Accounts</code> of your own."
+msgstr "要告诉 sync 不止 ID，例如角色，绑定并共享你自己的 <code>Accounts</code>。"
+
+#. heading
+#, fuzzy
+msgid "A header or a cookie"
+msgstr "标头或 Cookie"
+
+#. paragraph
+#, fuzzy
+msgid "An address looks for the token in one place, and its access says where:"
+msgstr "一个地址在一个位置查找令牌，其访问权限说明在哪里："
+
+#. table cell
+#, fuzzy
+msgid "<code>Authorization: Bearer …</code>, for any client"
+msgstr "<code>Authorization: Bearer …</code>，适用于任何客户端"
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "页面脚本看不到的 Cookie。允许进入的地址写入它：<code>$this-&gt;cookie-&gt;write($response, $started)</code>，带有 <code>SessionCookie $cookie</code>"
+
+#. paragraph
+#, fuzzy
+msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
+msgstr "Sync 也有一个位置，即标头。对于 Cookie，绑定并共享 <code>TokenSource</code>："
+
+#. heading
+#, fuzzy
+msgid "Out"
+msgstr "退出"
+
+#. paragraph
+#, fuzzy
+msgid "<code>endAll()</code> ends all of them: do it when a password is changed."
+msgstr "<code>endAll()</code> 结束所有会话：在更改密码时执行此操作。"
+
+#. heading
+#, fuzzy
+msgid "What to remember"
+msgstr "需要记住的事项"
+
+#. list item
+#, fuzzy
+msgid "<b>Check a code or a password outside of a transaction.</b> Rolled back, it would forget the attempt, and one could guess without end. The storage refuses it; so signing in is a route and not a command of sync."
+msgstr "<b>在事务之外检查代码或密码。</b> 如果回滚，它会忘记尝试，有人就可以无休止地猜测。存储拒绝此操作；因此登录是一个路由，而不是 sync 的命令。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
+msgstr "<b><code>php console sign-in:forget</code></b> 每天删除旧代码、尝试和会话。"

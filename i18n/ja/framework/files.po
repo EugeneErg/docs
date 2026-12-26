@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "ファイル"
+
+#. paragraph
+#, fuzzy
+msgid "A photo of a user is two things: the file and the row that speaks of it. The framework keeps them together: both are there, or none. The file comes by pieces and goes on after a break, by <a href=\"https://github.com/EugeneErg/uploads\">uploads</a>."
+msgstr "ユーザーの写真は2つのものから成ります: ファイルと、それについて語る行です。フレームワークはそれらをまとめて管理します: 両方とも存在するか、どちらも存在しません。ファイルは断片で送られ、中断後も続行されます。<a href=\"https://github.com/EugeneErg/uploads\">uploads</a>によって行われます。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php console migrate</code> makes its table. The files come to <code>/files</code>, and only those who have signed in may bring them. Who they are, the <code>Accounts</code> of sync tell: <code>SignInModule</code> has them, and one of your own must be shared, <code>$module-&gt;share(Accounts::class)</code>."
+msgstr "<code>php console migrate</code> がテーブルを作成します。ファイルは <code>/files</code> に送られ、サインインしたユーザーのみがそれらを取得できます。誰であるかは、同期の <code>Accounts</code> が教えます: <code>SignInModule</code> がそれらを持っており、あなた自身のものの一つを共有する必要があります: <code>$module-&gt;share(Accounts::class)</code>。"
+
+#. heading
+#, fuzzy
+msgid "In a command"
+msgstr "コマンド内で"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$this-&gt;uploads</code> is <code>EugeneErg\\Uploads\\Uploads</code>, and <code>$new-&gt;photo</code> is the id of the file: keep it in your table, 32 characters."
+msgstr "<code>$this-&gt;uploads</code> は <code>EugeneErg\\Uploads\\Uploads</code> で、<code>$new-&gt;photo</code> はファイルの ID です。テーブルに保存してください。32 文字です。"
+
+#. list item
+#, fuzzy
+msgid "<b>The file is here already.</b> While it is not, the command waits, and your code is not called."
+msgstr "<b>ファイルは既にここにあります。</b> それまでの間、コマンドは待機し、あなたのコードは呼ばれません。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>type()</code> tells what the file is by its content.</b> What its sender says of it is not to be believed."
+msgstr "<b><code>type()</code> がファイルの内容によってファイルの種類を教えます。</b> 送信者が言うことは信用してはいけません。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>keep()</code> is a part of the transaction.</b> When the command is refused, the file is not kept."
+msgstr "<b><code>keep()</code> はトランザクションの一部です。</b> コマンドが拒否された場合、ファイルは保存されません。"
+
+#. list item
+#, fuzzy
+msgid "<b>What nobody has kept in a week</b> is removed by <code>php console uploads:forget</code>: run it every day."
+msgstr "<b>誰も1週間保存しなかったもの</b> は <code>php console uploads:forget</code> によって削除されます: 毎日実行してください。"
+
+#. paragraph
+#, fuzzy
+msgid "When the row goes, let the file go in the same transaction: <code>$this-&gt;uploads-&gt;drop($task-&gt;photo)</code>. It is removed by the same command, not sooner than in an hour, for somebody may be looking at it."
+msgstr "行が消えるとき、同じトランザクションでファイルも消えさせます: <code>$this-&gt;uploads-&gt;drop($task-&gt;photo)</code>。それは同じコマンドによって削除され、1時間より早く行われません。誰かがそれを見ているかもしれないからです。"
+
+#. heading
+#, fuzzy
+msgid "In the front"
+msgstr "フロントエンドで"
+
+#. paragraph
+#, fuzzy
+msgid "The name of the file is there at once, so the command is given without waiting, and without a connection too. The file goes by itself, and the command after it. How much is there tells <code>upload: { sent, size }</code> of a waiting command in <code>sync.queue</code>. More: <a href=\"https://github.com/EugeneErg/sync-js#files\">the client</a>."
+msgstr "ファイル名はすぐにそこにあるので、コマンドは待機なしで、接続なしでも発行されます。ファイルは自動的に送られ、その後コマンドが送られます。どれだけあるかは、待機中のコマンドの <code>upload: { sent, size }</code> が <code>sync.queue</code> で教えます。さらに: <a href=\"https://github.com/EugeneErg/sync-js#files\">クライアント</a>。"
+
+#. heading
+#, fuzzy
+msgid "To show it"
+msgstr "表示するには"
+
+#. paragraph
+#, fuzzy
+msgid "Only you know who may see it, so it is an address of yours:"
+msgstr "誰がそれを見るかはあなたしか知らないので、それはあなたのアドレスです:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>give()</code> shows images, and lets a browser only save anything else: a page of a stranger opened at your domain would do all that its reader may. For a photo that all may see say <code>ForEveryone</code>, and <code>give($request, $photo, isPublic: true)</code>."
+msgstr "<code>give()</code> は画像を表示し、ブラウザにそれ以外のものを保存させるだけにします: あなたのドメインで開かれた見知らぬページは、その閲覧者ができるすべてのことを行うでしょう。誰もが見ることができる写真については <code>ForEveryone</code> とし、<code>give($request, $photo, isPublic: true)</code> としてください。"
+
+#. paragraph
+#, fuzzy
+msgid "An <code>&lt;img&gt;</code> does not send the token. So a page takes a closed photo by <code>fetch()</code> with it, and shows what has come by <code>URL.createObjectURL()</code>: see <a href=\"https://github.com/EugeneErg/skeleton/blob/main/front/src/photos.ts\"><code>photos.ts</code></a> of the skeleton. With <a href=\"./sign-in#a-header-or-a-cookie\">a cookie</a> a plain <code>&lt;img&gt;</code> is enough."
+msgstr "<code>&lt;img&gt;</code> はトークンを送信しません。そのため、ページは <code>fetch()</code> でトークンとともに非公開の写真を取得し、<code>URL.createObjectURL()</code> で届いたものを表示します: スケルトンの <a href=\"https://github.com/EugeneErg/skeleton/blob/main/front/src/photos.ts\"><code>photos.ts</code></a> をご覧ください。<a href=\"./sign-in#a-header-or-a-cookie\">クッキー</a> を使えば、単純な <code>&lt;img&gt;</code> で十分です。"
+
+#. heading
+#, fuzzy
+msgid "Smaller copies"
+msgstr "縮小コピー"
+
+#. paragraph
+#, fuzzy
+msgid "A phone takes photos of several megabytes, and a list of them is too heavy. <code>SmallerCopies</code> gives a copy that fits into a square:"
+msgstr "スマートフォンは数メガバイトの写真を撮り、そのリストは重すぎます。<code>SmallerCopies</code> は正方形に収まるコピーを提供します:"
+
+#. list item
+#, fuzzy
+msgid "<b>It is made when it is asked for first</b>, 0.2 s for a photo of 12 megapixels. Then it is a file like others, and <code>uploads:forget</code> removes it in a week; when it is asked for again, it is made again. So there is nothing to do when the photo goes."
+msgstr "<b>最初に要求されたときに作成されます</b>。12メガピクセルの写真で0.2秒です。その後、他のファイルと同じファイルとなり、<code>uploads:forget</code> が1週間で削除します。再度要求されたときに再作成されます。したがって、写真が消えたときに何もする必要はありません。"
+
+#. list item
+#, fuzzy
+msgid "<b>To strangers give copies only.</b> A phone may write into the photo where it was taken, and that may be the home of your user. In a copy there is nothing of it: <code>of($photo, 1600)</code> is good for a whole screen."
+msgstr "<b>見知らぬ人にはコピーのみを渡してください。</b> スマートフォンは写真に撮影場所を書き込むことがあり、それはあなたのユーザーの自宅かもしれません。コピーにはそのような情報は何も含まれません: <code>of($photo, 1600)</code> は画面全体に適しています。"
+
+#. list item
+#, fuzzy
+msgid "<b>Choose a few sizes yourself</b>, and do not take a number from the request: each is a work and a file."
+msgstr "<b>いくつかのサイズを自分で選んでください</b>。リクエストから数値を取得しないでください: 各サイズは作業とファイルです。"
+
+#. list item
+#, fuzzy
+msgid "<b>Ask <code>canBeOf($photo)</code> before <code>keep()</code>.</b> It is <code>false</code> for what is no image, and for one of more than 50 megapixels: unpacked, such a one takes over 220 MB, and <code>memory_limit</code> does not count them."
+msgstr "<b><code>keep()</code> の前に <code>canBeOf($photo)</code> を確認してください。</b> 画像でないものや、50メガピクセルを超えるものについては <code>false</code> です。そのようなものは展開時に220MBを超え、<code>memory_limit</code> はそれらをカウントしません。"
+
+#. paragraph
+#, fuzzy
+msgid "The copies are WebP, made by <code>ext-gd</code>. For ImageMagick, another quality or another limit bind a <code>Shrinker</code>:"
+msgstr "コピーはWebP形式で、<code>ext-gd</code> によって作成されます。ImageMagickの場合、別の品質または別の制限を持つ <code>Shrinker</code> をバインドしてください:"
+
+#. heading
+#, fuzzy
+msgid "Without sync"
+msgstr "同期なしで"
+
+#. paragraph
+#, fuzzy
+msgid "Any client of <a href=\"https://tus.io\">tus</a> brings a file to <code>/files</code>. Then your address gets its name, the <code>name</code> of its <code>Upload-Metadata</code> or the last part of its <code>Location</code>:"
+msgstr "<a href=\"https://tus.io\">tus</a> の任意のクライアントがファイルを <code>/files</code> に送信します。その後、あなたのアドレスはその名前を取得します: <code>Upload-Metadata</code> の <code>name</code> または <code>Location</code> の最後の部分です:"
+
+#. heading
+#, fuzzy
+msgid "Another storage"
+msgstr "別のストレージ"
+
+#. paragraph
+#, fuzzy
+msgid "Where the files are is a contract, <code>Bytes</code>: write a piece, read, delete. Bind a class of yours to it, and nothing else changes:"
+msgstr "ファイルがどこにあるかは契約 <code>Bytes</code> です: 断片を書き込み、読み取り、削除します。それにあなたのクラスをバインドし、他は何も変更されません:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>UPLOADS_FOLDER</code> is not needed then. <code>BytesPromises</code> of the library holds the tests for it."
+msgstr "その場合、<code>UPLOADS_FOLDER</code> は不要です。ライブラリの <code>BytesPromises</code> がそれに対するテストを保持しています。"
+
+#. heading
+#, fuzzy
+msgid "What there is not"
+msgstr "存在しないもの"
+
+#. list item
+#, fuzzy
+msgid "<b>Parts of a file</b> by <code>Range</code>: Safari does not play a video without them."
+msgstr "<b>ファイルの一部</b> は <code>Range</code> によって: Safari はそれらなしでは動画を再生しません。"
+
+#. list item
+#, fuzzy
+msgid "<b>A way past PHP</b>, straight into a cloud: every byte goes by your server. It is enough for photos, and is heavy for long videos."
+msgstr "<b>PHPを経由しない方法</b>、クラウドへ直接: すべてのバイトがあなたのサーバーを経由します。写真には十分ですが、長い動画には負荷が高いです。"

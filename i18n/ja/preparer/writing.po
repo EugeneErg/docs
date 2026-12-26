@@ -26,20 +26,10 @@ msgstr "NOT NULL でデフォルト値を持たない列は指定する必要が
 msgid "Several rows at once are <a href=\"./combining#rows-of-php\">an array as a source</a>:"
 msgstr "複数の行を一度に挿入するには、<a href=\"./combining#rows-of-php\">PHP の配列をソースとして使用</a>します："
 
-#. paragraph
-#, fuzzy
-msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
-msgstr "クエリの結果は次のようになります：<code>new InsertQuery($archive, new SelectQuery([…], $old))</code>。"
-
 #. heading
 #, fuzzy
 msgid "Insert or update"
 msgstr "挿入または更新"
-
-#. paragraph
-#, fuzzy
-msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
-msgstr "<code>$products-&gt;stock</code> はそこにある行で、<code>excluded()</code> は入らなかった行です。<code>onConflictDoNothing('id')</code> はそのままにします。文字列は PostgreSQL のように <code>ON CONFLICT (id) DO UPDATE SET …</code> と表現し、MySQL は <code>ON DUPLICATE KEY UPDATE</code> を取得します。"
 
 #. heading
 #, fuzzy
@@ -76,11 +66,6 @@ msgstr "表示してから変更"
 msgid "The same <code>Rows</code> are given to a <code>SELECT</code> and to a change:"
 msgstr "同じ <code>Rows</code> が <code>SELECT</code> と変更操作の両方に渡されます："
 
-#. paragraph
-#, fuzzy
-msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
-msgstr "<code>new DeleteQuery($orders, $old)</code> はそれらを削除します。両方の短縮形: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>。"
-
 #. heading
 #, fuzzy
 msgid "What has changed: RETURNING"
@@ -90,16 +75,6 @@ msgstr "変更内容の取得：RETURNING"
 #, fuzzy
 msgid "<code>INSERT</code> and <code>UPDATE</code> give the new values, <code>DELETE</code> what was there. MySQL has no <code>RETURNING</code>: there the rows are found, locked, changed and read, all in one transaction. The table needs a key for that."
 msgstr "<code>INSERT</code> と <code>UPDATE</code> は新しい値を返し、<code>DELETE</code> は削除前の値を返します。MySQL には <code>RETURNING</code> がありません。MySQL では、行を検索し、ロックし、変更し、読み取る処理をすべて 1 つのトランザクション内で行います。テーブルにはキーが必要です。"
-
-#. heading
-#, fuzzy
-msgid "Move rows"
-msgstr "行の移動"
-
-#. paragraph
-#, fuzzy
-msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
-msgstr "一方のステートメントで削除し、もう一方のステートメントで削除された行を挿入し、その間に瞬間はありません："
 
 #. heading
 #, fuzzy
@@ -113,5 +88,149 @@ msgstr "一方のテーブルをもう一方のテーブルに合わせます。
 
 #. paragraph
 #, fuzzy
-msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
-msgstr "MySQL には <code>MERGE</code> がありません。MySQL では 1 つのトランザクション内で複数のクエリで実現します。キーによる「挿入または更新」には <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> の方が簡潔です。"
+msgid "Rows of nothing, <code>new Rows()</code>, are one row. Of a query as many are inserted as it has, in its order: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>."
+msgstr "何もない行、<code>new Rows()</code>は1行です。クエリの場合、その順序で、持っている分だけ挿入されます: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$products-&gt;stock</code> is the row that is there, <code>$products-&gt;excluded()</code> the one that did not get in. <code>onConflictDoNothing(['id'])</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+msgstr "<code>$products-&gt;stock</code>はそこにある行、<code>$products-&gt;excluded()</code>は入らなかった行です。<code>onConflictDoNothing(['id'])</code>はそのままにします。文字列はPostgreSQLのように<code>ON CONFLICT (id) DO UPDATE SET …</code>と言い、MySQLは<code>ON DUPLICATE KEY UPDATE</code>になります。"
+
+#. paragraph
+#, fuzzy
+msgid "The first list says by which unique key the row is found: columns or expressions."
+msgstr "最初のリストは、行がどの一意キーで見つかるかを示します: 列または式です。"
+
+#. list item
+#, fuzzy
+msgid "<code>among</code> is the condition of the index itself, when it is not of every row; MySQL has no such indexes."
+msgstr "<code>among</code>は、すべての行ではない場合のインデックス自体の条件です。MySQLにはそのようなインデックスはありません。"
+
+#. list item
+#, fuzzy
+msgid "MySQL finds a row by any unique key. If it is another one, a new e-mail with the phone of somebody else, the query fails and changes nothing, as in PostgreSQL."
+msgstr "MySQLは任意の一意キーで行を見つけます。別のもの、つまり他の誰かの電話番号の新しいメールの場合、クエリは失敗し何も変更しません。PostgreSQLと同様です。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Rows</code> say which rows are changed, the array what is written. A column in it, <code>$products-&gt;price</code>, is what it was before the change, in whatever order the columns are written."
+msgstr "<code>Rows</code>はどの行が変更されるかを示し、配列は何が書き込まれるかを示します。その中の列、<code>$products-&gt;price</code>は、列がどのような順序で書かれていようと、変更前のものです。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$old-&gt;delete($orders)</code> deletes them."
+msgstr "<code>$old-&gt;delete($orders)</code>はそれらを削除します。"
+
+#. paragraph
+#, fuzzy
+msgid "In full each is a query with a list and the rows it is of: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>."
+msgstr "完全な形では、それぞれがリストとその行からなるクエリです: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A change is rows too, those it has changed. They are read as any others, by the columns of the table:"
+msgstr "変更もまた行であり、変更された行です。それらは他の行と同様に、テーブルの列によって読み取られます:"
+
+#. paragraph
+#, fuzzy
+msgid "What the row was before is <code>old()</code> of the table:"
+msgstr "行が変更前の状態は、テーブルの<code>old()</code>です:"
+
+#. paragraph
+#, fuzzy
+msgid "In a string it is <code>RETURNING old.stock AS was, stock AS now</code>. PostgreSQL has it from version 18; before it, and in MySQL, the rows are locked and read first. Of \"insert or update\" only PostgreSQL 18 tells it."
+msgstr "文字列では<code>RETURNING old.stock AS was, stock AS now</code>です。PostgreSQLはバージョン18から対応しています。それ以前およびMySQLでは、行はロックされてから最初に読み取られます。「挿入または更新」については、PostgreSQL 18のみがそれを伝えます。"
+
+#. heading
+#, fuzzy
+msgid "One change after another"
+msgstr "次々と変更する"
+
+#. paragraph
+#, fuzzy
+msgid "A change stands in <code>from()</code> as a table does. One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+msgstr "変更は<code>from()</code>にテーブルのように現れます。一方の文が削除し、もう一方が削除されたものを挿入し、その間に瞬間はありません:"
+
+#. paragraph
+#, fuzzy
+msgid "The number the database gives a row is taken the same way, for the rows that belong to it:"
+msgstr "データベースが行に与える番号は、それに属する行についても同じ方法で取得されます:"
+
+#. paragraph
+#, fuzzy
+msgid "PostgreSQL does it in one statement, <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>, MySQL in a few of one transaction."
+msgstr "PostgreSQLは1つの文で行います: <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>。MySQLは1つのトランザクション内でいくつかの文で行います。"
+
+#. heading
+#, fuzzy
+msgid "Several tables at once"
+msgstr "複数のテーブルを同時に"
+
+#. paragraph
+#, fuzzy
+msgid "An order is paid, and its goods leave the stock. One statement does both:"
+msgstr "注文が支払われ、その商品が在庫から出ます。1つの文で両方を行います:"
+
+#. list item
+#, fuzzy
+msgid "Of each table its rows among <code>$rows</code> are changed, each once: an order of two goods is one order."
+msgstr "各テーブルについて、<code>$rows</code>の中のその行がそれぞれ1回変更されます: 2つの商品の注文は1つの注文です。"
+
+#. list item
+#, fuzzy
+msgid "Every value is what it was before the statement, in whatever order the tables are named."
+msgstr "すべての値は、テーブルがどのような順序で名前付けられていようと、文の前のものです。"
+
+#. list item
+#, fuzzy
+msgid "Two different values for one row are an error of the database, not one of them by chance. Several rows are summed by <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>."
+msgstr "1つの行に対する2つの異なる値はデータベースのエラーであり、偶然の1つではありません。複数の行は<a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>で合計されます。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$rows-&gt;delete($items, $orders)</code> deletes from both, <code>DELETE i, o FROM … JOIN …</code> in a string. In MySQL the tables need a key."
+msgstr "<code>$rows-&gt;delete($items, $orders)</code>は両方から削除し、文字列では<code>DELETE i, o FROM … JOIN …</code>になります。MySQLではテーブルにキーが必要です。"
+
+#. paragraph
+#, fuzzy
+msgid "The second argument says which rows are a pair. For each row the clauses are tried from the top, the first that fits is done, and no other; a condition is the last argument: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>."
+msgstr "2番目の引数はどの行がペアかを示します。各行について、節は上から順に試され、最初に合うものが実行され、他は実行されません。条件は最後の引数です: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "When the source is a full list, what it has not is deleted or changed, and the rows changed are read as of any change:"
+msgstr "ソースが完全なリストの場合、持っていないものは削除または変更され、変更された行は他の変更と同様に読み取られます:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>whenNotMatchedBySourceDelete()</code> deletes them, <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code> in a string. With an empty source that is the whole table. A condition in the pairing does not save the others, they have no pair then; it goes into the clause: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>."
+msgstr "<code>whenNotMatchedBySourceDelete()</code>はそれらを削除し、文字列では<code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code>になります。空のソースの場合、それはテーブル全体です。ペアリングの条件は他のものを保存しません。それらにはペアがないため、条件は節に入ります: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. PostgreSQL has <code>MERGE</code> from version 15, rows without a pair in the source and the returned rows from 17. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+msgstr "MySQLには<code>MERGE</code>がなく、1つのトランザクション内の複数のクエリで構成されます。PostgreSQLはバージョン15から<code>MERGE</code>を持ち、ソースにペアのない行および返される行は17からです。「キーによる挿入または更新」については、<a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a>の方が短いです。"
+
+#, fuzzy
+#~ msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
+#~ msgstr "クエリの結果は次のようになります：<code>new InsertQuery($archive, new SelectQuery([…], $old))</code>。"
+
+#, fuzzy
+#~ msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+#~ msgstr "<code>$products-&gt;stock</code> はそこにある行で、<code>excluded()</code> は入らなかった行です。<code>onConflictDoNothing('id')</code> はそのままにします。文字列は PostgreSQL のように <code>ON CONFLICT (id) DO UPDATE SET …</code> と表現し、MySQL は <code>ON DUPLICATE KEY UPDATE</code> を取得します。"
+
+#, fuzzy
+#~ msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
+#~ msgstr "<code>new DeleteQuery($orders, $old)</code> はそれらを削除します。両方の短縮形: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>。"
+
+#, fuzzy
+#~ msgid "Move rows"
+#~ msgstr "行の移動"
+
+#, fuzzy
+#~ msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+#~ msgstr "一方のステートメントで削除し、もう一方のステートメントで削除された行を挿入し、その間に瞬間はありません："
+
+#, fuzzy
+#~ msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+#~ msgstr "MySQL には <code>MERGE</code> がありません。MySQL では 1 つのトランザクション内で複数のクエリで実現します。キーによる「挿入または更新」には <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> の方が簡潔です。"

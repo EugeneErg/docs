@@ -100,3 +100,33 @@ msgstr "接続がリクエスト間で保持される場合は、各リクエス
 #, fuzzy
 msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (in Russian)."
 msgstr "詳細：<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>、<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a>（ロシア語）。"
+
+#. heading
+#, fuzzy
+msgid "Once for a statement"
+msgstr "ステートメントごとに1回"
+
+#. paragraph
+#, fuzzy
+msgid "A trigger above is run for each row. With <code>forStatement: true</code> it is run once, and the rows are tables: a thousand of them make one change of a sum, not a thousand. PostgreSQL's."
+msgstr "上記のトリガーは各行ごとに実行されます。<code>forStatement: true</code> を指定すると1回だけ実行され、行はテーブルとして扱われます。つまり、1000行の変更が合計の1回の変更となり、1000回の変更にはなりません。PostgreSQLの機能です。"
+
+#. paragraph
+#, fuzzy
+msgid "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+msgstr "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+
+#. paragraph
+#, fuzzy
+msgid "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+msgstr "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+
+#. paragraph
+#, fuzzy
+msgid "$query = new SelectQuery($sums-&gt;all(), $sums);"
+msgstr "$query = new SelectQuery($sums-&gt;all(), $sums);"
+
+#. paragraph
+#, fuzzy
+msgid "In a string: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."
+msgstr "文字列内: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>。"

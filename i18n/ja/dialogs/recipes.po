@@ -21,35 +21,10 @@ msgstr "アンケート"
 msgid "One step for all the questions; the answers travel in it."
 msgstr "すべての質問を1つのステップで行い、回答はその中を移動します。"
 
-#. paragraph
-#, fuzzy
-msgid "The channel knows which question is next by the number of answers. A reply to the second question starts again from the second, with the first answer kept. More: <a href=\"./scenarios\">Scenarios and steps</a>."
-msgstr "チャンネルは回答の数で次の質問を知ります。2番目の質問への返信は2番目から再開され、最初の回答は保持されます。詳しくは: <a href=\"./scenarios\">シナリオとステップ</a>。"
-
 #. heading
 #, fuzzy
 msgid "Yes or no"
 msgstr "はい または いいえ"
-
-#. paragraph
-#, fuzzy
-msgid "A text is no consent: only a button counts."
-msgstr "テキストは同意とはみなされません。ボタンのみがカウントされます。"
-
-#. paragraph
-#, fuzzy
-msgid "More: <a href=\"./routing#buttons\">Buttons</a>."
-msgstr "詳しくは: <a href=\"./routing#buttons\">ボタン</a>。"
-
-#. heading
-#, fuzzy
-msgid "Ask from the application"
-msgstr "アプリケーションから質問する"
-
-#. paragraph
-#, fuzzy
-msgid "The answer comes by the webhook as any other, and <code>$outcome-&gt;dialog-&gt;context['order']</code> tells which order it is about. More: <a href=\"./routing#several-dialogs-at-once\">Several dialogs at once</a>."
-msgstr "ウェブホックから他のものと同じように回答が届き、<code>$outcome-&gt;dialog-&gt;context['order']</code> でどの注文についてかがわかります。詳しくは：<a href=\"./routing#several-dialogs-at-once\">一度に複数のダイアログ</a>。"
 
 #. heading
 #, fuzzy
@@ -58,20 +33,86 @@ msgstr "ボットによるサイトへのサインイン"
 
 #. paragraph
 #, fuzzy
-msgid "The bot asks \"Is it you?\" and the site lets the person in. <a href=\"/auths/bots\">Auths</a> checks who has answered, Dialogs leads the talk, and one class knows both: <a href=\"https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in\">the example</a>."
-msgstr "ボットが「あなたですか？」と尋ね、サイトがその人を入室させます。<a href=\"/auths/bots\">Auths</a>が誰が回答したかを確認し、Dialogsが会話を導き、両方を知っているクラスが1つあります: <a href=\"https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in\">例</a>。"
+msgid "A reply to the second question starts again from the second, with the first answer kept. More: <a href=\"./scenarios\">Scenarios and steps</a>."
+msgstr "2番目の質問への回答は、1番目の回答を保持したまま、再び2番目から始まります。詳細：<a href=\"./scenarios\">シナリオとステップ</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "\"Well, ok\" is no consent, the question is asked again. More: <a href=\"./scenarios#a-consent\">A consent</a>."
+msgstr "「まあ、いいでしょう」は同意とはみなされず、質問が再度行われます。詳細：<a href=\"./scenarios#a-consent\">同意</a>。"
 
 #. heading
 #, fuzzy
-msgid "Test a dialog"
-msgstr "ダイアログをテストする"
+msgid "Answers from a database"
+msgstr "データベースからの回答"
 
 #. paragraph
 #, fuzzy
-msgid "Give the engine a storage in memory and a channel that writes down what was said:"
-msgstr "エンジンにメモリ内のストレージと、何が話されたかを記録するチャンネルを与えます:"
+msgid "What the question needs is put into the step: <code>message()</code> does not go to the database. More: <a href=\"./messages#answers-to-choose-from\">Answers to choose from</a>."
+msgstr "質問に必要な内容はステップに記述します。<code>message()</code>はデータベースに保存されません。詳細：<a href=\"./messages#answers-to-choose-from\">選択肢としての回答</a>。"
+
+#. heading
+#, fuzzy
+msgid "Photos, as many as there are"
+msgstr "あるだけの写真"
 
 #. paragraph
 #, fuzzy
-msgid "Both are <a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support\">in the tests of the library</a>, some two hundred lines to copy."
-msgstr "両方とも<a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support\">ライブラリのテスト</a>にあり、コピーする約200行のコードです。"
+msgid "An album comes here photo by photo, and none is lost. More: <a href=\"./telegram#what-a-person-sends\">Telegram</a>."
+msgstr "アルバムは写真ごとにここに届き、一枚も失われません。詳細：<a href=\"./telegram#what-a-person-sends\">Telegram</a>。"
+
+#. heading
+#, fuzzy
+msgid "Ask a user in all their messengers"
+msgstr "ユーザーが利用するすべてのメッセンジャーで質問する"
+
+#. paragraph
+#, fuzzy
+msgid "\"Your Telegram will be detached in 7 days. Is it not you?\" goes everywhere, and one answer is enough. The answer is decided by a row of yours, in the same transaction:"
+msgstr "「あなたのTelegramは7日後に切り離されます。心当たりはありませんか？」というメッセージがすべてに送信され、一つの回答だけで十分です。回答は、同じトランザクション内のあなたの行によって決定されます。"
+
+#. paragraph
+#, fuzzy
+msgid "Do it after <code>receive()</code>, not in a listener: a listener holds the lock of one chat, and two answers at once would wait for each other. The whole scenario is <a href=\"https://github.com/EugeneErg/dialogs/tree/main/tests/Support/Detach\">in the tests of the library</a>. More: <a href=\"./time#events\">Events</a>."
+msgstr "リスナー内ではなく、<code>receive()</code>の後に行なってください。リスナーは一つのチャットのロックを保持するため、同時に2つの回答があると互いに待機状態になります。シナリオ全体は<a href=\"https://github.com/EugeneErg/dialogs/tree/main/tests/Support/Detach\">ライブラリのテスト</a>にあります。詳細：<a href=\"./time#events\">イベント</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "The bot asks \"Is it you?\" and the site lets the person in. <a href=\"/auths/bots\">Auths</a> checks who has answered, Dialogs leads the talk, and one class knows both: <a href=\"https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in\">the example</a>. More: <a href=\"./routing\">Where a message goes</a>."
+msgstr "ボットが「あなたですか？」と問いかけ、サイトがユーザーを許可します。<a href=\"/auths/bots\">Auths</a>が誰が回答したかを確認し、Dialogsが会話をリードし、一つのクラスがその両方を把握します：<a href=\"https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in\">例</a>。詳細：<a href=\"./routing\">メッセージの送信先</a>。"
+
+#, fuzzy
+#~ msgid "The channel knows which question is next by the number of answers. A reply to the second question starts again from the second, with the first answer kept. More: <a href=\"./scenarios\">Scenarios and steps</a>."
+#~ msgstr "チャンネルは回答の数で次の質問を知ります。2番目の質問への返信は2番目から再開され、最初の回答は保持されます。詳しくは: <a href=\"./scenarios\">シナリオとステップ</a>。"
+
+#, fuzzy
+#~ msgid "A text is no consent: only a button counts."
+#~ msgstr "テキストは同意とはみなされません。ボタンのみがカウントされます。"
+
+#, fuzzy
+#~ msgid "More: <a href=\"./routing#buttons\">Buttons</a>."
+#~ msgstr "詳しくは: <a href=\"./routing#buttons\">ボタン</a>。"
+
+#, fuzzy
+#~ msgid "Ask from the application"
+#~ msgstr "アプリケーションから質問する"
+
+#, fuzzy
+#~ msgid "The answer comes by the webhook as any other, and <code>$outcome-&gt;dialog-&gt;context['order']</code> tells which order it is about. More: <a href=\"./routing#several-dialogs-at-once\">Several dialogs at once</a>."
+#~ msgstr "ウェブホックから他のものと同じように回答が届き、<code>$outcome-&gt;dialog-&gt;context['order']</code> でどの注文についてかがわかります。詳しくは：<a href=\"./routing#several-dialogs-at-once\">一度に複数のダイアログ</a>。"
+
+#, fuzzy
+#~ msgid "The bot asks \"Is it you?\" and the site lets the person in. <a href=\"/auths/bots\">Auths</a> checks who has answered, Dialogs leads the talk, and one class knows both: <a href=\"https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in\">the example</a>."
+#~ msgstr "ボットが「あなたですか？」と尋ね、サイトがその人を入室させます。<a href=\"/auths/bots\">Auths</a>が誰が回答したかを確認し、Dialogsが会話を導き、両方を知っているクラスが1つあります: <a href=\"https://github.com/EugeneErg/dialogs/tree/main/examples/telegram-sign-in\">例</a>。"
+
+#, fuzzy
+#~ msgid "Test a dialog"
+#~ msgstr "ダイアログをテストする"
+
+#, fuzzy
+#~ msgid "Give the engine a storage in memory and a channel that writes down what was said:"
+#~ msgstr "エンジンにメモリ内のストレージと、何が話されたかを記録するチャンネルを与えます:"
+
+#, fuzzy
+#~ msgid "Both are <a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support\">in the tests of the library</a>, some two hundred lines to copy."
+#~ msgstr "両方とも<a href=\"https://github.com/EugeneErg/dialogs/tree/v0.2.0/tests/Support\">ライブラリのテスト</a>にあり、コピーする約200行のコードです。"

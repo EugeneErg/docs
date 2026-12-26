@@ -23,16 +23,6 @@ msgstr "JSON"
 
 #. paragraph
 #, fuzzy
-msgid "<code>get()</code> goes into JSON; <code>number()</code>, <code>bool()</code> and <code>value()</code> take a value of a type out of it:"
-msgstr "<code>get()</code> entra no JSON; <code>number()</code>, <code>bool()</code> e <code>value()</code> extraem um valor de um tipo dele:"
-
-#. paragraph
-#, fuzzy
-msgid "A value of another kind there fails, it is not NULL. The functions of the standard are there as well: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> is <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
-msgstr "Um valor de outro tipo falha, não é NULL. As funções do padrão também estão lá: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> é <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
-
-#. paragraph
-#, fuzzy
 msgid "JSON can be made of rows. An order with its items as one row:"
 msgstr "O JSON pode ser feito de linhas. Um pedido com seus itens como uma linha:"
 
@@ -115,3 +105,111 @@ msgstr "bytes, uma string em PHP; manualmente <code>Sql::bytes($body)</code>"
 #, fuzzy
 msgid "Each has a page in <a href=\"https://github.com/EugeneErg/Preparer/tree/master/docs\">the documentation of the package</a> (in Russian)."
 msgstr "Cada um tem uma página em <a href=\"https://github.com/EugeneErg/Preparer/tree/master/docs\">a documentação do pacote</a> (em russo)."
+
+#. paragraph
+#, fuzzy
+msgid "What JSON holds is described as columns are, and read as they are:"
+msgstr "O que o JSON contém é descrito como são as colunas, e lido como são:"
+
+#. paragraph
+#, fuzzy
+msgid "A member that is not there is NULL, one of another kind fails. The description says how JSON is read; what is written is not checked."
+msgstr "Um membro que não existe é NULL, um de outro tipo falha. A descrição diz como o JSON é lido; o que é escrito não é verificado."
+
+#. paragraph
+#, fuzzy
+msgid "A list of JSON is an array: one element is taken by its number, from 1, or all of them are made rows."
+msgstr "Uma lista de JSON é um array: um elemento é obtido pelo seu número, a partir de 1, ou todos são transformados em linhas."
+
+#. heading
+#, fuzzy
+msgid "Whether JSON has another in it"
+msgstr "Se o JSON contém outro nele"
+
+#. paragraph
+#, fuzzy
+msgid "In a string:"
+msgstr "Em uma string:"
+
+#. paragraph
+#, fuzzy
+msgid "Members that are not named do not matter, neither does the place in a list. The answers are PostgreSQL's in both databases."
+msgstr "Membros que não são nomeados não importam, nem a posição em uma lista. As respostas são as do PostgreSQL em ambos os bancos de dados."
+
+#. heading
+#, fuzzy
+msgid "Change a part of JSON"
+msgstr "Alterar uma parte do JSON"
+
+#. paragraph
+#, fuzzy
+msgid "<code>merge()</code> names what changes. All the rest stays as it was:"
+msgstr "<code>merge()</code> nomeia o que muda. Todo o resto permanece como estava:"
+
+#. list item
+#, fuzzy
+msgid "An array goes inside; <code>Sql::json([…])</code> and a list, <code>['a', 'b']</code>, are written whole."
+msgstr "Um array vai dentro; <code>Sql::json([…])</code> e uma lista, <code>['a', 'b']</code>, são escritos por inteiro."
+
+#. list item
+#, fuzzy
+msgid "<code>[1 =&gt; …]</code> is the first element. Which one may be counted, <code>\"{$carts-&gt;id}\" =&gt; ['price' =&gt; 6]</code>, in a string <code>data.items[id].price</code>."
+msgstr "<code>[1 =&gt; …]</code> é o primeiro elemento. Qual deles pode ser contado, <code>\"{$carts-&gt;id}\" =&gt; ['price' =&gt; 6]</code>, em uma string <code>data.items[id].price</code>."
+
+#. list item
+#, fuzzy
+msgid "A member that is not there is added, an element that is not there is an error. So are a name that is not described and a value of another kind."
+msgstr "Um membro que não existe é adicionado, um elemento que não existe é um erro. Assim são um nome que não é descrito e um valor de outro tipo."
+
+#. heading
+#, fuzzy
+msgid "Take away, count, go through"
+msgstr "Remover, contar, percorrer"
+
+#. list item
+#, fuzzy
+msgid "<code>remove('to', 'zip')</code> goes inside, <code>remove('items', 0)</code> takes an element, from 0. What is not there changes nothing. In a string it is <code>JSON_REMOVE(data, '$.to.zip')</code>."
+msgstr "<code>remove('to', 'zip')</code> vai dentro, <code>remove('items', 0)</code> remove um elemento, a partir de 0. O que não existe não altera nada. Em uma string é <code>JSON_REMOVE(data, '$.to.zip')</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>length()</code> is <code>JSON_ARRAY_LENGTH(…)</code>, <code>keys()</code> is <code>JSON_KEYS(…)</code>, <code>stripNulls()</code> is <code>JSON_STRIP_NULLS(…)</code>."
+msgstr "<code>length()</code> é <code>JSON_ARRAY_LENGTH(…)</code>, <code>keys()</code> é <code>JSON_KEYS(…)</code>, <code>stripNulls()</code> é <code>JSON_STRIP_NULLS(…)</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>length()</code> of what is no list and <code>keys()</code> of what is no object fail in both databases."
+msgstr "<code>length()</code> do que não é uma lista e <code>keys()</code> do que não é um objeto falham em ambos os bancos de dados."
+
+#. paragraph
+#, fuzzy
+msgid "When the names are not known beforehand, the members are made rows:"
+msgstr "Quando os nomes não são conhecidos previamente, os membros são transformados em linhas:"
+
+#. heading
+#, fuzzy
+msgid "JSON that is not described"
+msgstr "JSON que não é descrito"
+
+#. paragraph
+#, fuzzy
+msgid "A member is said where it is read, <code>$rooms-&gt;options-&gt;column('floor', Column::integer())</code>. The name may come from the row, a language of the user for one:"
+msgstr "Um membro é indicado onde ele é lido, <code>$rooms-&gt;options-&gt;column('floor', Column::integer())</code>. O nome pode vir da linha, o idioma do usuário para um:"
+
+#. paragraph
+#, fuzzy
+msgid "In a string a part of JSON is taken by an arrow, <code>texts -&gt; lang</code>, <code>texts -&gt; ('title_' || lang)</code>; it is JSON still. The functions of the standard are there as well: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> is <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
+msgstr "Em uma string, uma parte do JSON é obtida por uma seta, <code>texts -&gt; lang</code>, <code>texts -&gt; ('title_' || lang)</code>; ela continua sendo JSON. As funções do padrão também estão presentes: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> é <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
+
+#. heading
+#, fuzzy
+msgid "JSON of rows"
+msgstr "JSON de linhas"
+
+#, fuzzy
+#~ msgid "<code>get()</code> goes into JSON; <code>number()</code>, <code>bool()</code> and <code>value()</code> take a value of a type out of it:"
+#~ msgstr "<code>get()</code> entra no JSON; <code>number()</code>, <code>bool()</code> e <code>value()</code> extraem um valor de um tipo dele:"
+
+#, fuzzy
+#~ msgid "A value of another kind there fails, it is not NULL. The functions of the standard are there as well: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> is <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
+#~ msgstr "Um valor de outro tipo falha, não é NULL. As funções do padrão também estão lá: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> é <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."

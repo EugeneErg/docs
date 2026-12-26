@@ -11,51 +11,6 @@ msgstr ""
 msgid "Storage"
 msgstr "Armazenamento"
 
-#. paragraph
-#, fuzzy
-msgid "<code>DialogStorageInterface</code> keeps dialogs, <code>OutboxStorageInterface</code> gives messages to senders. One class can be both; they use the same tables."
-msgstr "<code>DialogStorageInterface</code> mantém diálogos, <code>OutboxStorageInterface</code> fornece mensagens para remetentes. Uma classe pode ser ambas; elas usam as mesmas tabelas."
-
-#. table cell
-#, fuzzy
-msgid "Table"
-msgstr "Tabela"
-
-#. table cell
-#, fuzzy
-msgid "What it has"
-msgstr "O que tem"
-
-#. table cell
-#, fuzzy
-msgid "messages"
-msgstr "mensagens"
-
-#. table cell
-#, fuzzy
-msgid "channel, address, id: those handled already, unique"
-msgstr "canal, endereço, id: aqueles já tratados, únicos"
-
-#. table cell
-#, fuzzy
-msgid "dialogs"
-msgstr "diálogos"
-
-#. table cell
-#, fuzzy
-msgid "id, chat, scenario, context, status, question, result, times"
-msgstr "id, chat, cenário, contexto, status, pergunta, resultado, vezes"
-
-#. table cell
-#, fuzzy
-msgid "outgoing"
-msgstr "saída"
-
-#. table cell
-#, fuzzy
-msgid "id, chat, dialog, scenario, step, data, reply to, leased until, id in the messenger, done at"
-msgstr "id, chat, diálogo, cenário, etapa, dados, resposta para, alugado até, id no mensageiro, concluído em"
-
 #. heading
 #, fuzzy
 msgid "What the engine relies on"
@@ -65,16 +20,6 @@ msgstr "Do que o mecanismo depende"
 #, fuzzy
 msgid "<b><code>atomically()</code></b> is a transaction with a lock of the chat. In PostgreSQL:"
 msgstr "<b><code>atomically()</code></b> é uma transação com um bloqueio do chat. No PostgreSQL:"
-
-#. list item
-#, fuzzy
-msgid "<b><code>remember()</code></b> is true for one of two requests only:"
-msgstr "<b><code>remember()</code></b> é verdadeiro para apenas uma de duas requisições:"
-
-#. list item
-#, fuzzy
-msgid "<b><code>findActive()</code></b> has the last changed dialog first. Order by a number that grows with every change: two changes in one second are common."
-msgstr "<b><code>findActive()</code></b> tem o diálogo alterado por último primeiro. Ordena por um número que cresce a cada mudança: duas mudanças em um segundo são comuns."
 
 #. list item
 #, fuzzy
@@ -88,30 +33,128 @@ msgstr "Verificando os seus"
 
 #. paragraph
 #, fuzzy
-msgid "Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:"
-msgstr "Desde a 0.2 a biblioteca tem os testes do que um armazenamento promete, como uma trait para PHPUnit:"
+msgid "The library has no storage of its own, only contracts and tests for them:"
+msgstr "A biblioteca não possui armazenamento próprio, apenas contratos e testes para eles:"
+
+#. table cell
+#, fuzzy
+msgid "dialogs, messages, events, invitations"
+msgstr "diálogos, mensagens, eventos, convites"
+
+#. table cell
+#, fuzzy
+msgid "gives messages to those who send them"
+msgstr "envia mensagens para quem as envia"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./privacy\">deletes</a> what is no longer needed; the engine never calls it"
+msgstr "<a href=\"./privacy\">deleta</a> o que não é mais necessário; o mecanismo nunca a chama"
 
 #. paragraph
 #, fuzzy
-msgid "The lock of a chat it cannot check, as that takes two processes: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">the test of the example</a> runs eight over the same messages."
-msgstr "O bloqueio de um chat que não pode verificar, pois isso leva dois processos: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">o teste do exemplo</a> executa oito sobre as mesmas mensagens."
+msgid "One class can be all three. States and messages are JSON strings, a storage does not look into them."
+msgstr "Uma classe pode ser as três. Estados e mensagens são strings JSON, um armazenamento não as inspeciona."
+
+#. paragraph
+#, fuzzy
+msgid "When the database gives up because of a conflict, try again inside: an exception that comes out counts as a failure of the event."
+msgstr "Quando o banco de dados desiste devido a um conflito, tente novamente dentro: uma exceção que sai conta como uma falha do evento."
+
+#. list item
+#, fuzzy
+msgid "<b><code>countFailure()</code></b> is outside of it: the count must outlive the rollback."
+msgstr "<b><code>countFailure()</code></b> está fora dele: a contagem deve sobreviver ao rollback."
+
+#. list item
+#, fuzzy
+msgid "<b><code>findActive()</code></b> has the last saved dialog first. Order by a number that grows with every change: two changes in one moment are common."
+msgstr "<b><code>findActive()</code></b> tem o último diálogo salvo primeiro. Ordene por um número que cresce a cada mudança: duas mudanças no mesmo momento são comuns."
+
+#. list item
+#, fuzzy
+msgid "<b><code>takeInvitation()</code></b> gives an invitation to one, though two may ask from two chats, where the lock of a chat does not help: <code>DELETE … RETURNING *</code>."
+msgstr "<b><code>takeInvitation()</code></b> dá um convite para um, embora dois possam pedir de dois chats, onde o bloqueio de um chat não ajuda: <code>DELETE … RETURNING *</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>StoragePromises</code> is a trait for PHPUnit with all of it, also with four processes at the same moment (they need <code>pcntl</code> and <code>posix</code>):"
+msgstr "<code>StoragePromises</code> é um trait para PHPUnit com tudo isso, também com quatro processos ao mesmo tempo (eles precisam de <code>pcntl</code> e <code>posix</code>):"
 
 #. heading
 #, fuzzy
-msgid "One to copy"
-msgstr "Um para copiar"
+msgid "One to look at"
+msgstr "Um para olhar"
 
 #. paragraph
 #, fuzzy
-msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages."
-msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implementa ambos. O SQLite tem um escritor por vez, o que é mais rígido do que o necessário e suficiente para um bot pequeno; seu teste executa oito processos sobre as mesmas mensagens."
+msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot. With another database lock the chat, and let <code>StoragePromises</code> tell what is missing."
+msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> do exemplo. O SQLite tem um escritor por vez, o que é mais rígido do que o necessário e suficiente para um bot pequeno. Com outro banco de dados, bloqueie o chat e deixe o <code>StoragePromises</code> dizer o que está faltando."
 
-#. heading
 #, fuzzy
-msgid "Cleaning"
-msgstr "Limpeza"
+#~ msgid "<code>DialogStorageInterface</code> keeps dialogs, <code>OutboxStorageInterface</code> gives messages to senders. One class can be both; they use the same tables."
+#~ msgstr "<code>DialogStorageInterface</code> mantém diálogos, <code>OutboxStorageInterface</code> fornece mensagens para remetentes. Uma classe pode ser ambas; elas usam as mesmas tabelas."
 
-#. paragraph
 #, fuzzy
-msgid "Messages handled need to be kept for as long as the messenger may repeat them, a few days. Sent messages are needed while their dialog is active: replies find it by them."
-msgstr "Mensagens tratadas precisam ser mantidas pelo tempo que o mensageiro possa repeti-las, alguns dias. Mensagens enviadas são necessárias enquanto seu diálogo estiver ativo: respostas o encontram por elas."
+#~ msgid "Table"
+#~ msgstr "Tabela"
+
+#, fuzzy
+#~ msgid "What it has"
+#~ msgstr "O que tem"
+
+#, fuzzy
+#~ msgid "messages"
+#~ msgstr "mensagens"
+
+#, fuzzy
+#~ msgid "channel, address, id: those handled already, unique"
+#~ msgstr "canal, endereço, id: aqueles já tratados, únicos"
+
+#, fuzzy
+#~ msgid "dialogs"
+#~ msgstr "diálogos"
+
+#, fuzzy
+#~ msgid "id, chat, scenario, context, status, question, result, times"
+#~ msgstr "id, chat, cenário, contexto, status, pergunta, resultado, vezes"
+
+#, fuzzy
+#~ msgid "outgoing"
+#~ msgstr "saída"
+
+#, fuzzy
+#~ msgid "id, chat, dialog, scenario, step, data, reply to, leased until, id in the messenger, done at"
+#~ msgstr "id, chat, diálogo, cenário, etapa, dados, resposta para, alugado até, id no mensageiro, concluído em"
+
+#, fuzzy
+#~ msgid "<b><code>remember()</code></b> is true for one of two requests only:"
+#~ msgstr "<b><code>remember()</code></b> é verdadeiro para apenas uma de duas requisições:"
+
+#, fuzzy
+#~ msgid "<b><code>findActive()</code></b> has the last changed dialog first. Order by a number that grows with every change: two changes in one second are common."
+#~ msgstr "<b><code>findActive()</code></b> tem o diálogo alterado por último primeiro. Ordena por um número que cresce a cada mudança: duas mudanças em um segundo são comuns."
+
+#, fuzzy
+#~ msgid "Since 0.2 the library has the tests of what a storage promises, as a trait for PHPUnit:"
+#~ msgstr "Desde a 0.2 a biblioteca tem os testes do que um armazenamento promete, como uma trait para PHPUnit:"
+
+#, fuzzy
+#~ msgid "The lock of a chat it cannot check, as that takes two processes: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">the test of the example</a> runs eight over the same messages."
+#~ msgstr "O bloqueio de um chat que não pode verificar, pois isso leva dois processos: <a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/tests/SignInTest.php\">o teste do exemplo</a> executa oito sobre as mesmas mensagens."
+
+#, fuzzy
+#~ msgid "One to copy"
+#~ msgstr "Um para copiar"
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implements both. SQLite has one writer at a time, which is stricter than needed and enough for a small bot; its test runs eight processes over the same messages."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> implementa ambos. O SQLite tem um escritor por vez, o que é mais rígido do que o necessário e suficiente para um bot pequeno; seu teste executa oito processos sobre as mesmas mensagens."
+
+#, fuzzy
+#~ msgid "Cleaning"
+#~ msgstr "Limpeza"
+
+#, fuzzy
+#~ msgid "Messages handled need to be kept for as long as the messenger may repeat them, a few days. Sent messages are needed while their dialog is active: replies find it by them."
+#~ msgstr "Mensagens tratadas precisam ser mantidas pelo tempo que o mensageiro possa repeti-las, alguns dias. Mensagens enviadas são necessárias enquanto seu diálogo estiver ativo: respostas o encontram por elas."

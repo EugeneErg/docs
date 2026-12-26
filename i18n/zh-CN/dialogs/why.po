@@ -11,41 +11,6 @@ msgstr ""
 msgid "Why a library for dialogs"
 msgstr "为什么需要对话库"
 
-#. paragraph
-#, fuzzy
-msgid "A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second; the messenger repeats a webhook; the process dies after the state was saved and before the question was sent. Each of them is a small thing, and each breaks a bot that keeps \"the current step\" in a cache."
-msgstr "一个只回答一条消息的机器人是一个函数。一个需要问两个问题的机器人必须在两次请求之间记住是谁被问了什么。然后，一个人再次回答第一个问题，点击昨天的按钮，在一秒钟内发送两条消息；信使重复一个 webhook；进程在状态保存后、问题发送前死亡。每件事都是小事，但每件事都会破坏一个将“当前步骤”保存在缓存中的机器人。"
-
-#. paragraph
-#, fuzzy
-msgid "With Dialogs you write the talk:"
-msgstr "使用 Dialogs，你这样编写对话："
-
-#. list item
-#, fuzzy
-msgid "<b>The state is a value, not a script in the middle.</b> What is stored is the <a href=\"./scenarios\">name of a step and its data</a> as JSON, not a serialized object or closure: a new version of your code reads it."
-msgstr "<b>状态是一个值，而不是中间的脚本。</b> 存储的是 <a href=\"./scenarios\">步骤名称及其数据</a> 作为 JSON，而不是序列化的对象或闭包：你代码的新版本可以读取它。"
-
-#. list item
-#, fuzzy
-msgid "<b>Every message has one place to go.</b> <a href=\"./routing\">Six rules in a fixed order</a>: a repeated one, a command, a reply, the current dialog, a fallback, nowhere."
-msgstr "<b>每条消息都有一个固定的去处。</b> <a href=\"./routing\">按固定顺序的六条规则</a>：重复的消息、命令、回复、当前对话、回退、无处。"
-
-#. list item
-#, fuzzy
-msgid "<b>Saved first, sent after.</b> The dialog and <a href=\"./channels\">what it says</a> are written in one transaction."
-msgstr "<b>先保存，后发送。</b> 对话和 <a href=\"./channels\">它所说的内容</a> 在同一个事务中写入。"
-
-#. list item
-#, fuzzy
-msgid "<b>One chat, one at a time.</b> The <a href=\"./storage\">storage</a> holds a lock of the chat, so two quick messages do not start two dialogs."
-msgstr "<b>一个聊天，一次一个。</b> <a href=\"./storage\">存储</a> 持有聊天的锁，因此两条快速消息不会启动两个对话。"
-
-#. list item
-#, fuzzy
-msgid "<b>You can test a talk without a messenger.</b> Give it a storage in memory and a channel that writes down what was said."
-msgstr "<b>无需信使即可测试对话。</b> 为它提供一个内存存储和一个记录所说内容的通道。"
-
 #. heading
 #, fuzzy
 msgid "When not to use it"
@@ -73,5 +38,87 @@ msgstr "<b>公司的长期流程，</b> 包含人员、截止日期和审批：<
 
 #. paragraph
 #, fuzzy
-msgid "How it differs from conversations in bot frameworks: <a href=\"/dialogs/comparison\">Comparison</a>."
-msgstr "它与机器人框架中的对话有何不同：<a href=\"/dialogs/comparison\">对比</a>。"
+msgid "A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second, or says nothing at all. The messenger repeats a webhook. The process dies after the state was saved and before the question was sent. You deploy a version where the step is gone, and four hundred people stand on it. Each of these is a small thing, and each breaks a bot that keeps \"the current step\" in a cache."
+msgstr "一个只回答一条消息的机器人是一个函数。一个要问两个问题的机器人必须在两次请求之间记住，是谁问了什么。然后一个人再次回答第一个问题，点击昨天的按钮，一秒钟内写两条消息，或者什么都不说。信使重复一个 webhook。进程在状态保存后、问题发送前死亡。你部署了一个去掉该步骤的版本，四百人站在它上面。这些每一件都是小事，但每一件都会破坏一个将“当前步骤”保存在缓存中的机器人。"
+
+#. paragraph
+#, fuzzy
+msgid "With Dialogs you write only the talk:"
+msgstr "使用 Dialogs，你只需编写对话内容："
+
+#. list item
+#, fuzzy
+msgid "<b>The scheme cannot lie.</b> It is read <a href=\"./scenarios\">from the types of the methods</a>, there is no second list of transitions to forget. PHPStan checks them as any other code."
+msgstr "<b>方案不会撒谎。</b> 它是从 <a href=\"./scenarios\">方法的类型</a> 中读取的，没有第二个转换列表会被遗忘。PHPStan 会像检查其他代码一样检查它们。"
+
+#. list item
+#, fuzzy
+msgid "<b>Saved first, sent after.</b> The answer, the new step and <a href=\"./channels\">what is said</a> are one transaction; the messages of a chat are handled one after another."
+msgstr "<b>先保存，后发送。</b> 回答、新步骤和 <a href=\"./channels\">所说的内容</a> 是一个事务；聊天中的消息是逐一处理的。"
+
+#. list item
+#, fuzzy
+msgid "<b>Time is a part of the talk.</b> <a href=\"./time\">Silence, a payment, a message that has not come</a> are answers like the others: a method for each."
+msgstr "<b>时间是对话的一部分。</b> <a href=\"./time\">沉默、付款、未到达的消息</a> 都是和其他回答一样的回答：每个都有一个方法。"
+
+#. list item
+#, fuzzy
+msgid "<b>A new version reads old dialogs.</b> What is stored is the name of a step and its data. <a href=\"./versions\">A test</a> fails before you deploy a version that cannot read them."
+msgstr "<b>新版本读取旧对话。</b> 存储的是步骤的名称及其数据。<a href=\"./versions\">测试</a> 会在你部署无法读取它们的版本之前失败。"
+
+#. list item
+#, fuzzy
+msgid "<b>You see it before people do.</b> <a href=\"./testing\">Explorer</a> presses every button and tells what it has found, a model can play a person in a hurry."
+msgstr "<b>你在人们之前看到它。</b> <a href=\"./testing\">探索者</a> 按下每个按钮并告诉你它发现了什么，模型可以扮演一个匆忙的人。"
+
+#. list item
+#, fuzzy
+msgid "<b>A model helps to understand, not to decide.</b> \"The bigger one\" becomes <a href=\"./ai\">an answer of your list</a>, or nothing."
+msgstr "<b>模型有助于理解，而非决策。</b> “更大的那个”变成了 <a href=\"./ai\">你列表中的一个回答</a>，或者什么都不是。"
+
+#. list item
+#, fuzzy
+msgid "<b>You want storages, commands and middleware ready.</b> <a href=\"https://github.com/chatflowphp/core\">ChatFlow</a> is an engine of the same kind with all of them; <a href=\"/dialogs/comparison\">what differs</a>."
+msgstr "<b>你需要现成的存储、命令和中间件。</b> <a href=\"https://github.com/chatflowphp/core\">ChatFlow</a> 是同类引擎，拥有所有这些；<a href=\"/dialogs/comparison\">不同之处</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b>Many messengers must work today.</b> Here only Telegram is ready, and a channel for another is yours to write. <a href=\"https://github.com/bootdesk/chat-sdk-core\">Chat SDK for PHP</a> and <a href=\"https://botman.io/\">BotMan</a> have adapters."
+msgstr "<b>许多信使必须今天就能工作。</b> 这里只有 Telegram 已准备好，另一个信使的通道需要你自己编写。<a href=\"https://github.com/bootdesk/chat-sdk-core\">适用于 PHP 的 Chat SDK</a> 和 <a href=\"https://botman.io/\">BotMan</a> 有适配器。"
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from the conversations of bot frameworks: <a href=\"/dialogs/comparison\">Comparison</a>."
+msgstr "它与机器人框架的对话有何不同：<a href=\"/dialogs/comparison\">对比</a>。"
+
+#, fuzzy
+#~ msgid "A bot that answers one message is a function. A bot that asks two questions has to remember, between two requests, who was asked what. Then a person answers the first question again, presses a button of yesterday, writes two messages in a second; the messenger repeats a webhook; the process dies after the state was saved and before the question was sent. Each of them is a small thing, and each breaks a bot that keeps \"the current step\" in a cache."
+#~ msgstr "一个只回答一条消息的机器人是一个函数。一个需要问两个问题的机器人必须在两次请求之间记住是谁被问了什么。然后，一个人再次回答第一个问题，点击昨天的按钮，在一秒钟内发送两条消息；信使重复一个 webhook；进程在状态保存后、问题发送前死亡。每件事都是小事，但每件事都会破坏一个将“当前步骤”保存在缓存中的机器人。"
+
+#, fuzzy
+#~ msgid "With Dialogs you write the talk:"
+#~ msgstr "使用 Dialogs，你这样编写对话："
+
+#, fuzzy
+#~ msgid "<b>The state is a value, not a script in the middle.</b> What is stored is the <a href=\"./scenarios\">name of a step and its data</a> as JSON, not a serialized object or closure: a new version of your code reads it."
+#~ msgstr "<b>状态是一个值，而不是中间的脚本。</b> 存储的是 <a href=\"./scenarios\">步骤名称及其数据</a> 作为 JSON，而不是序列化的对象或闭包：你代码的新版本可以读取它。"
+
+#, fuzzy
+#~ msgid "<b>Every message has one place to go.</b> <a href=\"./routing\">Six rules in a fixed order</a>: a repeated one, a command, a reply, the current dialog, a fallback, nowhere."
+#~ msgstr "<b>每条消息都有一个固定的去处。</b> <a href=\"./routing\">按固定顺序的六条规则</a>：重复的消息、命令、回复、当前对话、回退、无处。"
+
+#, fuzzy
+#~ msgid "<b>Saved first, sent after.</b> The dialog and <a href=\"./channels\">what it says</a> are written in one transaction."
+#~ msgstr "<b>先保存，后发送。</b> 对话和 <a href=\"./channels\">它所说的内容</a> 在同一个事务中写入。"
+
+#, fuzzy
+#~ msgid "<b>One chat, one at a time.</b> The <a href=\"./storage\">storage</a> holds a lock of the chat, so two quick messages do not start two dialogs."
+#~ msgstr "<b>一个聊天，一次一个。</b> <a href=\"./storage\">存储</a> 持有聊天的锁，因此两条快速消息不会启动两个对话。"
+
+#, fuzzy
+#~ msgid "<b>You can test a talk without a messenger.</b> Give it a storage in memory and a channel that writes down what was said."
+#~ msgstr "<b>无需信使即可测试对话。</b> 为它提供一个内存存储和一个记录所说内容的通道。"
+
+#, fuzzy
+#~ msgid "How it differs from conversations in bot frameworks: <a href=\"/dialogs/comparison\">Comparison</a>."
+#~ msgstr "它与机器人框架中的对话有何不同：<a href=\"/dialogs/comparison\">对比</a>。"

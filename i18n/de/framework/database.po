@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. heading
+#, fuzzy
+msgid "The database"
+msgstr "Die Datenbank"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DatabaseModule</code> gives one <code>Connection</code> to PostgreSQL or MySQL 8.0, opened when it is needed first. Queries are objects of <a href=\"/preparer/\">Preparer</a>, the same for both."
+msgstr "<code>DatabaseModule</code> stellt eine <code>Connection</code> zu PostgreSQL oder MySQL 8.0 bereit, die beim ersten Bedarf geöffnet wird. Abfragen sind Objekte von <a href=\"/preparer/\">Preparer</a>, gleich für beide."
+
+#. paragraph
+#, fuzzy
+msgid "With <code>class:</code> the rows are objects, built by the names of the constructor and <a href=\"/preparer/objects\">checked by Assert</a>. Without it they are arrays."
+msgstr "Mit <code>class:</code> sind die Zeilen Objekte, die anhand der Namen des Konstruktors erstellt und <a href=\"/preparer/objects\">von Assert geprüft</a> werden. Ohne es sind sie Arrays."
+
+#. paragraph
+#, fuzzy
+msgid "It is not an ORM: nothing is loaded later, and an object is not saved back. So a module has a contract, <code>Tasks</code>, and one class that knows its tables."
+msgstr "Es ist kein ORM: nichts wird später geladen, und ein Objekt wird nicht zurückgespeichert. Ein Modul hat daher einen Vertrag, <code>Tasks</code>, und eine Klasse, die seine Tabellen kennt."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Transaktionen"
+
+#. paragraph
+#, fuzzy
+msgid "The connection is one for all the modules, so what they do inside is done together: the rows, the job, the journal of sync. A command of sync is in a transaction already."
+msgstr "Die Verbindung ist für alle Module dieselbe, sodass alles, was sie darin tun, zusammen geschieht: die Zeilen, der Job, das Synchronisationsjournal. Ein Synchronisationsbefehl befindet sich bereits in einer Transaktion."
+
+#. heading
+#, fuzzy
+msgid "Migrations"
+msgstr "Migrationen"
+
+#. paragraph
+#, fuzzy
+msgid "All of them stay in the list, the old ones too, in the order they are to be done. Those of the modules this one uses are done before, because its tables may refer to theirs. A migration takes services in its constructor, and describes the table by itself, not by the class the code reads with: that one will change."
+msgstr "Alle bleiben in der Liste, auch die alten, in der Reihenfolge, in der sie ausgeführt werden sollen. Die der Module, die dieses verwendet, werden zuerst ausgeführt, da seine Tabellen auf deren Tabellen verweisen können. Eine Migration übernimmt Dienste in ihrem Konstruktor und beschreibt die Tabelle selbst, nicht anhand der Klasse, mit der der Code liest: diese wird sich ändern."
+
+#. table cell
+#, fuzzy
+msgid "does what is not done yet"
+msgstr "tut, was noch nicht getan ist"
+
+#. table cell
+#, fuzzy
+msgid "tells what is done"
+msgstr "sagt, was getan ist"
+
+#. table cell
+#, fuzzy
+msgid "writes down as done what the database has already: for a base that is older than the application"
+msgstr "schreibt als getan auf, was die Datenbank bereits hat: für eine Basis, die älter ist als die Anwendung"
+
+#. table cell
+#, fuzzy
+msgid "tells about a step that was interrupted; <code>--done=false</code> to do it again"
+msgstr "berichtet über einen unterbrochenen Schritt; <code>--done=false</code>, um ihn erneut auszuführen"
+
+#. paragraph
+#, fuzzy
+msgid "MySQL does not undo a changed table, so a migration that broke in the middle is not begun again blindly: you look, and tell what is there. The rest is in <a href=\"https://github.com/EugeneErg/migrations\">the library</a>."
+msgstr "MySQL macht eine geänderte Tabelle nicht rückgängig, sodass eine Migration, die in der Mitte abgebrochen ist, nicht blind erneut begonnen wird: Sie schauen nach und sagen, was vorhanden ist. Der Rest ist in <a href=\"https://github.com/EugeneErg/migrations\">der Bibliothek</a>."
+
+#. heading
+#, fuzzy
+msgid "Another connection"
+msgstr "Eine andere Verbindung"
+
+#. paragraph
+#, fuzzy
+msgid "Bind and share <code>Connection</code> in a module of yours instead of <code>DatabaseModule</code>. The ready modules take whatever is shared. To make the objects of the rows in another way, bind and share <code>RowMapper</code> only."
+msgstr "Binden und teilen Sie <code>Connection</code> in einem eigenen Modul anstelle von <code>DatabaseModule</code>. Die fertigen Module nehmen, was geteilt wird. Um die Objekte der Zeilen auf andere Weise zu erstellen, binden und teilen Sie nur <code>RowMapper</code>."

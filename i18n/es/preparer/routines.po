@@ -100,3 +100,33 @@ msgstr "Si las conexiones se mantienen entre solicitudes, configúrelo al inicio
 #, fuzzy
 msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (in Russian)."
 msgstr "Más: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (en ruso)."
+
+#. heading
+#, fuzzy
+msgid "Once for a statement"
+msgstr "Una vez por sentencia"
+
+#. paragraph
+#, fuzzy
+msgid "A trigger above is run for each row. With <code>forStatement: true</code> it is run once, and the rows are tables: a thousand of them make one change of a sum, not a thousand. PostgreSQL's."
+msgstr "Un disparador superior se ejecuta para cada fila. Con <code>forStatement: true</code> se ejecuta una vez, y las filas son tablas: mil de ellas hacen un cambio de una suma, no mil. De PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+msgstr "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+
+#. paragraph
+#, fuzzy
+msgid "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+msgstr "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+
+#. paragraph
+#, fuzzy
+msgid "$query = new SelectQuery($sums-&gt;all(), $sums);"
+msgstr "$query = new SelectQuery($sums-&gt;all(), $sums);"
+
+#. paragraph
+#, fuzzy
+msgid "In a string: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."
+msgstr "En una cadena: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."

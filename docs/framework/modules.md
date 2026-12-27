@@ -12,7 +12,7 @@ final class TasksModule implements Module
         $module->bind(Tasks::class, TasksInDatabase::class);
         $module->share(Tasks::class);
         $module->sync(TaskSync::class);
-        $module->route('GET', '/health', Health::class, new ForEveryone());
+        $module->route('GET', '/rates', ShowRates::class, new ForEveryone());
         $module->command(ForgetTasks::class);
         $module->jobs(ForgetOldTasks::class);
         $module->migrations(CreateTasks::class);

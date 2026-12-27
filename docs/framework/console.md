@@ -53,6 +53,7 @@ What a command may take and say: [assert-console](https://github.com/EugeneErg/a
 | `migrate`, `migrate:status`, `migrate:assume`, `migrate:settle` | [the database](./database#migrations) |
 | `sync:schema`, `sync:forget` | [data for the front](./sync#the-schema) |
 | `jobs:work`, `jobs:failed`, `jobs:retry`, `jobs:forget` | [the background](./jobs) |
+| `health` | [does the site work](./deploying#does-it-work) |
 | `sign-in:forget` | [signing in](./sign-in#what-to-remember) |
 
 `php console` lists those that your modules bring. The list, the help and `check` work without the settings: a command's services are made when it is run.

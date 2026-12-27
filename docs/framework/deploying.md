@@ -20,6 +20,49 @@ Every day, for what you have:
 37 4 * * *  php /srv/shop/console uploads:forget
 ```
 
+## Does it work
+
+```php
+new App(
+    // ...
+    new HealthModule(),
+);
+```
+
+`GET /health` answers 200 while the site works and 503 while it does not, for the service that watches it. Anybody may open it, so it says nothing else. What is wrong is in the log, and on the server:
+
+```bash
+php console health                # exits with 1 when the site does not work
+```
+
+| What is asked | When it is not well |
+| --- | --- |
+| The database | it does not answer, or a migration is not done |
+| [The background](./jobs) | a job could be taken more than ten minutes ago, and nobody has done it; `new JobsModule(lateAfter: 60)` says otherwise |
+| [The files](./files) | one cannot be written, read and removed |
+
+Only the modules you have are asked. Jobs that have failed for good are told by the console, and the site is well with them.
+
+A check of your own is a class that a module names:
+
+```php
+$module->health(PostWorks::class);
+
+final readonly class PostWorks implements HealthCheck
+{
+    public function __construct(private Post $post) {}
+
+    public function check(): ?string
+    {
+        $this->post->ping(); // any exception means that the site does not work
+
+        return $this->post->balance() > 100 ? null : 'The money for letters is running out.'; // it works, but look at it
+    }
+}
+```
+
+Name only that without which the site is of no use: a server that answers 503 may be taken out of work.
+
 ## In CI
 
 ```bash

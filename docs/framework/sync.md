@@ -31,7 +31,7 @@ It is a view for the front and not a row of the table: what is not here is not s
 #[Read('tasks', TaskView::class)]
 public function tasks(Page $page, Context $context): Slice
 {
-    $owner = $context->account->id ?? throw new Denied('Sign in to see your tasks.');
+    $owner = $context->signedIn()->id;
     $context->follow("tasks of {$owner}");
     $tasks = $this->tasks->take($owner, $page->size + 1, self::cursor($page->after), self::cursor($page->until));
 
@@ -39,7 +39,7 @@ public function tasks(Page $page, Context $context): Slice
 }
 ```
 
-`follow()` names a topic. When a command says that the topic has changed, those who follow it ask again. Who asks is in `$context->account`; `null` is a guest.
+`follow()` names a topic. When a command says that the topic has changed, those who follow it ask again. `signedIn()` is who asks. A read is closed to a guest until its method says so: [who may](./sign-in#who-may).
 
 ## A command
 

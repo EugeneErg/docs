@@ -101,12 +101,44 @@ $session->owner;                                   // the id of the user
 #[Read('orders', OrderView::class)]
 public function orders(Context $context): array    // in sync
 {
-    $user = $context->account?->id;                // null is a guest
+    $user = $context->signedIn()->id;
     // …
 }
 ```
 
-A guest gives no commands: sync answers him with 401. A read he may ask, and you decide what he sees.
+## Who may
+
+A route says who may open it, or it cannot be made. Sync is closed to a guest until a method opens itself:
+
+```php
+#[Read('news', NewsView::class), ForGuests]        // $context->account is null for a guest
+```
+
+It is so for `#[Read]`, `#[Lookup]` and `#[ListOf]`, each for itself: the front may ask for a record by its key without any list. What you forget to mark is refused, and is not seen by everybody. Commands are never for a guest.
+
+What only some of the users may do is a `Right`, one class for sync and for the routes:
+
+```php
+final readonly class Moderator implements Right
+{
+    public function __construct(private Staff $staff) {}
+
+    public function has(Account $account): bool
+    {
+        return $this->staff->isModerator($account->id);
+    }
+}
+```
+
+```php
+#[Command('hideReview'), Needs(Moderator::class)]
+$module->route('GET', '/reports', Reports::class, new Having(Moderator::class));   // 401 or 403 to the others
+```
+
+- **It is asked for at every request**, so a right taken away does not work at once.
+- **`php console check` tells** a right that cannot be made, and one of another module that is not shared.
+- **Whether a record is his is not a right.** Take his records only, `WHERE owner = :id`: one query, and nothing changes between the question and the answer.
+- **There is no table of roles**: where they are kept is up to you.
 
 To tell sync more than the id, the roles for example, bind and share `Accounts` of your own.
 
@@ -117,6 +149,7 @@ An address looks for the token in one place, and its access says where:
 | | |
 |---|---|
 | `SignedIn` | `Authorization: Bearer …`, for any client |
+| `new Having(Moderator::class)` | as `SignedIn`, and he must have [the right](#who-may); `by: SignedInByCookie::class` looks into the cookie |
 | `SignedInByCookie` | a cookie that the scripts of a page do not see. `new SignInByCodeModule(isByCookie: true)` writes it, and a route of your own by `$this->cookie->write($response, $started)`, with `SessionCookie $cookie` |
 
 Sync has one place too, the header. For the cookie bind and share `TokenSource`:

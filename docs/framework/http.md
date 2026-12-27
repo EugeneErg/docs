@@ -10,13 +10,15 @@ $module->route('GET', '/rates', ShowRates::class, new ForEveryone());
 The handler is a class of PSR-15, with its services in the constructor:
 
 ```php
-final readonly class Health implements RequestHandlerInterface
+final readonly class ShowRates implements RequestHandlerInterface
 {
-    public function __construct(private ResponseFactoryInterface $responses) {}
+    public function __construct(private Rates $rates, private ResponseFactoryInterface $responses, private StreamFactoryInterface $streams) {}
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        return $this->responses->createResponse(204);
+        return $this->responses->createResponse()
+            ->withHeader('Content-Type', 'text/csv')
+            ->withBody($this->streams->createStream($this->rates->csv()));
     }
 }
 ```

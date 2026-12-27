@@ -7,7 +7,7 @@ composer create-project eugene-erg/skeleton shop
 cd shop
 docker compose up -d --wait     # PostgreSQL and Centrifugo; or name your own in .env
 php console migrate
-composer serve                  # http://127.0.0.1:8000/health answers 204
+composer serve                  # http://127.0.0.1:8000/health answers {"status":"ok"}
 ```
 
 PHP 8.3 or newer with `gd` and `pdo_pgsql`, or `pdo_mysql` for MySQL 8.0. To put the framework into something that exists already: `composer require eugene-erg/framework`.
@@ -19,7 +19,7 @@ Until 1.0 a minor version may change what is public.
 | | |
 |---|---|
 | `app.php` | the list of the modules, the only place where the application is put together |
-| `src/Site` | what is of the whole site: how the input is checked, `/health` |
+| `src/Site` | what is of the whole site: how the input is checked |
 | `src/Live` | how the open pages learn at once that something has changed |
 | `src/Tasks` | an example: a module with data for the front, a table, a command, a job |
 | `public/index.php`, `console` | the two entries |

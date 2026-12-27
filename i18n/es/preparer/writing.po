@@ -26,20 +26,10 @@ msgstr "Una columna que sea NOT NULL y no tenga valor predeterminado debe propor
 msgid "Several rows at once are <a href=\"./combining#rows-of-php\">an array as a source</a>:"
 msgstr "Varias filas a la vez son <a href=\"./combining#rows-of-php\">un array como origen</a>:"
 
-#. paragraph
-#, fuzzy
-msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
-msgstr "Y lo que devuelve una consulta: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
-
 #. heading
 #, fuzzy
 msgid "Insert or update"
 msgstr "Insertar o actualizar"
-
-#. paragraph
-#, fuzzy
-msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
-msgstr "<code>$products-&gt;stock</code> es la fila que está ahí, <code>excluded()</code> la que no entró. <code>onConflictDoNothing('id')</code> lo deja como estaba. Una cadena lo dice como PostgreSQL, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL obtiene <code>ON DUPLICATE KEY UPDATE</code>."
 
 #. heading
 #, fuzzy
@@ -76,11 +66,6 @@ msgstr "Mostrar, luego cambiar"
 msgid "The same <code>Rows</code> are given to a <code>SELECT</code> and to a change:"
 msgstr "Los mismos <code>Rows</code> se entregan a un <code>SELECT</code> y a un cambio:"
 
-#. paragraph
-#, fuzzy
-msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
-msgstr "<code>new DeleteQuery($orders, $old)</code> los elimina. La forma corta de ambos: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
-
 #. heading
 #, fuzzy
 msgid "What has changed: RETURNING"
@@ -90,16 +75,6 @@ msgstr "Lo que ha cambiado: RETURNING"
 #, fuzzy
 msgid "<code>INSERT</code> and <code>UPDATE</code> give the new values, <code>DELETE</code> what was there. MySQL has no <code>RETURNING</code>: there the rows are found, locked, changed and read, all in one transaction. The table needs a key for that."
 msgstr "<code>INSERT</code> y <code>UPDATE</code> devuelven los nuevos valores, <code>DELETE</code> lo que había. MySQL no tiene <code>RETURNING</code>: allí las filas se encuentran, bloquean, cambian y leen, todo en una transacción. La tabla necesita una clave para ello."
-
-#. heading
-#, fuzzy
-msgid "Move rows"
-msgstr "Mover filas"
-
-#. paragraph
-#, fuzzy
-msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
-msgstr "Una sentencia elimina, la otra inserta lo eliminado, y no hay momento entre ellas:"
 
 #. heading
 #, fuzzy
@@ -113,5 +88,149 @@ msgstr "Una tabla se pone al día con otra: lo que está en ambas se actualiza o
 
 #. paragraph
 #, fuzzy
-msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
-msgstr "MySQL no tiene <code>MERGE</code>; allí se compone de varias consultas de una transacción. Para \"insertar o actualizar\" por una clave <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> es más corto."
+msgid "Rows of nothing, <code>new Rows()</code>, are one row. Of a query as many are inserted as it has, in its order: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>."
+msgstr "Filas de nada, <code>new Rows()</code>, son una fila. De una consulta se insertan tantas como tenga, en su orden: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$products-&gt;stock</code> is the row that is there, <code>$products-&gt;excluded()</code> the one that did not get in. <code>onConflictDoNothing(['id'])</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+msgstr "<code>$products-&gt;stock</code> es la fila que está, <code>$products-&gt;excluded()</code> la que no entró. <code>onConflictDoNothing(['id'])</code> la deja como estaba. Una cadena lo dice como PostgreSQL, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL obtiene <code>ON DUPLICATE KEY UPDATE</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The first list says by which unique key the row is found: columns or expressions."
+msgstr "La primera lista dice por qué clave única se encuentra la fila: columnas o expresiones."
+
+#. list item
+#, fuzzy
+msgid "<code>among</code> is the condition of the index itself, when it is not of every row; MySQL has no such indexes."
+msgstr "<code>among</code> es la condición del índice en sí, cuando no es de cada fila; MySQL no tiene tales índices."
+
+#. list item
+#, fuzzy
+msgid "MySQL finds a row by any unique key. If it is another one, a new e-mail with the phone of somebody else, the query fails and changes nothing, as in PostgreSQL."
+msgstr "MySQL encuentra una fila por cualquier clave única. Si es otra, un nuevo correo con el teléfono de otra persona, la consulta falla y no cambia nada, como en PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Rows</code> say which rows are changed, the array what is written. A column in it, <code>$products-&gt;price</code>, is what it was before the change, in whatever order the columns are written."
+msgstr "<code>Rows</code> dicen qué filas se cambian, el array qué se escribe. Una columna en él, <code>$products-&gt;price</code>, es lo que era antes del cambio, en cualquier orden en que se escriban las columnas."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$old-&gt;delete($orders)</code> deletes them."
+msgstr "<code>$old-&gt;delete($orders)</code> las borra."
+
+#. paragraph
+#, fuzzy
+msgid "In full each is a query with a list and the rows it is of: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>."
+msgstr "En su totalidad cada una es una consulta con una lista y las filas de las que consta: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A change is rows too, those it has changed. They are read as any others, by the columns of the table:"
+msgstr "Un cambio son filas también, aquellas que ha cambiado. Se leen como las demás, por las columnas de la tabla:"
+
+#. paragraph
+#, fuzzy
+msgid "What the row was before is <code>old()</code> of the table:"
+msgstr "Lo que era la fila antes es <code>old()</code> de la tabla:"
+
+#. paragraph
+#, fuzzy
+msgid "In a string it is <code>RETURNING old.stock AS was, stock AS now</code>. PostgreSQL has it from version 18; before it, and in MySQL, the rows are locked and read first. Of \"insert or update\" only PostgreSQL 18 tells it."
+msgstr "En un string es <code>RETURNING old.stock AS was, stock AS now</code>. PostgreSQL lo tiene desde la versión 18; antes de ella, y en MySQL, las filas se bloquean y se leen primero. De \"insertar o actualizar\" solo PostgreSQL 18 lo dice."
+
+#. heading
+#, fuzzy
+msgid "One change after another"
+msgstr "Un cambio tras otro"
+
+#. paragraph
+#, fuzzy
+msgid "A change stands in <code>from()</code> as a table does. One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+msgstr "Un cambio se sitúa en <code>from()</code> como una tabla. Una sentencia borra, la otra inserta lo que se borró, y no hay momento entre ellas:"
+
+#. paragraph
+#, fuzzy
+msgid "The number the database gives a row is taken the same way, for the rows that belong to it:"
+msgstr "El número que la base de datos da a una fila se toma de la misma manera, para las filas que le pertenecen:"
+
+#. paragraph
+#, fuzzy
+msgid "PostgreSQL does it in one statement, <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>, MySQL in a few of one transaction."
+msgstr "PostgreSQL lo hace en una sentencia, <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>, MySQL en varias de una transacción."
+
+#. heading
+#, fuzzy
+msgid "Several tables at once"
+msgstr "Varias tablas a la vez"
+
+#. paragraph
+#, fuzzy
+msgid "An order is paid, and its goods leave the stock. One statement does both:"
+msgstr "Un pedido se paga, y sus productos salen del stock. Una sentencia hace ambas cosas:"
+
+#. list item
+#, fuzzy
+msgid "Of each table its rows among <code>$rows</code> are changed, each once: an order of two goods is one order."
+msgstr "De cada tabla sus filas entre <code>$rows</code> se cambian, cada una una vez: un pedido de dos productos es un pedido."
+
+#. list item
+#, fuzzy
+msgid "Every value is what it was before the statement, in whatever order the tables are named."
+msgstr "Cada valor es lo que era antes de la sentencia, en cualquier orden en que se nombren las tablas."
+
+#. list item
+#, fuzzy
+msgid "Two different values for one row are an error of the database, not one of them by chance. Several rows are summed by <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>."
+msgstr "Dos valores diferentes para una fila son un error de la base de datos, no uno de ellos por casualidad. Varias filas se suman por <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$rows-&gt;delete($items, $orders)</code> deletes from both, <code>DELETE i, o FROM … JOIN …</code> in a string. In MySQL the tables need a key."
+msgstr "<code>$rows-&gt;delete($items, $orders)</code> borra de ambas, <code>DELETE i, o FROM … JOIN …</code> en una cadena. En MySQL las tablas necesitan una clave."
+
+#. paragraph
+#, fuzzy
+msgid "The second argument says which rows are a pair. For each row the clauses are tried from the top, the first that fits is done, and no other; a condition is the last argument: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>."
+msgstr "El segundo argumento dice qué filas son un par. Para cada fila se prueban las cláusulas de arriba abajo, la primera que encaja se ejecuta, y ninguna otra; una condición es el último argumento: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>."
+
+#. paragraph
+#, fuzzy
+msgid "When the source is a full list, what it has not is deleted or changed, and the rows changed are read as of any change:"
+msgstr "Cuando el origen es una lista completa, lo que no tiene se borra o cambia, y las filas cambiadas se leen como de cualquier cambio:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>whenNotMatchedBySourceDelete()</code> deletes them, <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code> in a string. With an empty source that is the whole table. A condition in the pairing does not save the others, they have no pair then; it goes into the clause: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>."
+msgstr "<code>whenNotMatchedBySourceDelete()</code> las borra, <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code> en una cadena. Con un origen vacío es toda la tabla. Una condición en el emparejamiento no salva a las demás, no tienen par entonces; va en la cláusula: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>."
+
+#. paragraph
+#, fuzzy
+msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. PostgreSQL has <code>MERGE</code> from version 15, rows without a pair in the source and the returned rows from 17. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+msgstr "MySQL no tiene <code>MERGE</code>; se compone de varias consultas de una transacción allí. PostgreSQL tiene <code>MERGE</code> desde la versión 15, filas sin par en el origen y las filas devueltas desde la 17. Para \"insertar o actualizar\" por una clave <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> es más corto."
+
+#, fuzzy
+#~ msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
+#~ msgstr "Y lo que devuelve una consulta: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
+
+#, fuzzy
+#~ msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+#~ msgstr "<code>$products-&gt;stock</code> es la fila que está ahí, <code>excluded()</code> la que no entró. <code>onConflictDoNothing('id')</code> lo deja como estaba. Una cadena lo dice como PostgreSQL, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL obtiene <code>ON DUPLICATE KEY UPDATE</code>."
+
+#, fuzzy
+#~ msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
+#~ msgstr "<code>new DeleteQuery($orders, $old)</code> los elimina. La forma corta de ambos: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
+
+#, fuzzy
+#~ msgid "Move rows"
+#~ msgstr "Mover filas"
+
+#, fuzzy
+#~ msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+#~ msgstr "Una sentencia elimina, la otra inserta lo eliminado, y no hay momento entre ellas:"
+
+#, fuzzy
+#~ msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+#~ msgstr "MySQL no tiene <code>MERGE</code>; allí se compone de varias consultas de una transacción. Para \"insertar o actualizar\" por una clave <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> es más corto."

@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Data for the front"
+msgstr "Данные для интерфейса"
+
+#. paragraph
+#, fuzzy
+msgid "The back gives an API, and the front takes what it needs from it by <a href=\"/standards/sync/\">sync</a>. You write what may be read and what may be done; which fields, how many records and when to ask again the front decides."
+msgstr "Бэкенд предоставляет API, а фронтенд забирает из него необходимое через <a href=\"/standards/sync/\">синхронизацию</a>. Вы пишете, что можно читать и что можно делать; какие поля, сколько записей и когда снова спрашивать — решает фронтенд."
+
+#. paragraph
+#, fuzzy
+msgid "The module names the classes. They are answered under <code>/sync/</code>, whatever module they are of, and there is not a single route to write."
+msgstr "Модуль называет классы. Они отвечают по <code>/sync/</code>, независимо от модуля, и нет ни одного маршрута для записи."
+
+#. heading
+#, fuzzy
+msgid "A record"
+msgstr "Запись"
+
+#. paragraph
+#, fuzzy
+msgid "It is a view for the front and not a row of the table: what is not here is not seen. By <code>#[Version]</code> the server knows that somebody else has changed the record since this user saw it."
+msgstr "Это представление для фронтенда, а не строка таблицы: чего здесь нет, того не видно. По <code>#[Version]</code> сервер знает, что кто-то другой изменил запись с тех пор, как этот пользователь её увидел."
+
+#. heading
+#, fuzzy
+msgid "A read"
+msgstr "Чтение"
+
+#. paragraph
+#, fuzzy
+msgid "<code>follow()</code> names a topic. When a command says that the topic has changed, those who follow it ask again. Who asks is in <code>$context-&gt;account</code>; <code>null</code> is a guest."
+msgstr "<code>follow()</code> называет тему. Когда команда говорит, что тема изменилась, те, кто на неё подписан, спрашивают снова. Кто спрашивает, находится в <code>$context-&gt;account</code>; <code>null</code> — это гость."
+
+#. heading
+#, fuzzy
+msgid "A command"
+msgstr "Команда"
+
+#. paragraph
+#, fuzzy
+msgid "A command is a transaction, together with its place in the journal: sent twice by a bad connection, it is done once. A guest gives no commands."
+msgstr "Команда — это транзакция вместе с её местом в журнале: отправленная дважды из-за плохого соединения, она выполняется один раз. Гость не даёт команд."
+
+#. list item
+#, fuzzy
+msgid "<b>It may begin again</b>, when what it has read was changed meanwhile: up to five times. So it changes only the database. What is for the world outside, a letter or a payment, is ordered as <a href=\"./jobs\">a job</a>, or left to <code>$context-&gt;afterwards()</code>."
+msgstr "<b>Может начаться снова</b>, если то, что она прочитала, изменилось тем временем: до пяти раз. Поэтому она меняет только базу данных. То, что предназначено для внешнего мира, письмо или платёж, оформляется как <a href=\"./jobs\">задача</a>, или передаётся в <code>$context-&gt;afterwards()</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>On MySQL it locks what it reads</b>: those who work with the same records wait for each other. Read there no more than it needs."
+msgstr "<b>В MySQL она блокирует то, что читает</b>: те, кто работает с одними и теми же записями, ждут друг друга. Читайте там не больше, чем нужно."
+
+#. list item
+#, fuzzy
+msgid "<b>To refuse</b>, throw <code>Rejected('no_place', 'Tell the address or the point.')</code>: the front takes the change back and shows why."
+msgstr "<b>Чтобы отказать</b>, выбросьте <code>Rejected('no_place', 'Tell the address or the point.')</code>: фронтенд откатит изменения и покажет причину."
+
+#. heading
+#, fuzzy
+msgid "Changes at once"
+msgstr "Изменения сразу"
+
+#. paragraph
+#, fuzzy
+msgid "The front asks by itself every minute. To let it know at once, a module names by what it is told:"
+msgstr "Фронтенд спрашивает сам каждую минуту. Чтобы узнать сразу, модуль называет, по чему ему сообщают:"
+
+#. paragraph
+#, fuzzy
+msgid "The skeleton has one, by <a href=\"https://centrifugal.dev\">Centrifugo</a>, and <code>docker compose up</code> starts it: open the page in two windows, and what is done in one is seen in the other. With the commands there is nothing more to do, <code>$context-&gt;changed()</code> is enough. What is changed by a job, the console or an address of your own says it itself:"
+msgstr "Скелет имеет один, через <a href=\"https://centrifugal.dev\">Centrifugo</a>, и <code>docker compose up</code> запускает его: откройте страницу в двух окнах, и то, что сделано в одном, видно в другом. С командами больше ничего делать не нужно, <code>$context-&gt;changed()</code> достаточно. То, что изменено задачей, консолью или своим адресом, говорит само:"
+
+#. list item
+#, fuzzy
+msgid "<b>Say it after the transaction.</b> Who hears it reads at once, and would read what was before. Said inside of one, it goes nowhere, and the log tells of it."
+msgstr "<b>Скажите это после транзакции.</b> Кто слышит, читает сразу, и прочитал бы то, что было до. Сказанное внутри одной транзакции никуда не уходит, и лог об этом сообщает."
+
+#. list item
+#, fuzzy
+msgid "<b>It carries no data</b>, only \"read again\". Everybody reads by his own rights."
+msgstr "<b>Она не несет данных</b>, только «прочитать снова». Каждый читает по своим правам."
+
+#. list item
+#, fuzzy
+msgid "<b>It may be lost</b>, and nothing breaks: the front reads again by time all the same. So it is not for messages to people."
+msgstr "<b>Она может быть потеряна</b>, и ничего не ломается: фронтенд всё равно читает снова по времени. Поэтому это не для сообщений людям."
+
+#. list item
+#, fuzzy
+msgid "<b>Who says it does not know who listens and by what.</b> For one more way write a <code>SignalSender</code> and name it: each signal goes by all of them. One that has failed is told to the log, and the others go on."
+msgstr "<b>Кто говорит, не знает, кто слушает и каким образом.</b> Для ещё одного способа напишите <code>SignalSender</code> и назовите его: каждый сигнал проходит через все из них. Один, который не удался, сообщается в лог, а остальные продолжают."
+
+#. paragraph
+#, fuzzy
+msgid "In the front it is one line, and the rest of the page does not know of it:"
+msgstr "Во фронтенде это одна строка, и остальная страница об этом не знает:"
+
+#. heading
+#, fuzzy
+msgid "The rules of the arguments"
+msgstr "Правила аргументов"
+
+#. paragraph
+#, fuzzy
+msgid "They are the attributes of <a href=\"/assert/\">Assert</a>, once the module of the site says so:"
+msgstr "Это атрибуты <a href=\"/assert/\">Assert</a>, как только модуль сайта так скажет:"
+
+#. paragraph
+#, fuzzy
+msgid "The skeleton has it already. Without it only the types are checked."
+msgstr "Скелет уже имеет его. Без него проверяются только типы."
+
+#. heading
+#, fuzzy
+msgid "The schema"
+msgstr "Схема"
+
+#. paragraph
+#, fuzzy
+msgid "It writes <code>sync.schema.json</code>: the types, the reads and the commands, with the rules of the arguments and the first paragraphs of your comments. Keep it in the repository. The front makes its types of it:"
+msgstr "Она пишет <code>sync.schema.json</code>: типы, чтения и команды, с правилами аргументов и первыми абзацами ваших комментариев. Храните его в репозитории. Фронтенд делает свои типы из него:"
+
+#. paragraph
+#, fuzzy
+msgid "The client is not on npm yet, so it is taken from its release. A page that uses it is in <a href=\"https://github.com/EugeneErg/skeleton/tree/main/front\">the skeleton</a>."
+msgstr "Клиент ещё не на npm, поэтому он берётся из его релиза. Страница, которая его использует, находится в <a href=\"https://github.com/EugeneErg/skeleton/tree/main/front\">скелете</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>What would break a front that is out there is not written</b>: a field that is gone, a rule that is stricter. The command tells what it is; <code>--accept</code> says that you mean it."
+msgstr "<b>То, что могло бы сломать существующий фронтенд, не пишется</b>: исчезшее поле, более строгое правило. Команда говорит, что это такое; <code>--accept</code> означает, что вы это имеете в виду."
+
+#. list item
+#, fuzzy
+msgid "<b>In CI</b>, <code>php console sync:schema --check</code> fails when the file is behind the code."
+msgstr "<b>В CI</b>, <code>php console sync:schema --check</code> завершается с ошибкой, когда файл отстаёт от кода."
+
+#. heading
+#, fuzzy
+msgid "Every day"
+msgstr "Каждый день"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php console sync:forget</code> removes what need not be remembered. A command is remembered for 30 days; <code>--days</code> says otherwise."
+msgstr "<code>php console sync:forget</code> удаляет то, что не нужно помнить. Команда запоминается на 30 дней; <code>--days</code> говорит иначе."

@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "The database"
+msgstr "База данных"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DatabaseModule</code> gives one <code>Connection</code> to PostgreSQL or MySQL 8.0, opened when it is needed first. Queries are objects of <a href=\"/preparer/\">Preparer</a>, the same for both."
+msgstr "<code>DatabaseModule</code> даёт одно <code>Connection</code> к PostgreSQL или MySQL 8.0, открываемое при первом обращении. Запросы — объекты <a href=\"/preparer/\">Preparer</a>, одинаковые для обоих."
+
+#. paragraph
+#, fuzzy
+msgid "With <code>class:</code> the rows are objects, built by the names of the constructor and <a href=\"/preparer/objects\">checked by Assert</a>. Without it they are arrays."
+msgstr "С <code>class:</code> строки — объекты, создаваемые по именам конструктора и <a href=\"/preparer/objects\">проверяемые через Assert</a>. Без него — массивы."
+
+#. paragraph
+#, fuzzy
+msgid "It is not an ORM: nothing is loaded later, and an object is not saved back. So a module has a contract, <code>Tasks</code>, and one class that knows its tables."
+msgstr "Это не ORM: ничего не загружается позже, и объект не сохраняется обратно. Поэтому у модуля есть контракт <code>Tasks</code> и один класс, знающий его таблицы."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Транзакции"
+
+#. paragraph
+#, fuzzy
+msgid "The connection is one for all the modules, so what they do inside is done together: the rows, the job, the journal of sync. A command of sync is in a transaction already."
+msgstr "Соединение одно на все модули, поэтому то, что они делают внутри, выполняется вместе: строки, задача, журнал синхронизации. Команда синхронизации уже находится в транзакции."
+
+#. heading
+#, fuzzy
+msgid "Migrations"
+msgstr "Миграции"
+
+#. paragraph
+#, fuzzy
+msgid "All of them stay in the list, the old ones too, in the order they are to be done. Those of the modules this one uses are done before, because its tables may refer to theirs. A migration takes services in its constructor, and describes the table by itself, not by the class the code reads with: that one will change."
+msgstr "Все они остаются в списке, в том числе старые, в порядке их выполнения. Те, что относятся к используемым модулям, выполняются первыми, так как их таблицы могут ссылаться на чужие. Миграция принимает сервисы в конструкторе и описывает таблицу сама, а не через класс, которым код читает данные: тот изменится."
+
+#. table cell
+#, fuzzy
+msgid "does what is not done yet"
+msgstr "делает то, что ещё не сделано"
+
+#. table cell
+#, fuzzy
+msgid "tells what is done"
+msgstr "сообщает, что сделано"
+
+#. table cell
+#, fuzzy
+msgid "writes down as done what the database has already: for a base that is older than the application"
+msgstr "записывает как сделанное то, что уже есть в базе: для базы, старше приложения"
+
+#. table cell
+#, fuzzy
+msgid "tells about a step that was interrupted; <code>--done=false</code> to do it again"
+msgstr "сообщает о прерванном шаге; <code>--done=false</code> для повторного выполнения"
+
+#. paragraph
+#, fuzzy
+msgid "MySQL does not undo a changed table, so a migration that broke in the middle is not begun again blindly: you look, and tell what is there. The rest is in <a href=\"https://github.com/EugeneErg/migrations\">the library</a>."
+msgstr "MySQL не отменяет изменённую таблицу, поэтому миграция, прерванная на полпути, не начинается заново слепо: вы смотрите и говорите, что там есть. Остальное — в <a href=\"https://github.com/EugeneErg/migrations\">библиотеке</a>."
+
+#. heading
+#, fuzzy
+msgid "Another connection"
+msgstr "Другое соединение"
+
+#. paragraph
+#, fuzzy
+msgid "Bind and share <code>Connection</code> in a module of yours instead of <code>DatabaseModule</code>. The ready modules take whatever is shared. To make the objects of the rows in another way, bind and share <code>RowMapper</code> only."
+msgstr "Привяжите и разделяйте <code>Connection</code> в своём модуле вместо <code>DatabaseModule</code>. Готовые модули берут то, что разделяется. Чтобы создавать объекты строк по-другому, привяжите и разделяйте только <code>RowMapper</code>."

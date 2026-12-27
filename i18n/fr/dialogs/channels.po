@@ -11,35 +11,10 @@ msgstr ""
 msgid "Channels and delivery"
 msgstr "Canaux et livraison"
 
-#. paragraph
-#, fuzzy
-msgid "A channel makes a message out of a step and sends it. All the texts are here."
-msgstr "Un canal crée un message à partir d'une étape et l'envoie. Tous les textes sont ici."
-
-#. paragraph
-#, fuzzy
-msgid "It returns the id of the message in the messenger: by it a reply finds its question."
-msgstr "Il retourne l'identifiant du message dans le messager : grâce à lui, une réponse retrouve sa question."
-
 #. heading
 #, fuzzy
 msgid "Saved first, sent after"
 msgstr "Enregistré d'abord, envoyé après"
-
-#. paragraph
-#, fuzzy
-msgid "<code>Engine</code> sends nothing. It writes the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
-msgstr "<code>Engine</code> n'envoie rien. Il écrit le message dans la transaction du dialogue, et <code>Outbox</code> l'envoie :"
-
-#. list item
-#, fuzzy
-msgid "<b>The network fails:</b> the exception reaches you, the message is sent again after a minute, and the later ones of the chat wait for it."
-msgstr "<b>Le réseau échoue :</b> l'exception vous parvient, le message est renvoyé après une minute, et les suivants de l'attente le patientent."
-
-#. list item
-#, fuzzy
-msgid "<b><code>UndeliverableException</code>:</b> the message is given up, the rest go on."
-msgstr "<b><code>UndeliverableException</code> :</b> le message est abandonné, les autres continuent."
 
 #. list item
 #, fuzzy
@@ -61,12 +36,225 @@ msgstr "Plusieurs messagers"
 msgid "The name is that of <code>Chat::$channel</code>. Scenarios do not change."
 msgstr "Le nom est celui de <code>Chat::$channel</code>. Les scénarios ne changent pas."
 
-#. heading
+#. paragraph
 #, fuzzy
-msgid "Before <code>receive()</code>"
-msgstr "Avant <code>receive()</code>"
+msgid "A channel sends to one messenger. For <a href=\"./telegram\">Telegram</a> there is one ready, for others write yours. It knows nothing of what is said:"
+msgstr "Un canal envoie à un seul messager. Pour <a href=\"./telegram\">Telegram</a>, il en existe un tout prêt, pour les autres, écrivez le vôtre. Il ne sait rien de ce qui est dit :"
 
 #. paragraph
 #, fuzzy
-msgid "Check that the webhook comes from the messenger. The library believes what you give it."
-msgstr "Vérifiez que le webhook provient du messager. La bibliothèque croit ce que vous lui donnez."
+msgid "An <code>Outgoing</code> is exactly one message of the messenger, already within its limits."
+msgstr "Un <code>Outgoing</code> est exactement un message du messager, déjà dans ses limites."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Sent</code></b> has the id of the message: by it a reply finds its question."
+msgstr "<b><code>Sent</code></b> possède l'identifiant du message : grâce à lui, une réponse retrouve sa question."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Later</code></b>: the messenger asks to wait. Other chats do not wait."
+msgstr "<b><code>Later</code></b> : le messager demande d'attendre. Les autres discussions n'attendent pas."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Rejected</code></b>: there is no sense to try again. The scenario <a href=\"./time#a-question-that-has-not-come\">is told</a>."
+msgstr "<b><code>Rejected</code></b> : il n'a aucun sens de réessayer. Le scénario <a href=\"./time#a-question-that-has-not-come\">est raconté</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>An exception</b>: nobody knows whether it has come. It is sent again, for a day."
+msgstr "<b>Une exception</b> : personne ne sait si elle est arrivée. Elle est renvoyée, pendant un jour."
+
+#. paragraph
+#, fuzzy
+msgid "A channel for <a href=\"./telegram\">Telegram</a> is a package of its own."
+msgstr "Un canal pour <a href=\"./telegram\">Telegram</a> est un package à part entière."
+
+#. heading
+#, fuzzy
+msgid "What comes from a messenger"
+msgstr "Ce qui vient d'un messager"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReceiverInterface</code> reads a webhook into events. One request may bring several:"
+msgstr "<code>ReceiverInterface</code> lit un webhook en événements. Une requête peut en apporter plusieurs :"
+
+#. paragraph
+#, fuzzy
+msgid "A press of a button has <code>button</code>, the mark the channel was given, and no <code>messageId</code>. A mark is at most 29 bytes and cannot be guessed."
+msgstr "Un appui sur un bouton possède <code>button</code>, la marque que le canal a reçue, et aucun <code>messageId</code>. Une marque fait au plus 29 octets et ne peut pas être devinée."
+
+#. paragraph
+#, fuzzy
+msgid "Check that it is the messenger who has sent the request, and throw <code>ForgedRequestException</code> if it is not: the library believes what you give it."
+msgstr "Vérifiez que c'est bien le messager qui a envoyé la requête, et levez <code>ForgedRequestException</code> sinon : la bibliothèque croit ce que vous lui donnez."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Engine</code> sends nothing. It saves the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+msgstr "<code>Engine</code> n'envoie rien. Il enregistre le message dans la transaction du dialogue, et <code>Outbox</code> l'envoie :"
+
+#. list item
+#, fuzzy
+msgid "<b>The network fails:</b> the message goes again after a minute, and the later ones of the chat wait for it. Other chats do not. The exceptions are in <code>Delivery::$exceptions</code>, for a log."
+msgstr "<b>Le réseau échoue :</b> le message est renvoyé après une minute, et les suivants de la discussion l'attendent. Les autres discussions ne le font pas. Les exceptions sont dans <code>Delivery::$exceptions</code>, pour un journal."
+
+#. list item
+#, fuzzy
+msgid "<b>It fails in the middle of a long text:</b> the parts that have gone are not sent again."
+msgstr "<b>Il échoue au milieu d'un long texte :</b> les parties déjà envoyées ne sont pas renvoyées."
+
+#. heading
+#, fuzzy
+msgid "A scenario that fails"
+msgstr "Un scénario qui échoue"
+
+#. paragraph
+#, fuzzy
+msgid "A method throws: all is rolled back, <code>receive()</code> throws too, and the messenger repeats the webhook. After the third failure the event is put aside with <code>OutcomeStatus::Failed</code> and the last exception, so that one bad message does not lock the bot for ever. The dialog stays on its question."
+msgstr "Une méthode lève une exception : tout est annulé, <code>receive()</code> lève aussi, et le messager répète le webhook. Après le troisième échec, l'événement est mis de côté avec <code>OutcomeStatus::Failed</code> et la dernière exception, afin qu'un mauvais message ne bloque pas le bot pour toujours. Le dialogue reste sur sa question."
+
+#. heading
+#, fuzzy
+msgid "What to look at"
+msgstr "Ce qu'il faut regarder"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing of it is thrown, so write it to a log yourself:"
+msgstr "Rien n'est levé, alors écrivez-le vous-même dans un journal :"
+
+#. table cell
+#, fuzzy
+msgid "it will be tried again by itself"
+msgstr "il sera réessayé tout seul"
+
+#. table cell
+#, fuzzy
+msgid "pairs of a message and a <code>Rejected</code>: it will never come to the person, and <code>Rejected::$details</code> says why"
+msgstr "paires d'un message et d'un <code>Rejected</code> : il n'arrivera jamais à la personne, et <code>Rejected::$details</code> dit pourquoi"
+
+#. table cell
+#, fuzzy
+msgid "the event was put aside, or a model has failed"
+msgstr "l'événement a été mis de côté, ou un modèle a échoué"
+
+#. paragraph
+#, fuzzy
+msgid "What is thrown has <code>DialogsExceptionInterface</code>:"
+msgstr "Ce qui est levé possède <code>DialogsExceptionInterface</code> :"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "Exception"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Quand"
+
+#. table cell
+#, fuzzy
+msgid "What to do"
+msgstr "Que faire"
+
+#. table cell
+#, fuzzy
+msgid "<code>Scenarios</code> is created"
+msgstr "<code>Scenarios</code> est créé"
+
+#. table cell
+#, fuzzy
+msgid "correct the scenarios: all mistakes are in the text"
+msgstr "corrigez les scénarios : toutes les erreurs sont dans le texte"
+
+#. table cell
+#, fuzzy
+msgid "a question has a button no method takes"
+msgstr "une question a un bouton qu'aucune méthode ne prend"
+
+#. table cell
+#, fuzzy
+msgid "add a method, or take the button away"
+msgstr "ajoutez une méthode, ou retirez le bouton"
+
+#. table cell
+#, fuzzy
+msgid "the data of a step, a start or a result cannot be stored or read"
+msgstr "les données d'une étape, d'un début ou d'un résultat ne peuvent pas être stockées ou lues"
+
+#. table cell
+#, fuzzy
+msgid "see <a href=\"./versions\">Changing a scenario</a>"
+msgstr "voir <a href=\"./versions\">Changing a scenario</a>"
+
+#. table cell
+#, fuzzy
+msgid "there is no class for a start or for a stored name"
+msgstr "il n'y a pas de classe pour un début ou pour un nom stocké"
+
+#. table cell
+#, fuzzy
+msgid "add the scenario to <code>Scenarios</code>, or name the old one in <code>was</code>"
+msgstr "ajoutez le scénario à <code>Scenarios</code>, ou nommez l'ancien dans <code>was</code>"
+
+#. table cell
+#, fuzzy
+msgid "scenarios pass a person to each other without end"
+msgstr "les scénarios se passent une personne l'un à l'autre sans fin"
+
+#. table cell
+#, fuzzy
+msgid "break the circle"
+msgstr "brisez le cercle"
+
+#. table cell
+#, fuzzy
+msgid "<code>Outbox</code> has no channel with the name of <code>Chat::$channel</code>"
+msgstr "<code>Outbox</code> n'a pas de canal avec le nom de <code>Chat::$channel</code>"
+
+#. table cell
+#, fuzzy
+msgid "add it"
+msgstr "ajoutez-le"
+
+#. table cell
+#, fuzzy
+msgid "a receiver does not trust a request"
+msgstr "un récepteur ne fait pas confiance à une requête"
+
+#. table cell
+#, fuzzy
+msgid "answer 403"
+msgstr "répondez 403"
+
+#, fuzzy
+#~ msgid "A channel makes a message out of a step and sends it. All the texts are here."
+#~ msgstr "Un canal crée un message à partir d'une étape et l'envoie. Tous les textes sont ici."
+
+#, fuzzy
+#~ msgid "It returns the id of the message in the messenger: by it a reply finds its question."
+#~ msgstr "Il retourne l'identifiant du message dans le messager : grâce à lui, une réponse retrouve sa question."
+
+#, fuzzy
+#~ msgid "<code>Engine</code> sends nothing. It writes the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+#~ msgstr "<code>Engine</code> n'envoie rien. Il écrit le message dans la transaction du dialogue, et <code>Outbox</code> l'envoie :"
+
+#, fuzzy
+#~ msgid "<b>The network fails:</b> the exception reaches you, the message is sent again after a minute, and the later ones of the chat wait for it."
+#~ msgstr "<b>Le réseau échoue :</b> l'exception vous parvient, le message est renvoyé après une minute, et les suivants de l'attente le patientent."
+
+#, fuzzy
+#~ msgid "<b><code>UndeliverableException</code>:</b> the message is given up, the rest go on."
+#~ msgstr "<b><code>UndeliverableException</code> :</b> le message est abandonné, les autres continuent."
+
+#, fuzzy
+#~ msgid "Before <code>receive()</code>"
+#~ msgstr "Avant <code>receive()</code>"
+
+#, fuzzy
+#~ msgid "Check that the webhook comes from the messenger. The library believes what you give it."
+#~ msgstr "Vérifiez que le webhook provient du messager. La bibliothèque croit ce que vous lui donnez."

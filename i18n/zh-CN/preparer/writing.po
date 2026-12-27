@@ -26,20 +26,10 @@ msgstr "非 NULL 且没有默认值的列必须提供。值类型错误或列不
 msgid "Several rows at once are <a href=\"./combining#rows-of-php\">an array as a source</a>:"
 msgstr "一次插入多行可使用 <a href=\"./combining#rows-of-php\">作为来源的数组</a>："
 
-#. paragraph
-#, fuzzy
-msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
-msgstr "查询结果如下：<code>new InsertQuery($archive, new SelectQuery([…], $old))</code>。"
-
 #. heading
 #, fuzzy
 msgid "Insert or update"
 msgstr "插入或更新"
-
-#. paragraph
-#, fuzzy
-msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
-msgstr "<code>$products-&gt;stock</code> 是已存在的行，<code>excluded()</code> 是未插入的行。<code>onConflictDoNothing('id')</code> 保持原样。字符串按 PostgreSQL 的方式表述，<code>ON CONFLICT (id) DO UPDATE SET …</code>；MySQL 得到 <code>ON DUPLICATE KEY UPDATE</code>。"
 
 #. heading
 #, fuzzy
@@ -76,11 +66,6 @@ msgstr "先显示，再修改"
 msgid "The same <code>Rows</code> are given to a <code>SELECT</code> and to a change:"
 msgstr "相同的 <code>Rows</code> 同时用于 <code>SELECT</code> 和修改："
 
-#. paragraph
-#, fuzzy
-msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
-msgstr "<code>new DeleteQuery($orders, $old)</code> 删除它们。两者的简写：<code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>，<code>$old-&gt;delete($orders)</code>。"
-
 #. heading
 #, fuzzy
 msgid "What has changed: RETURNING"
@@ -90,16 +75,6 @@ msgstr "变更内容：RETURNING"
 #, fuzzy
 msgid "<code>INSERT</code> and <code>UPDATE</code> give the new values, <code>DELETE</code> what was there. MySQL has no <code>RETURNING</code>: there the rows are found, locked, changed and read, all in one transaction. The table needs a key for that."
 msgstr "<code>INSERT</code> 和 <code>UPDATE</code> 返回新值，<code>DELETE</code> 返回原值。MySQL 没有 <code>RETURNING</code>：需在单个事务中查找、锁定、修改并读取行。表需要主键。"
-
-#. heading
-#, fuzzy
-msgid "Move rows"
-msgstr "移动行"
-
-#. paragraph
-#, fuzzy
-msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
-msgstr "一条语句删除，另一条插入被删除的行，中间无间隔："
 
 #. heading
 #, fuzzy
@@ -113,5 +88,149 @@ msgstr "使一张表与另一张表保持一致：共同存在的行被更新或
 
 #. paragraph
 #, fuzzy
-msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
-msgstr "MySQL 没有 <code>MERGE</code>；它由单个事务中的多条查询组成。按键执行“插入或更新”时，<a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> 更简洁。"
+msgid "Rows of nothing, <code>new Rows()</code>, are one row. Of a query as many are inserted as it has, in its order: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>."
+msgstr "空行，<code>new Rows()</code>，算作一行。查询插入多少行，取决于它有多少行，按其顺序：<code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$products-&gt;stock</code> is the row that is there, <code>$products-&gt;excluded()</code> the one that did not get in. <code>onConflictDoNothing(['id'])</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+msgstr "<code>$products-&gt;stock</code> 是已存在的行，<code>$products-&gt;excluded()</code> 是未插入的行。<code>onConflictDoNothing(['id'])</code> 保持原样。字符串按 PostgreSQL 的方式表述，<code>ON CONFLICT (id) DO UPDATE SET …</code>；MySQL 得到 <code>ON DUPLICATE KEY UPDATE</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "The first list says by which unique key the row is found: columns or expressions."
+msgstr "第一个列表说明通过哪个唯一键找到行：列或表达式。"
+
+#. list item
+#, fuzzy
+msgid "<code>among</code> is the condition of the index itself, when it is not of every row; MySQL has no such indexes."
+msgstr "<code>among</code> 是索引本身的条件，当它不是针对每一行时；MySQL 没有此类索引。"
+
+#. list item
+#, fuzzy
+msgid "MySQL finds a row by any unique key. If it is another one, a new e-mail with the phone of somebody else, the query fails and changes nothing, as in PostgreSQL."
+msgstr "MySQL 通过任何唯一键查找行。如果是另一个键，例如另一个人的电话号码的新电子邮件，查询失败且不做任何更改，与 PostgreSQL 相同。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Rows</code> say which rows are changed, the array what is written. A column in it, <code>$products-&gt;price</code>, is what it was before the change, in whatever order the columns are written."
+msgstr "<code>Rows</code> 说明哪些行被更改，数组说明写入什么。其中的一个列，<code>$products-&gt;price</code>，是更改前的值，无论列的写入顺序如何。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$old-&gt;delete($orders)</code> deletes them."
+msgstr "<code>$old-&gt;delete($orders)</code> 删除它们。"
+
+#. paragraph
+#, fuzzy
+msgid "In full each is a query with a list and the rows it is of: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>."
+msgstr "完整地，每个是一个带有列表及其所属行的查询：<code>new SelectQuery([…], $old)</code>，<code>new InsertQuery($archive, new SelectQuery([…], $old))</code>，<code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>，<code>new DeleteQuery($orders, $old)</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A change is rows too, those it has changed. They are read as any others, by the columns of the table:"
+msgstr "更改也是行，即它更改的那些行。它们像其他行一样读取，按表的列："
+
+#. paragraph
+#, fuzzy
+msgid "What the row was before is <code>old()</code> of the table:"
+msgstr "行更改前的状态是表的 <code>old()</code>："
+
+#. paragraph
+#, fuzzy
+msgid "In a string it is <code>RETURNING old.stock AS was, stock AS now</code>. PostgreSQL has it from version 18; before it, and in MySQL, the rows are locked and read first. Of \"insert or update\" only PostgreSQL 18 tells it."
+msgstr "在字符串中是 <code>RETURNING old.stock AS was, stock AS now</code>。PostgreSQL 从版本 18 开始支持；在此之前以及在 MySQL 中，行会被锁定并先读取。对于“插入或更新”，只有 PostgreSQL 18 会告知此信息。"
+
+#. heading
+#, fuzzy
+msgid "One change after another"
+msgstr "一次更改接一次更改"
+
+#. paragraph
+#, fuzzy
+msgid "A change stands in <code>from()</code> as a table does. One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+msgstr "更改在 <code>from()</code> 中像表一样存在。一条语句删除，另一条插入被删除的内容，两者之间没有间隔："
+
+#. paragraph
+#, fuzzy
+msgid "The number the database gives a row is taken the same way, for the rows that belong to it:"
+msgstr "数据库给行的编号以相同方式获取，适用于属于它的行："
+
+#. paragraph
+#, fuzzy
+msgid "PostgreSQL does it in one statement, <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>, MySQL in a few of one transaction."
+msgstr "PostgreSQL 在一条语句中完成，<code>WITH … AS (INSERT … RETURNING id) INSERT …</code>，MySQL 在一个事务中的几条语句中完成。"
+
+#. heading
+#, fuzzy
+msgid "Several tables at once"
+msgstr "一次处理多个表"
+
+#. paragraph
+#, fuzzy
+msgid "An order is paid, and its goods leave the stock. One statement does both:"
+msgstr "订单已付款，其商品从库存中移出。一条语句同时完成两者："
+
+#. list item
+#, fuzzy
+msgid "Of each table its rows among <code>$rows</code> are changed, each once: an order of two goods is one order."
+msgstr "每个表中属于 <code>$rows</code> 的行各更改一次：订购两件商品仍是一个订单。"
+
+#. list item
+#, fuzzy
+msgid "Every value is what it was before the statement, in whatever order the tables are named."
+msgstr "每个值都是语句执行前的状态，无论表的命名顺序如何。"
+
+#. list item
+#, fuzzy
+msgid "Two different values for one row are an error of the database, not one of them by chance. Several rows are summed by <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>."
+msgstr "同一行的两个不同值是数据库错误，而非偶然。多个行由 <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a> 汇总。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$rows-&gt;delete($items, $orders)</code> deletes from both, <code>DELETE i, o FROM … JOIN …</code> in a string. In MySQL the tables need a key."
+msgstr "<code>$rows-&gt;delete($items, $orders)</code> 从两个表中删除，字符串中为 <code>DELETE i, o FROM … JOIN …</code>。在 MySQL 中，表需要一个键。"
+
+#. paragraph
+#, fuzzy
+msgid "The second argument says which rows are a pair. For each row the clauses are tried from the top, the first that fits is done, and no other; a condition is the last argument: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>."
+msgstr "第二个参数说明哪些行是一对。对于每一行，子句从上到下依次尝试，第一个匹配的执行，不再执行其他；条件是最后一个参数：<code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "When the source is a full list, what it has not is deleted or changed, and the rows changed are read as of any change:"
+msgstr "当源是完整列表时，源中没有的行会被删除或更改，更改的行像任何更改一样读取："
+
+#. paragraph
+#, fuzzy
+msgid "<code>whenNotMatchedBySourceDelete()</code> deletes them, <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code> in a string. With an empty source that is the whole table. A condition in the pairing does not save the others, they have no pair then; it goes into the clause: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>."
+msgstr "<code>whenNotMatchedBySourceDelete()</code> 删除它们，字符串中为 <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code>。空源即整个表。配对中的条件不会保留其他行，它们就没有配对了；条件进入子句：<code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. PostgreSQL has <code>MERGE</code> from version 15, rows without a pair in the source and the returned rows from 17. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+msgstr "MySQL 没有 <code>MERGE</code>；它由一个事务中的多个查询组成。PostgreSQL 从版本 15 开始支持 <code>MERGE</code>，源中没有配对的行以及返回的行从版本 17 开始支持。对于按键的“插入或更新”，<a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> 更简短。"
+
+#, fuzzy
+#~ msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
+#~ msgstr "查询结果如下：<code>new InsertQuery($archive, new SelectQuery([…], $old))</code>。"
+
+#, fuzzy
+#~ msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+#~ msgstr "<code>$products-&gt;stock</code> 是已存在的行，<code>excluded()</code> 是未插入的行。<code>onConflictDoNothing('id')</code> 保持原样。字符串按 PostgreSQL 的方式表述，<code>ON CONFLICT (id) DO UPDATE SET …</code>；MySQL 得到 <code>ON DUPLICATE KEY UPDATE</code>。"
+
+#, fuzzy
+#~ msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
+#~ msgstr "<code>new DeleteQuery($orders, $old)</code> 删除它们。两者的简写：<code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>，<code>$old-&gt;delete($orders)</code>。"
+
+#, fuzzy
+#~ msgid "Move rows"
+#~ msgstr "移动行"
+
+#, fuzzy
+#~ msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+#~ msgstr "一条语句删除，另一条插入被删除的行，中间无间隔："
+
+#, fuzzy
+#~ msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+#~ msgstr "MySQL 没有 <code>MERGE</code>；它由单个事务中的多条查询组成。按键执行“插入或更新”时，<a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> 更简洁。"

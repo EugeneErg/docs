@@ -1,0 +1,392 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "The schema"
+msgstr "スキーマ"
+
+#. paragraph
+#, fuzzy
+msgid "One JSON file that tells what a server has: types, reads, commands. It is made from the code of the server. From it come the types of TypeScript for a front, a page for people, and the check that a new version of the server does not break an old front."
+msgstr "サーバーが持つもの（型、読み取り、コマンド）を記述する1つのJSONファイル。サーバーのコードから生成され、フロントエンド用のTypeScriptの型、ユーザー向けのページ、新しいサーバーのバージョンが旧フロントを壊さないかのチェックに使われる。"
+
+#. paragraph
+#, fuzzy
+msgid "Everything may have a <code>description</code>, and <code>\"deprecated\": true</code> when it is going to be removed. A reader passes over what it does not know."
+msgstr "すべてに <code>description</code> を持たせることができ、削除予定の場合は <code>\"deprecated\": true</code> とする。読み手は知らない項目を無視する。"
+
+#. heading
+#, fuzzy
+msgid "Values"
+msgstr "値"
+
+#. paragraph
+#, fuzzy
+msgid "A value is described by <a href=\"https://json-schema.org/draft/2020-12\">JSON Schema 2020-12</a>. It says not only the type but the rules: a length, a range, a pattern. A command may wait for a connection for hours, so a front that knows the rules tells the user of a mistake now, and not when he has gone."
+msgstr "値は <a href=\"https://json-schema.org/draft/2020-12\">JSON Schema 2020-12</a> で記述される。型だけでなく、長さ、範囲、パターンなどのルールも定義する。コマンドが接続を何時間も待つ場合があるため、ルールを知っているフロントエンドは、ユーザーが去った後ではなく、すぐに間違いを通知できる。"
+
+#. table cell
+#, fuzzy
+msgid "string, integer, number, boolean"
+msgstr "string, integer, number, boolean"
+
+#. table cell
+#, fuzzy
+msgid "<code>{ \"type\": \"string\" }</code> and so on"
+msgstr "<code>{ \"type\": \"string\" }</code> など"
+
+#. table cell
+#, fuzzy
+msgid "an exact fraction"
+msgstr "正確な分数"
+
+#. table cell
+#, fuzzy
+msgid "a day, a moment"
+msgstr "日、または瞬間"
+
+#. table cell
+#, fuzzy
+msgid "one of"
+msgstr "いずれか"
+
+#. table cell
+#, fuzzy
+msgid "a list, a value"
+msgstr "リスト、または値"
+
+#. table cell
+#, fuzzy
+msgid "anything"
+msgstr "何でも"
+
+#. table cell
+#, fuzzy
+msgid "may be null"
+msgstr "null の可能性あり"
+
+#. paragraph
+#, fuzzy
+msgid "<b>It describes what goes over the network</b>, and not the classes of the server. A key that is an integer in the database is a string here."
+msgstr "<b>ネットワークを介してやり取りされるものを記述する</b>ものであり、サーバーのクラスではない。データベースでは整数であるキーも、ここでは文字列となる。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>It describes parts, and never a whole record or a whole answer.</b> What comes is what was selected: the type of an answer is put together by the client from the selection and from the fields below, with the key and the version. So a front gets the types of exactly what it has asked for."
+msgstr "<b>部分を記述するものであり、レコード全体や回答全体を記述するものではない。</b> 返ってくるのは選択されたものだけ。回答の型は、クライアントが選択内容と以下のフィールド、キー、バージョンから組み立てる。これにより、フロントエンドは要求したものに対応する型だけを取得する。"
+
+#. paragraph
+#, fuzzy
+msgid "What JSON Schema has no words for, a key, a link, a page, stands beside a schema and not inside of it."
+msgstr "JSON Schema では表現できないキー、リンク、ページなどは、スキーマの中ではなく、その隣に配置される。"
+
+#. heading
+#, fuzzy
+msgid "Types"
+msgstr "型"
+
+#. paragraph
+#, fuzzy
+msgid "A field is one of three, and that tells how it is selected:"
+msgstr "フィールドは3つのいずれかであり、それが選択方法を示す："
+
+#. table cell
+#, fuzzy
+msgid "In <code>select</code>"
+msgstr "<code>select</code> 内"
+
+#. table cell
+#, fuzzy
+msgid "In an answer"
+msgstr "回答内"
+
+#. table cell
+#, fuzzy
+msgid "the value; a nested one comes whole"
+msgstr "値。ネストされたものは丸ごと返される"
+
+#. table cell
+#, fuzzy
+msgid "<code>one</code>, a type"
+msgstr "<code>one</code>、型"
+
+#. table cell
+#, fuzzy
+msgid "<code>{ \"select\": … }</code>; no <code>args</code>, no <code>page</code>"
+msgstr "<code>{ \"select\": … }</code>。<code>args</code> も <code>page</code> もなし"
+
+#. table cell
+#, fuzzy
+msgid "a record, or null: it may be gone, or not for this user"
+msgstr "レコード、または null。削除されているか、このユーザーにとって存在しない可能性がある"
+
+#. table cell
+#, fuzzy
+msgid "<code>many</code>, a type"
+msgstr "<code>many</code>、型"
+
+#. table cell
+#, fuzzy
+msgid "<code>{ \"select\": …, \"args\": … }</code>, and <code>page</code> if it is <code>paged</code>"
+msgstr "<code>{ \"select\": …, \"args\": … }</code>。<code>paged</code> の場合は <code>page</code> も指定"
+
+#. table cell
+#, fuzzy
+msgid "a list"
+msgstr "リスト"
+
+#. list item
+#, fuzzy
+msgid "<code>key</code> — <code>integer</code> or <code>string</code>: what the key is for the project. Over the network it is a string."
+msgstr "<code>key</code> — プロジェクトにおけるキーの種類（<code>integer</code> または <code>string</code>）。ネットワーク上では文字列となる。"
+
+#. list item
+#, fuzzy
+msgid "<code>version</code> — left out when the type has none."
+msgstr "<code>version</code> — 型にバージョンがない場合は省略される。"
+
+#. list item
+#, fuzzy
+msgid "<code>hidden</code> — some users do not see it; the front must be ready for its name in <code>x</code>."
+msgstr "<code>hidden</code> — 一部のユーザーには表示されない。フロントエンドは <code>x</code> にその名前が含まれる可能性に備えておく必要がある。"
+
+#. list item
+#, fuzzy
+msgid "<code>repeat</code> is allowed where the link leads to the type it is in, so it is not written."
+msgstr "<code>repeat</code> は、リンク先が自身の型を指す場合に許可されるため、記述されない。"
+
+#. list item
+#, fuzzy
+msgid "<code>lookup: false</code> — the records of the type cannot be found by a key, so <code>$record</code> does not give them."
+msgstr "<code>lookup: false</code> — その型のレコードはキーで検索できないため、<code>$record</code> はそれらを返さない。"
+
+#. heading
+#, fuzzy
+msgid "Reads"
+msgstr "読み取り"
+
+#. list item
+#, fuzzy
+msgid "<code>list</code>, <code>paged</code> — without them the read gives one record or null."
+msgstr "<code>list</code>、<code>paged</code> — これらがない場合、読み取りは1つのレコードまたは null を返す。"
+
+#. list item
+#, fuzzy
+msgid "<code>key</code> — the argument that is the key of the record given, so a client that has it already may show it before the answer."
+msgstr "<code>key</code> — レコードのキーとなる引数。クライアントがすでにキーを持っている場合、回答を待たずに表示できる。"
+
+#. list item
+#, fuzzy
+msgid "A read without <code>args</code> takes none."
+msgstr "<code>args</code> のない読み取りは、引数を取らない。"
+
+#. heading
+#, fuzzy
+msgid "Commands"
+msgstr "コマンド"
+
+#. paragraph
+#, fuzzy
+msgid "<b><code>keys</code></b> — which arguments are keys, a key or a list of them:"
+msgstr "<b><code>keys</code></b> — どの引数がキーか、キーまたはキーのリスト："
+
+#. table cell
+#, fuzzy
+msgid "What the command does"
+msgstr "コマンドの処理内容"
+
+#. table cell
+#, fuzzy
+msgid "What the client does"
+msgstr "クライアントの動作"
+
+#. table cell
+#, fuzzy
+msgid "changes the record"
+msgstr "レコードを変更する"
+
+#. table cell
+#, fuzzy
+msgid "sends the version it <a href=\"./commands#who-has-changed-it\">has seen</a>"
+msgstr "確認した <a href=\"./commands#who-has-changed-it\">バージョン</a> を送信する"
+
+#. table cell
+#, fuzzy
+msgid "<code>keyOf</code> with <code>reference</code>"
+msgstr "<code>reference</code> を伴う <code>keyOf</code>"
+
+#. table cell
+#, fuzzy
+msgid "only mentions it"
+msgstr "単に言及するだけ"
+
+#. table cell
+#, fuzzy
+msgid "waits only for the command that creates it"
+msgstr "それを作成するコマンドのみを待つ"
+
+#. table cell
+#, fuzzy
+msgid "creates it"
+msgstr "作成する"
+
+#. table cell
+#, fuzzy
+msgid "makes a <a href=\"./commands#temporary-ids\">temporary id</a>"
+msgstr "<a href=\"./commands#temporary-ids\">一時的な ID</a> を作成する"
+
+#. table cell
+#, fuzzy
+msgid "<code>newKey</code> with <code>fromClient</code>"
+msgstr "<code>fromClient</code> を伴う <code>newKey</code>"
+
+#. table cell
+#, fuzzy
+msgid "makes the real key, a UUID"
+msgstr "実際のキー（UUID）を作成する"
+
+#. paragraph
+#, fuzzy
+msgid "<b>A key is a string and nothing more</b>: <code>{ \"type\": \"string\" }</code>, with no pattern and no format. In its place there may be a temporary id, and a rule written for the real key would refuse it. The server checks the real one."
+msgstr "<b>キーは文字列であり、それ以上のものではない</b>：<code>{ \"type\": \"string\" }</code> で、パターンやフォーマットはない。その場所には一時的な ID が入る場合があり、実際のキーに対して書かれたルールはそれを拒否する。サーバーは実際のキーをチェックする。"
+
+#. list item
+#, fuzzy
+msgid "<code>files</code> — the arguments that are names of files."
+msgstr "<code>files</code> — ファイル名である引数。"
+
+#. list item
+#, fuzzy
+msgid "<code>result</code> — what it returns; without it, nothing."
+msgstr "<code>result</code> — 返される値。なければ何も返されない。"
+
+#. list item
+#, fuzzy
+msgid "<code>anyVersion</code> — suits any version, so nothing is compared."
+msgstr "<code>anyVersion</code> — どのバージョンにも対応するため、比較は行われない。"
+
+#. list item
+#, fuzzy
+msgid "<code>replaceable</code> — a later one may take its place in the queue."
+msgstr "<code>replaceable</code> — 後続のコマンドがキュー内でその場所を取って代わる可能性がある。"
+
+#. list item
+#, fuzzy
+msgid "<code>rejects</code> — <i>a proposal.</i> The reasons of the project, by code, with what each means. Those of <a href=\"./commands#the-reasons\">the protocol</a> are not written."
+msgstr "<code>rejects</code> — <i>提案。</i> プロジェクトの理由をコードと、それぞれの意味とともに記述する。<a href=\"./commands#the-reasons\">プロトコル</a>のものは記述されない。"
+
+#. heading
+#, fuzzy
+msgid "Checked twice"
+msgstr "2回チェック"
+
+#. paragraph
+#, fuzzy
+msgid "A client checks <code>args</code> before it puts a command into the queue. The server checks them again and has the last word: its rules may be newer than the front, and some, like \"the title is not taken\", no schema can say. A rule a client does not know is passed over, and never makes it refuse."
+msgstr "クライアントはコマンドをキューに入れる前に <code>args</code> をチェックする。サーバーは再度チェックし、最終的な判断を下す。サーバーのルールはフロントエンドより新しい場合があり、「タイトルが使用されていない」など、スキーマでは表現できないものもある。クライアントが知らないルールは無視され、拒否の理由にはならない。"
+
+#. heading
+#, fuzzy
+msgid "Limits"
+msgstr "制限"
+
+#. paragraph
+#, fuzzy
+msgid "<code>page</code> — the largest page; <code>commands</code> — how many go in one request; <code>retentionDays</code> — for how long outcomes are remembered. Others may be added."
+msgstr "<code>page</code> — 最大ページサイズ；<code>commands</code> — 1リクエストに含めるコマンド数；<code>retentionDays</code> — 結果が保持される日数。他にも追加される可能性がある。"
+
+#. heading
+#, fuzzy
+msgid "What may be changed"
+msgstr "変更可能なもの"
+
+#. table cell
+#, fuzzy
+msgid "Change"
+msgstr "変更"
+
+#. table cell
+#, fuzzy
+msgid "Does it break a front"
+msgstr "フロントエンドを壊すか"
+
+#. table cell
+#, fuzzy
+msgid "a new type, field, read or command"
+msgstr "新しい型、フィールド、読み取り、またはコマンド"
+
+#. table cell
+#, fuzzy
+msgid "no"
+msgstr "いいえ"
+
+#. table cell
+#, fuzzy
+msgid "a new argument that may be left out"
+msgstr "省略可能な新しい引数"
+
+#. table cell
+#, fuzzy
+msgid "a softer rule of an argument"
+msgstr "引数の緩いルール"
+
+#. table cell
+#, fuzzy
+msgid "a new reason in <code>rejects</code>: a front has an answer for a code it does not know"
+msgstr "<code>rejects</code> に新しい理由を追加。フロントエンドは知らないコードに対する回答を持っている"
+
+#. table cell
+#, fuzzy
+msgid "a new value in an <code>enum</code> of an answer"
+msgstr "回答の <code>enum</code> に新しい値を追加"
+
+#. table cell
+#, fuzzy
+msgid "<b>yes</b>"
+msgstr "<b>はい</b>"
+
+#. table cell
+#, fuzzy
+msgid "a field that now may be null or hidden"
+msgstr "null または非表示になり得るフィールド"
+
+#. table cell
+#, fuzzy
+msgid "a stricter rule of an argument, a new required one"
+msgstr "引数の厳しいルール、または新しい必須引数"
+
+#. table cell
+#, fuzzy
+msgid "a field, read or command removed or renamed"
+msgstr "フィールド、読み取り、またはコマンドの削除または名前変更"
+
+#. paragraph
+#, fuzzy
+msgid "What gives an answer and what takes arguments go opposite ways: an answer may only narrow, an argument may only widen."
+msgstr "回答を返すものと引数を取るものは逆方向に進む：回答は狭めることしかできず、引数は広げることしかできない。"
+
+#. paragraph
+#, fuzzy
+msgid "The old is removed in three steps: add the new, mark the old <code>deprecated</code>, remove it when <code>retentionDays</code> have passed since the last front that uses it. A command of an old front that waited in a queue is then rejected with <code>unknown_command</code>, and the user sees what he had written."
+msgstr "旧バージョンは3段階で削除される：新しいものを追加し、旧を <code>deprecated</code> とマークし、それを使用する最後のフロントエンドから <code>retentionDays</code> が経過したら削除する。キューで待っていた旧フロントエンドのコマンドは <code>unknown_command</code> で拒否され、ユーザーは入力した内容を確認する。"
+
+#. heading
+#, fuzzy
+msgid "Where it lives"
+msgstr "保存場所"
+
+#. paragraph
+#, fuzzy
+msgid "The file <code>sync.schema.json</code> is kept in the repository beside the code. CI makes it again and compares: it must not be behind the code, and a change that breaks a front must be made on purpose."
+msgstr "ファイル <code>sync.schema.json</code> はコードとともにリポジトリに保存される。CI がそれを再生成し比較する：コードより遅れていてはならず、フロントエンドを壊す変更は意図的に行わなければならない。"
+
+#. paragraph
+#, fuzzy
+msgid "It names fields and commands that are not for everybody, so <code>GET /schema</code> gives it in development only, unless the project says otherwise."
+msgstr "すべてのユーザー向けではないフィールドやコマンドを名前で指定するため、<code>GET /schema</code> は開発環境でのみそれを返す。プロジェクトが別途指定しない限り。"

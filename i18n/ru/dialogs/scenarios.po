@@ -11,41 +11,6 @@ msgstr ""
 msgid "Scenarios and steps"
 msgstr "Сценарии и шаги"
 
-#. paragraph
-#, fuzzy
-msgid "A dialog stands on a step and waits. An answer gives a transition:"
-msgstr "Диалог стоит на шаге и ждёт. Ответ даёт переход:"
-
-#. table cell
-#, fuzzy
-msgid "says the step and waits for an answer"
-msgstr "говорит шаг и ждёт ответа"
-
-#. table cell
-#, fuzzy
-msgid "ends the dialog; the last words are optional"
-msgstr "завершает диалог; последние слова не обязательны"
-
-#. table cell
-#, fuzzy
-msgid "ends this dialog and starts another scenario"
-msgstr "завершает этот диалог и начинает другой сценарий"
-
-#. paragraph
-#, fuzzy
-msgid "A dialog that has ended never opens again."
-msgstr "Завершённый диалог больше не открывается."
-
-#. heading
-#, fuzzy
-msgid "A wrong answer"
-msgstr "Неверный ответ"
-
-#. paragraph
-#, fuzzy
-msgid "Ask again. Put the reason into the step, so that the channel can say it:"
-msgstr "Спросить снова. Причину положите в шаг, чтобы канал мог её сказать:"
-
 #. heading
 #, fuzzy
 msgid "An answer to an earlier question"
@@ -53,60 +18,291 @@ msgstr "Ответ на предыдущий вопрос"
 
 #. paragraph
 #, fuzzy
-msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
-msgstr "Люди листают вверх и нажимают кнопку вопроса, на который уже ответили. <code>$turn-&gt;step</code> — это шаг, на который они отвечают; <code>$turn-&gt;isCurrent</code> — false, когда это не последний:"
+msgid "A scenario is a class with the attribute <code>#[Scenario]</code>. Each public method takes a step, an answer and, if it wants, a <code>Turn</code>: who, where and when. What it returns is what comes next."
+msgstr "Сценарий — это класс с атрибутом <code>#[Scenario]</code>. Каждый публичный метод принимает шаг, ответ и, при необходимости, <code>Turn</code>: кто, где и когда. То, что он возвращает, и определяет дальнейшее."
 
 #. paragraph
 #, fuzzy
-msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
-msgstr "Сценарий, который не смотрит на <code>isCurrent</code>, продолжается с шага, на который ответили."
+msgid "Dependencies come by the constructor. Give <code>Scenarios</code> a factory, and a container makes them:"
+msgstr "Зависимости передаются через конструктор. Передайте <code>Scenarios</code> фабрику, и контейнер создаст их:"
+
+#. paragraph
+#, fuzzy
+msgid "All that is wrong is told at once, when <code>Scenarios</code> is created: a step without a way out, two methods for one answer, a result nobody takes, data that cannot be stored."
+msgstr "Все ошибки сообщаются сразу при создании <code>Scenarios</code>: шаг без выхода, два метода для одного ответа, результат, который никто не принимает, данные, которые невозможно сохранить."
 
 #. heading
 #, fuzzy
-msgid "What a scenario may do"
-msgstr "Что может сделать сценарий"
+msgid "Answers"
+msgstr "Ответы"
 
 #. paragraph
 #, fuzzy
-msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
-msgstr "<code>start()</code> и <code>answer()</code> выполняются внутри транзакции хранилища. То, что они пишут в одну и ту же базу данных, сохраняется вместе с диалогом или не сохраняется вообще: хорошее место для строки заказа."
+msgid "The type of the second parameter says what suits:"
+msgstr "Тип второго параметра определяет, что подходит:"
+
+#. table cell
+#, fuzzy
+msgid "Type"
+msgstr "Тип"
+
+#. table cell
+#, fuzzy
+msgid "What suits"
+msgstr "Что подходит"
+
+#. table cell
+#, fuzzy
+msgid "an enum with labels"
+msgstr "перечисление с метками"
+
+#. table cell
+#, fuzzy
+msgid "its button, the number or the text of the button"
+msgstr "его кнопка, номер или текст кнопки"
+
+#. table cell
+#, fuzzy
+msgid "the same for answers from a database: <code>new Option('7', 'Margherita')</code>"
+msgstr "то же самое для ответов из базы данных: <code>new Option('7', 'Margherita')</code>"
+
+#. table cell
+#, fuzzy
+msgid "any text, also what is written under a file"
+msgstr "любой текст, в том числе то, что написано под файлом"
+
+#. table cell
+#, fuzzy
+msgid "a text that reads so: <code>31.12.2026</code>, <code>2026-12-31 18:30</code>"
+msgstr "текст, который читается так: <code>31.12.2026</code>, <code>2026-12-31 18:30</code>"
+
+#. table cell
+#, fuzzy
+msgid "a class with <code>ParsedInterface</code>"
+msgstr "класс с <code>ParsedInterface</code>"
+
+#. table cell
+#, fuzzy
+msgid "a text its <code>parse()</code> takes, an e-mail for example"
+msgstr "текст, который принимает его <code>parse()</code>, например, электронная почта"
+
+#. table cell
+#, fuzzy
+msgid "that part of a message"
+msgstr "эта часть сообщения"
+
+#. table cell
+#, fuzzy
+msgid "any class of yours"
+msgstr "любой ваш класс"
+
+#. table cell
+#, fuzzy
+msgid "a part your channel makes, or <a href=\"./time#events\">an event</a>"
+msgstr "часть, которую создает ваш канал, или <a href=\"./time#events\">событие</a>"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./time\">nobody has answered, the question has not come</a>"
+msgstr "<a href=\"./time\">никто не ответил, вопрос не поступил</a>"
+
+#. table cell
+#, fuzzy
+msgid "an answer <a href=\"#an-answer-to-an-earlier-question\">to an earlier question</a>"
+msgstr "ответ <a href=\"#an-answer-to-an-earlier-question\">на предыдущий вопрос</a>"
+
+#. table cell
+#, fuzzy
+msgid "nothing of the above has suited"
+msgstr "ни одно из вышеперечисленного не подошло"
 
 #. paragraph
 #, fuzzy
-msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
-msgstr "Не вызывайте там то, что нельзя отменить, например платёж или письмо. Завершите результатом и сделайте это после <code>receive()</code>:"
+msgid "Types may be joined: <code>Size|string</code> is a button or words of one's own. The exact type is tried first, <code>string</code> the last. Without a method for <code>Unclear</code> the question is asked again."
+msgstr "Типы можно объединять: <code>Size|string</code> — это кнопка или собственные слова. Сначала пробуется точный тип, <code>string</code> — в последнюю очередь. Без метода для <code>Unclear</code> вопрос задается снова."
 
 #. heading
 #, fuzzy
-msgid "Context"
-msgstr "Контекст"
+msgid "What comes next"
+msgstr "Что идет дальше"
+
+#. table cell
+#, fuzzy
+msgid "a step"
+msgstr "шаг"
+
+#. table cell
+#, fuzzy
+msgid "its question is asked"
+msgstr "его вопрос задается"
+
+#. table cell
+#, fuzzy
+msgid "a result"
+msgstr "результат"
+
+#. table cell
+#, fuzzy
+msgid "the dialog is over, <code>message()</code> of the result is the farewell; <code>null</code> ends it in silence"
+msgstr "диалог окончен, <code>message()</code> результата — это прощание; <code>null</code> завершает его в тишине"
+
+#. table cell
+#, fuzzy
+msgid "a start of another scenario"
+msgstr "начало другого сценария"
+
+#. table cell
+#, fuzzy
+msgid "this one ends, that one begins"
+msgstr "этот заканчивается, тот начинается"
+
+#. table cell
+#, fuzzy
+msgid "the same question, with a remark"
+msgstr "тот же вопрос, с замечанием"
+
+#. table cell
+#, fuzzy
+msgid "the step before, with its data"
+msgstr "предыдущий шаг, с его данными"
+
+#. table cell
+#, fuzzy
+msgid "\"it is not for me\": the message goes to <a href=\"./routing\">the router</a>, and this question waits"
+msgstr "\"это не для меня\": сообщение переходит в <a href=\"./routing\">роутер</a>, и этот вопрос ждет"
 
 #. paragraph
 #, fuzzy
-msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
-msgstr "То, что сценарий должен знать с самого начала, — это его контекст. Он хранится в виде JSON и возвращается в каждом ходе как <code>$turn-&gt;context</code>; библиотека не заглядывает в него."
+msgid "People scroll up and press a button of a question that has been passed. By default nothing happens: an old \"Pay\" pays nothing. To let them back, add a method:"
+msgstr "Люди листают вверх и нажимают кнопку вопроса, который уже пройден. По умолчанию ничего не происходит: старая \"Оплата\" ничего не оплачивает. Чтобы вернуть их назад, добавьте метод:"
 
 #. heading
 #, fuzzy
-msgid "Changing a scenario in production"
-msgstr "Изменение сценария в продакшене"
+msgid "A consent"
+msgstr "Согласие"
 
 #. paragraph
 #, fuzzy
-msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
-msgstr "Диалоги живут дольше релиза. Сохраняется имя шага из <code>steps()</code> и его данные:"
+msgid "A step with <code>#[ExactAnswer]</code> takes only what is on a button, pressed or written. Neither a free text nor <a href=\"./ai\">a guess of a model</a> gets there: \"well, maybe\" is not \"pay\"."
+msgstr "Шаг с <code>#[ExactAnswer]</code> принимает только то, что на кнопке, нажатой или написанной. Ни свободный текст, ни <a href=\"./ai\">догадка модели</a> туда не попадают: \"ну, может быть\" — это не \"оплатить\"."
 
-#. list item
+#. heading
 #, fuzzy
-msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
-msgstr "держите удалённый шаг в <code>steps()</code> до окончания его диалогов: без него ответ на них — это <code>UnknownStepException</code>;"
+msgid "One scenario inside another"
+msgstr "Один сценарий внутри другого"
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "rename the class as you like, the name in <code>steps()</code> stays;"
-msgstr "переименуйте класс как угодно, имя в <code>steps()</code> остаётся;"
+msgid "An address is asked in an order and in a profile. A step may ask not by a question but by a whole scenario:"
+msgstr "Адрес запрашивается и в заказе, и в профиле. Шаг может спросить не вопросом, а целым сценарием:"
 
-#. list item
+#. paragraph
 #, fuzzy
-msgid "in <code>fromArray()</code> expect data written by the previous version."
-msgstr "в <code>fromArray()</code> ожидайте данные, записанные предыдущей версией."
+msgid "Its result comes as any other answer:"
+msgstr "Его результат приходит как любой другой ответ:"
+
+#. paragraph
+#, fuzzy
+msgid "A method is needed for every result it may end with; a forgotten one is told at the start. <code>Unfinished</code> comes when it has ended without a result."
+msgstr "Метод нужен для каждого результата, с которым он может закончиться; забытый сообщается в начале. <code>Unfinished</code> возникает, когда он закончился без результата."
+
+#. heading
+#, fuzzy
+msgid "What a method may do"
+msgstr "Что может делать метод"
+
+#. paragraph
+#, fuzzy
+msgid "Methods run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+msgstr "Методы работают внутри транзакции хранилища. То, что они пишут в ту же базу данных, сохраняется вместе с диалогом или не сохраняется вообще: хорошее место для строки заказа."
+
+#. paragraph
+#, fuzzy
+msgid "Do not call there what is slow or cannot be undone. Go to a step that waits, do the work in a queue and tell the dialog <a href=\"./time#events\">by an event</a>."
+msgstr "Не вызывайте там то, что медленно или не может быть отменено. Перейдите к шагу, который ждет, выполните работу в очереди и сообщите диалогу <a href=\"./time#events\">событием</a>."
+
+#. heading
+#, fuzzy
+msgid "What a step may hold"
+msgstr "Что может содержать шаг"
+
+#. paragraph
+#, fuzzy
+msgid "Scalars, <code>DateTimeImmutable</code>, enums with values, lists and simple objects of the same. A list of objects names their class:"
+msgstr "Скаляры, <code>DateTimeImmutable</code>, перечисления со значениями, списки и простые объекты того же типа. Список объектов называет их класс:"
+
+#, fuzzy
+#~ msgid "A dialog stands on a step and waits. An answer gives a transition:"
+#~ msgstr "Диалог стоит на шаге и ждёт. Ответ даёт переход:"
+
+#, fuzzy
+#~ msgid "says the step and waits for an answer"
+#~ msgstr "говорит шаг и ждёт ответа"
+
+#, fuzzy
+#~ msgid "ends the dialog; the last words are optional"
+#~ msgstr "завершает диалог; последние слова не обязательны"
+
+#, fuzzy
+#~ msgid "ends this dialog and starts another scenario"
+#~ msgstr "завершает этот диалог и начинает другой сценарий"
+
+#, fuzzy
+#~ msgid "A dialog that has ended never opens again."
+#~ msgstr "Завершённый диалог больше не открывается."
+
+#, fuzzy
+#~ msgid "A wrong answer"
+#~ msgstr "Неверный ответ"
+
+#, fuzzy
+#~ msgid "Ask again. Put the reason into the step, so that the channel can say it:"
+#~ msgstr "Спросить снова. Причину положите в шаг, чтобы канал мог её сказать:"
+
+#, fuzzy
+#~ msgid "People scroll up and press the button of a question already answered. <code>$turn-&gt;step</code> is the step they answer to; <code>$turn-&gt;isCurrent</code> is false when it is not the last:"
+#~ msgstr "Люди листают вверх и нажимают кнопку вопроса, на который уже ответили. <code>$turn-&gt;step</code> — это шаг, на который они отвечают; <code>$turn-&gt;isCurrent</code> — false, когда это не последний:"
+
+#, fuzzy
+#~ msgid "A scenario that does not look at <code>isCurrent</code> goes on from the step that was answered."
+#~ msgstr "Сценарий, который не смотрит на <code>isCurrent</code>, продолжается с шага, на который ответили."
+
+#, fuzzy
+#~ msgid "What a scenario may do"
+#~ msgstr "Что может сделать сценарий"
+
+#, fuzzy
+#~ msgid "<code>start()</code> and <code>answer()</code> run inside the transaction of the storage. What they write to the same database is saved with the dialog or not at all: a good place for a row of an order."
+#~ msgstr "<code>start()</code> и <code>answer()</code> выполняются внутри транзакции хранилища. То, что они пишут в одну и ту же базу данных, сохраняется вместе с диалогом или не сохраняется вообще: хорошее место для строки заказа."
+
+#, fuzzy
+#~ msgid "Do not call there what cannot be undone, such as a payment or a letter. Finish with a result and do it after <code>receive()</code>:"
+#~ msgstr "Не вызывайте там то, что нельзя отменить, например платёж или письмо. Завершите результатом и сделайте это после <code>receive()</code>:"
+
+#, fuzzy
+#~ msgid "Context"
+#~ msgstr "Контекст"
+
+#, fuzzy
+#~ msgid "What the scenario must know from the start is its context. It is stored as JSON and comes back in every turn as <code>$turn-&gt;context</code>; the library does not look into it."
+#~ msgstr "То, что сценарий должен знать с самого начала, — это его контекст. Он хранится в виде JSON и возвращается в каждом ходе как <code>$turn-&gt;context</code>; библиотека не заглядывает в него."
+
+#, fuzzy
+#~ msgid "Changing a scenario in production"
+#~ msgstr "Изменение сценария в продакшене"
+
+#, fuzzy
+#~ msgid "Dialogs live longer than a release. What is stored is the name of a step from <code>steps()</code> and its data:"
+#~ msgstr "Диалоги живут дольше релиза. Сохраняется имя шага из <code>steps()</code> и его данные:"
+
+#, fuzzy
+#~ msgid "keep a removed step in <code>steps()</code> until its dialogs are over: without it an answer to them is an <code>UnknownStepException</code>;"
+#~ msgstr "держите удалённый шаг в <code>steps()</code> до окончания его диалогов: без него ответ на них — это <code>UnknownStepException</code>;"
+
+#, fuzzy
+#~ msgid "rename the class as you like, the name in <code>steps()</code> stays;"
+#~ msgstr "переименуйте класс как угодно, имя в <code>steps()</code> остаётся;"
+
+#, fuzzy
+#~ msgid "in <code>fromArray()</code> expect data written by the previous version."
+#~ msgstr "в <code>fromArray()</code> ожидайте данные, записанные предыдущей версией."

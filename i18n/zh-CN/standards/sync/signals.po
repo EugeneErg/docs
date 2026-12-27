@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Signals and files"
+msgstr "信号和文件"
+
+#. heading
+#, fuzzy
+msgid "Signals"
+msgstr "信号"
+
+#. paragraph
+#, fuzzy
+msgid "A signal carries no data, it only says \"read again\". So one that is lost, or one too many, breaks nothing, and the rights are checked in one place, by reading."
+msgstr "信号不携带数据，它只表示“重新读取”。因此，丢失一个信号或多出一个信号都不会造成损坏，且权限在一个地方检查，即通过读取。"
+
+#. list item
+#, fuzzy
+msgid "Reading names topics: an answer has <code>topics</code> of every portion. A command names those it has changed."
+msgstr "读取命名主题：响应包含每个部分的 <code>topics</code>。命令命名其更改的主题。"
+
+#. list item
+#, fuzzy
+msgid "What goes out is not the name but HMAC-SHA256 of it with a secret of the project, the first 128 bits in base64url. Whoever knows it learns only that something has changed."
+msgstr "发出的不是名称，而是使用项目密钥对其计算的 HMAC-SHA256 的前 128 位（base64url 编码）。知晓它的人只能得知有某些内容发生了变化。"
+
+#. list item
+#, fuzzy
+msgid "A client that has a signal waits for a moment and for a random while, up to half a second, so that a popular topic does not bring everybody at once."
+msgstr "拥有信号的客户端会等待一段时间，并随机等待最多半秒，以防热门主题导致所有人同时到来。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>A change while an answer is on its way.</b> The client learns topics from the answer, so a signal that came earlier cannot be told to be of this read. It remembers the topics that come while a request is in the air, and reads again if the answer names one of them. It reads again, too, when a subscription to a new topic is confirmed. As a rule that is a short <code>same</code>."
+msgstr "<b>响应在传输途中发生变化。</b> 客户端从响应中获取主题，因此较早到达的信号无法被识别为此次读取。它会记住请求在传输过程中到来的主题，并在响应中提及其中任何一个主题时重新读取。当对新主题的订阅被确认时，它也会重新读取。通常这是一个简短的 <code>same</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>After a break</b> the client reads everything again, unless the channel confirms that no signal was lost."
+msgstr "<b>中断后</b>，除非频道确认没有信号丢失，否则客户端会重新读取所有内容。"
+
+#. paragraph
+#, fuzzy
+msgid "By what channel they go is chosen by the project; the client has an adapter for it."
+msgstr "信号通过哪个频道传输由项目决定；客户端为此拥有适配器。"
+
+#. table cell
+#, fuzzy
+msgid "Channel"
+msgstr "频道"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://centrifugal.dev/\">Centrifugo</a>"
+msgstr "<a href=\"https://centrifugal.dev/\">Centrifugo</a>"
+
+#. table cell
+#, fuzzy
+msgid "the first adapter: WebSocket and SSE, and it can confirm that nothing was lost"
+msgstr "第一个适配器：WebSocket 和 SSE，且可以确认没有信号丢失"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://mercure.rocks/\">Mercure</a>"
+msgstr "<a href=\"https://mercure.rocks/\">Mercure</a>"
+
+#. table cell
+#, fuzzy
+msgid "the next one"
+msgstr "下一个"
+
+#. table cell
+#, fuzzy
+msgid "none"
+msgstr "无"
+
+#. table cell
+#, fuzzy
+msgid "the client reads again every 60 seconds"
+msgstr "客户端每 60 秒重新读取一次"
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "文件"
+
+#. paragraph
+#, fuzzy
+msgid "A file goes apart from its command, by <a href=\"https://tus.io/protocols/resumable-upload\">tus 1.0.0</a>: it can go on after a break."
+msgstr "文件通过 <a href=\"https://tus.io/protocols/resumable-upload\">tus 1.0.0</a> 与命令分离传输：它可以在中断后继续。"
+
+#. list item
+#, fuzzy
+msgid "The client keeps the file and gives it a name: <code>file_</code> and 128 random bits. A command may be given with it at once."
+msgstr "客户端保留文件并为其命名：<code>file_</code> 加上 128 个随机位。命令可以与文件一起立即发送。"
+
+#. list item
+#, fuzzy
+msgid "With a connection the client begins it by <code>POST /files</code>, with the name as <code>name</code> in <code>Upload-Metadata</code>, and sends the rest by <code>PATCH</code>. Small files may come whole with the first request."
+msgstr "建立连接后，客户端通过 <code>POST /files</code> 开始传输，将名称作为 <code>Upload-Metadata</code> 中的 <code>name</code>，并通过 <code>PATCH</code> 发送其余部分。小文件可随第一个请求完整发送。"
+
+#. list item
+#, fuzzy
+msgid "The command goes after the file is whole. The server finds the file by the user and the name."
+msgstr "文件完整后发送命令。服务器通过用户和名称找到文件。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>The name begins a file once.</b> <code>POST</code> with a name the user has begun already gives the same file: the same <code>Location</code>, and <code>Upload-Offset</code> with how much of it is there. So after a break the client has nothing to remember but the name."
+msgstr "<b>名称仅启动一次文件。</b> 对用户已开始的名称使用 <code>POST</code> 将返回同一文件：相同的 <code>Location</code>，以及带有已上传部分大小的 <code>Upload-Offset</code>。因此，中断后客户端只需记住名称。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Pieces.</b> Let a client send less than 1 MB at a time: what stands before a server often takes no more, and gives it only whole requests. After <code>413</code> to a piece it sends smaller ones."
+msgstr "<b>分片。</b> 让客户端每次发送不超过 1 MB：服务器前面的组件通常不超过此大小，且仅接收完整请求。收到分片的 <code>413</code> 响应后，它会发送更小的分片。"
+
+#. paragraph
+#, fuzzy
+msgid "A file that is not whole, or is too old, puts the command into <code>failed</code> with <code>file_missing</code>: the client uploads it again. A file that is not on the device either: the command is rejected with the same code."
+msgstr "不完整或过期的文件会使命令进入 <code>failed</code> 状态并返回 <code>file_missing</code>：客户端重新上传文件。设备上没有文件也是如此：命令会以相同代码被拒绝。"
+
+#. paragraph
+#, fuzzy
+msgid "One file is for one command. A command that names the same file twice is refused with <code>invalid_args</code>."
+msgstr "一个文件对应一个命令。命令若两次命名同一文件，将以 <code>invalid_args</code> 被拒绝。"

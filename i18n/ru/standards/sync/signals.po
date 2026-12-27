@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Signals and files"
+msgstr "Сигналы и файлы"
+
+#. heading
+#, fuzzy
+msgid "Signals"
+msgstr "Сигналы"
+
+#. paragraph
+#, fuzzy
+msgid "A signal carries no data, it only says \"read again\". So one that is lost, or one too many, breaks nothing, and the rights are checked in one place, by reading."
+msgstr "Сигнал не несет данных, он только говорит «прочитать снова». Поэтому потерянный или лишний сигнал ничего не ломает, а права проверяются в одном месте — при чтении."
+
+#. list item
+#, fuzzy
+msgid "Reading names topics: an answer has <code>topics</code> of every portion. A command names those it has changed."
+msgstr "Чтение называет темы: ответ содержит <code>topics</code> каждой порции. Команда называет те, которые она изменила."
+
+#. list item
+#, fuzzy
+msgid "What goes out is not the name but HMAC-SHA256 of it with a secret of the project, the first 128 bits in base64url. Whoever knows it learns only that something has changed."
+msgstr "Исходит не имя, а HMAC-SHA256 от него с секретом проекта, первые 128 бит в base64url. Кто знает его, узнает только, что что-то изменилось."
+
+#. list item
+#, fuzzy
+msgid "A client that has a signal waits for a moment and for a random while, up to half a second, so that a popular topic does not bring everybody at once."
+msgstr "Клиент, у которого есть сигнал, ждет некоторое время и случайный интервал, до половины секунды, чтобы популярная тема не привела всех сразу."
+
+#. paragraph
+#, fuzzy
+msgid "<b>A change while an answer is on its way.</b> The client learns topics from the answer, so a signal that came earlier cannot be told to be of this read. It remembers the topics that come while a request is in the air, and reads again if the answer names one of them. It reads again, too, when a subscription to a new topic is confirmed. As a rule that is a short <code>same</code>."
+msgstr "<b>Изменение, пока ответ в пути.</b> Клиент узнает темы из ответа, поэтому сигнал, пришедший раньше, нельзя отнести к этому чтению. Он помнит темы, которые приходят, пока запрос в пути, и читает снова, если ответ называет одну из них. Он читает снова, также, когда подписка на новую тему подтверждена. Как правило, это короткий <code>same</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<b>After a break</b> the client reads everything again, unless the channel confirms that no signal was lost."
+msgstr "<b>После разрыва</b> клиент читает всё снова, если только канал не подтвердит, что ни один сигнал не потерян."
+
+#. paragraph
+#, fuzzy
+msgid "By what channel they go is chosen by the project; the client has an adapter for it."
+msgstr "По какому каналу они идут, выбирает проект; у клиента есть для этого адаптер."
+
+#. table cell
+#, fuzzy
+msgid "Channel"
+msgstr "Канал"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://centrifugal.dev/\">Centrifugo</a>"
+msgstr "<a href=\"https://centrifugal.dev/\">Centrifugo</a>"
+
+#. table cell
+#, fuzzy
+msgid "the first adapter: WebSocket and SSE, and it can confirm that nothing was lost"
+msgstr "первый адаптер: WebSocket и SSE, и он может подтвердить, что ничего не потеряно"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://mercure.rocks/\">Mercure</a>"
+msgstr "<a href=\"https://mercure.rocks/\">Mercure</a>"
+
+#. table cell
+#, fuzzy
+msgid "the next one"
+msgstr "следующий"
+
+#. table cell
+#, fuzzy
+msgid "none"
+msgstr "нет"
+
+#. table cell
+#, fuzzy
+msgid "the client reads again every 60 seconds"
+msgstr "клиент читает снова каждые 60 секунд"
+
+#. heading
+#, fuzzy
+msgid "Files"
+msgstr "Файлы"
+
+#. paragraph
+#, fuzzy
+msgid "A file goes apart from its command, by <a href=\"https://tus.io/protocols/resumable-upload\">tus 1.0.0</a>: it can go on after a break."
+msgstr "Файл идет отдельно от своей команды, через <a href=\"https://tus.io/protocols/resumable-upload\">tus 1.0.0</a>: он может продолжиться после разрыва."
+
+#. list item
+#, fuzzy
+msgid "The client keeps the file and gives it a name: <code>file_</code> and 128 random bits. A command may be given with it at once."
+msgstr "Клиент хранит файл и дает ему имя: <code>file_</code> и 128 случайных битов. Команда может быть дана с ним сразу."
+
+#. list item
+#, fuzzy
+msgid "With a connection the client begins it by <code>POST /files</code>, with the name as <code>name</code> in <code>Upload-Metadata</code>, and sends the rest by <code>PATCH</code>. Small files may come whole with the first request."
+msgstr "С соединением клиент начинает его с <code>POST /files</code>, с именем как <code>name</code> в <code>Upload-Metadata</code>, и отправляет остальное через <code>PATCH</code>. Маленькие файлы могут прийти целиком с первым запросом."
+
+#. list item
+#, fuzzy
+msgid "The command goes after the file is whole. The server finds the file by the user and the name."
+msgstr "Команда идет после того, как файл станет целым. Сервер находит файл по пользователю и имени."
+
+#. paragraph
+#, fuzzy
+msgid "<b>The name begins a file once.</b> <code>POST</code> with a name the user has begun already gives the same file: the same <code>Location</code>, and <code>Upload-Offset</code> with how much of it is there. So after a break the client has nothing to remember but the name."
+msgstr "<b>Имя начинает файл один раз.</b> <code>POST</code> с именем, которое пользователь уже начал, дает тот же файл: тот же <code>Location</code>, и <code>Upload-Offset</code> с тем, сколько его там есть. Так что после разрыва клиенту нечего помнить, кроме имени."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Pieces.</b> Let a client send less than 1 MB at a time: what stands before a server often takes no more, and gives it only whole requests. After <code>413</code> to a piece it sends smaller ones."
+msgstr "<b>Куски.</b> Пусть клиент отправляет менее 1 МБ за раз: то, что стоит перед сервером, часто берет не больше, и дает ему только целые запросы. После <code>413</code> на кусок он отправляет меньшие."
+
+#. paragraph
+#, fuzzy
+msgid "A file that is not whole, or is too old, puts the command into <code>failed</code> with <code>file_missing</code>: the client uploads it again. A file that is not on the device either: the command is rejected with the same code."
+msgstr "Файл, который не цел, или слишком старый, переводит команду в <code>failed</code> с <code>file_missing</code>: клиент загружает его снова. Файл, которого нет на устройстве, тоже: команда отклоняется с тем же кодом."
+
+#. paragraph
+#, fuzzy
+msgid "One file is for one command. A command that names the same file twice is refused with <code>invalid_args</code>."
+msgstr "Один файл — на одну команду. Команда, которая называет один и тот же файл дважды, отклоняется с <code>invalid_args</code>."

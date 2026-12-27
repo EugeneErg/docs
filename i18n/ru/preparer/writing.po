@@ -26,20 +26,10 @@ msgstr "Необходимо указать столбец, который не 
 msgid "Several rows at once are <a href=\"./combining#rows-of-php\">an array as a source</a>:"
 msgstr "Несколько строк сразу — это <a href=\"./combining#rows-of-php\">массив в качестве источника</a>:"
 
-#. paragraph
-#, fuzzy
-msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
-msgstr "И то, что даёт запрос: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
-
 #. heading
 #, fuzzy
 msgid "Insert or update"
 msgstr "Вставка или обновление"
-
-#. paragraph
-#, fuzzy
-msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
-msgstr "<code>$products-&gt;stock</code> — это строка, которая есть, <code>excluded()</code> — та, что не попала. <code>onConflictDoNothing('id')</code> оставляет как есть. Строка говорит так, как PostgreSQL, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL получает <code>ON DUPLICATE KEY UPDATE</code>."
 
 #. heading
 #, fuzzy
@@ -76,11 +66,6 @@ msgstr "Показать, затем изменить"
 msgid "The same <code>Rows</code> are given to a <code>SELECT</code> and to a change:"
 msgstr "Те же <code>Rows</code> передаются и в <code>SELECT</code>, и в изменение:"
 
-#. paragraph
-#, fuzzy
-msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
-msgstr "<code>new DeleteQuery($orders, $old)</code> удаляет их. Кратко: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
-
 #. heading
 #, fuzzy
 msgid "What has changed: RETURNING"
@@ -90,16 +75,6 @@ msgstr "Что изменилось: RETURNING"
 #, fuzzy
 msgid "<code>INSERT</code> and <code>UPDATE</code> give the new values, <code>DELETE</code> what was there. MySQL has no <code>RETURNING</code>: there the rows are found, locked, changed and read, all in one transaction. The table needs a key for that."
 msgstr "<code>INSERT</code> и <code>UPDATE</code> возвращают новые значения, <code>DELETE</code> — то, что было. В MySQL нет <code>RETURNING</code>: там строки находятся, блокируются, изменяются и считываются, всё в одной транзакции. Для этого таблице нужен ключ."
-
-#. heading
-#, fuzzy
-msgid "Move rows"
-msgstr "Перемещение строк"
-
-#. paragraph
-#, fuzzy
-msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
-msgstr "Один оператор удаляет, другой вставляет удалённое, и между ними нет момента:"
 
 #. heading
 #, fuzzy
@@ -113,5 +88,149 @@ msgstr "Одна таблица приводится в соответствие
 
 #. paragraph
 #, fuzzy
-msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
-msgstr "В MySQL нет <code>MERGE</code>; там он состоит из нескольких запросов в одной транзакции. Для \"вставка или обновление\" по ключу <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> короче."
+msgid "Rows of nothing, <code>new Rows()</code>, are one row. Of a query as many are inserted as it has, in its order: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>."
+msgstr "Строки из ничего, <code>new Rows()</code>, — это одна строка. Из запроса вставляется столько строк, сколько их есть, в их порядке: <code>$old-&gt;insert($archive, ['id' =&gt; $orders-&gt;id])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$products-&gt;stock</code> is the row that is there, <code>$products-&gt;excluded()</code> the one that did not get in. <code>onConflictDoNothing(['id'])</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+msgstr "<code>$products-&gt;stock</code> — это строка, которая есть, <code>$products-&gt;excluded()</code> — та, что не попала. <code>onConflictDoNothing(['id'])</code> оставляет её как было. Строка говорит так, как PostgreSQL, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL получает <code>ON DUPLICATE KEY UPDATE</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The first list says by which unique key the row is found: columns or expressions."
+msgstr "Первый список говорит, по какому уникальному ключу строка находится: столбцы или выражения."
+
+#. list item
+#, fuzzy
+msgid "<code>among</code> is the condition of the index itself, when it is not of every row; MySQL has no such indexes."
+msgstr "<code>among</code> — условие самого индекса, когда он не для каждой строки; в MySQL таких индексов нет."
+
+#. list item
+#, fuzzy
+msgid "MySQL finds a row by any unique key. If it is another one, a new e-mail with the phone of somebody else, the query fails and changes nothing, as in PostgreSQL."
+msgstr "MySQL находит строку по любому уникальному ключу. Если это другой ключ, новый электронный адрес с телефоном другого человека, запрос не выполняется и ничего не меняет, как в PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Rows</code> say which rows are changed, the array what is written. A column in it, <code>$products-&gt;price</code>, is what it was before the change, in whatever order the columns are written."
+msgstr "<code>Rows</code> указывают, какие строки изменены, а массив — что записано. Столбец в нём, <code>$products-&gt;price</code>, — это то, что было до изменения, в любом порядке, в котором записаны столбцы."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$old-&gt;delete($orders)</code> deletes them."
+msgstr "<code>$old-&gt;delete($orders)</code> удаляет их."
+
+#. paragraph
+#, fuzzy
+msgid "In full each is a query with a list and the rows it is of: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>."
+msgstr "Полностью каждый — это запрос со списком и строками, из которых он состоит: <code>new SelectQuery([…], $old)</code>, <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>, <code>new UpdateQuery($orders, new SelectQuery([…], $old))</code>, <code>new DeleteQuery($orders, $old)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A change is rows too, those it has changed. They are read as any others, by the columns of the table:"
+msgstr "Изменение — это тоже строки, те, что оно изменило. Они читаются как любые другие, по столбцам таблицы:"
+
+#. paragraph
+#, fuzzy
+msgid "What the row was before is <code>old()</code> of the table:"
+msgstr "Что было у строки до, — это <code>old()</code> таблицы:"
+
+#. paragraph
+#, fuzzy
+msgid "In a string it is <code>RETURNING old.stock AS was, stock AS now</code>. PostgreSQL has it from version 18; before it, and in MySQL, the rows are locked and read first. Of \"insert or update\" only PostgreSQL 18 tells it."
+msgstr "В строке это <code>RETURNING old.stock AS was, stock AS now</code>. PostgreSQL имеет это с версии 18; до неё, и в MySQL, строки блокируются и читаются первыми. Из «вставить или обновить» только PostgreSQL 18 сообщает об этом."
+
+#. heading
+#, fuzzy
+msgid "One change after another"
+msgstr "Одно изменение за другим"
+
+#. paragraph
+#, fuzzy
+msgid "A change stands in <code>from()</code> as a table does. One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+msgstr "Изменение стоит в <code>from()</code> как таблица. Один оператор удаляет, другой вставляет то, что было удалено, и нет момента между ними:"
+
+#. paragraph
+#, fuzzy
+msgid "The number the database gives a row is taken the same way, for the rows that belong to it:"
+msgstr "Номер, который база данных даёт строке, берётся тем же способом, для строк, которые к ней относятся:"
+
+#. paragraph
+#, fuzzy
+msgid "PostgreSQL does it in one statement, <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>, MySQL in a few of one transaction."
+msgstr "PostgreSQL делает это в одном операторе, <code>WITH … AS (INSERT … RETURNING id) INSERT …</code>, MySQL — в нескольких в рамках одной транзакции."
+
+#. heading
+#, fuzzy
+msgid "Several tables at once"
+msgstr "Несколько таблиц сразу"
+
+#. paragraph
+#, fuzzy
+msgid "An order is paid, and its goods leave the stock. One statement does both:"
+msgstr "Заказ оплачен, и его товары уходят со склада. Один оператор делает и то, и другое:"
+
+#. list item
+#, fuzzy
+msgid "Of each table its rows among <code>$rows</code> are changed, each once: an order of two goods is one order."
+msgstr "Из каждой таблицы её строки среди <code>$rows</code> изменяются, каждая один раз: заказ из двух товаров — это один заказ."
+
+#. list item
+#, fuzzy
+msgid "Every value is what it was before the statement, in whatever order the tables are named."
+msgstr "Каждое значение — то, что было до оператора, в каком бы порядке ни назывались таблицы."
+
+#. list item
+#, fuzzy
+msgid "Two different values for one row are an error of the database, not one of them by chance. Several rows are summed by <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>."
+msgstr "Два разных значения для одной строки — ошибка базы данных, а не одно из них случайно. Несколько строк суммируются с помощью <a href=\"./subqueries#values-of-related-rows\"><code>correlate()</code></a>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>$rows-&gt;delete($items, $orders)</code> deletes from both, <code>DELETE i, o FROM … JOIN …</code> in a string. In MySQL the tables need a key."
+msgstr "<code>$rows-&gt;delete($items, $orders)</code> удаляет из обоих, <code>DELETE i, o FROM … JOIN …</code> в строке. В MySQL таблицы должны иметь ключ."
+
+#. paragraph
+#, fuzzy
+msgid "The second argument says which rows are a pair. For each row the clauses are tried from the top, the first that fits is done, and no other; a condition is the last argument: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>."
+msgstr "Второй аргумент говорит, какие строки являются парой. Для каждой строки условия проверяются сверху вниз, выполняется первое подходящее, и никакое другое; условие — последний аргумент: <code>-&gt;whenMatchedDelete($delivery-&gt;getInteger('amount')-&gt;equals(0))</code>."
+
+#. paragraph
+#, fuzzy
+msgid "When the source is a full list, what it has not is deleted or changed, and the rows changed are read as of any change:"
+msgstr "Когда источник — полный список, того, чего в нём нет, удаляется или изменяется, а изменённые строки читаются как при любом изменении:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>whenNotMatchedBySourceDelete()</code> deletes them, <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code> in a string. With an empty source that is the whole table. A condition in the pairing does not save the others, they have no pair then; it goes into the clause: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>."
+msgstr "<code>whenNotMatchedBySourceDelete()</code> удаляет их, <code>WHEN NOT MATCHED BY SOURCE THEN DELETE</code> в строке. С пустым источником это вся таблица. Условие в парении не спасает остальные, у них тогда нет пары; оно попадает в условие: <code>-&gt;whenNotMatchedBySourceDelete($products-&gt;category-&gt;equals('other'))</code>."
+
+#. paragraph
+#, fuzzy
+msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. PostgreSQL has <code>MERGE</code> from version 15, rows without a pair in the source and the returned rows from 17. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+msgstr "В MySQL нет <code>MERGE</code>; он состоит из нескольких запросов в одной транзакции там. PostgreSQL имеет <code>MERGE</code> с версии 15, строки без пары в источнике и возвращаемые строки с 17. Для «вставить или обновить» по ключу <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> короче."
+
+#, fuzzy
+#~ msgid "And what a query gives: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
+#~ msgstr "И то, что даёт запрос: <code>new InsertQuery($archive, new SelectQuery([…], $old))</code>."
+
+#, fuzzy
+#~ msgid "<code>$products-&gt;stock</code> is the row that is there, <code>excluded()</code> the one that did not get in. <code>onConflictDoNothing('id')</code> leaves it as it was. A string says it as PostgreSQL does, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL gets <code>ON DUPLICATE KEY UPDATE</code>."
+#~ msgstr "<code>$products-&gt;stock</code> — это строка, которая есть, <code>excluded()</code> — та, что не попала. <code>onConflictDoNothing('id')</code> оставляет как есть. Строка говорит так, как PostgreSQL, <code>ON CONFLICT (id) DO UPDATE SET …</code>; MySQL получает <code>ON DUPLICATE KEY UPDATE</code>."
+
+#, fuzzy
+#~ msgid "<code>new DeleteQuery($orders, $old)</code> deletes them. The short of both: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
+#~ msgstr "<code>new DeleteQuery($orders, $old)</code> удаляет их. Кратко: <code>$old-&gt;update($orders, ['note' =&gt; '…'])</code>, <code>$old-&gt;delete($orders)</code>."
+
+#, fuzzy
+#~ msgid "Move rows"
+#~ msgstr "Перемещение строк"
+
+#, fuzzy
+#~ msgid "One statement deletes, the other inserts what was deleted, and there is no moment between them:"
+#~ msgstr "Один оператор удаляет, другой вставляет удалённое, и между ними нет момента:"
+
+#, fuzzy
+#~ msgid "MySQL has no <code>MERGE</code>; it is made of several queries of one transaction there. For \"insert or update\" by a key <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> is shorter."
+#~ msgstr "В MySQL нет <code>MERGE</code>; там он состоит из нескольких запросов в одной транзакции. Для \"вставка или обновление\" по ключу <a href=\"#insert-or-update\"><code>onConflictUpdate()</code></a> короче."

@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Signing in"
+msgstr "サインイン"
+
+#. paragraph
+#, fuzzy
+msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+msgstr "<code>SignInModule</code> は、データベースに <a href=\"/auths/\">Auths</a> とセッションが記憶すべき内容を保持します。コードの送信方法、登録可能なユーザー、ページの見た目は、お客様の管理下にあります。"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">スケルトン</a> にはこれらすべてが含まれています。モジュールは <code>src/SignIn</code>、フォームは <code>front</code> にあります。そこから始めるか、以下で作り方をお読みください。"
+
+#. heading
+#, fuzzy
+msgid "A code by email"
+msgstr "メールによるコード"
+
+#. paragraph
+#, fuzzy
+msgid "A module binds the ways to sign in that it has. This one sends a code:"
+msgstr "モジュールは、保持するサインイン方法を結びつけます。このモジュールはコードを送信します："
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+msgstr "<code>CODE_SECRET</code> は 32 バイト以上のランダムなバイト列である必要があります。最初のアドレスがコードを送信し、メールアドレスを知っていても知らなくても同じことを伝えます："
+
+#. paragraph
+#, fuzzy
+msgid "The second one checks it, and starts a session:"
+msgstr "2 番目のアドレスがコードを確認し、セッションを開始します："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code> と <code>Sessions</code> はコンストラクタで受け取られ、モジュールではそれらについて何も述べられません。他の方法も同じ行で終わります：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">ボット</a>、<a href=\"/auths/passwords\">パスワード</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+msgstr "フロントエンドはすべてのリクエストにトークンを返します。<code>Authorization: Bearer …</code>。"
+
+#. heading
+#, fuzzy
+msgid "Who asks"
+msgstr "誰が問うか"
+
+#. paragraph
+#, fuzzy
+msgid "A guest gives no commands: sync answers him with 401. A read he may ask, and you decide what he sees."
+msgstr "ゲストはコマンドを発行できません。sync は 401 で応答します。読み取りは可能であり、ゲストが何を閲覧できるかはお客様が決定します。"
+
+#. paragraph
+#, fuzzy
+msgid "To tell sync more than the id, the roles for example, bind and share <code>Accounts</code> of your own."
+msgstr "sync に ID 以外の情報（ロールなど）を伝えるには、独自の <code>Accounts</code> をバインドして共有してください。"
+
+#. heading
+#, fuzzy
+msgid "A header or a cookie"
+msgstr "ヘッダーまたはクッキー"
+
+#. paragraph
+#, fuzzy
+msgid "An address looks for the token in one place, and its access says where:"
+msgstr "アドレスはトークンを 1 か所で探し、そのアクセスが場所を示します："
+
+#. table cell
+#, fuzzy
+msgid "<code>Authorization: Bearer …</code>, for any client"
+msgstr "<code>Authorization: Bearer …</code>、すべてのクライアント向け"
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "ページのスクリプトが見ることのないクッキー。アクセスを許可するアドレスがこれを書き込みます：<code>$this-&gt;cookie-&gt;write($response, $started)</code>、<code>SessionCookie $cookie</code> を使用"
+
+#. paragraph
+#, fuzzy
+msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
+msgstr "sync も 1 か所、ヘッダーを使用します。クッキーの場合は <code>TokenSource</code> をバインドして共有してください："
+
+#. heading
+#, fuzzy
+msgid "Out"
+msgstr "ログアウト"
+
+#. paragraph
+#, fuzzy
+msgid "<code>endAll()</code> ends all of them: do it when a password is changed."
+msgstr "<code>endAll()</code> はすべてのセッションを終了します。パスワード変更時に実行してください。"
+
+#. heading
+#, fuzzy
+msgid "What to remember"
+msgstr "覚えておくべきこと"
+
+#. list item
+#, fuzzy
+msgid "<b>Check a code or a password outside of a transaction.</b> Rolled back, it would forget the attempt, and one could guess without end. The storage refuses it; so signing in is a route and not a command of sync."
+msgstr "<b>トランザクションの外でコードまたはパスワードを確認する。</b> ロールバックされると試行回数が忘れられ、無制限に推測される可能性があります。ストレージはこれを拒否します。そのため、サインインはコマンドではなくルートです。"
+
+#. list item
+#, fuzzy
+msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
+msgstr "<b><code>php console sign-in:forget</code></b> は毎日、古いコード、試行回数、セッションを削除します。"

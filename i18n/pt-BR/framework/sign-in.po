@@ -11,46 +11,6 @@ msgstr ""
 msgid "Signing in"
 msgstr "Fazendo login"
 
-#. paragraph
-#, fuzzy
-msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
-msgstr "<code>SignInModule</code> mantém no seu banco de dados o que <a href=\"/auths/\">Auths</a> e sessões precisam lembrar. Como um código é enviado, quem pode se cadastrar e como as páginas ficam continua sendo seu."
-
-#. paragraph
-#, fuzzy
-msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
-msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">O esqueleto</a> tem tudo isso: o módulo é <code>src/SignIn</code>, e os formulários estão em <code>front</code>. Comece por aí, ou leia abaixo como é feito."
-
-#. heading
-#, fuzzy
-msgid "A code by email"
-msgstr "Um código por e-mail"
-
-#. paragraph
-#, fuzzy
-msgid "A module binds the ways to sign in that it has. This one sends a code:"
-msgstr "Um módulo vincula as formas de entrar que ele tem. Este envia um código:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
-msgstr "<code>CODE_SECRET</code> tem pelo menos 32 bytes aleatórios. O primeiro endereço envia o código e diz a mesma coisa, seja qual for o e-mail que conheça:"
-
-#. paragraph
-#, fuzzy
-msgid "The second one checks it, and starts a session:"
-msgstr "O segundo verifica o código e inicia uma sessão:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
-msgstr "<code>Identities</code> e <code>Sessions</code> são recebidos no construtor, e nada é dito sobre eles no módulo. As outras formas terminam com as mesmas linhas: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">um bot</a>, <a href=\"/auths/passwords\">uma senha</a>."
-
-#. paragraph
-#, fuzzy
-msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
-msgstr "O front envia o token de volta a cada requisição, <code>Authorization: Bearer …</code>."
-
 #. heading
 #, fuzzy
 msgid "Who asks"
@@ -81,11 +41,6 @@ msgstr "Um endereço procura o token em um lugar, e seu acesso diz onde:"
 msgid "<code>Authorization: Bearer …</code>, for any client"
 msgstr "<code>Authorization: Bearer …</code>, para qualquer cliente"
 
-#. table cell
-#, fuzzy
-msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
-msgstr "um cookie que os scripts de uma página não veem. O endereço que permite a entrada o escreve: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, com <code>SessionCookie $cookie</code>"
-
 #. paragraph
 #, fuzzy
 msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
@@ -115,3 +70,164 @@ msgstr "<b>Verifique um código ou uma senha fora de uma transação.</b> Se for
 #, fuzzy
 msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
 msgstr "<b><code>php console sign-in:forget</code></b> todos os dias remove códigos, tentativas e sessões antigos."
+
+#. paragraph
+#, fuzzy
+msgid "A code goes to an address, and whoever enters it is let in; a new address is a new user."
+msgstr "Um código vai para um endereço, e quem o digita entra; um novo endereço é um novo usuário."
+
+#. table cell
+#, fuzzy
+msgid "sends a code to the <code>address</code>, answers by its <code>id</code>. It never says whether it knows the address"
+msgstr "envia um código para o <code>address</code>, responde pelo seu <code>id</code>. Nunca diz se conhece o endereço"
+
+#. table cell
+#, fuzzy
+msgid "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+msgstr "recebe o <code>id</code> e o <code>code</code>, responde pelo <code>user</code> e seu <code>token</code>"
+
+#. table cell
+#, fuzzy
+msgid "ends the session of the token"
+msgstr "encerra a sessão do token"
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>. The forms for it are in <code>front</code> of <a href=\"https://github.com/EugeneErg/skeleton\">the skeleton</a>."
+msgstr "O front envia o token de volta a cada requisição, <code>Authorization: Bearer …</code>. Os formulários para isso estão em <code>front</code> do <a href=\"https://github.com/EugeneErg/skeleton\">esqueleto</a>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY=log</code> writes the codes to the log of the server, so that you need no mail while you make the site. It has no default: nobody publishes such a site by an accident."
+msgstr "<code>CODES_BY=log</code> grava os códigos no log do servidor, para que você não precise de e-mail enquanto cria o site. Não tem padrão: ninguém publica um site assim por acidente."
+
+#. heading
+#, fuzzy
+msgid "Users of your own"
+msgstr "Usuários próprios"
+
+#. paragraph
+#, fuzzy
+msgid "By default there is no table of users: an id is made up, and everybody is let in. When you have one, tell the module of it:"
+msgstr "Por padrão não há tabela de usuários: um id é criado, e todo mundo entra. Quando você tiver uma, informe o módulo:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>register()</code> is in one transaction</b> with writing down whose the address is. When something breaks, there is neither the user nor his address. When one new person signs in twice at the same moment, there is one user."
+msgstr "<b><code>register()</code> está em uma transação</b> com o registro de quem é o endereço. Quando algo quebra, não há nem o usuário nem o endereço dele. Quando uma pessoa nova entra duas vezes ao mesmo tempo, há um usuário."
+
+#. list item
+#, fuzzy
+msgid "<b>It may return <code>null</code></b>, and then strangers are not registered: they get 403, after they have proved that the address is theirs."
+msgstr "<b>Pode retornar <code>null</code></b>, e então estranhos não são registrados: eles recebem 403, depois de provar que o endereço é deles."
+
+#. list item
+#, fuzzy
+msgid "<b>When you block somebody</b>, end his sessions too: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code> is asked only at the entrance."
+msgstr "<b>Quando você bloquear alguém</b>, encerre as sessões dele também: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code> é solicitado apenas na entrada."
+
+#. heading
+#, fuzzy
+msgid "Another way for the code"
+msgstr "Outra forma para o código"
+
+#. paragraph
+#, fuzzy
+msgid "A service of letters, an SMS or a messenger is a <code>CodeSenderInterface</code>:"
+msgstr "Um serviço de cartas, SMS ou mensageiro é um <code>CodeSenderInterface</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY</code> is not asked for then. What else may be yours:"
+msgstr "<code>CODES_BY</code> não é perguntado então. O que mais pode ser seu:"
+
+#. table cell
+#, fuzzy
+msgid "By default"
+msgstr "Por padrão"
+
+#. table cell
+#, fuzzy
+msgid "emails, in small letters. It gives one form to an address however it is written, for by it a user is found. Bind it, there is no need to share"
+msgstr "e-mails, em letras minúsculas. Ele dá um formulário para um endereço, não importa como seja escrito, pois por ele um usuário é encontrado. Vincule-o, não há necessidade de compartilhar"
+
+#. table cell
+#, fuzzy
+msgid "6 digits for 5 minutes, 5 attempts, 5 codes an hour to one address. Bind and share: <code>['digits' =&gt; 8]</code>"
+msgstr "6 dígitos por 5 minutos, 5 tentativas, 5 códigos por hora para um endereço. Vincular e compartilhar: <code>['digits' =&gt; 8]</code>"
+
+#. table cell
+#, fuzzy
+msgid "the kind of the addresses, <code>email</code>"
+msgstr "o tipo dos endereços, <code>email</code>"
+
+#. table cell
+#, fuzzy
+msgid "the paths"
+msgstr "os caminhos"
+
+#. paragraph
+#, fuzzy
+msgid "The limits are for an address. How many one computer may ask for is limited by the web server, <code>limit_req</code> of nginx."
+msgstr "Os limites são para um endereço. Quantos um computador pode solicitar é limitado pelo servidor web, <code>limit_req</code> do nginx."
+
+#. heading
+#, fuzzy
+msgid "By Google, a bot or a password"
+msgstr "Pelo Google, um bot ou uma senha"
+
+#. paragraph
+#, fuzzy
+msgid "A route of your own ends with the same lines, whatever the proof is:"
+msgstr "Uma rota própria termina com as mesmas linhas, seja qual for a prova:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and <code>SignInModule</code> is enough for them. How a proof is got: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code> e <code>Sessions</code> são recebidos no construtor, e <code>SignInModule</code> é suficiente para eles. Como uma prova é obtida: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">um bot</a>, <a href=\"/auths/passwords\">uma senha</a>."
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. <code>new SignInByCodeModule(isByCookie: true)</code> writes it, and a route of your own by <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "um cookie que os scripts de uma página não veem. <code>new SignInByCodeModule(isByCookie: true)</code> o grava, e uma rota sua por <code>$this-&gt;cookie-&gt;write($response, $started)</code>, com <code>SessionCookie $cookie</code>"
+
+#. paragraph
+#, fuzzy
+msgid "<code>POST /sign-out</code> does it. In a handler of yours:"
+msgstr "<code>POST /sign-out</code> faz isso. Em um manipulador seu:"
+
+#, fuzzy
+#~ msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+#~ msgstr "<code>SignInModule</code> mantém no seu banco de dados o que <a href=\"/auths/\">Auths</a> e sessões precisam lembrar. Como um código é enviado, quem pode se cadastrar e como as páginas ficam continua sendo seu."
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">O esqueleto</a> tem tudo isso: o módulo é <code>src/SignIn</code>, e os formulários estão em <code>front</code>. Comece por aí, ou leia abaixo como é feito."
+
+#, fuzzy
+#~ msgid "A code by email"
+#~ msgstr "Um código por e-mail"
+
+#, fuzzy
+#~ msgid "A module binds the ways to sign in that it has. This one sends a code:"
+#~ msgstr "Um módulo vincula as formas de entrar que ele tem. Este envia um código:"
+
+#, fuzzy
+#~ msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+#~ msgstr "<code>CODE_SECRET</code> tem pelo menos 32 bytes aleatórios. O primeiro endereço envia o código e diz a mesma coisa, seja qual for o e-mail que conheça:"
+
+#, fuzzy
+#~ msgid "The second one checks it, and starts a session:"
+#~ msgstr "O segundo verifica o código e inicia uma sessão:"
+
+#, fuzzy
+#~ msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+#~ msgstr "<code>Identities</code> e <code>Sessions</code> são recebidos no construtor, e nada é dito sobre eles no módulo. As outras formas terminam com as mesmas linhas: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">um bot</a>, <a href=\"/auths/passwords\">uma senha</a>."
+
+#, fuzzy
+#~ msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+#~ msgstr "O front envia o token de volta a cada requisição, <code>Authorization: Bearer …</code>."
+
+#, fuzzy
+#~ msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+#~ msgstr "um cookie que os scripts de uma página não veem. O endereço que permite a entrada o escreve: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, com <code>SessionCookie $cookie</code>"

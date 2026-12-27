@@ -11,46 +11,6 @@ msgstr ""
 msgid "Signing in"
 msgstr "登录"
 
-#. paragraph
-#, fuzzy
-msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
-msgstr "<code>SignInModule</code> 在你的数据库中保存 <a href=\"/auths/\">Auths</a> 和会话需要记住的内容。代码如何发送、谁可以注册以及页面长什么样，都由你决定。"
-
-#. paragraph
-#, fuzzy
-msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
-msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">骨架</a> 包含所有这些内容：模块是 <code>src/SignIn</code>，表单在 <code>front</code> 中。从那里开始，或阅读下文了解它是如何构建的。"
-
-#. heading
-#, fuzzy
-msgid "A code by email"
-msgstr "通过电子邮件发送代码"
-
-#. paragraph
-#, fuzzy
-msgid "A module binds the ways to sign in that it has. This one sends a code:"
-msgstr "一个模块绑定其拥有的登录方式。这个模块发送一个代码："
-
-#. paragraph
-#, fuzzy
-msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
-msgstr "<code>CODE_SECRET</code> 至少为 32 个随机字节。第一个地址发送代码，并无论是否知道电子邮件都说同样的话："
-
-#. paragraph
-#, fuzzy
-msgid "The second one checks it, and starts a session:"
-msgstr "第二个检查它，并启动一个会话："
-
-#. paragraph
-#, fuzzy
-msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
-msgstr "<code>Identities</code> 和 <code>Sessions</code> 在构造函数中获取，模块中未对其做任何说明。其他方式以相同的行结束：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">机器人</a>、<a href=\"/auths/passwords\">密码</a>。"
-
-#. paragraph
-#, fuzzy
-msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
-msgstr "前端在每个请求中返回令牌，<code>Authorization: Bearer …</code>。"
-
 #. heading
 #, fuzzy
 msgid "Who asks"
@@ -81,11 +41,6 @@ msgstr "一个地址在一个位置查找令牌，其访问权限说明在哪里
 msgid "<code>Authorization: Bearer …</code>, for any client"
 msgstr "<code>Authorization: Bearer …</code>，适用于任何客户端"
 
-#. table cell
-#, fuzzy
-msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
-msgstr "页面脚本看不到的 Cookie。允许进入的地址写入它：<code>$this-&gt;cookie-&gt;write($response, $started)</code>，带有 <code>SessionCookie $cookie</code>"
-
 #. paragraph
 #, fuzzy
 msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
@@ -115,3 +70,164 @@ msgstr "<b>在事务之外检查代码或密码。</b> 如果回滚，它会忘�
 #, fuzzy
 msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
 msgstr "<b><code>php console sign-in:forget</code></b> 每天删除旧代码、尝试和会话。"
+
+#. paragraph
+#, fuzzy
+msgid "A code goes to an address, and whoever enters it is let in; a new address is a new user."
+msgstr "代码发送到地址，输入代码的人即可进入；新地址即新用户。"
+
+#. table cell
+#, fuzzy
+msgid "sends a code to the <code>address</code>, answers by its <code>id</code>. It never says whether it knows the address"
+msgstr "向 <code>address</code> 发送代码，并以其 <code>id</code> 作为响应。它从不说明是否知道该地址。"
+
+#. table cell
+#, fuzzy
+msgid "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+msgstr "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+
+#. table cell
+#, fuzzy
+msgid "ends the session of the token"
+msgstr "ends the session of the token"
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>. The forms for it are in <code>front</code> of <a href=\"https://github.com/EugeneErg/skeleton\">the skeleton</a>."
+msgstr "前端在每次请求中都会返回令牌，格式为 <code>Authorization: Bearer …</code>。相关表单位于 <code>front</code> 中，详见 <a href=\"https://github.com/EugeneErg/skeleton\">the skeleton</a>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY=log</code> writes the codes to the log of the server, so that you need no mail while you make the site. It has no default: nobody publishes such a site by an accident."
+msgstr "<code>CODES_BY=log</code> 将代码写入服务器日志，因此在搭建网站时无需邮件服务。它没有默认值：没有人会意外发布这样的网站。"
+
+#. heading
+#, fuzzy
+msgid "Users of your own"
+msgstr "您自己的用户"
+
+#. paragraph
+#, fuzzy
+msgid "By default there is no table of users: an id is made up, and everybody is let in. When you have one, tell the module of it:"
+msgstr "默认情况下没有用户表：会生成一个 ID，所有人都可以进入。当您拥有用户表时，请告知模块："
+
+#. list item
+#, fuzzy
+msgid "<b><code>register()</code> is in one transaction</b> with writing down whose the address is. When something breaks, there is neither the user nor his address. When one new person signs in twice at the same moment, there is one user."
+msgstr "<b><code>register()</code> 与记录地址归属的操作在同一个事务中</b>。如果出现问题，既没有用户也没有地址。当同一时刻有两个新人同时登录时，只会有一个用户。"
+
+#. list item
+#, fuzzy
+msgid "<b>It may return <code>null</code></b>, and then strangers are not registered: they get 403, after they have proved that the address is theirs."
+msgstr "<b>可能返回 <code>null</code></b>，此时陌生人将无法注册：他们会收到 403，即使在证明地址归属之后也是如此。"
+
+#. list item
+#, fuzzy
+msgid "<b>When you block somebody</b>, end his sessions too: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code> is asked only at the entrance."
+msgstr "<b>当你屏蔽某人</b>时，也结束他的会话：<code>$this-&gt;sessions-&gt;endAll($user)</code>。<code>mayEnter()</code>仅在入口处询问。"
+
+#. heading
+#, fuzzy
+msgid "Another way for the code"
+msgstr "代码的另一种方式"
+
+#. paragraph
+#, fuzzy
+msgid "A service of letters, an SMS or a messenger is a <code>CodeSenderInterface</code>:"
+msgstr "邮件服务、短信或即时通讯服务是一个 <code>CodeSenderInterface</code>："
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY</code> is not asked for then. What else may be yours:"
+msgstr "此时不需要 <code>CODES_BY</code>。其他可能属于您的内容："
+
+#. table cell
+#, fuzzy
+msgid "By default"
+msgstr "By default"
+
+#. table cell
+#, fuzzy
+msgid "emails, in small letters. It gives one form to an address however it is written, for by it a user is found. Bind it, there is no need to share"
+msgstr "电子邮件，使用小写。无论地址如何书写，它都会给出一个统一的形式，因为用户是通过它来查找的。请绑定它，无需共享。"
+
+#. table cell
+#, fuzzy
+msgid "6 digits for 5 minutes, 5 attempts, 5 codes an hour to one address. Bind and share: <code>['digits' =&gt; 8]</code>"
+msgstr "5分钟6位数，5次尝试，每小时一个地址5个代码。绑定和共享：<code>['digits' =&gt; 8]</code>"
+
+#. table cell
+#, fuzzy
+msgid "the kind of the addresses, <code>email</code>"
+msgstr "地址的类型，<code>email</code>"
+
+#. table cell
+#, fuzzy
+msgid "the paths"
+msgstr "路径"
+
+#. paragraph
+#, fuzzy
+msgid "The limits are for an address. How many one computer may ask for is limited by the web server, <code>limit_req</code> of nginx."
+msgstr "限制是针对地址的。单台计算机可请求的数量由 Web 服务器限制，例如 nginx 的 <code>limit_req</code>。"
+
+#. heading
+#, fuzzy
+msgid "By Google, a bot or a password"
+msgstr "通过 Google、机器人或密码"
+
+#. paragraph
+#, fuzzy
+msgid "A route of your own ends with the same lines, whatever the proof is:"
+msgstr "您自己的路由以相同的行结束，无论证明方式如何："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and <code>SignInModule</code> is enough for them. How a proof is got: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code> 和 <code>Sessions</code> 在构造函数中获取，<code>SignInModule</code> 对它们来说已足够。如何获取证明：<a href=\"/auths/oauth\">OAuth</a>，<a href=\"/auths/bots\">机器人</a>，<a href=\"/auths/passwords\">密码</a>。"
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. <code>new SignInByCodeModule(isByCookie: true)</code> writes it, and a route of your own by <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "页面脚本看不到的cookie。<code>new SignInByCodeModule(isByCookie: true)</code>写入它，并通过<code>$this-&gt;cookie-&gt;write($response, $started)</code>的自定义路由，使用<code>SessionCookie $cookie</code>"
+
+#. paragraph
+#, fuzzy
+msgid "<code>POST /sign-out</code> does it. In a handler of yours:"
+msgstr "<code>POST /sign-out</code> 会执行此操作。在您的处理程序中："
+
+#, fuzzy
+#~ msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+#~ msgstr "<code>SignInModule</code> 在你的数据库中保存 <a href=\"/auths/\">Auths</a> 和会话需要记住的内容。代码如何发送、谁可以注册以及页面长什么样，都由你决定。"
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">骨架</a> 包含所有这些内容：模块是 <code>src/SignIn</code>，表单在 <code>front</code> 中。从那里开始，或阅读下文了解它是如何构建的。"
+
+#, fuzzy
+#~ msgid "A code by email"
+#~ msgstr "通过电子邮件发送代码"
+
+#, fuzzy
+#~ msgid "A module binds the ways to sign in that it has. This one sends a code:"
+#~ msgstr "一个模块绑定其拥有的登录方式。这个模块发送一个代码："
+
+#, fuzzy
+#~ msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+#~ msgstr "<code>CODE_SECRET</code> 至少为 32 个随机字节。第一个地址发送代码，并无论是否知道电子邮件都说同样的话："
+
+#, fuzzy
+#~ msgid "The second one checks it, and starts a session:"
+#~ msgstr "第二个检查它，并启动一个会话："
+
+#, fuzzy
+#~ msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+#~ msgstr "<code>Identities</code> 和 <code>Sessions</code> 在构造函数中获取，模块中未对其做任何说明。其他方式以相同的行结束：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">机器人</a>、<a href=\"/auths/passwords\">密码</a>。"
+
+#, fuzzy
+#~ msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+#~ msgstr "前端在每个请求中返回令牌，<code>Authorization: Bearer …</code>。"
+
+#, fuzzy
+#~ msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+#~ msgstr "页面脚本看不到的 Cookie。允许进入的地址写入它：<code>$this-&gt;cookie-&gt;write($response, $started)</code>，带有 <code>SessionCookie $cookie</code>"

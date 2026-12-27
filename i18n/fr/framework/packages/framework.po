@@ -253,11 +253,6 @@ msgstr "Ils ne font que relier les bibliothèques, donc il y a presque rien à c
 
 #. list item
 #, fuzzy
-msgid "<b>A part of it</b>: bind that contract in a module of yours. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code> and <code>UploadsModule</code> do not <code>bind()</code> but <code>offer()</code>: an offer is taken when nobody binds. So does <code>DatabaseModule</code> with the <code>RowMapper</code>. So may a module that you write for others; the settings that only an offer needs are named with it, <code>offer(Bytes::class, …, UploadSettings::class)</code>, and are not asked for when it is not taken."
-msgstr "<b>Une partie</b> : liez ce contrat dans un de vos modules. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code> et <code>UploadsModule</code> ne font pas <code>bind()</code> mais <code>offer()</code> : une offre est prise quand personne ne lie. Idem pour <code>DatabaseModule</code> avec le <code>RowMapper</code>. Un module que vous écrivez pour d'autres peut faire de même ; les paramètres dont seule une offre a besoin sont nommés avec elle, <code>offer(Bytes::class, …, UploadSettings::class)</code>, et ne sont pas demandés quand elle n'est pas prise."
-
-#. list item
-#, fuzzy
 msgid "<b>The whole</b>: leave it out, and write a module of your own that binds and shares the same contracts."
 msgstr "<b>Le tout</b> : omettez-le, et écrivez un module qui lie et partage les mêmes contrats."
 
@@ -910,3 +905,77 @@ msgstr "Développement"
 #, fuzzy
 msgid "The tests need both PostgreSQL and MySQL: the variables <code>DATABASE_PGSQL</code> and <code>DATABASE_MYSQL</code>, with <code>_USER</code> and <code>_PASSWORD</code>, tell where they are. Some of them start several server processes, to see what happens at the same moment."
 msgstr "Les tests ont besoin à la fois de PostgreSQL et de MySQL : les variables <code>DATABASE_PGSQL</code> et <code>DATABASE_MYSQL</code>, avec <code>_USER</code> et <code>_PASSWORD</code>, indiquent où elles se trouvent. Certaines démarrent plusieurs processus serveurs, pour voir ce qui se produit au même moment."
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"#signing-in\">signing in</a> by a code sent to an email, a phone or by a messenger, on top of <code>SignInModule</code>: the routes <code>/sign-in/code</code>, <code>/sign-in</code> and <code>/sign-out</code>"
+msgstr "<a href=\"#signing-in\">connexion</a> par un code envoyé par e-mail, téléphone ou messagerie, par-dessus <code>SignInModule</code> : les routes <code>/sign-in/code</code>, <code>/sign-in</code> et <code>/sign-out</code>"
+
+#. list item
+#, fuzzy
+msgid "<b>A part of it</b>: bind that contract in a module of yours. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code>, <code>SignInByCodeModule</code> and <code>UploadsModule</code> do not <code>bind()</code> but <code>offer()</code>: an offer is taken when nobody binds. So does <code>DatabaseModule</code> with the <code>RowMapper</code>. So may a module that you write for others; the settings that only an offer needs are named with it, <code>offer(Bytes::class, …, UploadSettings::class)</code>, and are not asked for when it is not taken."
+msgstr "<b>Une partie de celui-ci</b> : liez ce contrat dans un de vos modules. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code>, <code>SignInByCodeModule</code> et <code>UploadsModule</code> n'utilisent pas <code>bind()</code> mais <code>offer()</code> : une offre est prise quand personne ne lie. Il en va de même pour <code>DatabaseModule</code> avec le <code>RowMapper</code>. Il en va de même pour un module que vous écrivez pour d'autres ; les paramètres dont seule une offre a besoin sont nommés avec elle, <code>offer(Bytes::class, …, UploadSettings::class)</code>, et ne sont pas demandés lorsqu'elle n'est pas prise."
+
+#. paragraph
+#, fuzzy
+msgid "<code>SignInByCodeModule</code> sends a code to an address, and lets in whoever enters it; a new address is a new user. It stands on <code>SignInModule</code>, which keeps in the database what has to be remembered:"
+msgstr "<code>SignInByCodeModule</code> envoie un code à une adresse et laisse entrer quiconque le saisit ; une nouvelle adresse est un nouvel utilisateur. Il repose sur <code>SignInModule</code>, qui conserve dans la base de données ce qui doit être mémorisé :"
+
+#. table cell
+#, fuzzy
+msgid "sends a code to the <code>address</code>, answers by its <code>id</code>"
+msgstr "envoie un code à l'adresse <code>address</code>, répond par son <code>id</code>"
+
+#. table cell
+#, fuzzy
+msgid "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+msgstr "prend l'<code>id</code> et le <code>code</code>, répond par l'utilisateur <code>user</code> et son <code>token</code>"
+
+#. table cell
+#, fuzzy
+msgid "ends the session of the token"
+msgstr "met fin à la session du jeton"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODE_SECRET</code> is at least 32 random bytes. <code>CODES_BY=log</code> writes the codes to the log, for the computer where the site is made, and <code>CODES_BY=mail</code> sends them by <code>mail()</code>, from <code>MAIL_FROM</code>. The rest is offered, so bind yours in its place:"
+msgstr "<code>CODE_SECRET</code> fait au moins 32 octets aléatoires. <code>CODES_BY=log</code> écrit les codes dans le journal, pour l'ordinateur sur lequel le site est créé, et <code>CODES_BY=mail</code> les envoie par <code>mail()</code>, depuis <code>MAIL_FROM</code>. Le reste est offert, alors liez le vôtre à sa place :"
+
+#. table cell
+#, fuzzy
+msgid "By default"
+msgstr "Par défaut"
+
+#. table cell
+#, fuzzy
+msgid "the two ways above; with one of your own <code>CODES_BY</code> is not needed"
+msgstr "les deux façons ci-dessus ; avec l'une des vôtres, <code>CODES_BY</code> n'est pas nécessaire"
+
+#. table cell
+#, fuzzy
+msgid "there is no table of users: an id is made up, and everybody is let in"
+msgstr "il n'y a pas de table d'utilisateurs : un id est inventé, et tout le monde est admis"
+
+#. table cell
+#, fuzzy
+msgid "emails, without regard to the case"
+msgstr "e-mails, sans tenir compte de la casse"
+
+#. table cell
+#, fuzzy
+msgid "6 digits for 5 minutes, 5 attempts, 5 codes an hour to one address"
+msgstr "6 chiffres pour 5 minutes, 5 tentatives, 5 codes par heure à une adresse"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Users</code> and <code>Addresses</code> are bound only; <code>CodeSenderInterface</code> and <code>OtpPolicy</code> are of a library, so <code>share()</code> them too. For phones say <code>new SignInByCodeModule('phone')</code>, and for a cookie instead of the header <code>new SignInByCodeModule(isByCookie: true)</code>."
+msgstr "<code>Users</code> et <code>Addresses</code> sont liés uniquement ; <code>CodeSenderInterface</code> et <code>OtpPolicy</code> sont d'une bibliothèque, alors <code>share()</code>-les aussi. Pour les téléphones, dites <code>new SignInByCodeModule('phone')</code>, et pour un cookie au lieu de l'en-tête <code>new SignInByCodeModule(isByCookie: true)</code>."
+
+#. heading
+#, fuzzy
+msgid "Another way to sign in"
+msgstr "Autre façon de se connecter"
+
+#, fuzzy
+#~ msgid "<b>A part of it</b>: bind that contract in a module of yours. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code> and <code>UploadsModule</code> do not <code>bind()</code> but <code>offer()</code>: an offer is taken when nobody binds. So does <code>DatabaseModule</code> with the <code>RowMapper</code>. So may a module that you write for others; the settings that only an offer needs are named with it, <code>offer(Bytes::class, …, UploadSettings::class)</code>, and are not asked for when it is not taken."
+#~ msgstr "<b>Une partie</b> : liez ce contrat dans un de vos modules. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code> et <code>UploadsModule</code> ne font pas <code>bind()</code> mais <code>offer()</code> : une offre est prise quand personne ne lie. Idem pour <code>DatabaseModule</code> avec le <code>RowMapper</code>. Un module que vous écrivez pour d'autres peut faire de même ; les paramètres dont seule une offre a besoin sont nommés avec elle, <code>offer(Bytes::class, …, UploadSettings::class)</code>, et ne sont pas demandés quand elle n'est pas prise."

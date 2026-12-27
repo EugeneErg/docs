@@ -71,6 +71,78 @@ echo json_encode($db->fetchAll($compiled, ['user' => 1]));
 
 `$compiled->printable()` is the same text with the values in it, for a log or a console.
 
+## Why a query is slow
+
+The database tells how it is going to do a query: which index it takes, how many rows it reads.
+
+```php
+$slow = Sql::select("SELECT id FROM $orders WHERE user_id = 1");
+
+$plan = $db->explain($slow);                   // the query is not run
+$plan = $db->explain($slow, analyze: true);    // run it and say the time
+```
+
+The answer is a text in the words of the database: `Seq Scan` in PostgreSQL and `Table scan` in MySQL mean that it goes over the whole table. **With `analyze` a change is made**, in PostgreSQL; MySQL analyzes a SELECT only. In a string it is `EXPLAIN [ANALYZE] SELECT …`.
+
+After a big load the database does not know of the new rows yet and may choose wrong. Tell it to look:
+
+```php
+use EugeneErg\Preparer\Ddl\AnalyzeTable;
+
+$db->execute(new AnalyzeTable($orders));   // ANALYZE orders
+```
+
+## One at a time
+
+A report is made for a minute, and two have asked for it at once. A lock of a name lets one in:
+
+```php
+use EugeneErg\Preparer\Schema\NamedLock;
+
+$report = new NamedLock('report');
+
+echo $db->withLock($report, fn (Connection $db) => 'made', wait: 5);
+```
+```text
+made
+```
+
+Not free in 5 seconds — `LockNotTaken`; `wait: 0` does not wait, and without `wait` it waits as long as it takes. The lock is given back after the work, after a failure too, and by itself when the connection is lost. A transaction goes inside of it, not around: given back before `COMMIT`, it would let the next one in too early.
+
+To keep others from writing into a table till the end of a transaction:
+
+```php
+use EugeneErg\Preparer\Query\LockTable;
+
+$db->transaction(function (Connection $db) use ($orders) {
+    $db->execute(new LockTable($orders));   // LOCK TABLE orders IN EXCLUSIVE MODE: others read only
+    // …
+});
+```
+
+Take it first in the transaction: what was read before it may be old. MySQL does it by locking each row, which is long on millions of them.
+
+## Messages between connections
+
+A worker is woken at once instead of asking a table every second. PostgreSQL's.
+
+<!-- PostgreSQL only -->
+```php
+use EugeneErg\Preparer\Query\Notify;
+
+$messages = $db->listen('orders.new', wait: 0.1);   // listens from here on
+$db->execute(new Notify('orders.new', '5'));        // in life — another process
+
+foreach ($messages as $message) {
+    echo $message->text;
+}
+```
+```text
+5
+```
+
+The loop is over after so many quiet seconds; without `wait` it goes on. A message comes after `COMMIT`, and one that no one listens to is lost: keep the orders in a table, and only wake the worker by a message. A trigger can send it too: `$body->notify('orders.new', $new->number)`.
+
 ## Errors
 
 | | When |

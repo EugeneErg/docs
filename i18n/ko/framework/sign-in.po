@@ -11,46 +11,6 @@ msgstr ""
 msgid "Signing in"
 msgstr "로그인"
 
-#. paragraph
-#, fuzzy
-msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
-msgstr "<code>SignInModule</code>는 데이터베이스에 <a href=\"/auths/\">Auths</a>와 세션이 기억해야 할 내용을 저장합니다. 코드가 전송되는 방식, 등록 가능한 사용자, 페이지의 외관은 귀하의 몫입니다."
-
-#. paragraph
-#, fuzzy
-msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
-msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a>에는 이 모든 것이 포함되어 있습니다: 모듈은 <code>src/SignIn</code>이고, 양식은 <code>front</code>에 있습니다.そこ에서 시작하거나, 아래에서 어떻게 만들어졌는지 읽어보세요."
-
-#. heading
-#, fuzzy
-msgid "A code by email"
-msgstr "이메일로 코드 받기"
-
-#. paragraph
-#, fuzzy
-msgid "A module binds the ways to sign in that it has. This one sends a code:"
-msgstr "모듈은 자신이 가진 로그인 방식을 연결합니다. 이 모듈은 코드를 전송합니다:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
-msgstr "<code>CODE_SECRET</code>는 최소 32바이트의 임의 바이트입니다. 첫 번째 주소는 코드를 전송하고, 이메일을 알고 있는지 여부와 관계없이 동일한 메시지를 표시합니다:"
-
-#. paragraph
-#, fuzzy
-msgid "The second one checks it, and starts a session:"
-msgstr "두 번째는 코드를 확인하고 세션을 시작합니다:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
-msgstr "<code>Identities</code>와 <code>Sessions</code>는 생성자에서 가져오며, 모듈에서는 이에 대해 언급하지 않습니다. 다른 방식들도 동일한 줄로 끝납니다: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">봇</a>, <a href=\"/auths/passwords\">비밀번호</a>."
-
-#. paragraph
-#, fuzzy
-msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
-msgstr "프런트는 모든 요청에 토큰을 <code>Authorization: Bearer …</code>와 함께 전송합니다."
-
 #. heading
 #, fuzzy
 msgid "Who asks"
@@ -81,11 +41,6 @@ msgstr "주소는 한 곳에서 토큰을 찾으며, 그 접근 방식이 어디
 msgid "<code>Authorization: Bearer …</code>, for any client"
 msgstr "<code>Authorization: Bearer …</code>, 모든 클라이언트용"
 
-#. table cell
-#, fuzzy
-msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
-msgstr "페이지 스크립트가 볼 수 없는 쿠키입니다. 진입을 허용하는 주소가 이를 작성합니다: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, <code>SessionCookie $cookie</code>와 함께"
-
 #. paragraph
 #, fuzzy
 msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
@@ -115,3 +70,164 @@ msgstr "<b>트랜잭션 외부에서 코드나 비밀번호를 확인하세요.<
 #, fuzzy
 msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
 msgstr "<b><code>php console sign-in:forget</code></b>은 매일 오래된 코드, 시도 및 세션을 제거합니다."
+
+#. paragraph
+#, fuzzy
+msgid "A code goes to an address, and whoever enters it is let in; a new address is a new user."
+msgstr "코드는 주소로 전송되고, 이를 입력한 사람은 입장할 수 있습니다. 새로운 주소는 새로운 사용자입니다."
+
+#. table cell
+#, fuzzy
+msgid "sends a code to the <code>address</code>, answers by its <code>id</code>. It never says whether it knows the address"
+msgstr "<code>address</code>로 코드를 전송하고, 그 <code>id</code>로 응답합니다. 주소를 알고 있는지 여부를 절대 밝히지 않습니다."
+
+#. table cell
+#, fuzzy
+msgid "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+msgstr "<code>id</code>와 <code>code</code>를 가져와, <code>user</code>와 해당 <code>token</code>으로 응답합니다"
+
+#. table cell
+#, fuzzy
+msgid "ends the session of the token"
+msgstr "토큰의 세션을 종료합니다"
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>. The forms for it are in <code>front</code> of <a href=\"https://github.com/EugeneErg/skeleton\">the skeleton</a>."
+msgstr "프런트는 모든 요청에 토큰을 다시 전송하며, <code>Authorization: Bearer …</code> 형식입니다. 해당 양식은 <a href=\"https://github.com/EugeneErg/skeleton\">스켈레톤</a>의 <code>front</code>에 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY=log</code> writes the codes to the log of the server, so that you need no mail while you make the site. It has no default: nobody publishes such a site by an accident."
+msgstr "<code>CODES_BY=log</code>는 코드를 서버 로그에 기록하므로 사이트 구축 중에 메일이 필요하지 않습니다. 기본값이 없으며, 실수로 그러한 사이트를 게시하는 사람은 없습니다."
+
+#. heading
+#, fuzzy
+msgid "Users of your own"
+msgstr "사용자 직접 관리"
+
+#. paragraph
+#, fuzzy
+msgid "By default there is no table of users: an id is made up, and everybody is let in. When you have one, tell the module of it:"
+msgstr "기본적으로 사용자 테이블이 없으며, ID가 생성되고 모든 사람이 입장할 수 있습니다. 사용자 테이블이 있다면 모듈에 알려주세요:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>register()</code> is in one transaction</b> with writing down whose the address is. When something breaks, there is neither the user nor his address. When one new person signs in twice at the same moment, there is one user."
+msgstr "<b><code>register()</code>는 주소 소유자를 기록하는 작업과 하나의 트랜잭션에 있습니다.</b> 문제가 발생하면 사용자도 주소도 기록되지 않습니다. 한 명의 신규 사용자가 같은 순간에 두 번 가입해도 사용자는 한 명뿐입니다."
+
+#. list item
+#, fuzzy
+msgid "<b>It may return <code>null</code></b>, and then strangers are not registered: they get 403, after they have proved that the address is theirs."
+msgstr "<b><code>null</code>을 반환할 수 있습니다.</b> 이 경우 낯선 사람은 등록되지 않으며, 주소 소유임을 증명한 후 403 오류를 받습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>When you block somebody</b>, end his sessions too: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code> is asked only at the entrance."
+msgstr "<b>누구를 차단할 때</b>, 해당 사용자의 세션도 모두 종료하세요: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code>는 진입 시에만 확인됩니다."
+
+#. heading
+#, fuzzy
+msgid "Another way for the code"
+msgstr "코드의 다른 방식"
+
+#. paragraph
+#, fuzzy
+msgid "A service of letters, an SMS or a messenger is a <code>CodeSenderInterface</code>:"
+msgstr "편지, SMS 또는 메신저 서비스는 <code>CodeSenderInterface</code>입니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY</code> is not asked for then. What else may be yours:"
+msgstr "이 경우 <code>CODES_BY</code>는 묻지 않습니다. 직접 구현할 수 있는 것들:"
+
+#. table cell
+#, fuzzy
+msgid "By default"
+msgstr "기본값"
+
+#. table cell
+#, fuzzy
+msgid "emails, in small letters. It gives one form to an address however it is written, for by it a user is found. Bind it, there is no need to share"
+msgstr "소문자 이메일입니다. 주소 표기 방식에 관계없이 하나의 폼을 제공하며, 이를 통해 사용자를 찾습니다. 바인딩하세요. 공유할 필요는 없습니다."
+
+#. table cell
+#, fuzzy
+msgid "6 digits for 5 minutes, 5 attempts, 5 codes an hour to one address. Bind and share: <code>['digits' =&gt; 8]</code>"
+msgstr "5분 동안 6자리 숫자, 5회 시도, 한 주소당 시간당 5개의 코드. 연결 및 공유: <code>['digits' =&gt; 8]</code>"
+
+#. table cell
+#, fuzzy
+msgid "the kind of the addresses, <code>email</code>"
+msgstr "주소 유형, <code>email</code>"
+
+#. table cell
+#, fuzzy
+msgid "the paths"
+msgstr "경로"
+
+#. paragraph
+#, fuzzy
+msgid "The limits are for an address. How many one computer may ask for is limited by the web server, <code>limit_req</code> of nginx."
+msgstr "제한은 주소 단위입니다. 한 컴퓨터에서 요청할 수 있는 횟수는 웹 서버, nginx의 <code>limit_req</code>에 의해 제한됩니다."
+
+#. heading
+#, fuzzy
+msgid "By Google, a bot or a password"
+msgstr "Google, 봇 또는 비밀번호"
+
+#. paragraph
+#, fuzzy
+msgid "A route of your own ends with the same lines, whatever the proof is:"
+msgstr "직접 구현한 라우트는 증명의 방식에 관계없이 동일한 줄로 끝납니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and <code>SignInModule</code> is enough for them. How a proof is got: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code>와 <code>Sessions</code>는 생성자에서 가져오며, <code>SignInModule</code>이면 충분합니다. 증명을 얻는 방법: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">봇</a>, <a href=\"/auths/passwords\">비밀번호</a>."
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. <code>new SignInByCodeModule(isByCookie: true)</code> writes it, and a route of your own by <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "페이지 스크립트가 볼 수 없는 쿠키입니다. <code>new SignInByCodeModule(isByCookie: true)</code>가 이를 생성하며, 직접 만든 경로에서 <code>$this-&gt;cookie-&gt;write($response, $started)</code>로 기록합니다. <code>SessionCookie $cookie</code>를 사용하세요."
+
+#. paragraph
+#, fuzzy
+msgid "<code>POST /sign-out</code> does it. In a handler of yours:"
+msgstr "<code>POST /sign-out</code>이 이를 수행합니다. 직접 구현한 핸들러에서:"
+
+#, fuzzy
+#~ msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+#~ msgstr "<code>SignInModule</code>는 데이터베이스에 <a href=\"/auths/\">Auths</a>와 세션이 기억해야 할 내용을 저장합니다. 코드가 전송되는 방식, 등록 가능한 사용자, 페이지의 외관은 귀하의 몫입니다."
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a>에는 이 모든 것이 포함되어 있습니다: 모듈은 <code>src/SignIn</code>이고, 양식은 <code>front</code>에 있습니다.そこ에서 시작하거나, 아래에서 어떻게 만들어졌는지 읽어보세요."
+
+#, fuzzy
+#~ msgid "A code by email"
+#~ msgstr "이메일로 코드 받기"
+
+#, fuzzy
+#~ msgid "A module binds the ways to sign in that it has. This one sends a code:"
+#~ msgstr "모듈은 자신이 가진 로그인 방식을 연결합니다. 이 모듈은 코드를 전송합니다:"
+
+#, fuzzy
+#~ msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+#~ msgstr "<code>CODE_SECRET</code>는 최소 32바이트의 임의 바이트입니다. 첫 번째 주소는 코드를 전송하고, 이메일을 알고 있는지 여부와 관계없이 동일한 메시지를 표시합니다:"
+
+#, fuzzy
+#~ msgid "The second one checks it, and starts a session:"
+#~ msgstr "두 번째는 코드를 확인하고 세션을 시작합니다:"
+
+#, fuzzy
+#~ msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+#~ msgstr "<code>Identities</code>와 <code>Sessions</code>는 생성자에서 가져오며, 모듈에서는 이에 대해 언급하지 않습니다. 다른 방식들도 동일한 줄로 끝납니다: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">봇</a>, <a href=\"/auths/passwords\">비밀번호</a>."
+
+#, fuzzy
+#~ msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+#~ msgstr "프런트는 모든 요청에 토큰을 <code>Authorization: Bearer …</code>와 함께 전송합니다."
+
+#, fuzzy
+#~ msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+#~ msgstr "페이지 스크립트가 볼 수 없는 쿠키입니다. 진입을 허용하는 주소가 이를 작성합니다: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, <code>SessionCookie $cookie</code>와 함께"

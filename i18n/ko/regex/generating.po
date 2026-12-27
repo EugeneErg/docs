@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "문자열 생성"
+
+#. paragraph
+#, fuzzy
+msgid "The methods of <code>Generation\\StringGenerator</code>, each given the <code>RegularExpression</code>:"
+msgstr "<code>Generation\\StringGenerator</code>의 메서드, 각각 <code>RegularExpression</code>을(를) 지정하여:"
+
+#. table cell
+#, fuzzy
+msgid "Method"
+msgstr "메서드"
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "제공"
+
+#. table cell
+#, fuzzy
+msgid "one string the whole pattern matches"
+msgstr "전체 패턴과 일치하는 하나의 문자열"
+
+#. table cell
+#, fuzzy
+msgid "one string it does not match"
+msgstr "일치하지 않는 하나의 문자열"
+
+#. table cell
+#, fuzzy
+msgid "one string the pattern finds a match in, as <code>preg_match()</code> searches"
+msgstr "패턴이 일치하는 부분을 찾는 하나의 문자열, <code>preg_match()</code>가 검색하는 방식과 같음"
+
+#. table cell
+#, fuzzy
+msgid "<code>$count</code> different strings, matching or not"
+msgstr "<code>$count</code>개의 서로 다른 문자열, 일치 여부와 관계없음"
+
+#. table cell
+#, fuzzy
+msgid "the simplest matching string, the same every time: for people to read"
+msgstr "가장 단순한 일치 문자열, 매번 동일: 읽기 위해"
+
+#. paragraph
+#, fuzzy
+msgid "The generator's own settings are in its constructor (see <a href=\"#settings\">settings</a>). Every string is matched against the whole pattern by PCRE before it is returned; when none is found, <code>Generation\\NoStringFoundException</code> says why."
+msgstr "생성자 자체 설정은 생성자에 있습니다(<a href=\"#settings\">settings</a> 참조). 반환되기 전에 모든 문자열이 PCRE로 전체 패턴과 일치하는지 확인하며, 일치하는 것이 없으면 <code>Generation\\NoStringFoundException</code>가 이유를 설명합니다."
+
+#. heading
+#, fuzzy
+msgid "The simplest string"
+msgstr "가장 단순한 문자열"
+
+#. paragraph
+#, fuzzy
+msgid "For an example in documentation or in an error message, where a random string would change every run and read worse: the first branch, the fewest repeats, the plainest character of each class (a small letter, a capital, a digit, other printable ASCII, then a small letter beyond ASCII, the lowest), the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed. A test holds the string of each of 671 real patterns, so it does not change within 3.x. A pattern that cannot match (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>) throws <code>NoStringFoundException</code>."
+msgstr "문서나 오류 메시지의 예시로, 매 실행마다 바뀌는 무작위 문자열보다 읽기 좋은 경우: 첫 번째 분기, 가장 적은 반복, 각 문자 클래스의 가장 단순한 문자(소문자, 대문자, 숫자, 기타 출력 가능 ASCII, 그 외 ASCII를 벗어난 소문자 중 가장 낮은 것), 원문 그대로의 대소문자. 룩어라운드나 역참조가 해당 문자열을 거부하면 고정된 시드로 검색을 계속합니다. 테스트는 671개의 실제 패턴 각각에 대한 문자열을 보유하므로 3.x 버전 내에서 변경되지 않습니다. 일치할 수 없는 패턴(<code>[^\\s\\S]</code>, <code>a(?!a)a</code>)은 <code>NoStringFoundException</code>을(를) 던집니다."
+
+#. heading
+#, fuzzy
+msgid "How a string is made"
+msgstr "문자열이 생성되는 방식"
+
+#. paragraph
+#, fuzzy
+msgid "The syntax tree of the pattern is walked with random choices: a branch of an alternation, a repeat count, a character from those a class allows. On the way:"
+msgstr "패턴의 구문 트리를 무작위 선택으로 탐색: 선택 분기, 반복 횟수, 클래스가 허용하는 문자 중 하나. 과정에서:"
+
+#. list item
+#, fuzzy
+msgid "<b>backreferences</b> repeat what their group made, <b>subroutine calls</b> and <b>recursion</b> make the group again, and a call like <code>(?1(2))</code> keeps the groups it returns;"
+msgstr "<b>역참조</b>는 그룹이 만든 내용을 반복하고, <b>서브루틴 호출</b>과 <b>재귀</b>는 그룹을 다시 생성하며, <code>(?1(2))</code>와 같은 호출은 반환된 그룹을 유지함;"
+
+#. list item
+#, fuzzy
+msgid "<b>conditionals</b> follow their condition — a group set or not, recursion, the PCRE version;"
+msgstr "<b>조건문</b>은 조건을 따름 — 그룹이 설정되었는지 여부, 재귀, PCRE 버전;"
+
+#. list item
+#, fuzzy
+msgid "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a part that breaks one is made again; a positive lookbehind may write its text over what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> is met at once;"
+msgstr "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> 및 <code>$</code>는 제자리에서 확인되며, 하나를 위반하는 부분은 다시 만들어집니다. 양수 lookbehind는 이전 텍스트를 덮어쓸 수 있으므로 <code>(?&gt;.*)(?&lt;=abcd)</code>가 즉시 충족됩니다."
+
+#. list item
+#, fuzzy
+msgid "a branch with an end anchor that more text must follow is not taken: <code>(?:\\d+(?:\\s|$)){30}\\w+</code> never picks <code>$</code> too early;"
+msgstr "끝 앵커 뒤에 더 많은 텍스트가 따라와야 하는 분기는 선택되지 않음: <code>(?:\\d+(?:\\s|$)){30}\\w+</code>가 <code>$</code>을 너무 일찍 선택하지 않음;"
+
+#. list item
+#, fuzzy
+msgid "<b><code>(*ACCEPT)</code></b> ends the call or the match, <b><code>(*FAIL)</code></b> abandons the attempt; <b>scan substrings</b> <code>(*scs:…)</code> make their group fit."
+msgstr "<b><code>(*ACCEPT)</code></b>는 호출이나 일치를 종료하고, <b><code>(*FAIL)</code></b>는 시도를 포기함; <b>스캔 서브스트링</b> <code>(*scs:…)</code>는 그룹을 맞춤."
+
+#. paragraph
+#, fuzzy
+msgid "Characters come from printable ASCII first, then from the rest of Latin-1 or, with the <code>u</code> modifier, Unicode, when a class (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) allows nothing simpler:"
+msgstr "문자는 인쇄 가능한 ASCII에서 먼저 가져오고, 그 다음은 Latin-1의 나머지 부분에서 가져오거나, <code>u</code> 수식어가 있는 경우 유니코드에서 가져옵니다. 클래스(<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>)가 더 간단한 것을 허용하지 않을 때입니다:"
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "길이"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points with the <code>u</code> modifier, bytes without. The generator does not make strings and throw away the wrong ones: it picks a length between the bounds, then branches and repeat counts so that the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups."
+msgstr "길이는 문자로 측정: <code>u</code> 수정자와 함께 코드 포인트, 없으면 바이트. 생성기는 문자열을 만들고 잘못된 것을 버리지 않음: 범위 사이의 길이를 선택한 후, 부분들이 합쳐져 해당 길이가 되도록 분기와 반복 횟수를 선택함. 서브루틴 호출과 역참조는 그룹의 길이로 계산됨."
+
+#. paragraph
+#, fuzzy
+msgid "A length the pattern cannot have is refused before any attempt:"
+msgstr "패턴이 가질 수 없는 길이는 어떤 시도 전에 거부됨:"
+
+#. paragraph
+#, fuzzy
+msgid "When the lengths are only known roughly — <code>(?:ab)+</code> cannot have 3 characters, but its bounds are 2 to unlimited — the generator tries <code>attempts</code> times and then says it found nothing."
+msgstr "길이가 대략적으로만 알려진 경우 — <code>(?:ab)+</code>는 3 문자를 가질 수 없지만 범위는 2에서 무제한까지 — 생성기는 <code>attempts</code>회 시도한 후 아무것도 찾지 못했다고 말함."
+
+#. heading
+#, fuzzy
+msgid "Near misses"
+msgstr "근접 실패"
+
+#. paragraph
+#, fuzzy
+msgid "Three times in four, a non-matching string is a matching one with one change — sometimes two or three: a character taken out, put in, replaced, or two swapped. The characters put in come from the pattern itself and from printable ASCII, so <code>\\d</code> gets a letter and <code>-</code> goes missing. The rest are random strings. Without the <code>u</code> modifier no byte beyond ASCII is made up, so the strings stay valid UTF-8."
+msgstr "네 번 중 세 번, 일치하지 않는 문자열은 한 번의 변경으로 일치하는 문자열이 됩니다 — 때로는 두세 번: 문자를 제거하거나, 추가하거나, 교체하거나, 두 개를 맞바꾸는 식입니다. 추가되는 문자는 패턴 자체와 출력 가능한 ASCII에서 가져오므로 <code>\\d</code>는 문자를 얻고 <code>-</code>은 사라집니다. 나머지는 무작위 문자열입니다. <code>u</code> 수정자가 없으면 ASCII를 벗어난 바이트는 생성되지 않으므로 문자열은 유효한 UTF-8을 유지합니다."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern that matches every string, such as <code>/.*/s</code>, has no non-matching string: the generator throws after <code>attempts</code> tries."
+msgstr "모든 문자열과 일치하는 패턴, 예를 들어 <code>/.*/s</code>는 일치하지 않는 문자열이 없음: 생성기는 <code>attempts</code>회 시도 후 예외를 발생시킴."
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "검색용 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "Some patterns are written for <code>preg_match()</code> to find something inside a text, and no string matches them as a whole: <code>(And|Or)(?=[A-Z])</code> wants a capital letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in — a leading lookbehind and a trailing lookahead become text around the match:"
+msgstr "일부 패턴은 <code>preg_match()</code>가 텍스트 내에서 무언가를 찾도록 작성되었으며, 전체와 일치하는 문자열은 없음: <code>(And|Or)(?=[A-Z])</code>는 일치 후 대문자를 원함. <code>generateContaining()</code>은 패턴이 일치하는 부분을 찾는 문자열을 생성 — 선행 룩비하인드와 후행 룩어헤드는 일치 주변의 텍스트가 됨:"
+
+#. paragraph
+#, fuzzy
+msgid "Every string is checked with <code>preg_match()</code> before it is returned. The lengths count the whole string, the context included."
+msgstr "반환되기 전에 모든 문자열이 <code>preg_match()</code>로 확인됨. 길이는 컨텍스트를 포함한 전체 문자열을 셈."
+
+#. heading
+#, fuzzy
+msgid "Many different strings"
+msgstr "여러 개의 서로 다른 문자열"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> stops when <code>attempts</code> strings in a row repeat ones it already has, and says how many it found."
+msgstr "<code>generateMany()</code>는 연속으로 <code>attempts</code>개의 문자열이 이미 가진 것을 반복할 때 중지하고 찾은 개수를 말함."
+
+#. heading
+#, fuzzy
+msgid "Settings"
+msgstr "설정"
+
+#. paragraph
+#, fuzzy
+msgid "A length you ask for overrides <code>maxRepetition</code>: <code>generate(minLength: 200)</code> on <code>\\d+</code> makes 200 digits."
+msgstr "요청한 길이가 <code>maxRepetition</code>을(를) 재정의합니다: <code>\\d+</code>의 <code>generate(minLength: 200)</code>은(는) 200자리 숫자를 만듭니다."
+
+#. heading
+#, fuzzy
+msgid "Faker"
+msgstr "Faker"
+
+#. paragraph
+#, fuzzy
+msgid "The strings follow <code>$faker-&gt;seed()</code>, so seeded factories and tests stay repeatable. Unlike Faker's own <code>regexify()</code>, which covers classes and quantifiers, the provider takes any PCRE2 pattern."
+msgstr "문자열은 <code>$faker-&gt;seed()</code>를 따르므로 시드가 설정된 팩토리와 테스트는 반복 가능함. 클래스와 수량자를 다루는 Faker 자체의 <code>regexify()</code>와 달리, 제공자는 모든 PCRE2 패턴을 처리함."
+
+#. heading
+#, fuzzy
+msgid "How well it works"
+msgstr "작동 정도"
+
+#. paragraph
+#, fuzzy
+msgid "On the PCRE2 test suite — every pattern that some subject of the suite matches as a whole, 1 378 of them — the generator finds a string for all of them, with each of the three seeds tried. With a length picked among those a pattern was seen to make, it hits the length in 677 cases of 678. The <a href=\"/regex/comparison\">comparison</a> runs the same patterns through other generators."
+msgstr "PCRE2 테스트 스위트에서 — 스위트의 일부 대상이 전체로 일치하는 모든 패턴, 1,378개 — 생성기는 세 가지 시드 각각에 대해 모든 패턴에 대한 문자열을 찾음. 패턴이 생성하는 것으로 확인된 길이 중에서 길이를 선택하면 678건 중 677건에서 길이를 맞춤. <a href=\"/regex/comparison\">비교</a>는 동일한 패턴을 다른 생성기들로 실행함."

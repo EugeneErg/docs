@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "일치 및 치환"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpression</code> wraps <code>preg_*</code> with two differences: results are objects, and every error is an exception."
+msgstr "<code>RegularExpression</code>는 <code>preg_*</code>를 두 가지 차이점으로 감쌉니다: 결과는 객체이며, 모든 오류는 예외입니다."
+
+#. heading
+#, fuzzy
+msgid "Making a pattern"
+msgstr "패턴 만들기"
+
+#. paragraph
+#, fuzzy
+msgid "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> and <code>closeDelimiter</code> are public read-only properties, <code>(string) $pattern</code> is the pattern as <code>preg_*</code> take it. The delimiter is escaped where the pattern has it unescaped, so <code>'a/b'</code> and <code>'a\\/b'</code> both work."
+msgstr "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> 및 <code>closeDelimiter</code>는 공개 읽기 전용 속성이며, <code>(string) $pattern</code>은 <code>preg_*</code>가 사용하는 패턴입니다. 구분 기호는 패턴에 이스케이프되지 않은 경우 이스케이프되므로 <code>'a/b'</code>와 <code>'a\\/b'</code> 모두 작동합니다."
+
+#. heading
+#, fuzzy
+msgid "Values in a pattern"
+msgstr "패턴의 값"
+
+#. paragraph
+#, fuzzy
+msgid "Text from users or settings goes into a pattern through <code>template()</code>, never by joining strings:"
+msgstr "사용자 또는 설정의 텍스트는 문자열 연결이 아닌 <code>template()</code>을 통해 패턴에 들어갑니다:"
+
+#. paragraph
+#, fuzzy
+msgid "An empty list matches nothing (<code>(*FAIL)</code>). A placeholder with no value, or a value with no placeholder, throws. <code>\\{{</code> is a literal <code>{{</code>. Whitespace is escaped as well, so the values stay literal under the <code>x</code> modifier — <code>RegularExpression::quote()</code> does the same for one text, and <code>literal()</code> uses it."
+msgstr "빈 목록은 아무것도 일치하지 않습니다 (<code>(*FAIL)</code>). 값이 없는 자리표시자나 자리표시자가 없는 값은 예외를 발생시킵니다. <code>\\{{</code>는 리터럴 <code>{{</code>입니다. 공백도 이스케이프되므로 <code>x</code> 수정자 아래에서 값은 리터럴로 유지됩니다 — <code>RegularExpression::quote()</code>는 하나의 텍스트에 대해 동일한 작업을 수행하며, <code>literal()</code>은 이를 사용합니다."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "패턴으로 구성된 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over the rest or is lost, two <code>(?&lt;h&gt;…)</code> do not compile. Here each part keeps its meaning:"
+msgstr "<code>template()</code>에 전달된 <code>RegularExpression</code>은 텍스트가 아닌 패턴의 일부로 들어갑니다. 문자열로 연결하면 패턴이 아무런 경고 없이 깨집니다: 두 번째의 <code>\\1</code>은 첫 번째의 그룹을 가리키고, <code>i</code>는 나머지 부분으로 넘쳐가거나 손실되며, 두 개의 <code>(?&lt;h&gt;…)</code>는 컴파일되지 않습니다. 여기서 각 부분은 의미를 유지합니다:"
+
+#. list item
+#, fuzzy
+msgid "<b>Groups.</b> Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. A number in the template is a group of the template; a group of a part is referred to by its name."
+msgstr "<b>그룹.</b> 숫자는 부분과 템플릿 내의 그룹이 위치한 곳으로 이동하며, 구문 트리가 이를 수행하고 텍스트에 대한 정규 표현식이 수행하지 않습니다: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. 템플릿의 숫자는 템플릿의 그룹이며, 부분의 그룹은 이름으로 참조됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Options.</b> A part's <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (<code>{{part}}+</code> repeats it whole), branches — and goes in bare otherwise."
+msgstr "<b>옵션.</b> 부분의 <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>는 해당 부분 내에서만 유효하며, 템플릿의 옵션은 내부로 도달하지 않습니다. 부분은 필요한 곳에 그룹화됩니다 — 옵션의 경우, 수량자 (<code>{{part}}+</code>는 전체를 반복), 분기 — 그렇지 않으면 그대로 들어갑니다."
+
+#. list item
+#, fuzzy
+msgid "<b>What throws</b> rather than builds something else: a part in a character class, <code>\\Q…\\E</code> or <code>(?|…)</code>; a part calling the whole pattern with <code>(?R)</code> or with start options such as <code>(*UTF)</code>; a part and a template that disagree on <code>u</code>, <code>D</code> or <code>A</code>; a group name given twice, unless the template has <code>J</code>."
+msgstr "<b>예외를 발생시키는 경우</b> 다른 것을 빌드하는 대신: 문자 클래스 내의 부분, <code>\\Q…\\E</code> 또는 <code>(?|…)</code>; <code>(?R)</code> 또는 <code>(*UTF)</code>와 같은 시작 옵션으로 전체 패턴을 호출하는 부분; <code>u</code>, <code>D</code> 또는 <code>A</code>에 대해 부분과 템플릿이 동의하지 않는 경우; 템플릿에 <code>J</code>가 없는 한 두 번 주어진 그룹 이름."
+
+#. list item
+#, fuzzy
+msgid "<b>Anchors</b> stay as written: <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code>, and the linter points out one that can no longer match where it stands."
+msgstr "<b>앵커</b>는 작성된 대로 유지됩니다: <code>/^\\d{4}$/</code>는 <code>^</code>와 <code>$</code>를 유지하며, 린터는 더 이상 일치할 수 없는 앵커를 지적합니다."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants."
+msgstr "목록은 부분과 텍스트를 혼합할 수 있으며, PHPStan과 Psalm은 상수로 구성된 템플릿의 그룹을 알고 있습니다."
+
+#. heading
+#, fuzzy
+msgid "Matching"
+msgstr "일치"
+
+#. paragraph
+#, fuzzy
+msgid "A group that took no part in the match is missing, not <code>''</code>: <code>(a)?b</code> on <code>\"b\"</code> has no group 1, while <code>(a*)b</code> has group 1 equal to <code>''</code>."
+msgstr "매치에 참여하지 않은 그룹은 누락되며, <code>''</code>가 아닙니다: <code>\"b\"</code>에 대한 <code>(a)?b</code>는 그룹 1이 없으며, <code>(a*)b</code>는 그룹 1이 <code>''</code>와 같습니다."
+
+#. heading
+#, fuzzy
+msgid "Replacing"
+msgstr "치환"
+
+#. paragraph
+#, fuzzy
+msgid "One method for strings and arrays (keys kept), with a replacement string — <code>$1</code>, <code>${name}</code> — or a callback that gets a <code>MatchResult</code> with offsets. The return type follows the subject."
+msgstr "문자열과 배열(키 유지)에 대한 하나의 메서드로, 대체 문자열 — <code>$1</code>, <code>${name}</code> — 또는 <code>MatchResult</code>와 오프셋을 받는 콜백을 사용합니다. 반환 유형은 대상을 따릅니다."
+
+#. heading
+#, fuzzy
+msgid "Filtering and splitting"
+msgstr "필터링 및 분할"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "오류"
+
+#. paragraph
+#, fuzzy
+msgid "<code>preg_*</code> reports a failure — the backtrack or recursion limit, broken UTF-8 in a <code>u</code> pattern — by returning <code>false</code> or <code>null</code>, which code easily reads as \"no match\". Here every method throws <code>RegularExpressionException</code> with PCRE's message and error code:"
+msgstr "<code>preg_*</code>는 실패 — 역추적 또는 재귀 제한, <code>u</code> 패턴의 손상된 UTF-8 — 를 <code>false</code> 또는 <code>null</code>을 반환하여 보고하며, 이는 코드가 \"일치 없음\"으로 쉽게 읽을 수 있습니다. 여기서는 모든 메서드가 PCRE의 메시지와 오류 코드와 함께 <code>RegularExpressionException</code>을 발생시킵니다:"
+
+#. heading
+#, fuzzy
+msgid "Several patterns"
+msgstr "여러 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies patterns one after another, each to what the ones before it made, as <code>preg_replace()</code> does with an array of patterns:"
+msgstr "<code>RegularExpressions</code>는 패턴을 순차적으로 적용하며, 각 패턴은 이전 패턴이 만든 결과에 적용됩니다. <code>preg_replace()</code>가 패턴 배열로 수행하는 것과 같습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Replacements may be strings and callbacks mixed, one for each pattern."
+msgstr "대체는 문자열과 콜백이 혼합될 수 있으며, 각 패턴에 하나씩 사용됩니다."

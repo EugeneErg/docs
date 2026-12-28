@@ -1,22 +1,24 @@
 # Addresses of your own
 
-What the front needs goes [through sync](./sync). A route is for the rest: a webhook, a file, signing in, the check of health.
+What the front needs goes [through sync](./sync). A route is for the rest: a webhook, a file, signing in, [the check of health](./deploying#does-it-work).
 
 ```php
 $module->uses(WebModule::class);
-$module->route('GET', '/health', Health::class, new ForEveryone());
+$module->route('GET', '/rates', ShowRates::class, new ForEveryone());
 ```
 
 The handler is a class of PSR-15, with its services in the constructor:
 
 ```php
-final readonly class Health implements RequestHandlerInterface
+final readonly class ShowRates implements RequestHandlerInterface
 {
-    public function __construct(private ResponseFactoryInterface $responses) {}
+    public function __construct(private Rates $rates, private ResponseFactoryInterface $responses, private StreamFactoryInterface $streams) {}
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        return $this->responses->createResponse(204);
+        return $this->responses->createResponse()
+            ->withHeader('Content-Type', 'text/csv')
+            ->withBody($this->streams->createStream($this->rates->csv()));
     }
 }
 ```

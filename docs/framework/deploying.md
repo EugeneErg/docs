@@ -63,6 +63,16 @@ final readonly class PostWorks implements HealthCheck
 
 Name only that without which the site is of no use: a server that answers 503 may be taken out of work.
 
+## What is slow
+
+A request that took longer than a second is in the log, one to sync with the names of what it asked for:
+
+```
+[warning] slow: POST /sync/read (books, cart) took 2.31 s {"request":"9f86d081884c7d659a2feaa0c55ad015"}
+```
+
+`new WebModule(slowAfter: 0.3)` says otherwise. The query of an address is not written: there may be a secret in it. By the number you find [the other lines](./http#which-line-of-the-log) of the same request.
+
 ## In CI
 
 ```bash

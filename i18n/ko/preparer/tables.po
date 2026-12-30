@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "테이블"
+
+#. paragraph
+#, fuzzy
+msgid "A table is an object. Its columns are written once, and the description serves three times: it types the values of a query, it makes <code>CREATE TABLE</code>, and it tells the compiler what it may rely on, a key or a column without NULL."
+msgstr "테이블은 객체입니다. 열은 한 번 작성되며, 설명은 세 가지 용도로 사용됩니다: 쿼리 값의 타입을 지정하고, <code>CREATE TABLE</code>을 생성하며, 컴파일러가 의존할 수 있는 사항(키 또는 NULL이 없는 열)을 알려줍니다."
+
+#. paragraph
+#, fuzzy
+msgid "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+msgstr "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+msgstr "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+
+#. paragraph
+#, fuzzy
+msgid "A name with a word of PHP or another character in it is read as <code>$t-&gt;get…('group-id')</code>: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>."
+msgstr "PHP 또는 다른 문자가 포함된 이름은 <code>$t-&gt;get…('group-id')</code>로 읽힙니다: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>."
+
+#. heading
+#, fuzzy
+msgid "Types"
+msgstr "타입"
+
+#. table cell
+#, fuzzy
+msgid "Column"
+msgstr "열"
+
+#. table cell
+#, fuzzy
+msgid "In PHP"
+msgstr "PHP에서"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>: a float would round it"
+msgstr "<code>string</code>: float는 이를 반올림합니다"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>; in a query a value with <a href=\"./values#json\">paths and parts</a>"
+msgstr "<code>string</code>; 쿼리에서 <a href=\"./values#json\">경로와 부분</a>이 있는 값"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./values\">types of their own</a>"
+msgstr "<a href=\"./values\">자체 타입</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Where one of the databases has no such type, the nearest is taken with a <code>CHECK</code>, and it means the same in a query: an address in MySQL, a <code>SET</code> in PostgreSQL. Strings tell case and accents apart in both databases, as PHP does; <code>-&gt;caseInsensitive()</code> is an option of the column."
+msgstr "데이터베이스 중 하나에 해당 타입이 없는 경우, <code>CHECK</code>를 사용하여 가장 가까운 타입을 취하며, 쿼리에서도 동일하게 의미합니다: MySQL의 주소, PostgreSQL의 <code>SET</code>입니다. 문자열은 두 데이터베이스 모두에서 대소문자와 억양을 구분하며, PHP와 동일합니다; <code>-&gt;caseInsensitive()</code>는 열의 옵션입니다."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Columns are required by default.</b> A NULL is allowed by <code>-&gt;nullable()</code> only."
+msgstr "<b>열은 기본적으로 필수입니다.</b> NULL은 <code>-&gt;nullable()</code>에 의해서만 허용됩니다."
+
+#. heading
+#, fuzzy
+msgid "Keys and checks"
+msgstr "키와 체크"
+
+#. paragraph
+#, fuzzy
+msgid "One of a single column stands at the column: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. One of several columns, and a <code>CHECK</code>, at the table:"
+msgstr "단일 열의 하나는 열에 위치합니다: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. 여러 열의 하나와 <code>CHECK</code>는 테이블에 위치합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Several rows may have NULL in a unique key: it equals nothing. <code>-&gt;unique(nullsEqual: true)</code>, of a column, a table or an index, takes a second one for a duplicate, <code>NULLS NOT DISTINCT</code>; PostgreSQL from version 15."
+msgstr "여러 행이 고유 키에 NULL을 가질 수 있습니다: NULL은 아무것도 같지 않습니다. 열, 테이블 또는 인덱스에 대한 <code>-&gt;unique(nullsEqual: true)</code>는 중복을 위한 두 번째 값을 취하며, <code>NULLS NOT DISTINCT</code>입니다; PostgreSQL 버전 15부터."
+
+#. paragraph
+#, fuzzy
+msgid "How the tables are created, changed and read from a database: <a href=\"./schema\">The schema</a>."
+msgstr "테이블이 생성, 변경 및 데이터베이스에서 읽히는 방법: <a href=\"./schema\">스키마</a>."
+
+#. heading
+#, fuzzy
+msgid "A computed column"
+msgstr "계산된 열"
+
+#. paragraph
+#, fuzzy
+msgid "The database counts it of the other columns of the row:"
+msgstr "데이터베이스는 행의 다른 열로부터 이를 계산합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Writing into it is an error of PHP."
+msgstr "그에 쓰는 것은 PHP 오류입니다."
+
+#. heading
+#, fuzzy
+msgid "A table without a description"
+msgstr "설명 없는 테이블"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Table('logs')</code> is a name only. Its columns can be selected and compared; their values come typed by what the database says of the result. What needs a type asks for it at the column, in the same words:"
+msgstr "<code>new Table('logs')</code>는 이름만 있는 것입니다. 열은 선택 및 비교될 수 있으며, 그 값은 데이터베이스가 결과에 대해 말하는 바에 따라 타입이 지정됩니다. 타입이 필요한 것은 열에서 동일한 단어로 요청합니다:"
+
+#. heading
+#, fuzzy
+msgid "The same table twice"
+msgstr "동일한 테이블 두 번"
+
+#. paragraph
+#, fuzzy
+msgid "An object stands in a query of objects once. For the second time take a copy, it is a table of its own with the same columns:"
+msgstr "객체는 객체 쿼리에서 한 번 나타납니다. 두 번째는 복사본을 가져오며, 동일한 열을 가진 자체 테이블입니다:"

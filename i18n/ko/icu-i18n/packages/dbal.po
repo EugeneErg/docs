@@ -1,0 +1,222 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "dbal-icu-i18n-translator"
+msgstr "dbal-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Storage for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> on <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: the translation memory in MySQL, MariaDB, PostgreSQL or SQLite, in any PHP project. The Symfony bundle uses it; Laravel has its own Eloquent storage."
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>의 <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>용 저장소입니다. MySQL, MariaDB, PostgreSQL 또는 SQLite에 번역 메모리를 저장하며, 모든 PHP 프로젝트에서 사용할 수 있습니다. Symfony 번들이 이를 사용하며, Laravel은 자체 Eloquent 저장소를 가지고 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">glossary</a> of the project goes there too: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+msgstr "프로젝트의 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#glossary\">용어집</a>도 여기에 저장됩니다: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+msgstr "PHP 8.2+, <code>doctrine/dbal</code> 4.5+가 필요합니다."
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "테이블"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "테이블"
+
+#. table cell
+#, fuzzy
+msgid "Holds"
+msgstr "보관"
+
+#. table cell
+#, fuzzy
+msgid "messages: one row per text, context and language"
+msgstr "messages: 텍스트, 컨텍스트, 언어별로 한 행씩"
+
+#. table cell
+#, fuzzy
+msgid "translations: one row per text and language, shared by every message that has it"
+msgstr "translations: 텍스트와 언어별로 한 행씩, 이를 가진 모든 메시지가 공유함"
+
+#. table cell
+#, fuzzy
+msgid "which translation a message has for each variant and plural form, and whether a provider made it (<code>source_id</code>)"
+msgstr "각 변형과 복수형에 대해 메시지가 어떤 번역을 가지는지, 그리고 제공자가 만들었는지 여부 (<code>source_id</code>)"
+
+#. table cell
+#, fuzzy
+msgid "the key trees of files: a root per file, keys under it, messages at the leaves"
+msgstr "파일의 키 트리: 파일당 루트 하나, 그 아래 키들, 잎에 메시지들"
+
+#. paragraph
+#, fuzzy
+msgid "Long texts — messages, translations and keys of files, which can be whole sentences — are found by their md5 hashes, so no index limit is hit. <code>new Tables('app_i18n_')</code> puts the tables under another prefix; pass it to <code>DbalStorage</code>."
+msgstr "긴 텍스트(메시지, 번역, 파일 키, 전체 문장일 수 있음)는 md5 해시로 찾으므로 인덱스 한도에 걸리지 않습니다. <code>new Tables('app_i18n_')</code>는 테이블을 다른 접두사 아래에 배치하며, 이를 <code>DbalStorage</code>에 전달하세요."
+
+#. heading
+#, fuzzy
+msgid "Creating the tables"
+msgstr "테이블 생성"
+
+#. list item
+#, fuzzy
+msgid "<b>By itself:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> creates the missing tables and brings existing ones up to date; other tables are not looked at. <code>sql($connection)</code> returns the statements without running them."
+msgstr "<b>단독으로:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code>는 누락된 테이블을 생성하고 기존 테이블을 최신 상태로 업데이트하며, 다른 테이블은 확인하지 않습니다. <code>sql($connection)</code>는 실행하지 않고 문을 반환합니다."
+
+#. list item
+#, fuzzy
+msgid "<b>With your migrations:</b> <code>$storage-&gt;schema()-&gt;tables()</code> are DBAL <code>Table</code> objects and <code>addTo($schema)</code> returns your schema with them, for Doctrine Migrations or <code>doctrine:schema:update</code>."
+msgstr "<b>마이그레이션과 함께:</b> <code>$storage-&gt;schema()-&gt;tables()</code>는 DBAL <code>Table</code> 객체이며, <code>addTo($schema)</code>는 이를 포함한 스키마를 반환하므로 Doctrine Migrations 또는 <code>doctrine:schema:update</code>에 사용할 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "Run it again after an update of the package that changes the tables (see <a href=\"#upgrading-to-23\">Upgrading</a>)."
+msgstr "테이블을 변경하는 패키지 업데이트 후 다시 실행하세요(참조: <a href=\"#upgrading-to-23\">업그레이드</a>)."
+
+#. paragraph
+#, fuzzy
+msgid "On MySQL and MariaDB the tables are <code>utf8mb4</code> whatever the database's default: a <code>latin1</code> database would refuse or mangle every text outside it. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> gives other DBAL table options; other platforms ignore them."
+msgstr "MySQL과 MariaDB에서는 테이블이 데이터베이스의 기본값과 관계없이 <code>utf8mb4</code>입니다. <code>latin1</code> 데이터베이스는 그 외의 모든 텍스트를 거부하거나 깨뜨릴 것입니다. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code>는 다른 DBAL 테이블 옵션을 제공하며, 다른 플랫폼은 이를 무시합니다."
+
+#. heading
+#, fuzzy
+msgid "Long lists"
+msgstr "긴 목록"
+
+#. paragraph
+#, fuzzy
+msgid "The translator reads and writes in lists, a file at a time. Lists longer than a database takes in one statement are split into several of up to 900 parameters. A message, translation or key that another process has created meanwhile is taken as it is instead of failing on the unique index."
+msgstr "번역기는 목록 단위로 읽고 쓰며, 한 번에 하나의 파일을 처리합니다. 데이터베이스가 한 문장에서 처리할 수 있는 것보다 긴 목록은 최대 900개의 매개변수를 가진 여러 문장으로 분할됩니다. 다른 프로세스가 그 사이에 생성한 메시지, 번역 또는 키는 고유 인덱스에서 실패하는 대신 있는 그대로 사용됩니다."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "트랜잭션"
+
+#. paragraph
+#, fuzzy
+msgid "What belongs together is written in one transaction: the old translations of a message go only when the new ones are in, and a file changes whole. The message or the file is locked for that time (<code>SELECT … FOR UPDATE</code>; SQLite locks the database), so a translation that a person saves while a provider is still answering is not lost. Providers are asked outside of transactions. After a deadlock the work is run again, up to three times."
+msgstr "함께 속하는 것은 하나의 트랜잭션에 기록됩니다: 메시지의 이전 번역은 새 번역이 들어간 후에만 제거되며, 파일은 전체적으로 변경됩니다. 메시지나 파일은 그 동안 잠겨 있습니다 (<code>SELECT … FOR UPDATE</code>; SQLite는 데이터베이스를 잠급니다), 따라서 제공자가 아직 응답 중일 때 사람이 저장한 번역이 손실되지 않습니다. 제공자는 트랜잭션 외부에서 요청됩니다. 교착 상태 발생 시 작업은 최대 세 번까지 다시 실행됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "Within a transaction of yours (<code>$connection-&gt;transactional(…)</code>) it is a savepoint."
+msgstr "귀하의 트랜잭션 내에서 (<code>$connection-&gt;transactional(…)</code>) 이는 세이브포인트입니다."
+
+#. heading
+#, fuzzy
+msgid "Deleting"
+msgstr "삭제"
+
+#. paragraph
+#, fuzzy
+msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message. The translator itself never deletes messages: they are memory shared by every file."
+msgstr "삭제는 코드에서 자체적으로 정리하며, 외래 키를 통해서만 정리하는 것이 아닙니다(SQLite는 명시적으로 지시할 때만 외래 키를 적용함): 삭제된 번역은 링크를 남기지 않으며, 이를 번역한 메시지는 소스를 유지하지 않습니다; 삭제된 메시지는 파일 키를 메시지 없이 남깁니다. 번역기 자체는 메시지를 삭제하지 않습니다: 메시지는 모든 파일이 공유하는 메모리입니다."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs them on SQLite, PostgreSQL 16, MySQL 8.4 and MariaDB 11."
+msgstr "CI는 SQLite, PostgreSQL 16, MySQL 8.4 및 MariaDB 11에서 실행됩니다."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.3"
+msgstr "2.3으로 업그레이드"
+
+#. paragraph
+#, fuzzy
+msgid "The table of paths has a new column with a unique index, so that two processes that add the same new file at once make one. Bring the tables up to date, before or after the update: <code>$storage-&gt;schema()-&gt;install($connection)</code>, the install command of your framework's package (<code>icu-i18n:install</code>), or a migration of yours. Nothing stored is changed. Until then the files already stored work, and a new one throws <code>OutdatedTablesException</code>."
+msgstr "경로 테이블에 고유 인덱스가 있는 새 열이 추가되었으므로, 두 프로세스가 동시에 동일한 새 파일을 추가하면 하나로 처리됩니다. 업데이트 전후에 테이블을 최신 상태로 가져오세요: <code>$storage-&gt;schema()-&gt;install($connection)</code>, 프레임워크 패키지의 설치 명령어 (<code>icu-i18n:install</code>), 또는 귀하의 마이그레이션. 저장된 내용은 변경되지 않습니다. 그 전까지는 이미 저장된 파일은 작동하며, 새 파일은 <code>OutdatedTablesException</code>을 발생시킵니다."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "2.x로 업그레이드"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The use of <code>DbalStorage</code> stays as it is. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "<code>eugene-erg/icu-i18n-translator</code> 5용입니다. <code>DbalStorage</code>의 사용은 그대로 유지됩니다. 저장소의 메서드는 새로운 인터페이스 (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…)의 메서드이며, 번역기의 <a href=\"https://github.com/EugeneErg/icu-i18n-translator#upgrading-to-5x\">5.x로 업그레이드</a>를 참조하세요."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "지원되는 버전"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "버전"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "시작 버전"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "버그 수정"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "보안 수정"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "3.0까지"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "2028-12-22까지"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "2027-12-02까지"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "행이 약속하는 내용과 취약점 보고 방법: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">지원 정책</a> 및 <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">보안 정책</a>입니다."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "라이선스"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

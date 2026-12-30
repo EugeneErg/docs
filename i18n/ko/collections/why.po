@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Why typed collections"
+msgstr "타이핑된 컬렉션을 사용하는 이유"
+
+#. paragraph
+#, fuzzy
+msgid "A PHP array says nothing about what is in it. <code>array $users</code> may hold users, ids, <code>null</code>, or a user and an order, and every function that receives it either trusts the caller or checks again. PHPDoc (<code>list&lt;User&gt;</code>) helps static analysis, but nothing stops a wrong value at runtime, and nothing carries the rules of the domain: that an order has at least one line, that a cart has one line per product, that a transaction balances."
+msgstr "PHP 배열은 그 안에 무엇이 들어있는지 알려주지 않습니다. <code>array $users</code>는 사용자, ID, <code>null</code>, 또는 사용자와 주문을 함께 담을 수 있으며, 이를 받는 모든 함수는 호출자를 신뢰하거나 다시 확인해야 합니다. PHPDoc (<code>list&lt;User&gt;</code>)은 정적 분석에 도움이 되지만, 런타임에 잘못된 값을 막을 수는 없으며 도메인의 규칙을 전달하지 않습니다: 주문에는 최소 한 줄의 항목이 있어야 하고, 장바구니에는 제품당 한 줄의 항목이 있어야 하며, 트랜잭션은 균형을 이루어야 합니다."
+
+#. paragraph
+#, fuzzy
+msgid "A collection class fixes both:"
+msgstr "컬렉션 클래스는 이 두 가지를 모두 해결합니다:"
+
+#. list item
+#, fuzzy
+msgid "<b>The type is checked when data enters.</b> <code>Users::of($order)</code> throws <code>InvalidElementType: Users[0] expects User, got Order.</code> The rest of the code never checks again."
+msgstr "<b>데이터가 들어올 때 타입이 검사됩니다.</b> <code>Users::of($order)</code>는 <code>InvalidElementType: Users[0] expects User, got Order.</code>를 던집니다. 나머지 코드는 다시 확인할 필요가 없습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>PHPStan knows it too.</b> <code>Users::of($order)</code> is an error before you run anything; <code>$users-&gt;first()</code> is a <code>User</code>; <code>$users-&gt;filter(...)</code> is still <code>Users</code>."
+msgstr "<b>PHPStan도 이를 알고 있습니다.</b> <code>Users::of($order)</code>는 실행 전에도 오류입니다; <code>$users-&gt;first()</code>는 <code>User</code>입니다; <code>$users-&gt;filter(...)</code>는 여전히 <code>Users</code>입니다."
+
+#. list item
+#, fuzzy
+msgid "<b>The domain rules live with the data.</b> An invariant in <code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>remove()</code> and <code>slice()</code>, so no operation can produce a broken collection."
+msgstr "<b>도메인 규칙은 데이터와 함께 있습니다.</b> <code>assertInvariants()</code>의 불변식은 새로운 인스턴스마다 실행되며, <code>filter()</code>, <code>remove()</code>, <code>slice()</code>의 결과도 포함되므로, 어떤 연산도 손상된 컬렉션을 생성할 수 없습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing changes behind your back.</b> A collection passed to another function or stored in an object stays as it was. Every operation returns a new one."
+msgstr "<b>뒤에서 아무것도 몰래 변경되지 않습니다.</b> 다른 함수에 전달되거나 객체에 저장된 컬렉션은 원래 상태를 유지합니다. 모든 연산은 새로운 컬렉션을 반환합니다."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "사용하지 말아야 할 경우"
+
+#. list item
+#, fuzzy
+msgid "<b>Hot loops over millions of scalars.</b> A collection is an object around an array; for raw number crunching, an array is faster. The numbers are in <a href=\"./performance\">Performance</a>."
+msgstr "<b>수백만 개의 스칼라를 순회하는 핫 루프.</b> 컬렉션은 배열을 감싸는 객체입니다; 원시 숫자 연산에는 배열이 더 빠릅니다. 숫자는 <a href=\"./performance\">성능</a>에서 확인할 수 있습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>Data you only pass through.</b> A decoded JSON payload that goes straight into a template does not need a type."
+msgstr "<b>단지 전달하기만 하는 데이터.</b> 템플릿으로 바로 들어가는 디코딩된 JSON 페이로드는 타입이 필요하지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>You need mutation.</b> These collections are immutable by design; there is no mutable variant."
+msgstr "<b>변경이 필요합니다.</b> 이 컬렉션들은 설계상 불변이며, 가변 변형은 없습니다."
+
+#. paragraph
+#, fuzzy
+msgid "How it compares with ramsey/collection, loophp/collection, noctud/collection and eboreum/collections: <a href=\"/collections/comparison\">Comparison</a>."
+msgstr "ramsey/collection, loophp/collection, noctud/collection 및 eboreum/collections과의 비교: <a href=\"/collections/comparison\">비교</a>."

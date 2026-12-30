@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Compiling"
+msgstr "컴파일"
+
+#. paragraph
+#, fuzzy
+msgid "A rule that runs many times can be compiled: its check is written once as plain PHP code that reads the data directly, with no objects per rule."
+msgstr "여러 번 실행되는 규칙은 컴파일될 수 있습니다. 그 검사는 일반 PHP 코드로 한 번 작성되며, 데이터를 직접 읽고 규칙당 객체를 생성하지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "How it works"
+msgstr "작동 원리"
+
+#. paragraph
+#, fuzzy
+msgid "The compiled code only answers one question: do the data pass? For the rule above it looks like this:"
+msgstr "컴파일된 코드는 하나의 질문에만 답합니다. 데이터가 통과하는지 여부입니다. 위의 규칙의 경우 다음과 같습니다."
+
+#. paragraph
+#, fuzzy
+msgid "When the answer is no, the rule itself is asked for the violations. So messages, paths, translations and <code>anyOf</code> alternatives are always those of the rule: there is no second implementation to drift apart. Invalid data take as long as without compiling; the code stops at the first failure."
+msgstr "답이 '아니오'일 때, 규칙 자체에 위반 사항을 묻습니다. 따라서 메시지, 경로, 번역 및 <code>anyOf</code> 대안은 항상 규칙의 것입니다. 어긋날 수 있는 두 번째 구현이 없습니다. 잘못된 데이터는 컴파일하지 않았을 때와 같은 시간이 걸리며, 코드는 첫 번째 실패에서 멈춥니다."
+
+#. heading
+#, fuzzy
+msgid "What becomes code"
+msgstr "코드가 되는 것"
+
+#. paragraph
+#, fuzzy
+msgid "Types, comparisons and <code>between</code>, strict <code>equal</code> and <code>in</code>, <code>empty</code>, <code>exists</code>, patterns, formats, <code>length()</code>, <code>byteLength()</code> and <code>count()</code>, callbacks (called as they are), chains with <code>optional()</code> and <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> and <code>some</code>, references up the data with <code>parent()</code>."
+msgstr "타입, 비교 및 <code>between</code>, 엄격한 <code>equal</code> 및 <code>in</code>, <code>empty</code>, <code>exists</code>, 패턴, 형식, <code>length()</code>, <code>byteLength()</code> 및 <code>count()</code>, 콜백(있는 그대로 호출됨), <code>optional()</code> 및 <code>nullable()</code>이 있는 체인, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> 및 <code>some</code>, <code>parent()</code>를 통한 데이터 상위 참조."
+
+#. paragraph
+#, fuzzy
+msgid "Everything else still works: a rule or an expression class of your own, loose comparisons, <code>keys()</code> and <code>eachKey()</code> are called from the code as objects, in the node of the data they stand in."
+msgstr "나머지는 모두 여전히 작동합니다. 사용자 정의 규칙이나 표현식 클래스, 느슨한 비교, <code>keys()</code> 및 <code>eachKey()</code>는 코드에서 객체로 호출되며, 데이터의 해당 노드에서 호출됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "The code is pruned as it is written: a check already made on the same path is not made again (<code>isString()-&gt;length()</code> checks the type once), and a length, a count or a proven int needs no guard before a comparison. Data that pass make no object at all: the node of the data is made only when a rule of your own asks for it."
+msgstr "코드는 작성되는 대로 정리됩니다. 동일한 경로에서 이미 수행한 검사는 다시 수행되지 않습니다(<code>isString()-&gt;length()</code>는 타입을 한 번만 확인합니다). 그리고 길이, 개수 또는 검증된 정수는 비교 전에 가드가 필요하지 않습니다. 통과하는 데이터는 객체를 전혀 생성하지 않습니다. 데이터 노드는 사용자 정의 규칙이 요청할 때만 생성됩니다."
+
+#. heading
+#, fuzzy
+msgid "A plain function"
+msgstr "일반 함수"
+
+#. paragraph
+#, fuzzy
+msgid "For a hot path, the check alone, with no method call around it:"
+msgstr "핫 경로의 경우, 메서드 호출 없이 검사만 수행합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns for the same <code>if</code> written by hand."
+msgstr "1~64자 문자열은 이 방식으로 약 75 ns가 소요되며, 직접 작성한 동일한 <code>if</code>는 25~40 ns가 소요됩니다."
+
+#. heading
+#, fuzzy
+msgid "When to compile"
+msgstr "컴파일할 때"
+
+#. list item
+#, fuzzy
+msgid "<b>The rule is reused</b>: a request body checked on every call, a list of records. Compiling takes longer than one check, so build the compiled rule once and keep it, as you keep the rule."
+msgstr "<b>규칙이 재사용됩니다</b>: 모든 호출에서 확인되는 요청 본문, 레코드 목록. 컴파일은 한 번의 확인보다 오래 걸리므로, 컴파일된 규칙을 한 번만 빌드하고 규칙을 보관하듯 보관하십시오."
+
+#. list item
+#, fuzzy
+msgid "<b>Most data are valid</b>: that is where the time goes. On invalid data compiling changes nothing."
+msgstr "<b>대부분의 데이터는 유효합니다</b>: 시간이 소요되는 곳입니다. 잘못된 데이터의 경우 컴파일은 아무것도 변경하지 않습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A long list needs no call. <code>each()</code> compiles the rule of its elements in the process after 40 checks, about what compiling costs, and a <a href=\"./classes\">class with attributes</a> is compiled the same way, in <code>Assert::attributes()</code> and <code>Assert::hydrate()</code>. A request with a few rows compiles nothing; a list of 1 000 rows is checked about 6× faster and becomes objects about 4× faster. There is nothing to set up, no files to write and none to clear. A rule with a callback or a rule class of your own is never compiled by itself: your code is called once for each value."
+msgstr "긴 목록에는 호출이 필요 없습니다. <code>each()</code>는 40번 확인 후 프로세스에서 요소 규칙을 컴파일하며, 이는 컴파일 비용과 거의 같습니다. <a href=\"./classes\">속성이 있는 클래스</a>도 <code>Assert::attributes()</code> 및 <code>Assert::hydrate()</code>에서 동일한 방식으로 컴파일됩니다. 몇 행이 있는 요청은 아무것도 컴파일하지 않으며, 1,000행 목록은 약 6배 빠르게 확인되고 약 4배 빠르게 객체로 변환됩니다. 설정할 것이 없으며, 쓸 파일도 지울 파일도 없습니다. 콜백이나 사용자 정의 규칙 클래스가 있는 규칙은 자체적으로 컴파일되지 않습니다. 각 값에 대해 코드가 한 번 호출됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "A compiled rule is a rule: it can be put inside other rules, negated, and translated like any other."
+msgstr "컴파일된 규칙은 규칙입니다. 다른 규칙 안에 넣거나, 부정하거나, 다른 규칙과 마찬가지로 번역할 수 있습니다."
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "속도"
+
+#. paragraph
+#, fuzzy
+msgid "1 000 lines of a valid order, from the <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">benchmark</a>:"
+msgstr "유효한 주문 1,000줄, <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">벤치마크</a>에서:"
+
+#. table cell
+#, fuzzy
+msgid "Assert"
+msgstr "Assert"
+
+#. table cell
+#, fuzzy
+msgid "Assert, compiled"
+msgstr "Assert, 컴파일됨"
+
+#. table cell
+#, fuzzy
+msgid "Respect\\Validation"
+msgstr "Respect\\Validation"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "2.4 ms"
+msgstr "2.4 ms"
+
+#. table cell
+#, fuzzy
+msgid "0.75 ms"
+msgstr "0.75 ms"
+
+#. table cell
+#, fuzzy
+msgid "7.1 ms"
+msgstr "7.1 ms"
+
+#. table cell
+#, fuzzy
+msgid "234 ms"
+msgstr "234 ms"

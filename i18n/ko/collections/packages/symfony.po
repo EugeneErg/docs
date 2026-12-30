@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/collections-symfony"
+msgstr "eugeneerg/collections-symfony"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://symfony.com\">Symfony</a> integration for <a href=\"https://github.com/EugeneErg/Collections\">eugeneerg/collections</a>: immutable typed collections in Serializer and in <code>dump()</code>."
+msgstr "<a href=\"https://symfony.com\">Symfony</a> 통합 <a href=\"https://github.com/EugeneErg/Collections\">eugeneerg/collections</a>: Serializer 및 <code>dump()</code>에서 불변 타입 컬렉션."
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/README.ru.md\">Русская версия</a> · <a href=\"https://eugeneerg.github.io/docs/collections/\">Documentation</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/README.ru.md\">러시아어 버전</a> · <a href=\"https://eugeneerg.github.io/docs/collections/\">문서</a>"
+
+#. heading
+#, fuzzy
+msgid "Why"
+msgstr "이유"
+
+#. paragraph
+#, fuzzy
+msgid "Symfony Serializer turns a collection into JSON without help, but cannot turn JSON back into one: <code>ObjectNormalizer</code> reads a JSON list as object properties and silently returns an empty collection, and with a generic PHPDoc it passes a plain array to the constructor. There is no attribute or tag for this. <code>CollectionDenormalizer</code> fixes that."
+msgstr "Symfony Serializer는 도움 없이 컬렉션을 JSON으로 변환할 수 있지만, JSON을 다시 컬렉션으로 변환할 수는 없습니다: <code>ObjectNormalizer</code>는 JSON 목록을 객체 속성으로 읽고 빈 컬렉션을 조용히 반환하며, 제네릭 PHPDoc이 있는 경우 생성자에 일반 배열을 전달합니다. 이를 위한 속성이나 태그가 없습니다. <code>CollectionDenormalizer</code>가 이를 수정합니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>dump()</code> shows a collection's internal hashes next to its elements. <code>CollectionCaster</code> shows only the elements."
+msgstr "<code>dump()</code>는 컬렉션의 내부 해시를 요소와 함께 표시합니다. <code>CollectionCaster</code>는 요소만 표시합니다."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "설치"
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, Symfony 6.4, 7 or 8."
+msgstr "PHP 8.2+, Symfony 6.4, 7 또는 8."
+
+#. heading
+#, fuzzy
+msgid "Serializer"
+msgstr "Serializer"
+
+#. paragraph
+#, fuzzy
+msgid "In a Symfony application with autoconfiguration, register the service; it gets the <code>serializer.normalizer</code> tag and runs before <code>ObjectNormalizer</code>:"
+msgstr "자동 구성이 있는 Symfony 애플리케이션에서 서비스를 등록하세요. 이 서비스는 <code>serializer.normalizer</code> 태그를 가져오며 <code>ObjectNormalizer</code>보다 먼저 실행됩니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Standalone, put it before <code>ObjectNormalizer</code>:"
+msgstr "독립 실행형인 경우, <code>ObjectNormalizer</code> 앞에 배치하세요:"
+
+#. paragraph
+#, fuzzy
+msgid "Collections work anywhere the serializer goes: as the root type, as a typed property of a DTO, in <code>#[MapRequestPayload]</code>."
+msgstr "컬렉션은 Serializer가 가는 모든 곳에서 작동합니다: 루트 타입, DTO의 타입 속성, <code>#[MapRequestPayload]</code>에서."
+
+#. list item
+#, fuzzy
+msgid "Each element is denormalized by the serializer into the type the collection declares, so enums, dates and your objects use their usual normalizers. Nested collections (<code>ImmutableMap&lt;string, Users&gt;</code>) are built too."
+msgstr "각 요소는 컬렉션이 선언하는 타입으로 Serializer에 의해 비정규화되므로, 열거형, 날짜 및 사용자 객체는 일반적인 정규화기를 사용합니다. 중첩 컬렉션 (<code>ImmutableMap&lt;string, Users&gt;</code>)도 구성됩니다."
+
+#. list item
+#, fuzzy
+msgid "For a union of classes (<code>Cat|Dog</code>) each class is tried in order; the first that can be built wins. <code>Users|null</code> accepts <code>null</code> as is."
+msgstr "클래스 합집합 (<code>Cat|Dog</code>)의 경우 각 클래스가 순서대로 시도되며, 먼저 구성 가능한 클래스가 승리합니다. <code>Users|null</code>은 <code>null</code>을 있는 그대로 허용합니다."
+
+#. list item
+#, fuzzy
+msgid "The collection is built through its factory: element types and invariants are checked."
+msgstr "컬렉션은 팩토리를 통해 구성됩니다: 요소 타입과 불변식이 검사됩니다."
+
+#. list item
+#, fuzzy
+msgid "Wrong data becomes <code>NotNormalizableValueException</code> with the path (<code>order.lines[2]</code>). With <code>COLLECT_DENORMALIZATION_ERRORS</code>, as in <code>#[MapRequestPayload]</code>, it is reported like any other invalid field. Exceptions from your invariants are not wrapped: they are your domain's to translate."
+msgstr "잘못된 데이터는 경로 (<code>order.lines[2]</code>)와 함께 <code>NotNormalizableValueException</code>이 됩니다. <code>COLLECT_DENORMALIZATION_ERRORS</code>와 함께, <code>#[MapRequestPayload]</code>에서와 같이, 다른 잘못된 필드와 같이 보고됩니다. 불변식에서의 예외는 래핑되지 않습니다: 도메인의 번역 대상입니다."
+
+#. paragraph
+#, fuzzy
+msgid "Serialization needs nothing extra: collections are <code>JsonSerializable</code> and iterable."
+msgstr "직렬화는 추가 설정이 필요하지 않습니다: 컬렉션은 <code>JsonSerializable</code>이며 반복 가능합니다."
+
+#. heading
+#, fuzzy
+msgid "dump()"
+msgstr "dump()"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing to configure: when <code>symfony/var-dumper</code> is installed, the caster is registered by Composer's autoloader, so <code>dump()</code>, the profiler and the debug toolbar show"
+msgstr "구성할 것이 없습니다: <code>symfony/var-dumper</code>가 설치되어 있으면, 캐스터는 Composer의 자동 로더에 의해 등록되므로 <code>dump()</code>, 프로파일러 및 디버그 툴바가 표시합니다"
+
+#. paragraph
+#, fuzzy
+msgid "If you create cloners before the autoloader runs, call <code>CollectionCaster::register()</code> or pass <code>CollectionCaster::CASTERS</code> to <code>VarCloner::addCasters()</code>."
+msgstr "자동 로더가 실행되기 전에 클로너를 생성하는 경우, <code>CollectionCaster::register()</code>를 호출하거나 <code>CollectionCaster::CASTERS</code>를 <code>VarCloner::addCasters()</code>에 전달하세요."
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "버전 관리"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://semver.org/\">Semantic Versioning</a>. The public API is the two classes above and <code>CollectionCaster::CASTERS</code>."
+msgstr "<a href=\"https://semver.org/\">의미적 버전 관리</a>. 공개 API는 위의 두 클래스와 <code>CollectionCaster::CASTERS</code>입니다."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"
+
+#. paragraph
+#, fuzzy
+msgid "CI also runs the tests on PHP 8.2–8.5 with the lowest and the highest dependencies, and mutation testing with Infection at 100% MSI."
+msgstr "CI는 또한 PHP 8.2–8.5에서 최저 및 최고 의존성으로 테스트를 실행하고, Infection으로 100% MSI의 변이 테스트를 수행합니다."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "라이선스"
+
+#. paragraph
+#, fuzzy
+msgid "MIT, see <a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/LICENSE\">LICENSE</a>."
+msgstr "MIT, <a href=\"https://github.com/EugeneErg/collections-symfony/blob/main/LICENSE\">LICENSE</a> 참조."

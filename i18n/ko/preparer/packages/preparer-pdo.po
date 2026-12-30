@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/preparer-pdo"
+msgstr "eugeneerg/preparer-pdo"
+
+#. paragraph
+#, fuzzy
+msgid "Runs the queries of <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> on PDO: PostgreSQL and MySQL 8.0, nested transactions, cursors, rows with PHP types."
+msgstr "<a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a>의 쿼리를 PDO에서 실행합니다: PostgreSQL 및 MySQL 8.0, 중첩 트랜잭션, 커서, PHP 타입의 행."
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, <code>pdo_pgsql</code> or <code>pdo_mysql</code>."
+msgstr "PHP 8.2+, <code>pdo_pgsql</code> 또는 <code>pdo_mysql</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The same types come from both databases: integer → <code>int</code>, numeric → <code>string</code> (no float rounding), boolean → <code>bool</code>, date and time → <code>DateTimeImmutable</code>, interval → <code>DateInterval</code>."
+msgstr "두 데이터베이스에서 동일한 타입이 옵니다: integer → <code>int</code>, numeric → <code>string</code> (부동 소수점 반올림 없음), boolean → <code>bool</code>, 날짜 및 시간 → <code>DateTimeImmutable</code>, 간격 → <code>DateInterval</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What a database cannot do by one query is done by several, in one transaction: <code>RETURNING</code> and <code>MERGE</code> in MySQL. What to send is said by the core, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">as plans</a>; this package sends it and holds the transactions. For another driver, write your own runner instead of it."
+msgstr "데이터베이스가 하나의 쿼리로 할 수 없는 것은 여러 쿼리로 하나의 트랜잭션에서 수행합니다: MySQL의 <code>RETURNING</code> 및 <code>MERGE</code>. 무엇을 보낼지는 코어가 <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">계획</a>으로 말하며; 이 패키지는それを 보내고 트랜잭션을 유지합니다. 다른 드라이버의 경우 대신 자체 러너를 작성하십시오."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "트랜잭션"
+
+#. list item
+#, fuzzy
+msgid "It is committed when the function returns, and rolled back when it throws; the exception goes on."
+msgstr "함수가 반환될 때 커밋되고, 예외가 발생하면 롤백됩니다; 예외는 계속 전파됩니다."
+
+#. list item
+#, fuzzy
+msgid "A nested transaction is a savepoint: its failure undoes only its own changes."
+msgstr "중첩 트랜잭션은 세이브포인트입니다: 그 실패는 자신의 변경 사항만 취소합니다."
+
+#. list item
+#, fuzzy
+msgid "<code>attempts</code>: after a deadlock or a serialization failure (SQLSTATE 40001, 40P01) the whole transaction is run again, up to so many times. Of the outermost one only: when the database aborts a transaction, a savepoint in it has nothing to return to."
+msgstr "<code>attempts</code>: 교착 상태 또는 직렬화 실패 (SQLSTATE 40001, 40P01) 후 전체 트랜잭션이 지정된 횟수만큼 다시 실행됩니다. 최외부 트랜잭션만 해당: 데이터베이스가 트랜잭션을 중단하면 그 안의 세이브포인트는 돌아갈 곳이 없습니다."
+
+#. list item
+#, fuzzy
+msgid "A deadlock in MySQL undoes the whole transaction, not the last savepoint. If the exception is caught on the way, the next query of that transaction is an error: otherwise it would be saved alone, without what was before it."
+msgstr "MySQL의 교착 상태는 마지막 세이브포인트가 아닌 전체 트랜잭션을 취소합니다. 예외가 도중에 잡히면 해당 트랜잭션의 다음 쿼리는 오류입니다: 그렇지 않으면 이전 내용 없이 단독으로 저장될 것이기 때문입니다."
+
+#. list item
+#, fuzzy
+msgid "The isolation level and <code>readOnly</code> are of the outermost transaction."
+msgstr "격리 수준과 <code>readOnly</code>는 최외부 트랜잭션의 것입니다."
+
+#. list item
+#, fuzzy
+msgid "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code> do the same by hand."
+msgstr "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code>는 수동으로 동일한 작업을 수행합니다."
+
+#. list item
+#, fuzzy
+msgid "MySQL commits an open transaction at any DDL. So DDL inside one is refused; <code>$db-&gt;isTransactional($statement)</code> tells beforehand, <code>$db-&gt;isAtomic($statement)</code> — whether after an error nothing of it is left, so it can be run again."
+msgstr "MySQL은 열린 트랜잭션에서 DDL 시 커밋합니다. 따라서 트랜잭션 내 DDL은 거부됩니다; <code>$db-&gt;isTransactional($statement)</code>는 사전에 알려주고, <code>$db-&gt;isAtomic($statement)</code>는 오류 후 아무것도 남지 않는지, 즉 다시 실행할 수 있는지 알려줍니다."
+
+#. list item
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">variable of the connection</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>, lives as long as the connection. Set it before a transaction: undone, PostgreSQL gives its old value back and MySQL does not."
+msgstr "<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">연결의 변수</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>는 연결 수명 동안 유지됩니다. 트랜잭션 전에 설정하십시오: 취소되면 PostgreSQL은 이전 값을 되돌리고 MySQL은 그렇지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "Many rows"
+msgstr "많은 행"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fetchAll()</code> holds the whole result in memory. There are two ways not to, and they mean different things:"
+msgstr "<code>fetchAll()</code>는 전체 결과를 메모리에 보관합니다. 그렇게 하지 않는 두 가지 방법이 있으며, 의미가 다릅니다:"
+
+#. table cell
+#, fuzzy
+msgid "Sees"
+msgstr "보는 것"
+
+#. table cell
+#, fuzzy
+msgid "the rows as they were at the start"
+msgstr "시작 시점의 행들"
+
+#. table cell
+#, fuzzy
+msgid "each portion as it is when read: rows changed in between may come or go"
+msgstr "읽을 때의 각 부분: 중간에 변경된 행은 오거나 갈 수 있음"
+
+#. table cell
+#, fuzzy
+msgid "Connection"
+msgstr "연결"
+
+#. table cell
+#, fuzzy
+msgid "busy until the loop is over or left: another query through it is an error"
+msgstr "루프가 끝나거나 끝날 때까지 바쁨: 이를 통한 다른 쿼리는 오류"
+
+#. table cell
+#, fuzzy
+msgid "free between portions, no long transaction"
+msgstr "부분 간에 자유로움, 긴 트랜잭션 없음"
+
+#. table cell
+#, fuzzy
+msgid "Takes"
+msgstr "가져오는 것"
+
+#. table cell
+#, fuzzy
+msgid "any SELECT"
+msgstr "모든 SELECT"
+
+#. table cell
+#, fuzzy
+msgid "a unique NOT NULL column of a described table"
+msgstr "설명된 테이블의 고유한 NOT NULL 열"
+
+#. table cell
+#, fuzzy
+msgid "PostgreSQL"
+msgstr "PostgreSQL"
+
+#. table cell
+#, fuzzy
+msgid "<code>DECLARE … CURSOR</code>, <code>FETCH</code> in a transaction"
+msgstr "<code>DECLARE … CURSOR</code>, 트랜잭션 내 <code>FETCH</code>"
+
+#. table cell
+#, fuzzy
+msgid "MySQL"
+msgstr "MySQL"
+
+#. table cell
+#, fuzzy
+msgid "an unbuffered result"
+msgstr "버퍼링되지 않은 결과"
+
+#. table cell
+#, fuzzy
+msgid "the same"
+msgstr "동일함"
+
+#. heading
+#, fuzzy
+msgid "Rows as objects"
+msgstr "객체 형태의 행"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RowMapper</code> is one method, <code>map(array $row, string $class): object</code>."
+msgstr "<code>RowMapper</code>는 하나의 메서드, <code>map(array $row, string $class): object</code>입니다."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "오류"
+
+#. paragraph
+#, fuzzy
+msgid "What the database refuses is <code>EugeneErg\\Preparer\\Exception\\QueryException</code>: the SQL, its parameters and <code>sqlState()</code>. Values made with <code>Sql::secret()</code> are shown as <code>'***'</code>."
+msgstr "데이터베이스가 거부하는 것은 <code>EugeneErg\\Preparer\\Exception\\QueryException</code>입니다: SQL, 매개변수 및 <code>sqlState()</code>입니다. <code>Sql::secret()</code>로 만든 값은 <code>'***'</code>로 표시됩니다."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"

@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Channels and delivery"
+msgstr "채널 및 전송"
+
+#. paragraph
+#, fuzzy
+msgid "A channel sends to one messenger. For <a href=\"./telegram\">Telegram</a> there is one ready, for others write yours. It knows nothing of what is said:"
+msgstr "채널은 하나의 메신저로 보냅니다. <a href=\"./telegram\">Telegram</a>에는 준비된 것이 하나 있고, 나머지는 직접 작성하세요. 내용은 알지 못합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "An <code>Outgoing</code> is exactly one message of the messenger, already within its limits."
+msgstr "<code>Outgoing</code>는 메신저의 제한 범위 내에 있는 정확히 하나의 메시지입니다."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Sent</code></b> has the id of the message: by it a reply finds its question."
+msgstr "<b><code>Sent</code></b>는 메시지의 id를 가집니다: 답변이 질문을 찾기 위해 사용합니다."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Later</code></b>: the messenger asks to wait. Other chats do not wait."
+msgstr "<b><code>Later</code></b>: 메신저가 기다리라고 요청합니다. 다른 채팅은 기다리지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Rejected</code></b>: there is no sense to try again. The scenario <a href=\"./time#a-question-that-has-not-come\">is told</a>."
+msgstr "<b><code>Rejected</code></b>: 다시 시도할 의미가 없습니다. 시나리오 <a href=\"./time#a-question-that-has-not-come\">설명됨</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>An exception</b>: nobody knows whether it has come. It is sent again, for a day."
+msgstr "<b>예외</b>: 아무도 도착 여부를 알지 못합니다. 하루 동안 다시 전송됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "A channel for <a href=\"./telegram\">Telegram</a> is a package of its own."
+msgstr "<a href=\"./telegram\">Telegram</a>용 채널은 자체 패키지입니다."
+
+#. heading
+#, fuzzy
+msgid "What comes from a messenger"
+msgstr "메신저에서 오는 내용"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReceiverInterface</code> reads a webhook into events. One request may bring several:"
+msgstr "<code>ReceiverInterface</code>는 웹훅을 이벤트로 읽습니다. 하나의 요청이 여러 개를 가져올 수 있습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A press of a button has <code>button</code>, the mark the channel was given, and no <code>messageId</code>. A mark is at most 29 bytes and cannot be guessed."
+msgstr "버튼 누름에는 <code>button</code>, 채널이 받은 표시가 있으며 <code>messageId</code>는 없습니다. 표시는 최대 29바이트이며 추측할 수 없습니다."
+
+#. paragraph
+#, fuzzy
+msgid "Check that it is the messenger who has sent the request, and throw <code>ForgedRequestException</code> if it is not: the library believes what you give it."
+msgstr "요청을 보낸 것이 메신저인지 확인하고, 그렇지 않으면 <code>ForgedRequestException</code>을 던지세요: 라이브러리는 제공한 내용을 믿습니다."
+
+#. heading
+#, fuzzy
+msgid "Saved first, sent after"
+msgstr "먼저 저장한 후 전송"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Engine</code> sends nothing. It saves the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+msgstr "<code>Engine</code>는 아무것도 전송하지 않습니다. 대화의 트랜잭션에 메시지를 저장하고, <code>Outbox</code>가 전송합니다:"
+
+#. list item
+#, fuzzy
+msgid "<b>The network fails:</b> the message goes again after a minute, and the later ones of the chat wait for it. Other chats do not. The exceptions are in <code>Delivery::$exceptions</code>, for a log."
+msgstr "<b>네트워크 실패:</b> 메시지는 1분 후에 다시 전송되고, 해당 채팅의 이후 메시지들은 기다립니다. 다른 채팅은 그렇지 않습니다. 예외는 로그를 위해 <code>Delivery::$exceptions</code>에 있습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>It fails in the middle of a long text:</b> the parts that have gone are not sent again."
+msgstr "<b>긴 텍스트 중간에 실패:</b> 이미 전송된 부분은 다시 전송되지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "<b>The process dies between sending and marking it sent:</b> the person gets it twice. No sender without the help of the messenger can do better; the library prefers twice to never."
+msgstr "<b>전송과 전송 완료 표시 사이에 프로세스가 종료:</b> 사람은 메시지를 두 번 받습니다. 메신저의 도움 없이 발신자가 더 잘할 수 없습니다; 라이브러리는 한 번도 보내지 않는 것보다 두 번 보내는 것을 선호합니다."
+
+#. paragraph
+#, fuzzy
+msgid "Sending longer than a minute needs a longer lease, or another worker takes the message too:"
+msgstr "1분 이상 걸리는 전송에는 더 긴 임대 시간이 필요하거나, 다른 작업자가 메시지를 가져갈 수 있습니다:"
+
+#. heading
+#, fuzzy
+msgid "A scenario that fails"
+msgstr "실패하는 시나리오"
+
+#. paragraph
+#, fuzzy
+msgid "A method throws: all is rolled back, <code>receive()</code> throws too, and the messenger repeats the webhook. After the third failure the event is put aside with <code>OutcomeStatus::Failed</code> and the last exception, so that one bad message does not lock the bot for ever. The dialog stays on its question."
+msgstr "메서드가 예외를 던집니다: 모든 것이 롤백되고, <code>receive()</code>도 예외를 던지며, 메신저가 웹훅을 반복합니다. 세 번째 실패 후 이벤트는 <code>OutcomeStatus::Failed</code>와 마지막 예외와 함께 보류되며, 하나의 잘못된 메시지가 봇을 영원히 잠그지 않도록 합니다. 대화는 자신의 질문에 머무릅니다."
+
+#. heading
+#, fuzzy
+msgid "What to look at"
+msgstr "확인할 사항"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing of it is thrown, so write it to a log yourself:"
+msgstr "아무것도 던져지지 않으므로, 직접 로그에 기록하세요:"
+
+#. table cell
+#, fuzzy
+msgid "it will be tried again by itself"
+msgstr "자동으로 다시 시도됩니다"
+
+#. table cell
+#, fuzzy
+msgid "pairs of a message and a <code>Rejected</code>: it will never come to the person, and <code>Rejected::$details</code> says why"
+msgstr "메시지와 <code>Rejected</code>의 쌍: 사람에게 결코 전달되지 않으며, <code>Rejected::$details</code>가 이유를 설명합니다"
+
+#. table cell
+#, fuzzy
+msgid "the event was put aside, or a model has failed"
+msgstr "이벤트가 보류되었거나 모델이 실패했습니다"
+
+#. paragraph
+#, fuzzy
+msgid "What is thrown has <code>DialogsExceptionInterface</code>:"
+msgstr "던져진 것은 <code>DialogsExceptionInterface</code>를 가집니다:"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "예외"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "시기"
+
+#. table cell
+#, fuzzy
+msgid "What to do"
+msgstr "조치 방법"
+
+#. table cell
+#, fuzzy
+msgid "<code>Scenarios</code> is created"
+msgstr "<code>Scenarios</code>가 생성됨"
+
+#. table cell
+#, fuzzy
+msgid "correct the scenarios: all mistakes are in the text"
+msgstr "시나리오 수정: 모든 실수는 텍스트에 있습니다"
+
+#. table cell
+#, fuzzy
+msgid "a question has a button no method takes"
+msgstr "질문에 버튼이 있지만 어떤 메서드도 가져가지 않음"
+
+#. table cell
+#, fuzzy
+msgid "add a method, or take the button away"
+msgstr "메서드를 추가하거나 버튼을 제거하세요"
+
+#. table cell
+#, fuzzy
+msgid "the data of a step, a start or a result cannot be stored or read"
+msgstr "단계, 시작 또는 결과의 데이터를 저장하거나 읽을 수 없음"
+
+#. table cell
+#, fuzzy
+msgid "see <a href=\"./versions\">Changing a scenario</a>"
+msgstr "<a href=\"./versions\">시나리오 변경</a> 참조"
+
+#. table cell
+#, fuzzy
+msgid "there is no class for a start or for a stored name"
+msgstr "시작 또는 저장된 이름에 대한 클래스가 없음"
+
+#. table cell
+#, fuzzy
+msgid "add the scenario to <code>Scenarios</code>, or name the old one in <code>was</code>"
+msgstr "<code>Scenarios</code>에 시나리오를 추가하거나, <code>was</code>에 이전 이름을 지정하세요"
+
+#. table cell
+#, fuzzy
+msgid "scenarios pass a person to each other without end"
+msgstr "시나리오가 사람을 끝없이 서로 넘김"
+
+#. table cell
+#, fuzzy
+msgid "break the circle"
+msgstr "순환 끊기"
+
+#. table cell
+#, fuzzy
+msgid "<code>Outbox</code> has no channel with the name of <code>Chat::$channel</code>"
+msgstr "<code>Outbox</code>에 <code>Chat::$channel</code>의 이름과 일치하는 채널이 없음"
+
+#. table cell
+#, fuzzy
+msgid "add it"
+msgstr "추가하세요"
+
+#. table cell
+#, fuzzy
+msgid "a receiver does not trust a request"
+msgstr "수신자가 요청을 신뢰하지 않음"
+
+#. table cell
+#, fuzzy
+msgid "answer 403"
+msgstr "403 응답"
+
+#. heading
+#, fuzzy
+msgid "Several messengers"
+msgstr "여러 메신저"
+
+#. paragraph
+#, fuzzy
+msgid "The name is that of <code>Chat::$channel</code>. Scenarios do not change."
+msgstr "이름은 <code>Chat::$channel</code>의 이름입니다. 시나리오는 변경되지 않습니다."

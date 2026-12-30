@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Functions, procedures and triggers"
+msgstr "함수, 프로시저 및 트리거"
+
+#. paragraph
+#, fuzzy
+msgid "What runs inside the database is written once, in PHP or in the language of the standard, and becomes PL/pgSQL in PostgreSQL and its own language in MySQL."
+msgstr "데이터베이스 내에서 실행되는 것은 한 번 작성되며, PHP 또는 표준 언어 중 하나로 작성되어 PostgreSQL에서는 PL/pgSQL로, MySQL에서는 자체 언어로 변환됩니다."
+
+#. heading
+#, fuzzy
+msgid "A function"
+msgstr "함수"
+
+#. paragraph
+#, fuzzy
+msgid "It is described as a table is: the parameters, what it returns, and the body if it is ours to create."
+msgstr "테이블을 설명하듯 매개변수, 반환 값, 그리고 우리가 생성할 경우 본문으로 설명됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "It is called as an object, and gives a value of its type:"
+msgstr "객체처럼 호출되며, 해당 타입의 값을 반환합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "A function that is there already, of an extension for example, is described without a body."
+msgstr "이미 존재하는 함수(예: 확장 기능의 함수)는 본문 없이 설명됩니다."
+
+#. heading
+#, fuzzy
+msgid "Steps"
+msgstr "단계"
+
+#. paragraph
+#, fuzzy
+msgid "A body with a second parameter, <code>$body</code>, is a program: variables, conditions, loops."
+msgstr "두 번째 매개변수 <code>$body</code>를 가진 본문은 프로그램입니다: 변수, 조건, 반복문."
+
+#. paragraph
+#, fuzzy
+msgid "PHP runs once, when the function is created: what stands in <code>while()</code> is written into the database. <code>$body-&gt;if()</code>, <code>forEach($query, …)</code>, <code>execute($insert)</code>, <code>fail('…')</code>."
+msgstr "PHP는 함수가 생성될 때 한 번 실행됩니다: <code>while()</code> 안에 있는 내용은 데이터베이스에 기록됩니다. <code>$body-&gt;if()</code>, <code>forEach($query, …)</code>, <code>execute($insert)</code>, <code>fail('…')</code>."
+
+#. heading
+#, fuzzy
+msgid "A procedure"
+msgstr "프로시저"
+
+#. paragraph
+#, fuzzy
+msgid "It is an action: called by itself, and may give back several values."
+msgstr "작업입니다: 스스로 호출되며 여러 값을 반환할 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A failure undoes all that the procedure has done. In a string a call is <code>CALL {$take}(1, 30)</code>; inside another body it is <code>$left = $body-&gt;call($take($args-&gt;id, 1))</code>."
+msgstr "실패 시 프로시저가 수행한 모든 작업이 취소됩니다. 문자열에서 호출은 <code>CALL {$take}(1, 30)</code>입니다; 다른 본문 내부에서는 <code>$left = $body-&gt;call($take($args-&gt;id, 1))</code>입니다."
+
+#. heading
+#, fuzzy
+msgid "A trigger"
+msgstr "트리거"
+
+#. paragraph
+#, fuzzy
+msgid "What the database does with every row that is changed. A log of prices:"
+msgstr "데이터베이스가 변경된 각 행에 대해 수행하는 작업입니다. 가격 로그 예시:"
+
+#. paragraph
+#, fuzzy
+msgid "In <code>before:</code> a trigger can correct the row, <code>$body-&gt;set($new-&gt;name, $new-&gt;name-&gt;trim())</code>, or forbid the change by <code>$body-&gt;fail('…')</code>."
+msgstr "<code>before:</code>에서 트리거는 행을 수정할 수 있습니다 <code>$body-&gt;set($new-&gt;name, $new-&gt;name-&gt;trim())</code>, 또는 <code>$body-&gt;fail('…')</code>로 변경을 금지할 수 있습니다."
+
+#. heading
+#, fuzzy
+msgid "Once for a statement"
+msgstr "문장당 한 번"
+
+#. paragraph
+#, fuzzy
+msgid "A trigger above is run for each row. With <code>forStatement: true</code> it is run once, and the rows are tables: a thousand of them make one change of a sum, not a thousand. PostgreSQL's."
+msgstr "위 트리거는 각 행에 대해 실행됩니다. <code>forStatement: true</code>를 사용하면 한 번만 실행되며, 행들은 테이블로 처리됩니다: 천 개의 행이 하나의 합계 변경이 됩니다. PostgreSQL의 경우."
+
+#. paragraph
+#, fuzzy
+msgid "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+msgstr "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+
+#. paragraph
+#, fuzzy
+msgid "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+msgstr "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+
+#. paragraph
+#, fuzzy
+msgid "$query = new SelectQuery($sums-&gt;all(), $sums);"
+msgstr "$query = new SelectQuery($sums-&gt;all(), $sums);"
+
+#. paragraph
+#, fuzzy
+msgid "In a string: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."
+msgstr "문자열에서: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."
+
+#. heading
+#, fuzzy
+msgid "Variables of the connection"
+msgstr "연결 변수"
+
+#. paragraph
+#, fuzzy
+msgid "What every query of the connection, and every function it calls, can read: who works now, which tenant."
+msgstr "연결의 모든 쿼리와 호출하는 모든 함수에서 읽을 수 있는 내용: 현재 작업 중인 사용자, 어떤 테넌트인지."
+
+#. paragraph
+#, fuzzy
+msgid "If connections are kept between requests, set it at the start of each one."
+msgstr "연결이 요청 간 유지되는 경우, 각 요청 시작 시 설정하십시오."
+
+#. paragraph
+#, fuzzy
+msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (in Russian)."
+msgstr "더 보기: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (러시아어)."

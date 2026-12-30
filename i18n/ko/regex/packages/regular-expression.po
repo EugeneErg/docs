@@ -1,0 +1,962 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "regular-expression"
+msgstr "정규 표현식"
+
+#. paragraph
+#, fuzzy
+msgid "Random strings from PCRE patterns, for tests: strings a pattern matches, of the length you ask for, and strings it does not match — near misses that find the bugs in validation. It reads the whole PCRE2 syntax PHP uses (lookarounds, backreferences, recursion, conditionals, verbs) and finds a string for every pattern of the PCRE2 test suite that has one. Around it, patterns as objects: matching, replacing and splitting with exceptions instead of <code>preg_*</code>'s silent <code>false</code> and <code>null</code>, and the syntax tree of a pattern."
+msgstr "PCRE 패턴에서 무작위 문자열 생성, 테스트용: 패턴이 일치하는 문자열, 요청한 길이의 문자열, 일치하지 않는 문자열 — 검증의 버그를 찾는 근접 실패. PHP가 사용하는 PCRE2 구문 전체(전방 탐색, 후방 참조, 재귀, 조건부, 동사)를 읽고 PCRE2 테스트 스위트의 모든 패턴에 대해 문자열을 찾습니다. 주변에는 객체로서의 패턴: 예외를 사용하는 일치, 치환, 분할과 <code>preg_*</code>의 silenz한 <code>false</code> 및 <code>null</code>, 그리고 패턴의 구문 트리."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/regex/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
+msgstr "<b>문서:</b> https://eugeneerg.github.io/docs/regex/ — 가이드, 레시피, composer/pcre, spatie/regex, T-Regx, PHPRegex 및 ReverseRegex와의 비교."
+
+#. paragraph
+#, fuzzy
+msgid "The pattern is the object, the tools take it: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Each is a class of its own, with what it can be given — rules, passes, a random source — and none is a method of the pattern."
+msgstr "패턴이 객체이고 도구가 이를 가져옵니다: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. 각각은 자체 클래스로, 받을 수 있는 것(규칙, 패스, 난수 소스)을 가지고 있으며 어느 것도 패턴의 메서드가 아닙니다."
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "문자열 생성"
+
+#. paragraph
+#, fuzzy
+msgid "A string the whole pattern matches: the tree is walked with random choices (a branch, a repeat count, a character of a class), backreferences repeat what their group made, subroutine calls and recursion make the group again, conditionals follow their condition. Characters come from printable ASCII first, then from the rest of Latin-1 or Unicode when a class (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) allows none of those."
+msgstr "패턴 전체가 일치하는 문자열: 트리를 무작위 선택(분기, 반복 횟수, 클래스의 문자)으로 탐색하고, 후방 참조는 그룹이 만든 내용을 반복하며, 서브루틴 호출과 재귀는 그룹을 다시 만들고, 조건부는 조건을 따릅니다. 문자는 먼저 출력 가능한 ASCII에서, 그런 다음 클래스(<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>)가 이들 중 어느 것도 허용하지 않을 때 라틴-1 또는 유니코드의 나머지에서 가져옵니다."
+
+#. paragraph
+#, fuzzy
+msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>Generation\\NoStringFoundException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
+msgstr "전방 탐색, <code>\\b</code>, <code>^</code> 및 <code>$</code>는 서 있는 위치에서 확인되고, 하나를 깨뜨리는 시퀀스는 다시 만들어집니다; 양수 후방 탐색은 또한 그 앞에 온 것의 끝 위에 텍스트를 쓸 수도 있으므로, <code>(?&gt;.*)(?&lt;=abcd)</code> 또는 <code>([ab])...(?&lt;=\\1)z</code>는 즉시 충족됩니다. 더 많은 텍스트가 따라와야 하는 끝 앵커가 있는 분기(<code>\\w+</code> 전의 <code>(\\s|$)</code>)는 선택되지 않습니다. <code>(*ACCEPT)</code>는 서브루틴 호출 또는 포함된 일치를 종료합니다. 모든 문자열은 반환되기 전에 전체 패턴에 대해 일치 테스트를 거칩니다. 전체로 일치하는 문자열이 없는 패턴(<code>a^b</code>, <code>(?&lt;=a)b</code>, 무한 재귀)은 <code>attempts</code>회 시도 후 <code>Generation\\NoStringFoundException</code>을 던지고, <code>maxLength</code>보다 긴 것은 즉시 던집니다. PCRE2 테스트 스위트에서, 스위트의 어떤 주제가 전체로 일치하는 1,378개의 패턴 각각에 대해 문자열이 발견됩니다."
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "검색용 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern made to search a text may match no string as a whole: <code>(And|Or)(?=[A-Z])</code> wants a letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in, as <code>preg_match()</code> searches — the lookaheads at its end and the lookbehinds at its start made into text around the match:"
+msgstr "텍스트를 검색하도록 만든 패턴은 전체로 일치하는 문자열이 없을 수 있습니다: <code>(And|Or)(?=[A-Z])</code>는 일치 뒤에 문자를 원합니다. <code>generateContaining()</code>은 패턴이 일치를 찾는 문자열을 만듭니다, <code>preg_match()</code>가 검색하는 것처럼 — 일치의 끝에 있는 전방 탐색과 시작에 있는 후방 탐색을 일치 주위의 텍스트로 만듭니다:"
+
+#. heading
+#, fuzzy
+msgid "With Faker"
+msgstr "Faker와 함께"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$faker-&gt;seed()</code> makes the strings repeat. <code>fakerphp/faker</code> is not a dependency: install it yourself."
+msgstr "<code>$faker-&gt;seed()</code>는 문자열을 반복 가능하게 만듭니다. <code>fakerphp/faker</code>는 의존성이 아닙니다: 직접 설치하십시오."
+
+#. heading
+#, fuzzy
+msgid "The simplest string, for people to read"
+msgstr "읽기 가장 간단한 문자열"
+
+#. paragraph
+#, fuzzy
+msgid "The first branch, the fewest repeats, the plainest character of each class — a small letter, a capital, a digit, other printable ASCII — and the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed and any character. No randomness: a pattern gives the same string every time and in every 3.x release, held by a test over 671 real patterns. For examples in documentation and in messages. A pattern that cannot match throws <code>Generation\\NoStringFoundException</code>."
+msgstr "첫 번째 분기, 가장 적은 반복, 각 클래스의 가장 단순한 문자 — 소문자, 대문자, 숫자, 기타 출력 가능한 ASCII — 그리고 작성된 대로의 대소문자. 전방 탐색이나 후방 참조가 그 문자열을 거부하면, 고정된 시드와 임의의 문자로 검색이 계속됩니다. 무작위성 없음: 패턴은 매번, 모든 3.x 릴리스에서 동일한 문자열을 제공하며, 671개의 실제 패턴에 대한 테스트로 유지됩니다. 문서와 메시지의 예시용. 일치할 수 없는 패턴은 <code>Generation\\NoStringFoundException</code>을 던집니다."
+
+#. heading
+#, fuzzy
+msgid "Length, several strings, strings that do not match"
+msgstr "길이, 여러 문자열, 일치하지 않는 문자열"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points in UTF mode, bytes otherwise. With a length the walk aims at it: a length is picked between the bounds, and branches and repeat counts are picked so the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups, so <code>/(..)\\1/</code> is known to make only 4 characters and asking it for 3 throws at once. On the PCRE2 test suite, every length a pattern was seen to make was hit."
+msgstr "길이는 문자 단위입니다: UTF 모드에서는 코드 포인트, 그렇지 않으면 바이트입니다. 길이가 있으면 탐색은 이를 목표로 합니다: 경계 사이에서 길이를 선택하고, 분기와 반복 횟수를 선택하여 부분들이 합계가 되도록 합니다. 서브루틴 호출과 후방 참조는 그룹의 길이로 계산되므로, <code>/(..)\\1/</code>은 4자만 만든다는 것이 알려져 있고 3자를 요청하면 즉시 예외가 발생합니다. PCRE2 테스트 스위트에서, 패턴이 만든 것으로 나타난 모든 길이가 달성되었습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A non-matching string is most often a matching one with a character taken out, put in, changed or moved — a near miss, the kind that finds bugs in validation — and sometimes a random one, made from characters of the pattern and printable ASCII. A pattern that matches every string (<code>/.*/s</code>) throws after <code>attempts</code> tries."
+msgstr "일치하지 않는 문자열은 대부분 문자 하나를 빼거나, 넣거나, 바꾸거나, 옮긴 일치하는 문자열입니다 — 검증의 버그를 찾는 근접 실패 — 때로는 패턴의 문자와 출력 가능한 ASCII로 만든 무작위 문자열입니다. 모든 문자열과 일치하는 패턴(<code>/.*/s</code>)은 <code>attempts</code>회 시도 후 예외를 던집니다."
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> returns different strings; when <code>attempts</code> strings in a row repeat ones already found (<code>/a|b/</code> has only two), it throws and says how many it found."
+msgstr "<code>generateMany()</code>는 서로 다른 문자열을 반환합니다; 연속하여 <code>attempts</code>개의 문자열이 이미 찾은 것과 반복되면(<code>/a|b/</code>는 두 개만 있음), 예외를 던지고 찾은 개수를 말합니다."
+
+#. heading
+#, fuzzy
+msgid "Checked against PCRE"
+msgstr "PCRE에 대해 검증됨"
+
+#. paragraph
+#, fuzzy
+msgid "<code>PcreConformanceTest</code> reads the 3 000+ patterns of the PCRE2 test suite (see <code>tests/Fixtures</code>) as normal and as extended patterns, and checks every one the installed PCRE compiles against PCRE itself: the groups are PCRE's; the pattern written back compiles, reads back to itself and matches each of the suite's 6 600 subjects exactly as the original; every match is within the computed lengths."
+msgstr "<code>PcreConformanceTest</code>는 PCRE2 테스트 스위트의 3,000개 이상의 패턴을(<code>tests/Fixtures</code> 참조) 일반 패턴과 확장 패턴으로 읽고, 설치된 PCRE가 컴파일하는 모든 패턴을 PCRE 자체와 비교합니다: 그룹은 PCRE의 것; 패턴을 다시 쓰면 컴파일되고, 스스로 읽혀지며, 스위트의 6,600개 주제 각각에 대해 원본과 정확히 일치합니다; 모든 일치는 계산된 길이 내에 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "The grammar is a PEG grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>."
+msgstr "문법은 <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>의 PEG 문법입니다."
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "일치 및 치환"
+
+#. list item
+#, fuzzy
+msgid "A match holds only the groups that took part in it: an optional group that did not is missing (<code>group()</code> gives null, <code>has()</code> false), not <code>''</code>. <code>capture()</code> gives a group's text with its offset in bytes."
+msgstr "일치는 참여한 그룹만 보유합니다: 참여하지 않은 선택적 그룹은 누락됩니다(<code>group()</code>은 null, <code>has()</code>은 false), <code>''</code>가 아닙니다. <code>capture()</code>는 그룹의 텍스트와 바이트 단위의 오프셋을 제공합니다."
+
+#. list item
+#, fuzzy
+msgid "Every <code>preg_*</code> error — the backtrack limit, broken UTF-8 — throws <code>RegularExpressionException</code>; it is never taken for \"no match\"."
+msgstr "모든 <code>preg_*</code> 오류 — 백트래킹 한도, 손상된 UTF-8 — 는 <code>RegularExpressionException</code>을 던집니다; \"일치 없음\"의 경우 절대 던지지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "An invalid pattern or modifier throws <code>InvalidPatternException</code> (a <code>RegularExpressionException</code>) when the object is created."
+msgstr "잘못된 패턴이나 수식어는 객체가 생성될 때 <code>InvalidPatternException</code>(<code>RegularExpressionException</code>)을 던집니다."
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::literal('a.b')</code> is a pattern that matches exactly that text; <code>quote()</code> gives the escaped text."
+msgstr "<code>RegularExpression::literal('a.b')</code>는 정확히 그 텍스트와 일치하는 패턴입니다; <code>quote()</code>는 이스케이프된 텍스트를 제공합니다."
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code> puts values from users into a pattern as plain text — escaped for every mode, the <code>x</code> modifier and character classes included; a list of values matches any one of them. A placeholder without a value, or a value without a placeholder, throws."
+msgstr "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code>는 사용자의 값을 패턴에 일반 텍스트로 넣습니다 — 모든 모드, <code>x</code> 수정자 및 문자 클래스에 대해 이스케이프됨; 값 목록은 그 중 하나와 일치합니다. 값이 없는 자리표시자나 자리표시자가 없는 값은 예외를 던집니다."
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies several patterns one after another, with one replacement for all or one each (strings and callbacks mixed)."
+msgstr "<code>RegularExpressions</code>는 여러 패턴을 순차적으로 적용하며, 모든 것에 하나의 치환 또는 각각에 하나(문자열과 콜백 혼합)를 사용합니다."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "패턴으로 구성된 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Gluing patterns as strings breaks them without a word — <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over or is lost, two <code>(?&lt;h&gt;…)</code> do not compile; here each part keeps its meaning:"
+msgstr "<code>template()</code>에 전달된 <code>RegularExpression</code>는 텍스트가 아닌 패턴의 일부로 들어갑니다. 문자열로 패턴을 붙이면 경고 없이 깨집니다 — 두 번째의 <code>\\1</code>는 첫 번째의 그룹을 가리키고, <code>i</code>는 넘쳐흐르거나 손실되며, 두 개의 <code>(?&lt;h&gt;…)</code>는 컴파일되지 않습니다; 여기서는 각 부분이 의미를 유지합니다:"
+
+#. list item
+#, fuzzy
+msgid "A part is grouped where it needs to be, so <code>{{part}}+</code> repeats it whole and <code>a|b</code> stays apart. Its options (<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>) hold inside it only, and the template's do not reach in."
+msgstr "부분은 필요한 곳에 그룹화되므로 <code>{{part}}+</code>는 전체를 반복하고 <code>a|b</code>는 분리된 상태로 유지됩니다. 그 옵션(<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>)은 그 부분 내에서만 유효하며, 템플릿의 옵션은 안으로 들어오지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "Group numbers move to where the groups now stand — in the parts, and in the template after them: the date's groups are 2–4 now, and a number in the template is a group of the template. Names stay; refer to a group of a part by its name."
+msgstr "그룹 번호는 그룹이 현재 서 있는 곳으로 이동합니다 — 부분 내부와, 그 뒤에 있는 템플릿 내부: 날짜의 그룹은 이제 2–4이며, 템플릿의 숫자는 템플릿의 그룹입니다. 이름은 유지됩니다; 부분의 그룹은 이름으로 참조하십시오."
+
+#. list item
+#, fuzzy
+msgid "It throws, rather than build something else: a part in a character class or <code>(?|…)</code>, a part that calls the whole pattern with <code>(?R)</code> or has start options such as <code>(*UTF)</code>, a part that disagrees with the template on <code>u</code>, <code>D</code> or <code>A</code>, a group name given twice (unless the template has <code>J</code>)."
+msgstr "다른 것을 만들기보다는 예외를 던집니다: 문자 클래스나 <code>(?|…)</code> 내의 부분, <code>(?R)</code>로 전체 패턴을 호출하거나 <code>(*UTF)</code>와 같은 시작 옵션이 있는 부분, 템플릿과 <code>u</code>, <code>D</code> 또는 <code>A</code>에 대해 동의하지 않는 부분, 두 번 주어진 그룹 이름(템플릿에 <code>J</code>가 있는 경우 제외)."
+
+#. list item
+#, fuzzy
+msgid "Anchors stay as written: a validator <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code> inside the template. The linter points out an anchor that can no longer match where it stands."
+msgstr "앵커는 작성된 대로 유지됩니다: 검증자 <code>/^\\d{4}$/</code>는 템플릿 내에서 <code>^</code>와 <code>$</code>를 유지합니다. 린터는 더 이상 서 있는 위치에서 일치할 수 없는 앵커를 지적합니다."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text: <code>['x' =&gt; [$date, 'today']]</code> is one of them."
+msgstr "목록은 부분과 텍스트를 혼합할 수 있습니다: <code>['x' =&gt; [$date, 'today']]</code>는 그 중 하나입니다."
+
+#. list item
+#, fuzzy
+msgid "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> and <code>(*THEN)</code> hang on PCRE's start-of-match optimizations, which what stands before a part changes: <code>/a?(?=b(*COMMIT)c|)d/</code> finds <code>d</code> in <code>bd</code>, and with <code>(*NO_START_OPT)</code> nothing."
+msgstr "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> 및 <code>(*THEN)</code>는 PCRE의 시작 일치 최적화에 의존하며, 이는 부분 앞에 오는 내용에 의해 변경됩니다: <code>/a?(?=b(*COMMIT)c|)d/</code>는 <code>bd</code>에서 <code>d</code>를 찾고, <code>(*NO_START_OPT)</code>와 함께는 아무것도 찾지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "PHPStan and Psalm know the groups of a template made of constants, parts given as variables included."
+msgstr "PHPStan과 Psalm은 상수로 만든 템플릿의 그룹과 변수로 주어진 부분을 알고 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "The pattern, modifiers and delimiter are kept apart: <code>new RegularExpression('a/b', 'i')</code> is written as <code>/a\\/b/i</code> — the delimiter is escaped where the pattern has it unescaped. <code>fromPattern()</code> reads one written with any delimiter, <code>{…}</code> and the other mirrored pairs too."
+msgstr "패턴, 수정자 및 구분자는 분리되어 유지됩니다: <code>new RegularExpression('a/b', 'i')</code>는 <code>/a\\/b/i</code>로 작성됩니다 — 구분자는 패턴에서 이스케이프되지 않은 경우 이스케이프됩니다. <code>fromPattern()</code>은 어떤 구분자로든 작성된 것을 읽으며, <code>{…}</code> 및 기타 거울 쌍도 포함됩니다."
+
+#. heading
+#, fuzzy
+msgid "The syntax tree"
+msgstr "구문 트리"
+
+#. paragraph
+#, fuzzy
+msgid "To read or rewrite the tree, <code>Syntax\\Walker</code> visits its nodes and <code>Syntax\\Transformer</code> rebuilds it, each node with its <code>Syntax\\Context</code>: the nodes around it and its neighbours, the options in effect (<code>(?i)</code> and <code>(?i:…)</code> counted, as PCRE2 does), whether it is inside a lookaround or a repeat, and whether it ends the match."
+msgstr "트리를 읽거나 다시 쓰려면, <code>Syntax\\Walker</code>는 노드를 방문하고 <code>Syntax\\Transformer</code>는 이를 재구축하며, 각 노드는 자신의 <code>Syntax\\Context</code>를 가집니다: 주변 노드와 이웃, 적용 중인 옵션(<code>(?i)</code> 및 <code>(?i:…)</code>은 PCRE2가 하는 것처럼 계산됨), 전방 탐색이나 반복 내에 있는지 여부, 일치를 종료하는지 여부."
+
+#. paragraph
+#, fuzzy
+msgid "The linter and the optimizer are built on them."
+msgstr "린터와 옵티마이저는 이것들 위에 구축되었습니다."
+
+#. paragraph
+#, fuzzy
+msgid "The tree knows where the parser found each node: an offset and a length in characters of the pattern without its delimiters (code points when the pattern is UTF-8), the same in bytes, and the text written there. A node built later, by a <code>Transformer</code> callable or by hand, has no position; the nodes the callable keeps keep theirs."
+msgstr "트리는 파서가 각 노드를 찾은 위치를 알고 있습니다: 구분자 없는 패턴의 문자 단위 오프셋과 길이(UTF-8 패턴의 경우 코드 포인트), 바이트 단위의 동일 값, 그리고そこに 쓰여진 텍스트. 나중에 <code>Transformer</code> 호출 가능 객체나 수동으로 빌드된 노드는 위치가 없습니다; 호출 가능 객체가 유지하는 노드는 위치를 유지합니다."
+
+#. paragraph
+#, fuzzy
+msgid "A recursive pattern, with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code>, can be made a parser that gives the tree of a subject, which PCRE cannot: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>."
+msgstr "재귀 패턴, <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> 또는 <code>(?R)</code>로, PCRE가 할 수 없는 주제의 트리를 제공하는 파서를 만들 수 있습니다: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>."
+
+#. heading
+#, fuzzy
+msgid "ReDoS"
+msgstr "ReDoS"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReDoS\\Detector</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
+msgstr "<code>ReDoS\\Detector</code>는 PCRE가 끝없이 백트래킹하게 만드는 반복을 찾고, 각 반복을 입력으로 증명합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece that it and a repeat after it can share, many times, an ending that breaks the match — and PCRE itself runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "오래 실행될 수 있는 모든 반복은 용의자입니다. 각각에 대해, ReDoS 입력이 만들어지는 방식으로 입력이 만들어집니다 — 반복으로 이어지는 텍스트, 반복과 그 후의 반복이 공유할 수 있는 조각, 여러 번, 일치를 깨뜨리는 결말 — 그리고 PCRE 자체가 이를 실행하며, JIT 없이 기본 백트래킹 한도로; 그런 다음 JIT로 더 긴 것들. PCRE가 포기할 때만 반복이 보고되므로, 자체 최적화(필요한 문자 누락, 자동 소유화)는 잘못된 경고를 발생시키지 않습니다. 빈 목록은 안전성의 증명이 아닙니다; 검색은 <code>find($regex, seconds: 5.0)</code> 후에 중지됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "The linter, <code>regex scan</code> and the analysers warn when a text of 1,000 bytes or less is enough. <code>^(.+)\\[(.+)\\]$</code> takes 1,500 and more, and is a note: PHP gives up on such a text in milliseconds, and <code>preg_match()</code> returns <code>false</code>."
+msgstr "린터, <code>regex scan</code> 및 분석기는 1,000바이트 이하의 텍스트로 충분할 때 경고합니다. <code>^(.+)\\[(.+)\\]$</code>는 1,500바이트 이상이 걸리며, 이는 참고 사항입니다: PHP는 그러한 텍스트에서 밀리초 안에 포기하고, <code>preg_match()</code>는 <code>false</code>를 반환합니다."
+
+#. paragraph
+#, fuzzy
+msgid "On 10,403 patterns of 27 open-source projects, Symfony, Laravel, WordPress, Drupal and Moodle among them, it finds 612 that PCRE gives up on, 135 of them with 1,000 bytes or less."
+msgstr "27개의 오픈 소스 프로젝트(심포니, 라라벨, 워드프레스, 드루팔, 무들 포함)의 10,403개 패턴에서, PCRE가 포기하는 612개를 찾으며, 그중 135개는 1,000바이트 이하입니다."
+
+#. heading
+#, fuzzy
+msgid "Linting and optimizing"
+msgstr "린팅 및 최적화"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Lint\\Linter</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
+msgstr "<code>Lint\\Linter</code>는 실수일 가능성이 가장 높은 패턴의 부분과 더 간단하게 쓸 수 있는 부분을 찾습니다:"
+
+#. list item
+#, fuzzy
+msgid "<b>Errors</b>: a character of several bytes in a class or repeated, without <code>u</code> — <code>[é]</code>, <code>é+</code>."
+msgstr "<b>오류</b>: 클래스나 반복 중 여러 바이트 문자, <code>u</code> 없음 — <code>[é]</code>, <code>é+</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since; the dot of a host or an extension (<code>/www.example.com/</code>, <code>/.php$/</code>), numbers in a class (<code>[1-12]</code> is 1 or 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, where <code>\\b</code> is the backspace, <code>\\x{e9}</code> without <code>u</code>, a byte and not é."
+msgstr "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since; the dot of a host or an extension (<code>/www.example.com/</code>, <code>/.php$/</code>), numbers in a class (<code>[1-12]</code> is 1 or 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, where <code>\\b</code> is the backspace, <code>\\x{e9}</code> without <code>u</code>, a byte and not é."
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes, by <a href=\"#comparing-patterns\">proof</a></b>, however far apart their reasons are: a pattern no string matches (<code>^(?=.*\\d)[a-z]+$</code>), a branch that changes nothing (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, where the class takes the <code>%</code> already), a group that is always empty (<code>^\\w+(\\d*)$</code>)."
+msgstr "<b>Likely mistakes, by <a href=\"#comparing-patterns\">proof</a></b>, however far apart their reasons are: a pattern no string matches (<code>^(?=.*\\d)[a-z]+$</code>), a branch that changes nothing (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, where the class takes the <code>%</code> already), a group that is always empty (<code>^\\w+(\\d*)$</code>)."
+
+#. list item
+#, fuzzy
+msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), the end of a lookahead that repeats (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> and a lazy repeat that need not be, where proven, spaces in a row, and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+msgstr "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), the end of a lookahead that repeats (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> and a lazy repeat that need not be, where proven, spaces in a row, and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+
+#. paragraph
+#, fuzzy
+msgid "50 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+msgstr "50 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+
+#. paragraph
+#, fuzzy
+msgid "The rules are classes of <code>Lint\\Rules</code>, each reporting the codes its <code>codes()</code> lists. Leave codes out, or add a rule of your own — a <code>NodeRule</code> judges each node of the tree with its <code>Syntax\\Context</code>, a <code>PatternRule</code> the pattern as a whole:"
+msgstr "The rules are classes of <code>Lint\\Rules</code>, each reporting the codes its <code>codes()</code> lists. Leave codes out, or add a rule of your own — a <code>NodeRule</code> judges each node of the tree with its <code>Syntax\\Context</code>, a <code>PatternRule</code> the pattern as a whole:"
+
+#. paragraph
+#, fuzzy
+msgid "A finding tells its place in the pattern too: <code>$finding-&gt;offset</code> and <code>$finding-&gt;length</code>, in characters, without the delimiters — null where a finding is of the pattern as a whole."
+msgstr "A finding tells its place in the pattern too: <code>$finding-&gt;offset</code> and <code>$finding-&gt;length</code>, in characters, without the delimiters — null where a finding is of the pattern as a whole."
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lint</code> and <code>scan</code> take <code>--without=class.single,redos</code>; the PHPStan extension and the Psalm plugin <code>lintWithout</code>."
+msgstr "<code>vendor/bin/regex lint</code> and <code>scan</code> take <code>--without=class.single,redos</code>; the PHPStan extension and the Psalm plugin <code>lintWithout</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Optimize\\Optimizer</code> makes the simplifications:"
+msgstr "<code>Optimize\\Optimizer</code> makes the simplifications:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite keeps what the pattern matches, groups and offsets included: it is <a href=\"#comparing-patterns\">proven</a> for every subject, and <code>$o-&gt;proven</code> says so. Where a pattern is beyond proof (a backreference, recursion), PCRE checks the rewrite on strings made from both patterns and their near misses. A rewrite that fails either is dropped."
+msgstr "Every rewrite keeps what the pattern matches, groups and offsets included: it is <a href=\"#comparing-patterns\">proven</a> for every subject, and <code>$o-&gt;proven</code> says so. Where a pattern is beyond proof (a backreference, recursion), PCRE checks the rewrite on strings made from both patterns and their near misses. A rewrite that fails either is dropped."
+
+#. paragraph
+#, fuzzy
+msgid "The rewrites are passes of <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Leave some out, or add your own — a <code>NodePass</code> rewrites nodes from the leaves up with their <code>Syntax\\Context</code>, a <code>ModifierPass</code> the modifiers; a pass that changes what the pattern matches is dropped by the same check:"
+msgstr "The rewrites are passes of <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Leave some out, or add your own — a <code>NodePass</code> rewrites nodes from the leaves up with their <code>Syntax\\Context</code>, a <code>ModifierPass</code> the modifiers; a pass that changes what the pattern matches is dropped by the same check:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>same()</code> is about <code>$matches</code>: with <code>true</code>, <code>preg_match()</code> from any offset, <code>preg_match_all()</code>, <code>preg_replace()</code> and <code>preg_split()</code> give the same with either pattern, groups included. Both are followed over all subjects at once, in the order PCRE tries things, so <code>a|ab</code> and <code>ab|a</code> differ; lookarounds, atomic groups, possessive and lazy repeats, <code>\\b</code>, anchors and <code>$</code> before a last line break count."
+msgstr "<code>same()</code> is about <code>$matches</code>: with <code>true</code>, <code>preg_match()</code> from any offset, <code>preg_match_all()</code>, <code>preg_replace()</code> and <code>preg_split()</code> give the same with either pattern, groups included. Both are followed over all subjects at once, in the order PCRE tries things, so <code>a|ab</code> and <code>ab|a</code> differ; lookarounds, atomic groups, possessive and lazy repeats, <code>\\b</code>, anchors and <code>$</code> before a last line break count."
+
+#. list item
+#, fuzzy
+msgid "<code>holds</code> is <code>true</code>, <code>false</code> or <code>null</code>, unknown, with the <code>reason</code>: backreferences, recursion, conditions on groups, <code>\\X</code>, <code>\\K</code>, verbs such as <code>(*SKIP)</code>, groups captured in a lookaround, one pattern with <code>u</code> and one without, or more <code>steps</code> than given (200 000)."
+msgstr "<code>holds</code> is <code>true</code>, <code>false</code> or <code>null</code>, unknown, with the <code>reason</code>: backreferences, recursion, conditions on groups, <code>\\X</code>, <code>\\K</code>, verbs such as <code>(*SKIP)</code>, groups captured in a lookaround, one pattern with <code>u</code> and one without, or more <code>steps</code> than given (200 000)."
+
+#. list item
+#, fuzzy
+msgid "A <code>false</code> is confirmed by PCRE on the subject before it is given."
+msgstr "A <code>false</code> is confirmed by PCRE on the subject before it is given."
+
+#. list item
+#, fuzzy
+msgid "The proof is of what the patterns mean for the characters of the PCRE in use; it does not say PCRE stays within <code>pcre.backtrack_limit</code>."
+msgstr "The proof is of what the patterns mean for the characters of the PCRE in use; it does not say PCRE stays within <code>pcre.backtrack_limit</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The engine behind it is checked against PCRE itself: on the PCRE2 test suite and 671 patterns from real code, what it matches, with all groups, is what <code>preg_match()</code> does."
+msgstr "The engine behind it is checked against PCRE itself: on the PCRE2 test suite and 671 patterns from real code, what it matches, with all groups, is what <code>preg_match()</code> does."
+
+#. heading
+#, fuzzy
+msgid "PCRE versions"
+msgstr "PCRE 버전"
+
+#. paragraph
+#, fuzzy
+msgid "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>Pcre\\Requirements::of()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimum()</code> gives the oldest that reads the pattern:"
+msgstr "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>Pcre\\Requirements::of()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimum()</code> gives the oldest that reads the pattern:"
+
+#. paragraph
+#, fuzzy
+msgid "The versions come from PCRE2's ChangeLog, from 10.23 on. They are checked against PCRE2 10.42 itself on the PCRE2 test suite: every pattern 10.42 compiles needs nothing newer, and every one it rejects that a newer PCRE compiles needs something newer. <code>syntaxTree('10.42')</code> reads a pattern as a given version does."
+msgstr "The versions come from PCRE2's ChangeLog, from 10.23 on. They are checked against PCRE2 10.42 itself on the PCRE2 test suite: every pattern 10.42 compiles needs nothing newer, and every one it rejects that a newer PCRE compiles needs something newer. <code>syntaxTree('10.42')</code> reads a pattern as a given version does."
+
+#. paragraph
+#, fuzzy
+msgid "A project that runs on several versions of PHP says so, and is told what of its patterns some of them refuse:"
+msgstr "A project that runs on several versions of PHP says so, and is told what of its patterns some of them refuse:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php: '&gt;=8.1'</code> does it in PHPStan's <code>regularExpression</code> parameters, <code>&lt;php&gt;</code> in the Psalm plugin, <code>php</code> in the options of the language server, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> in code. Each version is judged by the PCRE2 it brings (<code>PhpRange::PCRE</code>: 10.39 in PHP 8.1, 10.44 in 8.4 and 8.5); a PHP built with the system's library has that one. The PHP that runs the check must take the pattern itself: run it on the newest."
+msgstr "<code>php: '&gt;=8.1'</code> does it in PHPStan's <code>regularExpression</code> parameters, <code>&lt;php&gt;</code> in the Psalm plugin, <code>php</code> in the options of the language server, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> in code. Each version is judged by the PCRE2 it brings (<code>PhpRange::PCRE</code>: 10.39 in PHP 8.1, 10.44 in 8.4 and 8.5); a PHP built with the system's library has that one. The PHP that runs the check must take the pattern itself: run it on the newest."
+
+#. heading
+#, fuzzy
+msgid "ECMAScript: JavaScript and JSON Schema"
+msgstr "ECMAScript: JavaScript and JSON Schema"
+
+#. paragraph
+#, fuzzy
+msgid "A PCRE pattern written in ECMA-262, matching the same strings — for a JSON Schema <code>pattern</code>, an OpenAPI document, a form checked in the browser:"
+msgstr "A PCRE pattern written in ECMA-262, matching the same strings — for a JSON Schema <code>pattern</code>, an OpenAPI document, a form checked in the browser:"
+
+#. paragraph
+#, fuzzy
+msgid "What PCRE and ECMA-262 read differently is written out, so the translation needs no flag but <code>u</code>:"
+msgstr "What PCRE and ECMA-262 read differently is written out, so the translation needs no flag but <code>u</code>:"
+
+#. list item
+#, fuzzy
+msgid "What a class, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> or a letter under <code>i</code> takes is asked of PCRE itself, character by character: PHP's <code>u</code> makes <code>\\d</code> and <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, where ECMA-262 has ASCII), <code>\\s</code> is the space PCRE counts, <code>i</code> gives the cases PCRE matches (<code>k</code> → <code>[Kk]</code> and the Kelvin sign U+212A)."
+msgstr "What a class, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> or a letter under <code>i</code> takes is asked of PCRE itself, character by character: PHP's <code>u</code> makes <code>\\d</code> and <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, where ECMA-262 has ASCII), <code>\\s</code> is the space PCRE counts, <code>i</code> gives the cases PCRE matches (<code>k</code> → <code>[Kk]</code> and the Kelvin sign U+212A)."
+
+#. list item
+#, fuzzy
+msgid "<code>$</code> without <code>D</code> lets a final line break through: <code>(?=\\n?$)</code>; <code>m</code> makes <code>^</code> and <code>$</code> PCRE's, which end lines at <code>\\n</code> only. <code>\\b</code> with <code>u</code> is PCRE's Unicode word boundary."
+msgstr "<code>$</code> without <code>D</code> lets a final line break through: <code>(?=\\n?$)</code>; <code>m</code> makes <code>^</code> and <code>$</code> PCRE's, which end lines at <code>\\n</code> only. <code>\\b</code> with <code>u</code> is PCRE's Unicode word boundary."
+
+#. list item
+#, fuzzy
+msgid "Possessive repeats and atomic groups become a lookahead and a backreference, <code>(?=(a+))\\1</code>, the groups after them renumbered; <code>\\R</code> stays atomic; <code>U</code> swaps greedy and lazy; <code>A</code> anchors; <code>(*FAIL)</code> is <code>(?!)</code>."
+msgstr "Possessive repeats and atomic groups become a lookahead and a backreference, <code>(?=(a+))\\1</code>, the groups after them renumbered; <code>\\R</code> stays atomic; <code>U</code> swaps greedy and lazy; <code>A</code> anchors; <code>(*FAIL)</code> is <code>(?!)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What has no equivalent is refused, all of it at once, in the order of the pattern, with offsets in characters:"
+msgstr "What has no equivalent is refused, all of it at once, in the order of the pattern, with offsets in characters:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> to letters or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. <code>(?a:…)</code> and <code>(?r:…)</code> are refused too. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+msgstr "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> to letters or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. <code>(?a:…)</code> and <code>(?r:…)</code> are refused too. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+
+#. paragraph
+#, fuzzy
+msgid "The other way, a pattern from JavaScript or a JSON Schema, as <code>RegExp</code> takes it with its flags:"
+msgstr "The other way, a pattern from JavaScript or a JSON Schema, as <code>RegExp</code> takes it with its flags:"
+
+#. paragraph
+#, fuzzy
+msgid "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> and <code>$</code> are written as ECMA-262 has them, <code>i</code> as the cases ECMA-262 matches (simple case folding with <code>u</code>, upper case without), and a backreference to a group not set matches nothing, as in JavaScript. A pattern <code>RegExp</code> refuses throws <code>InvalidPatternException</code>; what PCRE cannot do throws <code>UntranslatableException</code>, with the same <code>Issue</code>s: a backreference to a group in a repeat (ECMA-262 clears it at each round, PCRE keeps it), a lookbehind PCRE cannot take, <code>\\p{…}</code> PCRE does not know, a group name beyond ASCII, the set operations of <code>v</code>, Annex B syntax and, without <code>u</code>, what takes half a character beyond U+FFFF."
+msgstr "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> and <code>$</code> are written as ECMA-262 has them, <code>i</code> as the cases ECMA-262 matches (simple case folding with <code>u</code>, upper case without), and a backreference to a group not set matches nothing, as in JavaScript. A pattern <code>RegExp</code> refuses throws <code>InvalidPatternException</code>; what PCRE cannot do throws <code>UntranslatableException</code>, with the same <code>Issue</code>s: a backreference to a group in a repeat (ECMA-262 clears it at each round, PCRE keeps it), a lookbehind PCRE cannot take, <code>\\p{…}</code> PCRE does not know, a group name beyond ASCII, the set operations of <code>v</code>, Annex B syntax and, without <code>u</code>, what takes half a character beyond U+FFFF."
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running both engines: <code>Ecma262\\DifferentialTest</code> translates the patterns of both corpora and has Node run each on the subjects of the PCRE2 test suite and on generated strings, each also with a line break, a letter beyond ASCII and a character beyond U+FFFF around it — 2 490 patterns and 200 000 subjects, with no difference. The other way, the same patterns read as ECMA-262 with and without <code>u</code>: 6 500 translated, 400 000 subjects, and every pattern <code>RegExp</code> refuses refused too; the only differences are characters of a newer Unicode version. Unicode properties written as <code>\\p{…}</code> use the engine's Unicode version, which may be newer than PCRE's."
+msgstr "Checked by running both engines: <code>Ecma262\\DifferentialTest</code> translates the patterns of both corpora and has Node run each on the subjects of the PCRE2 test suite and on generated strings, each also with a line break, a letter beyond ASCII and a character beyond U+FFFF around it — 2 490 patterns and 200 000 subjects, with no difference. The other way, the same patterns read as ECMA-262 with and without <code>u</code>: 6 500 translated, 400 000 subjects, and every pattern <code>RegExp</code> refuses refused too; the only differences are characters of a newer Unicode version. Unicode properties written as <code>\\p{…}</code> use the engine's Unicode version, which may be newer than PCRE's."
+
+#. heading
+#, fuzzy
+msgid "Python, Go, Rust and JavaScript"
+msgstr "Python, Go, Rust and JavaScript"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern written for the regular expressions of another language, matching the same strings at the same places:"
+msgstr "A pattern written for the regular expressions of another language, matching the same strings at the same places:"
+
+#. paragraph
+#, fuzzy
+msgid "What the languages read otherwise is written out: <code>\\d</code> and <code>\\w</code> are Unicode in Python and Rust and ASCII in Go, <code>$</code> is the very end in Go and Rust, <code>(?i)</code> folds other letters, <code>\\B</code> does not match an empty string in Python before 3.14. What a language does not have is refused, all of it at once, with an <code>UntranslatableException</code> as for <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a>:"
+msgstr "What the languages read otherwise is written out: <code>\\d</code> and <code>\\w</code> are Unicode in Python and Rust and ASCII in Go, <code>$</code> is the very end in Go and Rust, <code>(?i)</code> folds other letters, <code>\\B</code> does not match an empty string in Python before 3.14. What a language does not have is refused, all of it at once, with an <code>UntranslatableException</code> as for <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a>:"
+
+#. list item
+#, fuzzy
+msgid "<b>Python</b> has nearly all of PCRE but recursion, verbs, <code>\\G</code> and <code>\\K</code>; a lookbehind of several widths becomes several, <code>(?(?=a)…|…)</code> two branches."
+msgstr "<b>Python</b> has nearly all of PCRE but recursion, verbs, <code>\\G</code> and <code>\\K</code>; a lookbehind of several widths becomes several, <code>(?(?=a)…|…)</code> two branches."
+
+#. list item
+#, fuzzy
+msgid "<b>Go</b> and <b>Rust</b> have no lookarounds and no backreferences. They have nothing atomic either: <code>a++b</code> is written <code>a+b</code> where that is <a href=\"#comparing-patterns\">proven</a> to match the same, and refused where it is not (<code>a++ab</code>). <code>$</code> without <code>D</code> is <code>\\n?\\z</code> at the end of a pattern, and the match takes the line break; <code>$notes</code> says so."
+msgstr "<b>Go</b> and <b>Rust</b> have no lookarounds and no backreferences. They have nothing atomic either: <code>a++b</code> is written <code>a+b</code> where that is <a href=\"#comparing-patterns\">proven</a> to match the same, and refused where it is not (<code>a++ab</code>). <code>$</code> without <code>D</code> is <code>\\n?\\z</code> at the end of a pattern, and the match takes the line break; <code>$notes</code> says so."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern without <code>u</code> that takes parts of characters, as <code>.</code> does, is read as one of characters, <code>\\d</code>, <code>\\w</code> and <code>\\s</code> staying ASCII; <code>$assumedUtf8</code> says so, and <code>new Transpiler(assumeUtf8: false)</code> refuses it."
+msgstr "<code>u</code> 없이 문자 일부를 가져오는 패턴(예: <code>.</code>)은 문자 중 하나로 읽히며, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>는 ASCII로 유지됩니다. <code>$assumedUtf8</code>가 이를 나타내며, <code>new Transpiler(assumeUtf8: false)</code>는 이를 거부합니다."
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running the engines: <code>Transpile\\DifferentialTest</code> translates the patterns of both corpora and has Python, Go and Rust find each in the subjects of the PCRE2 test suite and in generated strings: the same matches, places and groups. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> does it from the command line."
+msgstr "엔진을 실행하여 확인합니다: <code>Transpile\\DifferentialTest</code>는 두 코퍼스의 패턴을 변환하고 Python, Go, Rust가 PCRE2 테스트 스위트의 주제와 생성된 문자열에서 각각을 찾습니다: 동일한 일치, 위치, 그룹. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code>는 명령줄에서 이를 수행합니다."
+
+#. heading
+#, fuzzy
+msgid "Patterns from users"
+msgstr "사용자 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "A filter in an admin panel, a rule of an alert: a pattern somebody typed may be mistaken, and may be made to keep the server busy. <code>Guard\\PatternGuard</code> takes it or says what is wrong:"
+msgstr "관리자 패널의 필터, 경보의 규칙: 누군가 입력한 패턴은 잘못될 수 있으며 서버를 바쁘게 만들 수 있습니다. <code>Guard\\PatternGuard</code>는 이를 받거나 잘못된 점을 말합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "It refuses what PCRE does not compile, what is too long, modifiers not allowed, a pattern PCRE gives up on for a text of <code>textLength</code> bytes, 1,000 if not said, and, unless <code>advanced: true</code>, recursion, verbs, callouts, start options and <code>\\C</code>. The pattern it gives is matched without PCRE's JIT, <code>(*NO_JIT)</code>: errors in it let a pattern made for them write past PCRE's memory, one of them in every release before PCRE2 10.49, and PHP brings 10.44 or older (<code>jit: true</code> keeps the JIT). No check finds every slow pattern: match with <code>$regex-&gt;matches()</code>, which throws where PCRE gives up, and texts of a bounded length."
+msgstr "PCRE가 컴파일하지 않는 것, 너무 긴 것, 허용되지 않는 수정자, PCRE가 <code>textLength</code> 바이트 길이의 텍스트에 대해 포기하는 패턴(말하지 않으면 1,000), 그리고 <code>advanced: true</code>가 아닌 경우 재귀, 동사, 콜아웃, 시작 옵션 및 <code>\\C</code>를 거부합니다. 제공된 패턴은 PCRE의 JIT 없이 <code>(*NO_JIT)</code>로 일치합니다. 이 패턴의 오류는 PCRE 메모리를 초과하여 쓰는 패턴을 허용하며, PCRE2 10.49 이전의 모든 릴리스에 하나씩 존재하고 PHP는 10.44 이하를 제공합니다(<code>jit: true</code>는 JIT를 유지함). 모든 느린 패턴을 찾는 검사는 없습니다: PCRE가 포기하는 곳에서 예외를 발생시키는 <code>$regex-&gt;matches()</code>로 일치시키고, 제한된 길이의 텍스트를 사용하십시오."
+
+#. paragraph
+#, fuzzy
+msgid "In a form, as a constraint of Symfony's validator or a rule of Laravel's:"
+msgstr "양식에서, Symfony 검증기의 제약 조건이나 Laravel의 규칙으로:"
+
+#. heading
+#, fuzzy
+msgid "Command line"
+msgstr "명령줄"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex</code> does it for one pattern, with no analyser:"
+msgstr "<code>vendor/bin/regex</code>는 분석기 없이 하나의 패턴에 대해 이를 수행합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>-</code> reads the pattern from the input. The exit code is 1 when <code>lint</code> finds an error or a likely mistake or <code>redos</code> a vulnerability or <code>compare</code> a difference, 2 for a pattern PCRE does not compile or a comparison that cannot be decided — for scripts and CI."
+msgstr "<code>-</code>는 입력을 읽습니다. <code>lint</code>가 오류나 실수를 찾거나 <code>redos</code>가 취약점을 찾거나 <code>compare</code>가 차이를 찾으면 종료 코드는 1이며, PCRE가 컴파일하지 않는 패턴이나 결정할 수 없는 비교의 경우 2입니다(스크립트 및 CI용)."
+
+#. paragraph
+#, fuzzy
+msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise. The patterns are those given to"
+msgstr "<code>scan</code>는 전체 코드베이스의 패턴을 확인하며, 여전히 분석기가 없습니다. PHPStan, Psalm, Rector가 이미 가져온 <code>nikic/php-parser</code> 5로 코드를 읽습니다: 그렇지 않으면 <code>composer require --dev nikic/php-parser</code>. 패턴은 다음에 제공된 것입니다."
+
+#. list item
+#, fuzzy
+msgid "<code>preg_*</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>, and this library;"
+msgstr "<code>preg_*</code>, <code>FILTER_VALIDATE_REGEXP</code>와 함께하는 <code>filter_var()</code>, <code>RegexIterator</code>, 그리고 이 라이브러리;"
+
+#. list item
+#, fuzzy
+msgid "composer/pcre, nette/utils, spatie/regex, the strings of Laravel (<code>Str</code>, <code>Str::of()</code>) and Symfony, Symfony's Finder;"
+msgstr "composer/pcre, nette/utils, spatie/regex, Laravel의 문자열(<code>Str</code>, <code>Str::of()</code>) 및 Symfony, Symfony의 Finder;"
+
+#. list item
+#, fuzzy
+msgid "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation and eugene-erg/assert;"
+msgstr "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation 및 eugene-erg/assert;"
+
+#. list item
+#, fuzzy
+msgid "Laravel's routes and validation rules, Symfony's <code>Regex</code> constraint and route requirements;"
+msgstr "Laravel의 라우트 및 검증 규칙, Symfony의 <code>Regex</code> 제약 조건 및 라우트 요구 사항;"
+
+#. list item
+#, fuzzy
+msgid "calls of your own, named: <code>--call='App\\Str::matches#1'</code>, <code>#1</code> when the pattern is the second argument."
+msgstr "자신의 호출, 이름 지정: <code>--call='App\\Str::matches#1'</code>, 패턴이 두 번째 인수인 경우 <code>#1</code>."
+
+#. table cell
+#, fuzzy
+msgid "for"
+msgstr "대상"
+
+#. table cell
+#, fuzzy
+msgid "people and scripts"
+msgstr "사람과 스크립트"
+
+#. table cell
+#, fuzzy
+msgid "annotations of GitHub Actions"
+msgstr "GitHub Actions 주석"
+
+#. table cell
+#, fuzzy
+msgid "GitHub's code scanning (<code>github/codeql-action/upload-sarif</code>) and other services that take SARIF 2.1.0"
+msgstr "GitHub 코드 스캐닝(<code>github/codeql-action/upload-sarif</code>) 및 SARIF 2.1.0을 사용하는 기타 서비스"
+
+#. table cell
+#, fuzzy
+msgid "Code Quality of GitLab: <code>artifacts: reports: codequality:</code>"
+msgstr "GitLab 코드 품질: <code>artifacts: reports: codequality:</code>"
+
+#. table cell
+#, fuzzy
+msgid "Jenkins, reviewdog, IDEs, test reports"
+msgstr "Jenkins, reviewdog, IDE, 테스트 보고서"
+
+#. paragraph
+#, fuzzy
+msgid "In a project that has findings already, keep them and be told of the new ones only:"
+msgstr "이미 결과가 있는 프로젝트에서는 기존 결과를 유지하고 새로운 결과에 대해서만 알림:"
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 when it finds an error or a likely mistake, not for notes, and with 2 when a file does not parse."
+msgstr "오류나 실수를 찾으면 1로 종료하고(메모는 아님), 파일을 구문 분석할 수 없으면 2로 종료합니다."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read where it is written: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by <code>foreach</code>, and what is put together of these. Of <code>'/^' . preg_quote($name, '/') . '[A-z]/'</code> all is read but the name, which is shown as <code>…</code>: only what holds whatever it is is reported. The calls whose pattern is known only at run time are counted, and <code>--unread</code> lists them; in those <code>preg_quote($value)</code> without the delimiter, which a value with a <code>/</code> breaks, is still found (<code>quote.delimiter</code>). PHPStan and Psalm, which know the types, read more."
+msgstr "패턴이 작성된 곳에서 읽힙니다: 호출, 스캔된 모든 파일의 상수, 절대 작성되지 않는 비공개 속성, 한 번 작성된 변수, <code>foreach</code>로 순회되는 배열, 그리고 이것들로 조합된 것. <code>'/^' . preg_quote($name, '/') . '[A-z]/'</code>의 경우 이름(<code>…</code>으로 표시됨)을 제외한 모든 것이 읽힙니다: 값이 무엇이든 유지하는 것만 보고됩니다. 실행 시간에만 알려진 패턴을 가진 호출은 카운트되고 <code>--unread</code>가 나열합니다; 이 경우 구분 기호가 없는 <code>preg_quote($value)</code>는 <code>/</code>가 있는 값으로 깨지지만 여전히 발견됩니다(<code>quote.delimiter</code>). PHPStan과 Psalm은 타입을 알기 때문에 더 많이 읽습니다."
+
+#. paragraph
+#, fuzzy
+msgid "A call that asks only whether a pattern matches is asked too whether it can say no: <code>preg_match('/[0-9]*/', $code)</code> matches every string (<code>test.always</code>, by proof), <code>preg_match('/^admin|root$/', $name)</code> takes <code>administrator</code>."
+msgstr "패턴이 일치하는지 묻는 호출은 '아니오'라고 말할 수 있는지 묻습니다: <code>preg_match('/[0-9]*/', $code)</code>는 모든 문자열과 일치합니다(<code>test.always</code>, 증명에 의해), <code>preg_match('/^admin|root$/', $name)</code>는 <code>administrator</code>를 가져옵니다."
+
+#. paragraph
+#, fuzzy
+msgid "A finding that is meant to be is left out by a comment on its line or the one above: <code>// @regex-ignore</code>, or <code>// @regex-ignore class.single, redos</code> for these codes only."
+msgstr "의도된 결과는 해당 줄이나 바로 위의 줄에 있는 주석으로 제외됩니다: <code>// @regex-ignore</code>, 또는 이 코드에 대해서만 <code>// @regex-ignore class.single, redos</code>."
+
+#. heading
+#, fuzzy
+msgid "In the editor"
+msgstr "편집기에서"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lsp</code> is a language server: an editor that speaks the <a href=\"https://microsoft.github.io/language-server-protocol/\">Language Server Protocol</a> shows, as you write PHP,"
+msgstr "<code>vendor/bin/regex lsp</code>는 언어 서버입니다: <a href=\"https://microsoft.github.io/language-server-protocol/\">언어 서버 프로토콜</a>을 사용하는 편집기는 PHP를 작성하는 동안"
+
+#. list item
+#, fuzzy
+msgid "the findings of the <a href=\"#linting-and-optimizing\">linter</a> and <a href=\"#redos\">ReDoS</a> under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;"
+msgstr "<a href=\"#linting-and-optimizing\">린터</a>와 <a href=\"#redos\">ReDoS</a>의 결과를 해당 문자에 표시, 컴파일되지 않는 패턴, 패턴에 없는 그룹을 이름 짓는 교체;"
+
+#. list item
+#, fuzzy
+msgid "on hover, the pattern <a href=\"#explaining\">in words</a>, with strings it matches and strings it does not;"
+msgstr "마우스 오버 시, <a href=\"#explaining\">단어로 된 패턴</a>, 일치하는 문자열과 일치하지 않는 문자열;"
+
+#. list item
+#, fuzzy
+msgid "as quick fixes, the fixes of the linter, and \"Simplify\" where the shorter pattern is <a href=\"#comparing-patterns\">proven</a> to match the same;"
+msgstr "빠른 수정으로, 린터의 수정과 \"간소화\" (더 짧은 패턴이 <a href=\"#comparing-patterns\">증명</a>되어 동일하게 일치하는 경우);"
+
+#. list item
+#, fuzzy
+msgid "as you type, what may follow: escapes after <code>\\</code>, properties in <code>\\p{</code>, classes in <code>[:</code>, groups after <code>(?</code>, the names of the pattern's own groups in <code>\\k&lt;</code> and <code>(?&amp;</code>, modifiers after the closing delimiter, each with what it means."
+msgstr "입력하는 동안, 뒤따를 수 있는 것: <code>\\</code> 후의 이스케이프, <code>\\p{</code>의 속성, <code>[:</code>의 클래스, <code>(?</code> 후의 그룹, 패턴 자체 그룹의 이름 <code>\\k&lt;</code> 및 <code>(?&amp;</code>, 닫는 구분 기호 후의 수정자, 각각 의미와 함께."
+
+#. paragraph
+#, fuzzy
+msgid "It looks where <a href=\"#command-line\"><code>regex scan</code></a> does; <code>calls</code> in the options names calls of your own. Nothing leaves the machine. It needs <code>composer require --dev nikic/php-parser</code>."
+msgstr "<a href=\"#command-line\"><code>regex scan</code></a>가 보는 곳을 봅니다; <code>calls</code> 옵션은 자신의 호출 이름을 지정합니다. 아무것도 머신을 떠나지 않습니다. <code>composer require --dev nikic/php-parser</code>가 필요합니다."
+
+#. paragraph
+#, fuzzy
+msgid "<b>PhpStorm</b>: install the free plugin <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>, then add a language server with <b>+</b> in its settings: the command <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, and in <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> with the language id <code>php</code>."
+msgstr "<b>PhpStorm</b>: 무료 플러그인 <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>를 설치한 후, 설정에서 <b>+</b>로 언어 서버를 추가합니다: 명령 <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, 그리고 <i>Mappings</i>에서, <i>File name patterns</i>, 언어 ID <code>php</code>와 함께 <code>*.php</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The configurations below start the server of the project the editor was opened in."
+msgstr "아래 구성은 편집기가 열린 프로젝트의 서버를 시작합니다."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Neovim</b> 0.11 and later:"
+msgstr "<b>Neovim</b> 0.11 이상:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Helix</b>, <code>.helix/languages.toml</code> — name the servers you have already as well:"
+msgstr "<b>Helix</b>, <code>.helix/languages.toml</code> — 이미 가지고 있는 서버도 이름을 지정하십시오:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Sublime Text</b>, the settings of the package LSP:"
+msgstr "<b>Sublime Text</b>, 패키지 LSP의 설정:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>VS Code</b> starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, takes the command <code>vendor/bin/regex lsp</code> for PHP files in its settings."
+msgstr "<b>VS Code</b>는 확장 프로그램에서만 언어 서버를 시작하며, 아직 이 용도 확장 프로그램은 없습니다. 어떤 서버든 시작하는 확장 프로그램(예: <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>)은 PHP 파일에 대해 설정에서 명령 <code>vendor/bin/regex lsp</code>를 사용합니다."
+
+#. paragraph
+#, fuzzy
+msgid "The settings go in the initialization options; these are the defaults:"
+msgstr "설정은 초기화 옵션에 들어갑니다; 기본값은 다음과 같습니다:"
+
+#. heading
+#, fuzzy
+msgid "For coding agents"
+msgstr "코딩 에이전트를 위해"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex mcp</code> is a server of the <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: an agent that writes PHP asks it instead of guessing what a pattern does."
+msgstr "<code>vendor/bin/regex mcp</code>는 <a href=\"https://modelcontextprotocol.io\">모델 컨텍스트 프로토콜</a>의 서버입니다: PHP를 작성하는 에이전트가 패턴이 무엇을 하는지 추측하는 대신 이를 묻습니다."
+
+#. table cell
+#, fuzzy
+msgid "Tool"
+msgstr "도구"
+
+#. table cell
+#, fuzzy
+msgid "Answers"
+msgstr "답변"
+
+#. table cell
+#, fuzzy
+msgid "does PHP compile it, likely mistakes with fixes, strings that make PCRE give up"
+msgstr "PHP가 컴파일하는지, 수정 가능한 실수 가능성, PCRE가 포기하는 문자열"
+
+#. table cell
+#, fuzzy
+msgid "what it matches in the strings given, with groups and offsets"
+msgstr "주어진 문자열에서 일치하는 내용, 그룹과 오프셋 포함"
+
+#. table cell
+#, fuzzy
+msgid "do two patterns match the same: <a href=\"#comparing-patterns\">proven</a>, or the shortest string that tells them apart"
+msgstr "두 패턴이 동일한지: <a href=\"#comparing-patterns\">증명됨</a>, 또는 그들을 구별하는 가장 짧은 문자열"
+
+#. table cell
+#, fuzzy
+msgid "strings it matches and near misses, for understanding it or for a test"
+msgstr "일치하는 문자열과 근접 일치, 이해를 위해 또는 테스트를 위해"
+
+#. table cell
+#, fuzzy
+msgid "the pattern in plain English"
+msgstr "평이한 영어로 된 패턴"
+
+#. table cell
+#, fuzzy
+msgid "the same pattern shorter"
+msgstr "더 짧은 동일한 패턴"
+
+#. table cell
+#, fuzzy
+msgid "a long pattern over lines, each in words"
+msgstr "줄 단위의 긴 패턴, 각 줄은 단어로"
+
+#. table cell
+#, fuzzy
+msgid "the pattern <a href=\"#python-go-rust-and-javascript\">for JavaScript, Python, Go or Rust</a>"
+msgstr "<a href=\"#python-go-rust-and-javascript\">JavaScript, Python, Go 또는 Rust용 패턴</a>"
+
+#. table cell
+#, fuzzy
+msgid "a pattern of JavaScript, JSON Schema or OpenAPI for PHP"
+msgstr "PHP용 JavaScript, JSON Schema 또는 OpenAPI 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "The tools read no files, change nothing and use no network. <b>Claude Code</b>, in the project:"
+msgstr "도구는 파일을 읽지 않고, 아무것도 변경하지 않으며, 네트워크를 사용하지 않습니다. <b>Claude Code</b>, 프로젝트에서:"
+
+#. paragraph
+#, fuzzy
+msgid "Other clients (Cursor, Claude Desktop) take the same command in their configuration; one that does not start it in the project needs the full path:"
+msgstr "기타 클라이언트(Cursor, Claude Desktop)는 구성에서 동일한 명령을 사용합니다; 프로젝트에서 시작하지 않는 경우 전체 경로가 필요합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "It speaks revision 2026-07-28 of the protocol and those with a handshake before it, over stdio."
+msgstr "표준 입출력을 통해 프로토콜 리비전 2026-07-28 및 그 이전의 핸드셰이크가 있는 버전을 사용합니다."
+
+#. heading
+#, fuzzy
+msgid "PHPStan"
+msgstr "PHPStan"
+
+#. paragraph
+#, fuzzy
+msgid "The package has a PHPStan extension; with <code>phpstan/extension-installer</code> it is on by itself, otherwise include <code>vendor/eugene-erg/regular-expression/extension.neon</code>. For patterns written as constant strings:"
+msgstr "패키지에는 PHPStan 확장이 있습니다; <code>phpstan/extension-installer</code>가 있으면 자동으로 활성화되고, 그렇지 않으면 <code>vendor/eugene-erg/regular-expression/extension.neon</code>를 포함하십시오. 상수 문자열로 작성된 패턴의 경우:"
+
+#. list item
+#, fuzzy
+msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one. A pattern built by <code>template()</code> of constants, its parts included, and <code>prefixed()</code> are known too."
+msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> 및 타입이 지정되지 않은 <code>replace()</code> 콜백 매개변수는 그룹을 아는 타입을 얻습니다: 모든 일치에 있는 그룹의 경우 <code>string</code>, 선택적 그룹의 경우 <code>string|null</code>. 상수의 <code>template()</code>로 구성된 패턴(그 부분 포함)과 <code>prefixed()</code>도 알려져 있습니다."
+
+#. list item
+#, fuzzy
+msgid "The patterns given to <code>preg_*()</code> and to <a href=\"#command-line\">other libraries</a> are checked too: likely mistakes, ReDoS, the references of a replacement, <code>preg_quote()</code> without the delimiter. Calls of your own are named in <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code>; off with <code>preg: false</code>."
+msgstr "<code>preg_*()</code> 및 <a href=\"#command-line\">다른 라이브러리</a>에 제공된 패턴도 확인됩니다: 실수 가능성, ReDoS, 교체의 참조, 구분 기호 없는 <code>preg_quote()</code>. 자신의 호출은 <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code>에서 이름 지정됩니다; <code>preg: false</code>로 비활성화."
+
+#. list item
+#, fuzzy
+msgid "The ReDoS check runs the patterns through PCRE at analysis (1 s each at most). Switch it off or give it more time: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
+msgstr "ReDoS 검사는 분석 시 패턴을 PCRE를 통해 실행합니다(각각 최대 1초). 비활성화하거나 시간을 더 주십시오: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
+
+#. heading
+#, fuzzy
+msgid "Patterns of Laravel, Symfony and Assert"
+msgstr "Laravel, Symfony 및 Assert의 패턴"
+
+#. paragraph
+#, fuzzy
+msgid "Frameworks and validation libraries keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
+msgstr "프레임워크와 검증 라이브러리는 패턴을 일반 문자열에 보관하며, PHPStan에게 패턴임을 알리는 것이 없습니다. 확장은 어디를 볼지 알고 자체 패턴처럼 확인합니다 — 컴파일, 린트, ReDoS:"
+
+#. list item
+#, fuzzy
+msgid "Laravel: <code>where()</code> of a route, <code>Route::pattern()</code> and <code>patterns()</code>, <code>regex:</code> and <code>not_regex:</code> rules — split at <code>|</code> as Laravel splits a field's rules given as a string."
+msgstr "Laravel: 라우트의 <code>where()</code>, <code>Route::pattern()</code> 및 <code>patterns()</code>, <code>regex:</code> 및 <code>not_regex:</code> 규칙 — Laravel이 문자열로 주어진 필드의 규칙을 분할하는 것처럼 <code>|</code>에서 분할."
+
+#. list item
+#, fuzzy
+msgid "Symfony: the <code>Regex</code> constraint (attribute or <code>new</code>), the <code>requirements</code> of a route attribute."
+msgstr "Symfony: <code>Regex</code> 제약 조건(속성 또는 <code>new</code>), 라우트 속성의 <code>requirements</code>."
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, <code>regex()</code> in a rule chain, the <code>#[Regex]</code> attribute. A pattern that is not a constant string, such as <code>Assert::ref(…)</code>, is left alone."
+msgstr "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, 규칙 체인의 <code>regex()</code>, <code>#[Regex]</code> 속성. 상수 문자열이 아닌 패턴(예: <code>Assert::ref(…)</code>)은 그대로 두어집니다."
+
+#. list item
+#, fuzzy
+msgid "A route's part is checked as the router compiles it: anchored, with <code>sDu</code>."
+msgstr "라우트의 부분은 라우터가 컴파일할 때 확인됩니다: 고정됨, <code>sDu</code>와 함께."
+
+#. list item
+#, fuzzy
+msgid "The frameworks need not be installed with this package, nor this package know their versions: their classes are known by name. Off with <code>parameters: regularExpression: {frameworks: false}</code>."
+msgstr "프레임워크는 이 패키지와 함께 설치될 필요도 없고, 이 패키지가 버전을 알 필요도 없습니다: 클래스는 이름으로 알려져 있습니다. <code>parameters: regularExpression: {frameworks: false}</code>로 비활성화."
+
+#. heading
+#, fuzzy
+msgid "Psalm"
+msgstr "Psalm"
+
+#. paragraph
+#, fuzzy
+msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, the patterns given to <code>preg_*()</code> and <a href=\"#command-line\">other libraries</a>, their replacements, and the patterns of Laravel and Symfony."
+msgstr "동일한 검사가 Psalm에서도 실행됩니다: 컴파일되지 않는 패턴, ReDoS, 린터가 찾는 것, <code>preg_*()</code> 및 <a href=\"#command-line\">다른 라이브러리</a>에 제공된 패턴, 교체, Laravel 및 Symfony의 패턴."
+
+#. paragraph
+#, fuzzy
+msgid "or in <code>psalm.xml</code>, with the settings of the PHPStan extension, all optional:"
+msgstr "또는 <code>psalm.xml</code>에서, PHPStan 확장의 설정과 함께, 모두 선택 사항:"
+
+#. paragraph
+#, fuzzy
+msgid "The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>, to suppress or set to <code>info</code> as any other."
+msgstr "문제는 <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> 및 <code>UnknownRegularExpressionGroup</code>이며, 다른 문제와 같이 억제하거나 <code>info</code>로 설정할 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "The groups are typed as in PHPStan: for Psalm, <code>RegularExpression</code> and <code>MatchResult</code> take the pattern as a template, <code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>, which <code>match()</code> and <code>matchAll()</code> carry on, so <code>group('user')</code> is <code>string</code> and an optional group <code>string|null</code>. <code>RegularExpression</code> alone still means any pattern. The callback of <code>replace()</code> gets the same <code>MatchResult&lt;…&gt;</code>, whether its parameter is untyped or typed <code>MatchResult</code>."
+msgstr "그룹은 PHPStan과 같이 타이핑됩니다: Psalm의 경우, <code>RegularExpression</code> 및 <code>MatchResult</code>는 패턴을 템플릿으로 사용합니다, <code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>, 이는 <code>match()</code> 및 <code>matchAll()</code>이 이어받아, <code>group('user')</code>는 <code>string</code>이고 선택적 그룹은 <code>string|null</code>입니다. 단독으로 사용된 <code>RegularExpression</code>은 여전히 모든 패턴을 의미합니다. <code>replace()</code>의 콜백은 매개변수가 타입이 지정되지 않았거나 <code>MatchResult</code>로 타이핑된 경우에도 동일한 <code>MatchResult&lt;…&gt;</code>를 받습니다."
+
+#. heading
+#, fuzzy
+msgid "Rector"
+msgstr "Rector"
+
+#. paragraph
+#, fuzzy
+msgid "Two Rector rules rewrite the patterns written in the code:"
+msgstr "두 개의 Rector 규칙이 코드에 작성된 패턴을 다시 작성합니다:"
+
+#. list item
+#, fuzzy
+msgid "<code>OptimizeRegularExpressionRector</code> writes literal patterns as <code>optimize()</code> does — in <code>preg_*</code> calls, <code>RegularExpression::fromPattern()</code> and <code>new RegularExpression()</code>:"
+msgstr "<code>OptimizeRegularExpressionRector</code>는 리터럴 패턴을 <code>optimize()</code>가 하는 방식으로 작성합니다 — <code>preg_*</code> 호출, <code>RegularExpression::fromPattern()</code> 및 <code>new RegularExpression()</code>에서:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite is one PCRE matches the same on; patterns built from variables or constants are left alone."
+msgstr "모든 다시 쓰기는 PCRE가 동일하게 일치하는 하나입니다; 변수나 상수로부터 구성된 패턴은 그대로 두어집니다."
+
+#. list item
+#, fuzzy
+msgid "<code>LiteralPregToStringFunctionRector</code> takes the regular expression out of plain text: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>, <code>/…/i</code> on ASCII → <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>. Only where nothing can differ: no <code>u</code>, a replacement without <code>$</code> or <code>\\</code>, no limit, no flags."
+msgstr "<code>LiteralPregToStringFunctionRector</code>는 일반 텍스트에서 정규 표현식을 가져옵니다: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>, ASCII에 대한 <code>/…/i</code> → <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>. 차이가 있을 수 있는 경우에만: <code>u</code> 없음, <code>$</code> 또는 <code>\\</code> 없는 교체, 제한 없음, 플래그 없음."
+
+#. heading
+#, fuzzy
+msgid "Explaining"
+msgstr "설명"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Explain\\Explainer</code> reads the pattern out in plain English, one part per line:"
+msgstr "<code>Explain\\Explainer</code>는 패턴을 일반 영어로 읽어내며, 한 줄에 한 부분씩:"
+
+#. paragraph
+#, fuzzy
+msgid "The tree is made of immutable nodes (<code>Syntax\\Nodes</code>): <code>Alternation</code> of <code>Sequence</code>s of <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (with <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (capturing with number and name, non-capturing with options, atomic, branch reset, lookarounds, script runs), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Each writes itself back with <code>__toString()</code> and knows its minimal and maximal length."
+msgstr "트리는 불변 노드(<code>Syntax\\Nodes</code>)로 구성됩니다: <code>Alternation</code>은 <code>Sequence</code>들의 <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (<code>Range</code>, <code>PosixClass</code>와 함께), <code>Quantified</code>, <code>Group</code> (번호와 이름으로 캡처, 옵션이 있는 비캡처, 원자적, 분기 재설정, 룩어라운드, 스크립트 실행), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>입니다. 각각은 <code>__toString()</code>으로 자신을 다시 쓰고 최소 및 최대 길이를 알고 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "It covers the PCRE2 syntax PHP uses: escapes in every form (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal or backreference by the PCRE rules), <code>\\Q…\\E</code>, classes with POSIX names, all quantifier forms, named groups in the three syntaxes, branch reset, relative references, recursion and subroutine calls, conditionals, verbs, callouts, start-of-pattern options, comments, and the <code>x</code>/<code>xx</code> modes — also switched on inside a pattern with <code>(?x)</code>. Relative references are resolved to numbers, <code>n</code> (no auto capture) is honoured in numbering."
+msgstr "PHP가 사용하는 PCRE2 구문을 다룹니다: 모든 형태의 이스케이프 (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, PCRE 규칙에 따른 8진수 또는 백참조), <code>\\Q…\\E</code>, POSIX 이름의 클래스, 모든 양자화자 형태, 세 가지 구문의 이름 있는 그룹, 분기 재설정, 상대 참조, 재귀 및 서브루틴 호출, 조건부, 동사, 콜아웃, 패턴 시작 옵션, 주석, 그리고 <code>x</code>/<code>xx</code> 모드 — 패턴 내부에서 <code>(?x)</code>로도 켜집니다. 상대 참조는 숫자로 해결되며, <code>n</code> (자동 캡처 없음)은 번호 매기기에서 존중됩니다."
+
+#. list item
+#, fuzzy
+msgid "The pattern written back is canonical: comments and extended-mode spaces are dropped, escapes are normalised (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), and it means the same in every mode. <code>normalize()</code> gives it back with the original delimiter and modifiers."
+msgstr "다시 쓰여진 패턴은 정형적입니다: 주석과 확장 모드 공백이 제거되고, 이스케이프는 정규화됩니다 (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), 그리고 모든 모드에서 같은 의미를 가집니다. <code>normalize()</code>는 원래 구분자와 수식어와 함께 이를 반환합니다."
+
+#. list item
+#, fuzzy
+msgid "Lengths are in characters (bytes without <code>u</code>). Backreferences and recursion count as 0 to unlimited; <code>\\K</code> and <code>(*ACCEPT)</code> are not taken into account."
+msgstr "길이는 문자로 측정됩니다 (<code>u</code> 없이는 바이트). 백참조와 재귀는 0에서 무제한으로 계산되며, <code>\\K</code>와 <code>(*ACCEPT)</code>는 고려되지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "<code>{,3}</code> and spaces inside braces are quantifiers since PCRE2 10.43 and text before: the installed version decides, or pass one: <code>syntaxTree('10.43')</code>."
+msgstr "<code>{,3}</code>와 중괄호 안의 공백은 PCRE2 10.43부터 양자화자이며, 텍스트 앞에 있습니다: 설치된 버전이 결정하거나 하나를 전달하십시오: <code>syntaxTree('10.43')</code>."
+
+#. heading
+#, fuzzy
+msgid "As a diagram"
+msgstr "다이어그램으로"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Diagram\\Diagram</code> draws a railroad diagram: a string matches when it goes from the left end to the right."
+msgstr "<code>Diagram\\Diagram</code>은 철도 다이어그램을 그립니다: 문자열이 왼쪽 끝에서 오른쪽 끝으로 가면 일치합니다."
+
+#. paragraph
+#, fuzzy
+msgid "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+msgstr "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+
+#. paragraph
+#, fuzzy
+msgid "One SVG file with no scripts, for a page, a README or a review; dark where the reader's system is. Every construct of PCRE2 has a shape; a box says in words what it takes when it is pointed at. A long pattern goes on in the next row, <code>new Diagram(width: 700)</code> sooner."
+msgstr "스크립트가 없는 하나의 SVG 파일, 페이지, README 또는 리뷰용; 독자의 시스템이 다크 모드일 때 다크 모드입니다. PCRE2의 모든 구성은 모양을 가지며, 상자는 가리킬 때 단어로 무엇을 취하는지 말합니다. 긴 패턴은 다음 행으로 계속되며, <code>new Diagram(width: 700)</code>가 더 빨리 적용됩니다."
+
+#. heading
+#, fuzzy
+msgid "Laying a pattern out"
+msgstr "패턴 배치하기"
+
+#. paragraph
+#, fuzzy
+msgid "A long pattern over lines, with the <code>x</code> modifier, and in words beside it if asked:"
+msgstr "줄에 걸친 긴 패턴, <code>x</code> 수정자와 함께, 그리고 요청 시 옆에 단어로: "
+
+#. paragraph
+#, fuzzy
+msgid "What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them; <code>\\x41</code> and <code>(?P&lt;n&gt;</code> stay as they are written. <code>width: 60</code>, <code>indent: 4</code> and <code>margin: 0</code>, for a pattern inside code. On the command line <code>vendor/bin/regex format '/…/' --comments</code>; in an editor, an action on the pattern."
+msgstr "배치된 내용은 다시 읽혀 동일한 구문 트리를 제공해야 하거나, 패턴은 원래대로 반환됩니다. 자체 주석은 유지되며, 추가되지 않습니다; <code>\\x41</code>와 <code>(?P&lt;n&gt;</code>는 작성된 대로 유지됩니다. <code>width: 60</code>, <code>indent: 4</code> 및 <code>margin: 0</code>, 코드 내 패턴용. 명령줄에서 <code>vendor/bin/regex format '/…/' --comments</code>; 편집기에서는 패턴에 대한 작업."
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 2.x"
+msgstr "2.x에서 업그레이드"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 takes the tools out of the pattern: each is a class that takes it. See <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a> for every method; in short:"
+msgstr "3.0은 도구를 패턴에서 꺼냅니다: 각각은 패턴을 받는 클래스입니다. 모든 메서드에 대해 <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a>를 참조하십시오; 요약하면: "
+
+#. table cell
+#, fuzzy
+msgid "2.x"
+msgstr "2.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>(new StringGenerator())-&gt;generate($re)</code> and the same names"
+msgstr "<code>(new StringGenerator())-&gt;generate($re)</code>와 동일한 이름"
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 1.x"
+msgstr "1.x에서 업그레이드"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+msgstr "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code> → <code>MatchResult</code> or null"
+msgstr "<code>match()</code> → <code>MatchResult</code> 또는 null"
+
+#. table cell
+#, fuzzy
+msgid "<code>replace($subject, string\\|callable)</code> → string or array, <code>count:</code> by reference"
+msgstr "<code>replace($subject, string\\|callable)</code> → string 또는 array, <code>count:</code> 참조로 전달"
+
+#. table cell
+#, fuzzy
+msgid "plain arrays and strings"
+msgstr "일반 배열과 문자열"
+
+#. table cell
+#, fuzzy
+msgid "a <code>preg_*</code> error: <code>[]</code>, <code>null</code> or an exception"
+msgstr "<code>preg_*</code> 오류: <code>[]</code>, <code>null</code> 또는 예외"
+
+#. table cell
+#, fuzzy
+msgid "always <code>RegularExpressionException</code>"
+msgstr "항상 <code>RegularExpressionException</code>"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "개발"

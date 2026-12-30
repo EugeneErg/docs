@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "References"
+msgstr "참조"
+
+#. paragraph
+#, fuzzy
+msgid "There is no <code>$ref</code> string to write in this package. A reference is the object itself: put it into a section of <code>components</code>, use the same instance somewhere else, and the builder prints a <code>$ref</code> there."
+msgstr "이 패키지에 쓸 <code>$ref</code> 문자열이 없습니다. 참조는 객체 자체입니다: <code>components</code> 섹션에 넣고, 다른 곳에서 같은 인스턴스를 사용하면 빌더가 그곳에 <code>$ref</code>를 출력합니다."
+
+#. heading
+#, fuzzy
+msgid "Components and identity"
+msgstr "컴포넌트와 아이덴티티"
+
+#. paragraph
+#, fuzzy
+msgid "<code>x404</code> is printed as <code>$ref: \"#/components/responses/NotFound\"</code>, and inside <code>NotFound</code> the schema as <code>$ref: \"#/components/schemas/Error\"</code>."
+msgstr "<code>x404</code>는 <code>$ref: \"#/components/responses/NotFound\"</code>로 출력되고, <code>NotFound</code> 내부에서는 스키마가 <code>$ref: \"#/components/schemas/Error\"</code>로 출력됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by <b>identity</b>, not by value. Two schemas that print the same are still two schemas, and one that is not in <code>components</code> is written out in full wherever it is used — which is what you want for a small inline schema and the reason to register a shared one."
+msgstr "객체는 값이 아닌 <b>아이덴티티</b>로 비교됩니다. 같은 출력을 내는 두 스키마도 여전히 두 개의 스키마이며, <code>components</code>에 없는 스키마는 사용되는 곳마다 전체가 작성됩니다. 이는 작은 인라인 스키마에는 원하는 결과이며, 공유 스키마를 등록해야 하는 이유이기도 합니다."
+
+#. paragraph
+#, fuzzy
+msgid "Every section of <code>components</code> works this way: <code>schemas</code>, <code>responses</code>, <code>parameters</code>, <code>examples</code>, <code>requestBodies</code>, <code>headers</code>, <code>securitySchemes</code>, <code>links</code>, <code>callbacks</code> and, in 3.1, <code>pathItems</code>."
+msgstr "<code>components</code>의 모든 섹션이 이렇게 작동합니다: <code>schemas</code>, <code>responses</code>, <code>parameters</code>, <code>examples</code>, <code>requestBodies</code>, <code>headers</code>, <code>securitySchemes</code>, <code>links</code>, <code>callbacks</code> 그리고 3.1의 경우 <code>pathItems</code>입니다."
+
+#. heading
+#, fuzzy
+msgid "Several files"
+msgstr "여러 파일"
+
+#. paragraph
+#, fuzzy
+msgid "Hand the builder several documents, and a reference into another file carries its name:"
+msgstr "빌더에 여러 문서를 넘기면, 다른 파일을 참조하는 참조는 그 이름을 가집니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Documents that refer to each other have to be of the same version: a 3.0 document pointing into a 3.1 one would read 3.1 schemas as 3.0. The build refuses that and names both files. One <code>Builder</code> may still hold a 3.0 and a 3.1 document side by side as long as they do not refer to each other."
+msgstr "서로 참조하는 문서는 같은 버전이어야 합니다: 3.0 문서가 3.1 문서를 가리키면 3.1 스키마를 3.0으로 읽게 됩니다. 빌드는 이를 거부하고 두 파일 이름을 지정합니다. 하나의 <code>Builder</code>는 서로 참조하지 않는 한 3.0 문서와 3.1 문서를 함께 보유할 수 있습니다."
+
+#. heading
+#, fuzzy
+msgid "A file per object"
+msgstr "객체당 하나의 파일"
+
+#. paragraph
+#, fuzzy
+msgid "A description may also keep single objects in files of their own — a schema, a path item, a response — the way <code>redocly split</code> lays it out. Pass such an object beside the documents, under its file name:"
+msgstr "설명은 또한 단일 객체를 자체 파일에 보관할 수 있습니다 — 스키마, 경로 항목, 응답 — <code>redocly split</code>이 구성하는 방식대로. 그러한 객체를 문서와 함께 파일 이름으로 전달하세요:"
+
+#. paragraph
+#, fuzzy
+msgid "Every use of the object becomes a reference to its file, relative to the file it stands in: in <code>openapi.yaml</code> the path is <code>$ref: paths/users.yaml</code> and the declaration of <code>User</code> is <code>$ref: schemas/User.yaml</code>; a schema that refers to itself is <code>$ref: \"#\"</code>; an operation without an id is reached by <code>operationRef: paths/users.yaml#/get</code>."
+msgstr "객체의 모든 사용은 그 파일에 대한 참조가 되며, 참조하는 파일을 기준으로 한 상대 경로입니다: <code>openapi.yaml</code>에서 경로는 <code>$ref: paths/users.yaml</code>이고 <code>User</code>의 선언은 <code>$ref: schemas/User.yaml</code>입니다; 자기 자신을 참조하는 스키마는 <code>$ref: \"#\"</code>입니다; id가 없는 작업은 <code>operationRef: paths/users.yaml#/get</code>로 접근됩니다."
+
+#. paragraph
+#, fuzzy
+msgid "Such a file has no <code>openapi</code> field and so no version of its own: it is written in the version of the document that refers to it, and documents of different versions cannot share it. One object passed as two files is kept in the first, and the second becomes a reference to it. <code>Reader::readDescription()</code> reads such a description back — see <a href=\"./reading#a-file-per-object\">Reading documents</a>."
+msgstr "그런 파일은 <code>openapi</code> 필드가 없으므로 자체 버전이 없습니다: 참조하는 문서의 버전으로 작성되며, 서로 다른 버전의 문서는 이를 공유할 수 없습니다. 두 파일로 전달된 하나의 객체는 첫 번째에 유지되고, 두 번째는 이에 대한 참조가 됩니다. <code>Reader::readDescription()</code>은 이러한 설명을 다시 읽습니다 — <a href=\"./reading#a-file-per-object\">문서 읽기</a>를 참조하십시오."
+
+#. heading
+#, fuzzy
+msgid "A reference with a description of its own"
+msgstr "자체 설명을 가진 참조"
+
+#. paragraph
+#, fuzzy
+msgid "When a use has to say something different from the component, wrap it in <code>Reference</code>. In 3.1 a reference may carry its own <code>summary</code> and <code>description</code>:"
+msgstr "사용이 컴포넌트와 다른 내용을 말해야 할 때, <code>Reference</code>로 감싸십시오. 3.1에서 참조는 자체 <code>summary</code>와 <code>description</code>을 가질 수 있습니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Reference</code> takes the target object too, so there is still only one way to refer to something. It works for schemas, responses, request bodies, parameters, headers, examples, links and path items. 3.0 has no such override: there the build refuses a <code>Reference</code> with a <code>summary</code> or a <code>description</code>."
+msgstr "<code>Reference</code>는 대상 객체도 받으므로, 무언가를 참조하는 방법은 여전히 하나뿐입니다. 스키마, 응답, 요청 본문, 매개변수, 헤더, 예시, 링크 및 경로 항목에 작동합니다. 3.0에는 이러한 재정의가 없습니다: 거기서는 빌드가 <code>summary</code> 또는 <code>description</code>이 있는 <code>Reference</code>를 거부합니다."
+
+#. heading
+#, fuzzy
+msgid "Recursive schemas"
+msgstr "재귀 스키마"
+
+#. paragraph
+#, fuzzy
+msgid "A schema cannot be passed to its own constructor, so the inner use is deferred with a closure:"
+msgstr "스키마를 자신의 생성자에 전달할 수 없으므로, 내부 사용은 클로저로 연기됩니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>children.items</code> becomes <code>$ref: \"#/components/schemas/Node\"</code>. A recursive schema has to be registered in <code>components</code>: written out in place, it would never end. The same trick with <code>Paths\\DeferredOperation</code> lets an operation <a href=\"./paths#links\">link to itself</a>."
+msgstr "<code>children.items</code>는 <code>$ref: \"#/components/schemas/Node\"</code>가 됩니다. 재귀 스키마는 <code>components</code>에 등록해야 합니다: 제자리에 작성하면 끝나지 않기 때문입니다. <code>Paths\\DeferredOperation</code>을 사용한 동일한 트릭을 통해 작업이 <a href=\"./paths#links\">자신을 링크</a>할 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "In 3.1 a schema may keep schemas of its own in <code>$defs</code>; one used from there is referred to by the same rule:"
+msgstr "3.1에서 스키마는 <code>$defs</code>에 자체 스키마를 가질 수 있습니다;そこ에서 사용되는 스키마는 동일한 규칙으로 참조됩니다:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$dynamicRef</code> takes the target schema as well, and the builder writes its <code>$dynamicAnchor</code>:"
+msgstr "<code>$dynamicRef</code>는 대상 스키마도 받으며, 빌더는 그 <code>$dynamicAnchor</code>를 작성합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "The other core keywords — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$comment</code> — live in the same <code>Resource</code> object."
+msgstr "다른 핵심 키워드 — <code>$id</code>, <code>$schema</code>, <code>$vocabulary</code>, <code>$anchor</code>, <code>$comment</code> — 는 동일한 <code>Resource</code> 객체에 있습니다."
+
+#. heading
+#, fuzzy
+msgid "When a reference cannot be made"
+msgstr "참조를 만들 수 없을 때"
+
+#. paragraph
+#, fuzzy
+msgid "A reference that has nowhere to point is an error at build time, not a broken document:"
+msgstr "가리킬 곳이 없는 참조는 빌드 시 오류이며, 손상된 문서는 아닙니다:"
+
+#. list item
+#, fuzzy
+msgid "a schema in a discriminator's <code>mapping</code> that is in no <code>components.schemas</code> — <code>ComponentsNotFoundOpenapiException</code>;"
+msgstr "어떤 <code>components.schemas</code>에도 없는 판별자의 <code>mapping</code>에 있는 스키마 — <code>ComponentsNotFoundOpenapiException</code>;"
+
+#. list item
+#, fuzzy
+msgid "a <code>Link</code> to an operation that is in none of the documents — <code>OperationNotFoundOpenapiException</code>;"
+msgstr "문서 중 어느 곳에도 없는 작업을 가리키는 <code>Link</code> — <code>OperationNotFoundOpenapiException</code>;"
+
+#. list item
+#, fuzzy
+msgid "an oauth2 <code>Scope</code> that no flow declares — <code>ScopeNotFoundOpenapiException</code>."
+msgstr "어떤 흐름도 선언하지 않는 oauth2 <code>Scope</code> — <code>ScopeNotFoundOpenapiException</code>."
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"./errors\">Errors</a>."
+msgstr "<a href=\"./errors\">오류</a>를 참조하십시오."

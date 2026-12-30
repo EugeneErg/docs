@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Storage"
+msgstr "저장소"
+
+#. paragraph
+#, fuzzy
+msgid "The library has no storage of its own, only contracts and tests for them:"
+msgstr "이 라이브러리는 자체 저장소가 없으며, 저장소에 대한 계약과 테스트만 있습니다:"
+
+#. table cell
+#, fuzzy
+msgid "dialogs, messages, events, invitations"
+msgstr "대화, 메시지, 이벤트, 초대"
+
+#. table cell
+#, fuzzy
+msgid "gives messages to those who send them"
+msgstr "메시지를 보내는 사람에게 메시지를 제공합니다"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./privacy\">deletes</a> what is no longer needed; the engine never calls it"
+msgstr "<a href=\"./privacy\">삭제</a> 더 이상 필요하지 않은 것; 엔진은 절대 호출하지 않습니다"
+
+#. paragraph
+#, fuzzy
+msgid "One class can be all three. States and messages are JSON strings, a storage does not look into them."
+msgstr "한 클래스가 세 가지 모두일 수 있습니다. 상태와 메시지는 JSON 문자열이며, 저장소는 그 내용을 확인하지 않습니다."
+
+#. heading
+#, fuzzy
+msgid "What the engine relies on"
+msgstr "엔진이 의존하는 사항"
+
+#. list item
+#, fuzzy
+msgid "<b><code>atomically()</code></b> is a transaction with a lock of the chat. In PostgreSQL:"
+msgstr "<b><code>atomically()</code></b>는 채팅에 대한 잠금이 있는 트랜잭션입니다. PostgreSQL에서:"
+
+#. paragraph
+#, fuzzy
+msgid "When the database gives up because of a conflict, try again inside: an exception that comes out counts as a failure of the event."
+msgstr "데이터베이스가 충돌로 인해 포기하면, 안에서 다시 시도하십시오: 예외가 발생하면 이벤트 실패로 간주됩니다."
+
+#. list item
+#, fuzzy
+msgid "<b><code>countFailure()</code></b> is outside of it: the count must outlive the rollback."
+msgstr "<b><code>countFailure()</code></b>는 그 밖에 있습니다: 카운트는 롤백보다 오래 지속되어야 합니다."
+
+#. list item
+#, fuzzy
+msgid "<b><code>findActive()</code></b> has the last saved dialog first. Order by a number that grows with every change: two changes in one moment are common."
+msgstr "<b><code>findActive()</code></b>는 마지막으로 저장된 대화를 먼저 보여줍니다. 모든 변경 사항과 함께 증가하는 숫자로 정렬하십시오: 한 순간에 두 번의 변경이 발생하는 것은 흔한 일입니다."
+
+#. list item
+#, fuzzy
+msgid "<b><code>lease()</code></b> gives a message to one worker, and never one that has an earlier unsent message in its chat:"
+msgstr "<b><code>lease()</code></b>는 한 명의 작업자에게 메시지를 제공하며, 해당 채팅에 아직 전송되지 않은 이전 메시지가 있는 메시지는 절대 제공하지 않습니다:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>takeInvitation()</code></b> gives an invitation to one, though two may ask from two chats, where the lock of a chat does not help: <code>DELETE … RETURNING *</code>."
+msgstr "<b><code>takeInvitation()</code></b>는 한 사람에게 초대를 제공하지만, 두 개의 채팅에서 두 명이 요청할 수 있으며, 이 경우 채팅 잠금은 도움이 되지 않습니다: <code>DELETE … RETURNING *</code>."
+
+#. heading
+#, fuzzy
+msgid "Checking yours"
+msgstr "자신의 확인"
+
+#. paragraph
+#, fuzzy
+msgid "<code>StoragePromises</code> is a trait for PHPUnit with all of it, also with four processes at the same moment (they need <code>pcntl</code> and <code>posix</code>):"
+msgstr "<code>StoragePromises</code>는 PHPUnit을 위한 트레이트로, 모든 기능과 동시에 네 개의 프로세스(이들은 <code>pcntl</code>와 <code>posix</code>가 필요함)를 포함합니다:"
+
+#. heading
+#, fuzzy
+msgid "One to look at"
+msgstr "한 가지 예시"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot. With another database lock the chat, and let <code>StoragePromises</code> tell what is missing."
+msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> 예시의. SQLite는 한 번에 하나의 쓰기 작업만 허용하며, 이는 필요한 것보다 더 엄격하지만 소형 봇에는 충분합니다. 다른 데이터베이스는 채팅을 잠그고, <code>StoragePromises</code>가 누락된 사항을 알려주도록 하십시오."

@@ -98,6 +98,7 @@ $query = (new Rows())->from($letters)->orderBy($letter->collate(Language::Swedis
 | `Sql::greatest($a, $b)`, `Sql::least($a, $b)` | `GREATEST(a, b)`, `LEAST(a, b)`: NULLs are skipped |
 | `Sql::case()->when($condition, 'a')->else('b')` | `CASE WHEN … THEN 'a' ELSE 'b' END` |
 | `->to(Column::integer())`, `->toString()` | `CAST(x AS integer)`, `CAST(x AS text)` |
+| `Sql::currentUser()` | `CURRENT_USER`: `anna` in PostgreSQL, `anna@localhost` in MySQL |
 | `Sql::random()`, `Sql::randomUuid()`, `Sql::uuidV7()` | `RANDOM()`, `GEN_RANDOM_UUID()`, `UUIDV7()` |
 
 A cast of what is no value of the type fails in both databases. MySQL alone would make 12 of `'12abc'`.
@@ -138,6 +139,51 @@ $query = new SelectQuery([
 A month later than January 31 is a day that does not exist. It is an error, not February 28: so `minus()` of what was added always gives the date back.
 
 A text is read exactly by its format. `25/12-2026` by `d.m.Y` and February 30 are errors in both databases, where `TO_DATE` of PostgreSQL would read the first and MySQL give NULL.
+
+## Times of day
+
+A column `Column::time()` is a time by the clock. In PHP it is a text, `'10:30'` or `'10:30:00.5'`; what is no time of day is an error.
+
+| Objects | A string |
+|---|---|
+| `Sql::currentTime()` | `CURRENT_TIME`: by the clock of the connection |
+| `$d->time()` | `CAST(d AS time)` |
+| `$t->less('10:30')`, `->greaterOrEquals()`, `->between('9:00', '18:00')` | `t < TIME '10:30'` |
+| `->hour()`, `->minute()`, `->second()` | `EXTRACT(HOUR FROM t)` |
+| `->plus(1, TimeUnit::Hour)`, `->minus(new DateInterval('PT30M'))` | `t + INTERVAL '1' HOUR` |
+| `$closes->since($opens)` | `closes - opens`: a duration |
+| `->format('H:i')` | `CAST(t AS text FORMAT 'HH24:MI')` |
+
+```php
+use EugeneErg\Preparer\Ddl\CreateTable;
+use EugeneErg\Preparer\Enum\TimeUnit;
+use EugeneErg\Preparer\Schema\Column;
+use EugeneErg\Preparer\Source\Table;
+
+$shops = new Table('shops', columns: [
+    'name'   => Column::varchar(50),
+    'opens'  => Column::time(),
+    'closes' => Column::time(),
+]);
+$db->execute(new CreateTable($shops));
+$db->execute((new Rows())->insert($shops, ['name' => 'Corner', 'opens' => '08:00', 'closes' => '23:30']));
+
+$query = (new Rows())
+    ->from($shops)
+    ->where($shops->opens->lessOrEquals('10:00'))
+    ->select([
+        'name'  => $shops->name,
+        'opens' => $shops->opens->format('H:i'),
+        'later' => $shops->closes->plus(1, TimeUnit::Hour),
+    ]);
+```
+```json
+[
+  {"name":"Corner","opens":"08:00","later":"00:30:00"}
+]
+```
+
+It goes on around the clock: an hour after 23:30 is 00:30 in both databases, where MySQL alone would make 24:30.
 
 A date of PHP has a zone. Next to a column without one it is the time on its clock; next to `timestampTz()` it is the moment, whatever the zone of the session.
 

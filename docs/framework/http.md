@@ -105,6 +105,30 @@ throw new TooManyTasks('Nine are too many.');
 
 The log is `LoggerInterface`. Until a module binds and shares it, that is the log of PHP.
 
+### Which line of the log
+
+Every answer has a header `X-Request-Id`, and every line that was told to the log meanwhile has the same number:
+
+```
+[error] It is broken. {"request":"a8d17dae77eedc2efff1d66f9baf2d44"}
+```
+
+Show it with an error: a user who sends it to you has named the line. The page may read it from another domain too.
+
+A logger of your own gets the number from `NumberedLog`:
+
+```php
+$module->bind(LoggerInterface::class, static fn(RequestNumber $number): LoggerInterface
+    => new NumberedLog(new Logger('shop'), $number));
+$module->share(LoggerInterface::class);
+```
+
+When the web server gives a number in the same header, that one is taken, and the log of nginx may have it too:
+
+```
+fastcgi_param HTTP_X_REQUEST_ID $request_id;
+```
+
 ## A front on another domain
 
 `CorsModule` lets the pages of `CORS_ORIGINS` ask the application:

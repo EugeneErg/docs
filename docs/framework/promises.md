@@ -16,8 +16,14 @@ A minor version may change anything here, and its description says what to do. F
 
 ## How to see that you count on too much
 
-PHPStan tells when your code takes a class that is `@internal`:
+PHPStan tells when your code takes a class that is `@internal`, once it is asked to:
 
+```yaml
+# phpstan.neon
+parameters:
+    featureToggles:
+        internalTag: true
+```
 ```
 Instantiation of internal class EugeneErg\Framework\Jobs\JobTables.
 ```

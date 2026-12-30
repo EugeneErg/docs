@@ -11,16 +11,6 @@ msgstr ""
 msgid "The sync standard"
 msgstr "同步标准"
 
-#. title of a box
-#, fuzzy
-msgid "Draft"
-msgstr "草稿"
-
-#. paragraph
-#, fuzzy
-msgid "It is made from the <a href=\"https://github.com/EugeneErg/sync/blob/main/docs/specification.md\">specification</a> of eugene-erg/sync. What is only a proposal, or is not done by that server yet, is listed <a href=\"#where-it-stands\">below</a>."
-msgstr "它基于 eugene-erg/sync 的 <a href=\"https://github.com/EugeneErg/sync/blob/main/docs/specification.md\">规范</a>。仅为提案或该服务器尚未实现的内容，列于 <a href=\"#where-it-stands\">下方</a>。"
-
 #. paragraph
 #, fuzzy
 msgid "How a front and a server keep the same data. The front chooses what it needs, gets only what has changed, and loses no action of a user made without a connection."
@@ -253,11 +243,6 @@ msgstr "上传文件，使用协议 <a href=\"https://tus.io/protocols/resumable
 
 #. table cell
 #, fuzzy
-msgid "<a href=\"./schema\">the schema</a>; in development only, unless the project says otherwise"
-msgstr "<a href=\"./schema\">架构</a>；仅在开发环境中，除非项目另有说明"
-
-#. table cell
-#, fuzzy
 msgid "Header"
 msgstr "头部"
 
@@ -265,11 +250,6 @@ msgstr "头部"
 #, fuzzy
 msgid "the version, <code>1</code>. Required: without it a request is refused before its body is read. A form of another site cannot send it, so it guards a sign-in by a cookie too"
 msgstr "版本，<code>1</code>。必需：没有它，请求在读取正文前会被拒绝。另一网站的表单无法发送它，因此它也能保护基于 Cookie 的登录"
-
-#. table cell
-#, fuzzy
-msgid "the hash of the schema the client is built with"
-msgstr "客户端构建时所用架构的哈希值"
 
 #. paragraph
 #, fuzzy
@@ -295,11 +275,6 @@ msgstr "<b>时间点</b> 为 UTC 的 ISO 8601 格式，日期为 <code>2026-12-2
 #, fuzzy
 msgid "<b><code>null</code></b> is \"there is no value\"; a field that is not there was not asked for."
 msgstr "<b><code>null</code></b> 表示“没有值”；不存在的字段表示未请求。"
-
-#. list item
-#, fuzzy
-msgid "<b>An unknown field</b> of the protocol is passed over by whoever gets it."
-msgstr "<b>协议中的未知字段</b>，由接收方忽略。"
 
 #. paragraph
 #, fuzzy
@@ -366,27 +341,142 @@ msgstr "在逐渐增长的间隔后重试"
 msgid "The tests"
 msgstr "测试"
 
+#. title of a box
+#, fuzzy
+msgid "Version 1"
+msgstr "版本 1"
+
 #. paragraph
 #, fuzzy
-msgid "The <a href=\"https://github.com/EugeneErg/sync/tree/main/protocol\">stories</a>: a request, the answer, how many times the project was called. One set for servers and clients in any language."
-msgstr "<a href=\"https://github.com/EugeneErg/sync/tree/main/protocol\">故事</a>：请求、响应、项目被调用的次数。一套适用于任何语言的服务器和客户端。"
+msgid "Only a new version of the protocol may break what is here. <a href=\"https://github.com/EugeneErg/sync\">eugene-erg/sync</a> is the server of it for PHP, and <a href=\"https://github.com/EugeneErg/sync-js\">sync-js</a> the client."
+msgstr "只有协议的新版本才可能破坏这里的内容。<a href=\"https://github.com/EugeneErg/sync\">eugene-erg/sync</a> 是 PHP 的服务器，<a href=\"https://github.com/EugeneErg/sync-js\">sync-js</a> 是客户端。"
 
 #. heading
 #, fuzzy
-msgid "Where it stands"
-msgstr "现状"
+msgid "What is not known"
+msgstr "未知的内容"
 
 #. paragraph
 #, fuzzy
-msgid "<b>Proposals</b>, not agreed yet:"
-msgstr "<b>提案</b>，尚未达成一致："
+msgid "A client stays on a device for long, and the server is changed meanwhile. So something new may come within one version, and it must do no harm:"
+msgstr "客户端在设备上长期存在，而在此期间服务器可能会更改。因此，在一个版本中可能会出现新内容，且它不得造成危害："
 
-#. list item
+#. table cell
 #, fuzzy
-msgid "<a href=\"./schema#commands\">the reasons of a rejection</a> in the schema."
-msgstr "<a href=\"./schema#commands\">架构中的拒绝原因</a>。"
+msgid "What is new"
+msgstr "新增内容"
+
+#. table cell
+#, fuzzy
+msgid "What it is for a client"
+msgstr "对客户端而言是什么"
+
+#. table cell
+#, fuzzy
+msgid "a field"
+msgstr "一个字段"
+
+#. table cell
+#, fuzzy
+msgid "passed over; so does a server with a field of a client"
+msgstr "被忽略；服务器对客户端的字段也是如此"
+
+#. table cell
+#, fuzzy
+msgid "a <code>status</code> of an outcome"
+msgstr "结果的 <code>status</code>"
+
+#. table cell
+#, fuzzy
+msgid "the command is still at work. It is not taken back, and is asked about again"
+msgstr "命令仍在执行。它未被撤回，且会被再次询问"
+
+#. table cell
+#, fuzzy
+msgid "a <code>kind</code> of an answer"
+msgstr "响应的 <code>kind</code>"
+
+#. table cell
+#, fuzzy
+msgid "an error of this portion. What was there before stays, and the others are not hindered"
+msgstr "此部分的错误。之前的内容保持不变，且其他部分不受阻碍"
+
+#. table cell
+#, fuzzy
+msgid "a <code>code</code> of a rejection, or of an error of a portion"
+msgstr "拒绝或部分错误的 <code>code</code>"
+
+#. table cell
+#, fuzzy
+msgid "the same as any other: it is told to the user with its <code>detail</code>"
+msgstr "与其他相同：通过其 <code>detail</code> 告知用户"
+
+#. table cell
+#, fuzzy
+msgid "a <code>code</code> in <code>failed</code>"
+msgstr "<code>failed</code> 中的 <code>code</code>"
+
+#. table cell
+#, fuzzy
+msgid "the command goes again after a pause"
+msgstr "命令在暂停后重新执行"
+
+#. table cell
+#, fuzzy
+msgid "a <code>code</code> of an error of a whole request"
+msgstr "整个请求错误的 <code>code</code>"
+
+#. table cell
+#, fuzzy
+msgid "the HTTP status tells what to do"
+msgstr "HTTP 状态告诉该做什么"
 
 #. paragraph
 #, fuzzy
-msgid "<b>The PHP server does not do yet</b>: the topic <code>own</code> in an answer, <code>Sync-Schema</code> and <code>GET /schema</code> (the file is made), and the codes <code>forbidden</code> and <code>slow_down</code>."
-msgstr "<b>PHP 服务器尚未实现</b>：响应中的主题 <code>own</code>、<code>Sync-Schema</code> 和 <code>GET /schema</code>（文件已生成），以及代码 <code>forbidden</code> 和 <code>slow_down</code>。"
+msgid "So a server may use a new status or a new kind only where an old client does well with that."
+msgstr "因此，服务器只能在旧客户端能够正确处理的地方使用新状态或新类型。"
+
+#. paragraph
+#, fuzzy
+msgid "The <a href=\"https://github.com/EugeneErg/sync/tree/main/protocol\">stories</a>: a request, the answer, how many times the project was called. One set for servers and clients in any language. Those of <code>client/</code> are of <a href=\"#what-is-not-known\">what is not known</a>."
+msgstr "<a href=\"https://github.com/EugeneErg/sync/tree/main/protocol\">stories</a>：一次请求、其响应以及项目被调用的次数。一套用于任何语言的服务器和客户端。<code>client/</code> 中的 stories 属于 <a href=\"#what-is-not-known\">what is not known</a>。"
+
+#, fuzzy
+#~ msgid "Draft"
+#~ msgstr "草稿"
+
+#, fuzzy
+#~ msgid "It is made from the <a href=\"https://github.com/EugeneErg/sync/blob/main/docs/specification.md\">specification</a> of eugene-erg/sync. What is only a proposal, or is not done by that server yet, is listed <a href=\"#where-it-stands\">below</a>."
+#~ msgstr "它基于 eugene-erg/sync 的 <a href=\"https://github.com/EugeneErg/sync/blob/main/docs/specification.md\">规范</a>。仅为提案或该服务器尚未实现的内容，列于 <a href=\"#where-it-stands\">下方</a>。"
+
+#, fuzzy
+#~ msgid "<a href=\"./schema\">the schema</a>; in development only, unless the project says otherwise"
+#~ msgstr "<a href=\"./schema\">架构</a>；仅在开发环境中，除非项目另有说明"
+
+#, fuzzy
+#~ msgid "the hash of the schema the client is built with"
+#~ msgstr "客户端构建时所用架构的哈希值"
+
+#, fuzzy
+#~ msgid "<b>An unknown field</b> of the protocol is passed over by whoever gets it."
+#~ msgstr "<b>协议中的未知字段</b>，由接收方忽略。"
+
+#, fuzzy
+#~ msgid "The <a href=\"https://github.com/EugeneErg/sync/tree/main/protocol\">stories</a>: a request, the answer, how many times the project was called. One set for servers and clients in any language."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/sync/tree/main/protocol\">故事</a>：请求、响应、项目被调用的次数。一套适用于任何语言的服务器和客户端。"
+
+#, fuzzy
+#~ msgid "Where it stands"
+#~ msgstr "现状"
+
+#, fuzzy
+#~ msgid "<b>Proposals</b>, not agreed yet:"
+#~ msgstr "<b>提案</b>，尚未达成一致："
+
+#, fuzzy
+#~ msgid "<a href=\"./schema#commands\">the reasons of a rejection</a> in the schema."
+#~ msgstr "<a href=\"./schema#commands\">架构中的拒绝原因</a>。"
+
+#, fuzzy
+#~ msgid "<b>The PHP server does not do yet</b>: the topic <code>own</code> in an answer, <code>Sync-Schema</code> and <code>GET /schema</code> (the file is made), and the codes <code>forbidden</code> and <code>slow_down</code>."
+#~ msgstr "<b>PHP 服务器尚未实现</b>：响应中的主题 <code>own</code>、<code>Sync-Schema</code> 和 <code>GET /schema</code>（文件已生成），以及代码 <code>forbidden</code> 和 <code>slow_down</code>。"

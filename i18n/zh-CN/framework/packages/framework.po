@@ -16,11 +16,6 @@ msgstr "eugene-erg/framework"
 msgid "A PHP framework assembled from independent libraries: explicit modules, the whole wiring checked before the first request, no facades and no global state."
 msgstr "一个由独立库组装而成的 PHP 框架：模块明确，在首个请求前完成全部连线检查，无外观模式，也无全局状态。"
 
-#. quote
-#, fuzzy
-msgid "<b>Here are the modules, the settings, the check, HTTP, the console, migrations, the storage of sync, the jobs of the background, and signing in.</b> Nothing is stable before 1.0."
-msgstr "<b>这里有模块、设置、检查、HTTP、控制台、迁移、同步存储、后台任务和登录。</b> 1.0 之前一切都不稳定。"
-
 #. heading
 #, fuzzy
 msgid "Built from"
@@ -395,11 +390,6 @@ msgstr "<code>serve()</code> 读取请求，响应并写入答案。<code>http()
 #, fuzzy
 msgid "<b><code>sync()</code></b> names the classes with the attributes of <a href=\"https://github.com/EugeneErg/sync\">sync</a>. They are answered under <code>/sync/</code>, whatever module they are of."
 msgstr "<b><code>sync()</code></b> 为带有 <a href=\"https://github.com/EugeneErg/sync\">sync</a> 属性的类命名。无论它们属于哪个模块，都会在 <code>/sync/</code> 下响应。"
-
-#. paragraph
-#, fuzzy
-msgid "<b><code>route()</code></b> is for what does not go through sync: a webhook, a file, the check of health. The last argument says who may open the address and cannot be left out; <code>new ForEveryone()</code> says aloud that all may. See <a href=\"https://github.com/EugeneErg/router\">router</a>."
-msgstr "<b><code>route()</code></b> 用于不经过 sync 的内容：webhook、文件、健康检查。最后一个参数说明谁可以打开地址，不能省略；<code>new ForEveryone()</code> 明确表示所有人都可以。参见 <a href=\"https://github.com/EugeneErg/router\">router</a>。"
 
 #. paragraph
 #, fuzzy
@@ -975,6 +965,194 @@ msgstr "<code>Users</code> and <code>Addresses</code> are bound only; <code>Code
 #, fuzzy
 msgid "Another way to sign in"
 msgstr "Another way to sign in"
+
+#. quote
+#, fuzzy
+msgid "<b>Here are the modules, the settings, the check, HTTP, the console, migrations, the storage of sync, the jobs of the background, and signing in.</b> <a href=\"#what-is-promised\">What is promised</a> may change in a minor version until 1.0."
+msgstr "<b>这里有模块、设置、检查、HTTP、控制台、迁移、同步存储、后台作业和登录。</b> <a href=\"#what-is-promised\">承诺内容</a> 可能在 1.0 之前的次要版本中更改。"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"#health\">whether the site works</a>: the address <code>/health</code> and the command <code>health</code>"
+msgstr "<a href=\"#health\">网站是否正常运行</a>：地址 <code>/health</code> 和命令 <code>health</code>"
+
+#. heading
+#, fuzzy
+msgid "Rights"
+msgstr "权限"
+
+#. paragraph
+#, fuzzy
+msgid "What only some of the users may do is a <code>Right</code>, one class for sync and for the routes:"
+msgstr "只有部分用户可以执行的操作是一个 <code>Right</code>，一个类用于同步和路由："
+
+#. list item
+#, fuzzy
+msgid "<b>It is asked for at every request</b>, so a right taken away does not work at once."
+msgstr "<b>每个请求都会询问</b>，因此被撤销的权限不会立即生效。"
+
+#. list item
+#, fuzzy
+msgid "<b>Who has not signed in</b> gets 401 from such a route, and who has no right 403. The handler gets the <code>Session</code>, as with <code>SignedIn</code>; <code>new Having(Moderator::class, by: SignedInByCookie::class)</code> looks for it in the cookie."
+msgstr "<b>未登录者</b> 访问此类路由会收到 401，无权限者会收到 403。处理程序会获取 <code>Session</code>，与 <code>SignedIn</code> 相同；<code>new Having(Moderator::class, by: SignedInByCookie::class)</code> 会在 Cookie 中查找它。"
+
+#. list item
+#, fuzzy
+msgid "<b>A read of sync is closed to a guest</b> until its method says <code>#[ForGuests]</code>: <a href=\"https://github.com/EugeneErg/sync#who-may\">who may</a>."
+msgstr "<b>访客无法读取同步数据</b>，直到其方法声明 <code>#[ForGuests]</code>：<a href=\"https://github.com/EugeneErg/sync#who-may\">谁可以访问</a>。"
+
+#. list item
+#, fuzzy
+msgid "<b><a href=\"#the-check\">The check</a> tells</b> a right that cannot be made, and one of another module that is not shared."
+msgstr "<b><a href=\"#the-check\">检查</a> 会告知</b> 无法创建的权限，以及另一个未共享模块中的权限。"
+
+#. list item
+#, fuzzy
+msgid "<b>Whether a record is his is not a right</b>: take his records only, by the query."
+msgstr "<b>记录是否属于他人不是权限</b>：仅通过查询获取其记录。"
+
+#. paragraph
+#, fuzzy
+msgid "There is no table of roles: where they are kept is up to you."
+msgstr "没有角色表：角色存储在哪里由你决定。"
+
+#. paragraph
+#, fuzzy
+msgid "<b><code>route()</code></b> is for what does not go through sync: a webhook, a file, a page. The last argument says who may open the address and cannot be left out; <code>new ForEveryone()</code> says aloud that all may. See <a href=\"https://github.com/EugeneErg/router\">router</a>."
+msgstr "<b><code>route()</code></b> 用于不经过同步的内容：Webhook、文件、页面。最后一个参数指定谁可以访问该地址，不能省略；<code>new ForEveryone()</code> 明确表示所有人都可以访问。参见 <a href=\"https://github.com/EugeneErg/router\">router</a>。"
+
+#. heading
+#, fuzzy
+msgid "The number of a request"
+msgstr "请求编号"
+
+#. paragraph
+#, fuzzy
+msgid "Every answer has a header <code>X-Request-Id</code>, and every line that was told to the log meanwhile has the same number:"
+msgstr "每个响应都有一个 <code>X-Request-Id</code> 标头，同时记录到日志中的每一行都带有相同的编号："
+
+#. paragraph
+#, fuzzy
+msgid "Show it with an error, and a user who sends it to you has named the line. When the web server gives a number in the same header, that one is taken: <code>fastcgi_param HTTP_X_REQUEST_ID $request_id;</code> makes one number for the log of nginx too."
+msgstr "在错误中显示它，向你发送的用户会标记该行。当 Web 服务器在同一标头中提供编号时，将使用该编号：<code>fastcgi_param HTTP_X_REQUEST_ID $request_id;</code> 也为 nginx 日志生成一个编号。"
+
+#. paragraph
+#, fuzzy
+msgid "A logger of your own gets the number from <code>NumberedLog</code>:"
+msgstr "你自己的日志记录器从 <code>NumberedLog</code> 获取编号："
+
+#. heading
+#, fuzzy
+msgid "Slow requests"
+msgstr "慢请求"
+
+#. paragraph
+#, fuzzy
+msgid "A request that took longer than a second is told to the log as a warning, one to sync with the names of what it asked for:"
+msgstr "耗时超过一秒的请求会作为警告记录到日志中，并记录同步请求的名称："
+
+#. paragraph
+#, fuzzy
+msgid "<code>new WebModule(slowAfter: 0.3)</code> says otherwise."
+msgstr "<code>new WebModule(slowAfter: 0.3)</code> 可更改此设置。"
+
+#. heading
+#, fuzzy
+msgid "Health"
+msgstr "健康检查"
+
+#. paragraph
+#, fuzzy
+msgid "<code>HealthModule</code> answers the service that watches the site: <code>GET /health</code> is 200 while it works and 503 while it does not. Anybody may open it, so it says no word more. What is wrong is in the log, and here:"
+msgstr "<code>HealthModule</code> 响应监控网站的服务：<code>GET /health</code> 在正常运行时返回 200，否则返回 503。任何人都可以访问它，因此它不会提供更多信息。出了什么问题记录在日志中，以及这里："
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 then. What is asked:"
+msgstr "此时它会退出并返回 1。所请求的内容："
+
+#. list item
+#, fuzzy
+msgid "<b>The database</b> answers, and all the migrations are done."
+msgstr "<b>数据库</b> 响应，且所有迁移均已完成。"
+
+#. list item
+#, fuzzy
+msgid "<b>The jobs</b> do not wait: one that could be taken more than ten minutes ago means that <code>jobs:work</code> does not run, or cannot keep up. <code>new JobsModule(lateAfter: 60)</code> says otherwise. The jobs that this version of the code does not know do not count."
+msgstr "<b>作业</b> 不会等待：如果某个作业在十分钟前本可以被处理，则表示 <code>jobs:work</code> 未运行，或无法跟上进度。<code>new JobsModule(lateAfter: 60)</code> 可更改此设置。当前代码版本不认识的作业不计入。"
+
+#. list item
+#, fuzzy
+msgid "<b>The files</b> can be written, read and removed."
+msgstr "<b>文件</b> 可以被写入、读取和删除。"
+
+#. paragraph
+#, fuzzy
+msgid "Jobs that have failed for good do not make the site ill: the console tells of them, and exits with 0."
+msgstr "永久失败的作业不会导致网站出现问题：控制台会报告它们，并退出并返回 0。"
+
+#. paragraph
+#, fuzzy
+msgid "<b><code>health()</code></b> names a check of your own:"
+msgstr "<b><code>health()</code></b> 定义你自己的检查："
+
+#. paragraph
+#, fuzzy
+msgid "Name only that without which the site is of no use: a server that answers 503 may be taken out of work."
+msgstr "仅命名不可或缺的内容：返回 503 的服务器可能被移除。"
+
+#. heading
+#, fuzzy
+msgid "What is promised"
+msgstr "承诺的内容"
+
+#. paragraph
+#, fuzzy
+msgid "From 1.0 only a major version changes this; until then a minor one may, and its description says so:"
+msgstr "从 1.0 版本开始，只有主版本会更改此内容；在此之前，次要版本可能会更改，其描述会说明这一点："
+
+#. list item
+#, fuzzy
+msgid "<b>The classes</b> without <code>@internal</code>, their public methods and the names of the parameters. PHPStan tells when you take one that is <code>@internal</code>, if you switch <code>featureToggles: internalTag: true</code> on. <code>Definition</code> is for calling only: it gets new methods in any version, so do not implement it."
+msgstr "<b>类</b>（不带 <code>@internal</code> 标记）、其公共方法和参数名称。PHPStan 会在你使用 <code>@internal</code> 标记的内容时发出提示，前提是开启 <code>featureToggles: internalTag: true</code>。<code>Definition</code> 仅用于调用：它会在任何版本中添加新方法，因此请勿实现它。"
+
+#. list item
+#, fuzzy
+msgid "<b>The ready modules</b>: the parameters of their constructors, the contracts they share, and those that give way to a binding of yours."
+msgstr "<b>现成模块</b>：其构造函数的参数、它们共享的契约，以及那些让位于你自己的绑定的内容。"
+
+#. list item
+#, fuzzy
+msgid "<b>The variables of the environment</b>, their names and meaning."
+msgstr "<b>环境变量</b>、其名称和含义。"
+
+#. list item
+#, fuzzy
+msgid "<b>The commands of the console</b>, their names, options and exit codes. Their words are for people and may change."
+msgstr "<b>控制台命令</b>、其名称、选项和退出代码。其用词面向用户，可能会更改。"
+
+#. list item
+#, fuzzy
+msgid "<b>The addresses</b> and what goes through them: <code>/sync</code>, <code>/files</code>, <code>/sign-in</code>, <code>/sign-out</code>, <code>/health</code>, the errors, the header <code>X-Request-Id</code>."
+msgstr "<b>地址</b> 及其传输内容：<code>/sync</code>、<code>/files</code>、<code>/sign-in</code>、<code>/sign-out</code>、<code>/health</code>、错误、标头 <code>X-Request-Id</code>。"
+
+#. list item
+#, fuzzy
+msgid "<b>The data</b>: a new version brings a migration for the tables it changes, and understands what the old one has written. The columns themselves are not promised: do not read these tables, ask the services."
+msgstr "<b>数据</b>：新版本会为其更改的表带来迁移，并能理解旧版本写入的内容。列本身不作承诺：请勿直接读取这些表，应询问服务。"
+
+#. paragraph
+#, fuzzy
+msgid "The texts of the log and of <code>check</code> may change in any version."
+msgstr "日志和 <code>check</code> 的文本可能在任何版本中更改。"
+
+#, fuzzy
+#~ msgid "<b>Here are the modules, the settings, the check, HTTP, the console, migrations, the storage of sync, the jobs of the background, and signing in.</b> Nothing is stable before 1.0."
+#~ msgstr "<b>这里有模块、设置、检查、HTTP、控制台、迁移、同步存储、后台任务和登录。</b> 1.0 之前一切都不稳定。"
+
+#, fuzzy
+#~ msgid "<b><code>route()</code></b> is for what does not go through sync: a webhook, a file, the check of health. The last argument says who may open the address and cannot be left out; <code>new ForEveryone()</code> says aloud that all may. See <a href=\"https://github.com/EugeneErg/router\">router</a>."
+#~ msgstr "<b><code>route()</code></b> 用于不经过 sync 的内容：webhook、文件、健康检查。最后一个参数说明谁可以打开地址，不能省略；<code>new ForEveryone()</code> 明确表示所有人都可以。参见 <a href=\"https://github.com/EugeneErg/router\">router</a>。"
 
 #, fuzzy
 #~ msgid "<b>A part of it</b>: bind that contract in a module of yours. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code> and <code>UploadsModule</code> do not <code>bind()</code> but <code>offer()</code>: an offer is taken when nobody binds. So does <code>DatabaseModule</code> with the <code>RowMapper</code>. So may a module that you write for others; the settings that only an offer needs are named with it, <code>offer(Bytes::class, …, UploadSettings::class)</code>, and are not asked for when it is not taken."

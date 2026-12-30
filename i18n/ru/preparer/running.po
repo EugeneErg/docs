@@ -95,3 +95,73 @@ msgstr "Другой драйвер"
 #, fuzzy
 msgid "The library itself gives plans: which queries, one after another, and what they need of a transaction. A runner sends them. <code>preparer-pdo</code> is one; yours for another driver or a framework is some hundred lines: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (in Russian)."
 msgstr "Библиотека сама даёт планы: какие запросы, один за другим, и что они требуют от транзакции. Раннер отправляет их. <code>preparer-pdo</code> — один из них; ваш для другого драйвера или фреймворка — несколько сотен строк: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (на русском)."
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "Почему запрос работает медленно"
+
+#. paragraph
+#, fuzzy
+msgid "The database tells how it is going to do a query: which index it takes, how many rows it reads."
+msgstr "База данных сообщает, как она собирается выполнить запрос: какой индекс использует, сколько строк читает."
+
+#. paragraph
+#, fuzzy
+msgid "The answer is a text in the words of the database: <code>Seq Scan</code> in PostgreSQL and <code>Table scan</code> in MySQL mean that it goes over the whole table. <b>With <code>analyze</code> a change is made</b>, in PostgreSQL; MySQL analyzes a SELECT only. In a string it is <code>EXPLAIN [ANALYZE] SELECT …</code>."
+msgstr "Ответ — текст на языке базы данных: <code>Seq Scan</code> в PostgreSQL и <code>Table scan</code> в MySQL означают, что она проходит по всей таблице. <b>С <code>analyze</code> вносится изменение</b>, в PostgreSQL; MySQL анализирует только SELECT. В строке это <code>EXPLAIN [ANALYZE] SELECT …</code>."
+
+#. paragraph
+#, fuzzy
+msgid "After a big load the database does not know of the new rows yet and may choose wrong. Tell it to look:"
+msgstr "После большой загрузки база данных ещё не знает о новых строках и может выбрать неверно. Скажите ей посмотреть:"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "По одному"
+
+#. paragraph
+#, fuzzy
+msgid "A report is made for a minute, and two have asked for it at once. A lock of a name lets one in:"
+msgstr "Отчёт составляется в течение минуты, и двое запросили его одновременно. Блокировка с именем пропускает одного:"
+
+#. paragraph
+#, fuzzy
+msgid "Not free in 5 seconds — <code>LockNotTaken</code>; <code>wait: 0</code> does not wait, and without <code>wait</code> it waits as long as it takes. The lock is given back after the work, after a failure too, and by itself when the connection is lost. A transaction goes inside of it, not around: given back before <code>COMMIT</code>, it would let the next one in too early."
+msgstr "Не свободна в течение 5 секунд — <code>LockNotTaken</code>; <code>wait: 0</code> не ждёт, а без <code>wait</code> ждёт столько, сколько нужно. Блокировка возвращается после работы, после сбоя тоже, и сама при потере соединения. Транзакция идёт внутри неё, а не вокруг: возвращённая до <code>COMMIT</code>, она пустит следующую слишком рано."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table till the end of a transaction:"
+msgstr "Чтобы не давать другим писать в таблицу до конца транзакции:"
+
+#. paragraph
+#, fuzzy
+msgid "Take it first in the transaction: what was read before it may be old. MySQL does it by locking each row, which is long on millions of them."
+msgstr "Возьмите её первой в транзакции: прочитанное до неё может быть устаревшим. MySQL делает это, блокируя каждую строку, что долго на миллионах строк."
+
+#. heading
+#, fuzzy
+msgid "Messages between connections"
+msgstr "Сообщения между соединениями"
+
+#. paragraph
+#, fuzzy
+msgid "A worker is woken at once instead of asking a table every second. PostgreSQL's."
+msgstr "Работник будится сразу вместо того, чтобы опрашивать таблицу каждую секунду. Только для PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // listens from here on $db-&gt;execute(new Notify('orders.new', '5'));        // in life — another process"
+msgstr "$messages = $db->listen('orders.new', wait: 0.1);   // слушает с этого момента $db->execute(new Notify('orders.new', '5'));        // в жизни — другой процесс"
+
+#. paragraph
+#, fuzzy
+msgid "foreach ($messages as $message) { echo $message-&gt;text; }"
+msgstr "foreach ($messages as $message) { echo $message->text; }"
+
+#. paragraph
+#, fuzzy
+msgid "The loop is over after so many quiet seconds; without <code>wait</code> it goes on. A message comes after <code>COMMIT</code>, and one that no one listens to is lost: keep the orders in a table, and only wake the worker by a message. A trigger can send it too: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+msgstr "Цикл завершается после указанного количества тихих секунд; без <code>wait</code> он продолжается. Сообщение приходит через <code>COMMIT</code>, и то, на которое никто не обращает внимания, теряется: храните заказы в таблице и будите работника только по сообщению. Триггер тоже может отправить его: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."

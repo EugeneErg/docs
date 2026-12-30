@@ -87,6 +87,20 @@ public function handle(ServerRequestInterface $request): ResponseInterface
 
 An `<img>` does not send the token. So a page takes a closed photo by `fetch()` with it, and shows what has come by `URL.createObjectURL()`: see [`photos.ts`](https://github.com/EugeneErg/skeleton/blob/main/front/src/photos.ts) of the skeleton. With [a cookie](./sign-in#a-header-or-a-cookie) a plain `<img>` is enough.
 
+## Video
+
+A video is watched by parts: a browser asks for them by `Range`, and Safari plays nothing without them. `give()` answers that by itself. You only say that a video is to be shown and not saved:
+
+```php
+return $this->files->give($request, $video, FileResponses::VIDEOS);          // since uploads 1.1
+```
+
+- **A closed video wants [a cookie](./sign-in#a-header-or-a-cookie).** A `<video>` does not send the token, as an `<img>` does not. `fetch()` would bring the whole of it before the first second is seen.
+- **Let it come at all.** A file may have 20 MB, and an owner may have 200 MB waiting: `new UploadsModule(new Limits(size: 500 * 1024 * 1024, waitingSize: 1024 * 1024 * 1024))`.
+- **A file of any size takes no memory:** it is sent by pieces, a part and a whole one.
+- **A process of PHP is busy** while a piece goes to the browser. For a few who watch it is nothing; for many keep the videos where they are given without PHP.
+- **Nothing is converted.** What a phone has filmed is given as it is, and a browser may not know its codec.
+
 ## Smaller copies
 
 A phone takes photos of several megabytes, and a list of them is too heavy. `SmallerCopies` gives a copy that fits into a square:
@@ -139,5 +153,4 @@ $module->share(Bytes::class);
 
 ## What there is not
 
-- **Parts of a file** by `Range`: Safari does not play a video without them.
 - **A way past PHP**, straight into a cloud: every byte goes by your server. It is enough for photos, and is heavy for long videos.

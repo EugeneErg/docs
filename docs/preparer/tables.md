@@ -54,7 +54,7 @@ $users->emial;
 Table "users" has no column "emial".
 ```
 
-A name with a word of PHP or another character in it is read as `$t->get…('group-id')`: `getInteger()`, `getNumeric()`, `getString()`, `getBoolean()`, `getDateTime()`.
+A name with a word of PHP or another character in it is read as `$t->get…('group-id')`: `getInteger()`, `getNumeric()`, `getString()`, `getBoolean()`, `getDateTime()`, `getTime()`.
 
 ## Types
 
@@ -66,6 +66,7 @@ A name with a word of PHP or another character in it is read as `$t->get…('gro
 | `varchar(100)`, `char(2)`, `text()`; `uuid()` | `string` |
 | `boolean()` | `bool` |
 | `date()`, `timestamp()`, `timestampTz()` | `DateTimeImmutable` |
+| `time()` | `string`, `'10:30:00'`; in a query a [time of day](./functions#times-of-day) |
 | `enum(['new', 'paid'])` | `string` |
 | `json()` | `string`; in a query a value with [paths and parts](./values#json) |
 | `array(Column::integer())` | `list<int>` |

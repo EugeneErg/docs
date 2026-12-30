@@ -1,7 +1,7 @@
 # The sync standard
 
-::: warning Draft
-It becomes final together with the version 1.0 of [eugene-erg/sync](https://github.com/EugeneErg/sync) and of its client.
+::: info Version 1
+Only a new version of the protocol may break what is here. [eugene-erg/sync](https://github.com/EugeneErg/sync) is the server of it for PHP, and [sync-js](https://github.com/EugeneErg/sync-js) the client.
 :::
 
 How a front and a server keep the same data. The front chooses what it needs, gets only what has changed, and loses no action of a user made without a connection.

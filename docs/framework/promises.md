@@ -34,4 +34,4 @@ Instantiation of internal class EugeneErg\Framework\Jobs\JobTables.
 
 ## What the libraries promise
 
-The framework gives you their classes as they are: `ForEveryone` of the router, `Read` of sync, `Connection` of preparer. Each library has a version of its own, and while it is below 1.0, its minor version may change them.
+The framework gives you their classes as they are: `ForEveryone` of the router, `Read` of sync, `Connection` of preparer. Each library has a version of its own, and while it is below 1.0, its minor version may change them. The router, jobs, uploads, sessions and sync with its client have come to 1.0.

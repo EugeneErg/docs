@@ -11,46 +11,6 @@ msgstr ""
 msgid "Signing in"
 msgstr "サインイン"
 
-#. paragraph
-#, fuzzy
-msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
-msgstr "<code>SignInModule</code> は、データベースに <a href=\"/auths/\">Auths</a> とセッションが記憶すべき内容を保持します。コードの送信方法、登録可能なユーザー、ページの見た目は、お客様の管理下にあります。"
-
-#. paragraph
-#, fuzzy
-msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
-msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">スケルトン</a> にはこれらすべてが含まれています。モジュールは <code>src/SignIn</code>、フォームは <code>front</code> にあります。そこから始めるか、以下で作り方をお読みください。"
-
-#. heading
-#, fuzzy
-msgid "A code by email"
-msgstr "メールによるコード"
-
-#. paragraph
-#, fuzzy
-msgid "A module binds the ways to sign in that it has. This one sends a code:"
-msgstr "モジュールは、保持するサインイン方法を結びつけます。このモジュールはコードを送信します："
-
-#. paragraph
-#, fuzzy
-msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
-msgstr "<code>CODE_SECRET</code> は 32 バイト以上のランダムなバイト列である必要があります。最初のアドレスがコードを送信し、メールアドレスを知っていても知らなくても同じことを伝えます："
-
-#. paragraph
-#, fuzzy
-msgid "The second one checks it, and starts a session:"
-msgstr "2 番目のアドレスがコードを確認し、セッションを開始します："
-
-#. paragraph
-#, fuzzy
-msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
-msgstr "<code>Identities</code> と <code>Sessions</code> はコンストラクタで受け取られ、モジュールではそれらについて何も述べられません。他の方法も同じ行で終わります：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">ボット</a>、<a href=\"/auths/passwords\">パスワード</a>。"
-
-#. paragraph
-#, fuzzy
-msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
-msgstr "フロントエンドはすべてのリクエストにトークンを返します。<code>Authorization: Bearer …</code>。"
-
 #. heading
 #, fuzzy
 msgid "Who asks"
@@ -81,11 +41,6 @@ msgstr "アドレスはトークンを 1 か所で探し、そのアクセスが
 msgid "<code>Authorization: Bearer …</code>, for any client"
 msgstr "<code>Authorization: Bearer …</code>、すべてのクライアント向け"
 
-#. table cell
-#, fuzzy
-msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
-msgstr "ページのスクリプトが見ることのないクッキー。アクセスを許可するアドレスがこれを書き込みます：<code>$this-&gt;cookie-&gt;write($response, $started)</code>、<code>SessionCookie $cookie</code> を使用"
-
 #. paragraph
 #, fuzzy
 msgid "Sync has one place too, the header. For the cookie bind and share <code>TokenSource</code>:"
@@ -115,3 +70,164 @@ msgstr "<b>トランザクションの外でコードまたはパスワードを
 #, fuzzy
 msgid "<b><code>php console sign-in:forget</code></b> every day removes old codes, attempts and sessions."
 msgstr "<b><code>php console sign-in:forget</code></b> は毎日、古いコード、試行回数、セッションを削除します。"
+
+#. paragraph
+#, fuzzy
+msgid "A code goes to an address, and whoever enters it is let in; a new address is a new user."
+msgstr "コードはアドレスに送られ、それを入力した者が入室を許可されます。新しいアドレスは新しいユーザーです。"
+
+#. table cell
+#, fuzzy
+msgid "sends a code to the <code>address</code>, answers by its <code>id</code>. It never says whether it knows the address"
+msgstr "<code>address</code>にコードを送信し、その<code>id</code>で応答します。アドレスを知っているかどうかは決して明かしません。"
+
+#. table cell
+#, fuzzy
+msgid "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+msgstr "takes the <code>id</code> and the <code>code</code>, answers by the <code>user</code> and his <code>token</code>"
+
+#. table cell
+#, fuzzy
+msgid "ends the session of the token"
+msgstr "ends the session of the token"
+
+#. paragraph
+#, fuzzy
+msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>. The forms for it are in <code>front</code> of <a href=\"https://github.com/EugeneErg/skeleton\">the skeleton</a>."
+msgstr "フロントはすべてのリクエストにトークンを返します。<code>Authorization: Bearer …</code>。そのフォームは<a href=\"https://github.com/EugeneErg/skeleton\">スケルトン</a>の<code>front</code>にあります。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY=log</code> writes the codes to the log of the server, so that you need no mail while you make the site. It has no default: nobody publishes such a site by an accident."
+msgstr "<code>CODES_BY=log</code>はコードをサーバーのログに書き込むため、サイト構築中にメールは不要です。デフォルトはなく、誤ってそのようなサイトを公開することはありません。"
+
+#. heading
+#, fuzzy
+msgid "Users of your own"
+msgstr "独自のユーザー"
+
+#. paragraph
+#, fuzzy
+msgid "By default there is no table of users: an id is made up, and everybody is let in. When you have one, tell the module of it:"
+msgstr "デフォルトではユーザーテーブルはなく、IDは生成され、誰でも入室できます。テーブルがある場合は、モジュールに伝えてください："
+
+#. list item
+#, fuzzy
+msgid "<b><code>register()</code> is in one transaction</b> with writing down whose the address is. When something breaks, there is neither the user nor his address. When one new person signs in twice at the same moment, there is one user."
+msgstr "<b><code>register()</code>はトランザクション内で</b>、アドレスの所有者を記録します。何か問題が発生した場合、ユーザーもアドレスも作成されません。同一の新規ユーザーが同時に2回サインインした場合、ユーザーは1人だけ作成されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>It may return <code>null</code></b>, and then strangers are not registered: they get 403, after they have proved that the address is theirs."
+msgstr "<b><code>null</code>を返す場合</b>、見知らぬ人は登録されません。アドレスの所有者であることを証明した後、403エラーが返されます。"
+
+#. list item
+#, fuzzy
+msgid "<b>When you block somebody</b>, end his sessions too: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code> is asked only at the entrance."
+msgstr "<b>ユーザーをブロックしたとき、そのセッションも終了させる: <code>$this-&gt;sessions-&gt;endAll($user)</code>. <code>mayEnter()</code>は入場時のみ尋ねられます。</b>"
+
+#. heading
+#, fuzzy
+msgid "Another way for the code"
+msgstr "コードの別の方法"
+
+#. paragraph
+#, fuzzy
+msgid "A service of letters, an SMS or a messenger is a <code>CodeSenderInterface</code>:"
+msgstr "メールサービス、SMS、またはメッセンジャーは<code>CodeSenderInterface</code>です："
+
+#. paragraph
+#, fuzzy
+msgid "<code>CODES_BY</code> is not asked for then. What else may be yours:"
+msgstr "<code>CODES_BY</code>はその時点で問い合わされません。その他に独自に設定できるもの："
+
+#. table cell
+#, fuzzy
+msgid "By default"
+msgstr "By default"
+
+#. table cell
+#, fuzzy
+msgid "emails, in small letters. It gives one form to an address however it is written, for by it a user is found. Bind it, there is no need to share"
+msgstr "メール（小文字）。アドレスの表記に関わらず同一の形式を提供し、それによってユーザーを特定します。バインドしてください。共有する必要はありません。"
+
+#. table cell
+#, fuzzy
+msgid "6 digits for 5 minutes, 5 attempts, 5 codes an hour to one address. Bind and share: <code>['digits' =&gt; 8]</code>"
+msgstr "5分間で6桁、5回の試行、1時間に1アドレスあたり5コード。バインドと共有: <code>['digits' =&gt; 8]</code>"
+
+#. table cell
+#, fuzzy
+msgid "the kind of the addresses, <code>email</code>"
+msgstr "アドレスの種類、<code>email</code>"
+
+#. table cell
+#, fuzzy
+msgid "the paths"
+msgstr "パス"
+
+#. paragraph
+#, fuzzy
+msgid "The limits are for an address. How many one computer may ask for is limited by the web server, <code>limit_req</code> of nginx."
+msgstr "制限はアドレス単位です。1台のコンピュータがリクエストできる回数はWebサーバー（nginxの<code>limit_req</code>など）によって制限されます。"
+
+#. heading
+#, fuzzy
+msgid "By Google, a bot or a password"
+msgstr "Google、ボット、またはパスワードによる認証"
+
+#. paragraph
+#, fuzzy
+msgid "A route of your own ends with the same lines, whatever the proof is:"
+msgstr "独自のルートは、証明方法に関わらず同じ行で終了します："
+
+#. paragraph
+#, fuzzy
+msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and <code>SignInModule</code> is enough for them. How a proof is got: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+msgstr "<code>Identities</code>と<code>Sessions</code>はコンストラクタで取得され、<code>SignInModule</code>で十分です。証明の取得方法：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">ボット</a>、<a href=\"/auths/passwords\">パスワード</a>。"
+
+#. table cell
+#, fuzzy
+msgid "a cookie that the scripts of a page do not see. <code>new SignInByCodeModule(isByCookie: true)</code> writes it, and a route of your own by <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+msgstr "ページのスクリプトからは見えないクッキー。<code>new SignInByCodeModule(isByCookie: true)</code>が書き込み、<code>$this-&gt;cookie-&gt;write($response, $started)</code>による独自のルートで、<code>SessionCookie $cookie</code>を使用します。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>POST /sign-out</code> does it. In a handler of yours:"
+msgstr "<code>POST /sign-out</code>で実行します。独自のハンドラでは："
+
+#, fuzzy
+#~ msgid "<code>SignInModule</code> keeps in your database what <a href=\"/auths/\">Auths</a> and sessions have to remember. How a code is sent, who may register and what the pages look like stays yours."
+#~ msgstr "<code>SignInModule</code> は、データベースに <a href=\"/auths/\">Auths</a> とセッションが記憶すべき内容を保持します。コードの送信方法、登録可能なユーザー、ページの見た目は、お客様の管理下にあります。"
+
+#, fuzzy
+#~ msgid "<a href=\"https://github.com/EugeneErg/skeleton\">The skeleton</a> has all this: the module is <code>src/SignIn</code>, and the forms are in <code>front</code>. Take it from there, or read below how it is made."
+#~ msgstr "<a href=\"https://github.com/EugeneErg/skeleton\">スケルトン</a> にはこれらすべてが含まれています。モジュールは <code>src/SignIn</code>、フォームは <code>front</code> にあります。そこから始めるか、以下で作り方をお読みください。"
+
+#, fuzzy
+#~ msgid "A code by email"
+#~ msgstr "メールによるコード"
+
+#, fuzzy
+#~ msgid "A module binds the ways to sign in that it has. This one sends a code:"
+#~ msgstr "モジュールは、保持するサインイン方法を結びつけます。このモジュールはコードを送信します："
+
+#, fuzzy
+#~ msgid "<code>CODE_SECRET</code> is at least 32 random bytes. The first address sends the code, and says the same whether it knows the email or not:"
+#~ msgstr "<code>CODE_SECRET</code> は 32 バイト以上のランダムなバイト列である必要があります。最初のアドレスがコードを送信し、メールアドレスを知っていても知らなくても同じことを伝えます："
+
+#, fuzzy
+#~ msgid "The second one checks it, and starts a session:"
+#~ msgstr "2 番目のアドレスがコードを確認し、セッションを開始します："
+
+#, fuzzy
+#~ msgid "<code>Identities</code> and <code>Sessions</code> are taken in the constructor, and nothing is said about them in the module. The other ways end with the same lines: <a href=\"/auths/oauth\">OAuth</a>, <a href=\"/auths/bots\">a bot</a>, <a href=\"/auths/passwords\">a password</a>."
+#~ msgstr "<code>Identities</code> と <code>Sessions</code> はコンストラクタで受け取られ、モジュールではそれらについて何も述べられません。他の方法も同じ行で終わります：<a href=\"/auths/oauth\">OAuth</a>、<a href=\"/auths/bots\">ボット</a>、<a href=\"/auths/passwords\">パスワード</a>。"
+
+#, fuzzy
+#~ msgid "The front sends the token back with every request, <code>Authorization: Bearer …</code>."
+#~ msgstr "フロントエンドはすべてのリクエストにトークンを返します。<code>Authorization: Bearer …</code>。"
+
+#, fuzzy
+#~ msgid "a cookie that the scripts of a page do not see. The address that lets in writes it: <code>$this-&gt;cookie-&gt;write($response, $started)</code>, with <code>SessionCookie $cookie</code>"
+#~ msgstr "ページのスクリプトが見ることのないクッキー。アクセスを許可するアドレスがこれを書き込みます：<code>$this-&gt;cookie-&gt;write($response, $started)</code>、<code>SessionCookie $cookie</code> を使用"

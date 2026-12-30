@@ -13,7 +13,7 @@ final class TasksModule implements Module
         $module->share(Tasks::class);
         $module->sync(TaskSync::class);
         $module->route('GET', '/rates', ShowRates::class, new ForEveryone());
-        $module->command(ForgetTasks::class);
+        $module->commands(ForgetTasks::class);
         $module->jobs(ForgetOldTasks::class);
         $module->migrations(CreateTasks::class);
     }

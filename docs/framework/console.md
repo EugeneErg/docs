@@ -22,7 +22,7 @@ final readonly class ForgetArguments
 ```
 
 ```php
-$module->command(ForgetTasks::class);
+$module->commands(ForgetTasks::class);
 ```
 
 ```bash

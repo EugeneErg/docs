@@ -36,6 +36,35 @@ A translation that cannot be a Laravel line (a provider put `|` into it) is left
 
 The same commands exist for Symfony (`bin/console icu-i18n:sync`), CodeIgniter (`php spark icu-i18n:sync`), Yii (`./yii icu-i18n:sync`) and WordPress (`wp icu-i18n sync`). The free Google endpoint refuses addresses it takes for a data centre, CI runners among them: there, put another provider first.
 
+## Unused and missing keys of a Laravel app
+
+`i18n:sync` works with the files of `lang/`, not with your code: a key no view uses is translated, and paid for, like any other, and a key that is used but not in `lang/` is not translated at all. A linter compares the two; [`fidum/laravel-translation-linter`](https://github.com/fidum/laravel-translation-linter) reads both `lang/*.php` and `lang/*.json`:
+
+```bash
+composer require --dev fidum/laravel-translation-linter
+php artisan translation:missing   # used in the code, not in lang/
+php artisan translation:unused    # in lang/, not found in the code
+```
+
+It checks `en`; another source language is `locales` in its configuration (`php artisan vendor:publish --tag=translation-linter-config`).
+
+**Look before you delete.** A linter does not see a key made at run time: for `__("shop.status.$status")` it calls `shop.status.new` unused, and `shop.status.$status` missing. Delete what is really unused and add what is really missing, in the source language, and only then have the rest remembered, in files to commit:
+
+```bash
+php artisan translation:unused --generate-baseline
+php artisan translation:missing --generate-baseline
+```
+
+The other languages need no work: the next `i18n:sync` does the same there. A key the source no longer has is removed, a new one is translated.
+
+In CI the linter goes first, so a forgotten key stops the job before a provider is asked:
+
+```bash
+php artisan translation:missing && php artisan translation:unused && php artisan i18n:sync
+```
+
+[`zeerats/laravel-lang-lint`](https://packagist.org/packages/zeerats/laravel-lang-lint) can delete the keys itself: `lang:unused --prune --locale=en`. It checks PHP files only, and writes the file anew, without its comments. Name the keys made at run time in `assume_used` of its configuration first, or it deletes them.
+
 ## A folder of files without a framework
 
 ```php

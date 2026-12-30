@@ -65,6 +65,9 @@ php artisan i18n:sync --retranslate=checkout       # translate the messages with
   left out of its file (Laravel shows the source language for it), the rest is written, and the command lists it as
   `Not written: key of file — reason` and exits with 1, so CI sees it. Write it into the file by hand: the next run keeps it.
 
+Keys your code no longer uses are translated as well, for the command does not read the code: find them with a linter, see
+[Unused and missing keys](/icu-i18n/recipes#unused-and-missing-keys-of-a-laravel-app).
+
 One text may need two translations: "Open" of a menu and "Open" of an order. Say what a message is about by its Laravel
 key, `*` for any part of it, in `config/icu-i18n.php`:
 

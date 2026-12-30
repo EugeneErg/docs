@@ -29,7 +29,7 @@ The platforms are made for teams of translators; this library is for a developer
 ## When to pick something else
 
 - **A team of professional translators works on the texts**, with roles, discussion and screenshots: Crowdin, Lokalise or Phrase, or Weblate on your own server.
-- **Only Laravel, only a language model, and nothing to keep in a database**: one of the Laravel AI translators such as kargnas/laravel-ai-translator. It also finds the keys your code no longer uses, which this library does not.
+- **Only Laravel, only a language model, and nothing to keep in a database**: one of the Laravel AI translators such as kargnas/laravel-ai-translator. It also finds the keys your code no longer uses; this library leaves that to a linter, see [the recipe](/icu-i18n/recipes#unused-and-missing-keys-of-a-laravel-app).
 - **Texts of a web or mobile application beside the PHP one**, in formats this library does not have (Flutter, subtitles, HTML), and a service in between is fine: the Lingo.dev CLI.
 - **A WordPress site whose owner translates in the admin**, suggestion by suggestion: Loco Translate with a DeepL, Google or Microsoft key.
 - **Content, not interface texts** — posts, pages, products: a multilingual content plugin or service; this library translates messages and language files.

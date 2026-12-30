@@ -35,7 +35,7 @@ $module->migrations(CreateTasks::class);
 
 ## When not to use it
 
-- **You need a stable version today.** Nothing is promised before 1.0: a minor version may change what is public. Take Laravel or Symfony.
+- **You need a stable version today.** Before 1.0 a minor version may change [what is promised](./promises). Take Laravel or Symfony.
 - **The pages are made on the server.** There are no templates, forms or assets here: the back is an API. Laravel with Blade or Livewire and Symfony with Twig are made for that.
 - **You count on ready packages for everything:** payments, an administrator's panel, mail. Laravel and Symfony have them; here you join a library yourself.
 - **Neither PostgreSQL nor MySQL.** The ready modules keep their data in these two only.

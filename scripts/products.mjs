@@ -399,6 +399,7 @@ export const products = [
       { text: 'Around it', items: [
         { link: 'testing', text: 'Testing' },
         { link: 'deploying', text: 'On the server' },
+        { link: 'promises', text: 'What is promised' },
       ] },
     ],
     extras: [{ link: 'https://github.com/EugeneErg/skeleton', text: 'The skeleton' }],

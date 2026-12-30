@@ -19,6 +19,7 @@ One query is for both PostgreSQL and MySQL, and the point is not that it runs in
 | January 31 + 1 month | February 28 | February 28 | an error, as in the standard |
 | `UPDATE t SET a = b, b = a` | exchanges them | both become `b` | exchanges them |
 | `INTERSECT`, `EXCEPT` with NULLs, inside a query | right | rows that are not there, a fault of MySQL 8.0 | right |
+| `LEFT JOIN b ON b.id = a.id AND EXISTS (…)` | right | joins rows the condition is false for, a fault of MySQL 8.0 | right |
 | `GROUP_CONCAT` of a long text | — | cut at 1024 bytes | whole |
 | a number of a JSON text, `1.50` | 1.50 | 1.5 | 1.50 |
 

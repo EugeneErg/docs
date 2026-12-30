@@ -141,7 +141,7 @@ A field is one of three, and that tells how it is selected:
 - `result` — what it returns; without it, nothing.
 - `anyVersion` — suits any version, so nothing is compared.
 - `replaceable` — a later one may take its place in the queue.
-- `rejects` — *a proposal.* The reasons of the project, by code, with what each means. Those of [the protocol](./commands#the-reasons) are not written.
+- `rejects` — the reasons of the project, by code, with what each means. Those of [the protocol](./commands#the-reasons) are not written.
 
 ### Checked twice
 
@@ -172,4 +172,4 @@ The old is removed in three steps: add the new, mark the old `deprecated`, remov
 
 The file `sync.schema.json` is kept in the repository beside the code. CI makes it again and compares: it must not be behind the code, and a change that breaks a front must be made on purpose.
 
-It names fields and commands that are not for everybody, so `GET /schema` gives it in development only, unless the project says otherwise.
+It names fields and commands that are not for everybody, so do not give it out by an address that is open to all.

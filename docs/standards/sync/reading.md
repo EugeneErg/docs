@@ -50,7 +50,6 @@ The answer has `end`, the cursor of the last record given, and `more`: whether t
 ```json
 {
   "outcomes": [{ "seq": 18, "status": "done", "ids": { "tmp_9fQ…": "57" }, "result": null, "topics": ["k3f9"] }],
-  "own": "c8x2",
   "reads": {
     "p1": {
       "kind": "full",
@@ -143,7 +142,6 @@ How a command has ended is read as any other data, of the same moment as the res
 - `since` is the number of the last command the client knows of; `waiting` are the numbers up to it whose outcome is not known yet.
 - `outcomes` are the finished commands after `since`, and those of `waiting` that have finished. One that is not there is still at work, or has not come.
 - `reads` may be empty: then only the outcomes are asked for.
-- `own` is the topic of this client: a [signal](./signals) comes by it when its command has ended.
 - A server that does no commands answers `"outcomes": null`; to a guest, or without `client`, the list is empty.
 
 ## An error of a portion

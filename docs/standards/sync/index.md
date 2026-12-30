@@ -1,7 +1,7 @@
 # The sync standard
 
 ::: warning Draft
-It is made from the [specification](https://github.com/EugeneErg/sync/blob/main/docs/specification.md) of eugene-erg/sync. What is only a proposal, or is not done by that server yet, is listed [below](#where-it-stands).
+It becomes final together with the version 1.0 of [eugene-erg/sync](https://github.com/EugeneErg/sync) and of its client.
 :::
 
 How a front and a server keep the same data. The front chooses what it needs, gets only what has changed, and loses no action of a user made without a connection.
@@ -45,12 +45,10 @@ JSON in UTF-8 over HTTPS, under one root, `/sync` by default:
 | `POST /read` | one or many reads |
 | `POST /commands` | sends commands |
 | `/files` | uploads files, by the protocol [tus 1.0.0](https://tus.io/protocols/resumable-upload) |
-| `GET /schema` | [the schema](./schema); in development only, unless the project says otherwise |
 
 | Header | |
 |---|---|
 | `Sync-Protocol` | the version, `1`. Required: without it a request is refused before its body is read. A form of another site cannot send it, so it guards a sign-in by a cookie too |
-| `Sync-Schema` | the hash of the schema the client is built with |
 
 Who asks, the project finds out by its own means. Answers go with `Cache-Control: no-store`.
 
@@ -58,9 +56,23 @@ Who asks, the project finds out by its own means. Answers go with `Cache-Control
 - **An exact fraction, and an integer beyond 2^53**, go as a string.
 - **A moment** is ISO 8601 in UTC, a day is `2026-12-24`.
 - **`null`** is "there is no value"; a field that is not there was not asked for.
-- **An unknown field** of the protocol is passed over by whoever gets it.
 
 The version grows only when something breaks. A server supports the present one and the one before.
+
+## What is not known
+
+A client stays on a device for long, and the server is changed meanwhile. So something new may come within one version, and it must do no harm:
+
+| What is new | What it is for a client |
+|---|---|
+| a field | passed over; so does a server with a field of a client |
+| a `status` of an outcome | the command is still at work. It is not taken back, and is asked about again |
+| a `kind` of an answer | an error of this portion. What was there before stays, and the others are not hindered |
+| a `code` of a rejection, or of an error of a portion | the same as any other: it is told to the user with its `detail` |
+| a `code` in `failed` | the command goes again after a pause |
+| a `code` of an error of a whole request | the HTTP status tells what to do |
+
+So a server may use a new status or a new kind only where an old client does well with that.
 
 ## Errors of a whole request
 
@@ -70,19 +82,11 @@ The version grows only when something breaks. A server supports the present one 
 |---|---|---|
 | 400 | `malformed`, `protocol_missing`, `protocol_unsupported` | does not repeat a read. Splits a pack of commands until the wrong one is found; at the last two, stops: a new version of the front is needed |
 | 401 | `unauthenticated` | stops the queue until the user signs in |
-| 403 | `forbidden` | stops the queue, the commands stay |
+| 403 | – | stops the queue, the commands stay |
 | 413 | `too_large` | splits the pack |
-| 429, 503 | `slow_down` | waits for `Retry-After` |
+| 429, 503 | – | waits for `Retry-After` |
 | other 5xx, a lost connection | – | repeats after a growing pause |
 
 ## The tests
 
-The [stories](https://github.com/EugeneErg/sync/tree/main/protocol): a request, the answer, how many times the project was called. One set for servers and clients in any language.
-
-## Where it stands
-
-**Proposals**, not agreed yet:
-
-- [the reasons of a rejection](./schema#commands) in the schema.
-
-**The PHP server does not do yet**: the topic `own` in an answer, `Sync-Schema` and `GET /schema` (the file is made), and the codes `forbidden` and `slow_down`.
+The [stories](https://github.com/EugeneErg/sync/tree/main/protocol): a request, the answer, how many times the project was called. One set for servers and clients in any language. Those of `client/` are of [what is not known](#what-is-not-known).

@@ -135,6 +135,24 @@ ORDER BY "t1"."id"
 
 `LATERAL` was not asked for: the compiler sees that the subquery reads the user next to it.
 
+### The total of a group in another query
+
+What is counted for a group is read by the queries beside it as any column is. Whose largest order is paid:
+
+```php
+$query = Sql::select("
+    SELECT o.user_id, x.max(o.total) AS largest
+    FROM (FROM {$orders} o GROUP BY o.user_id) x
+    WHERE EXISTS (FROM {$orders} p WHERE p.user_id = o.user_id AND p.total = x.max(o.total) AND p.status = 'paid')
+    ORDER BY o.user_id
+");
+```
+```json
+[
+  {"user_id":1,"largest":"100.00"}
+]
+```
+
 ### Is there any
 
 ```php

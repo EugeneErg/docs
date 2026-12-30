@@ -7,7 +7,8 @@
 //   guide         groups of topic pages                  (the product's own)
 //   Practice      recipes, then the product's extras     (recipes fixed, extras optional)
 //   Packages      packages/ — one page per package, built from its readme; `guide` is the guide page that tells
-//                 what the package is for, linked from its page
+//                 what the package is for, linked from its page; `reference` are the pages of docs/ in the repository
+//                 of a package whose readme does not hold everything, each a page beside the readme
 export const owner = 'EugeneErg';
 
 export const products = [
@@ -120,7 +121,17 @@ export const products = [
     extras: [],
     packages: [
       { title: 'Core', packages: [
-        { slug: 'translator', repo: 'icu-i18n-translator', name: 'eugene-erg/icu-i18n-translator', summary: 'The translator: ICU messages, translation memory, files, providers.' },
+        { slug: 'translator', repo: 'icu-i18n-translator', name: 'eugene-erg/icu-i18n-translator', summary: 'The translator: ICU messages, translation memory, files, providers.', reference: [
+          { page: 'files', text: 'Files' },
+          { page: 'messages', text: 'Texts and messages from code' },
+          { page: 'review', text: 'Reviewing and editing' },
+          { page: 'providers', text: 'Providers' },
+          { page: 'formats', text: 'File formats' },
+          { page: 'storage', text: 'Storage' },
+          { page: 'exceptions', text: 'Exceptions' },
+          { page: 'upgrading', text: 'Upgrading' },
+          { page: 'architecture', text: 'Architecture' },
+        ] },
       ] },
       { title: 'File formats', packages: [
         { slug: 'json', guide: 'formats', repo: 'json-formatter-icu-i18n-translator', name: 'eugene-erg/json-formatter-icu-i18n-translator', summary: 'JSON: FormatJS, i18next, vue-i18n, Laravel lang/*.json.' },
@@ -450,3 +461,5 @@ export const foundation = 'eugene-erg/peg-parser';
 
 export const product = (slug) => products.find((p) => p.slug === slug);
 export const packagesOf = (p) => p.packages.flatMap((group) => group.packages);
+// the pages of docs/ of a package, `slug` the name of the page in packages/
+export const referenceOf = (pkg) => (pkg.reference ?? []).map(({ page, text }) => ({ page, text, slug: `${pkg.slug}-${page}` }));

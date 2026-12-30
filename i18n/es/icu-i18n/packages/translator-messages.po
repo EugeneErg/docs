@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Translate plain text"
+msgstr "Traducir texto plano"
+
+#. heading
+#, fuzzy
+msgid "Translate ICU plural"
+msgstr "Traducir plural de ICU"
+
+#. paragraph
+#, fuzzy
+msgid "What happens internally:"
+msgstr "Qué ocurre internamente:"
+
+#. list item
+#, fuzzy
+msgid "Parser produces selector <code>{count, plural, one {0} other {1}}</code> and variants <code>{count} item</code>, <code>{count} items</code>"
+msgstr "El analizador produce el selector <code>{count, plural, one {0} other {1}}</code> y las variantes <code>{count} item</code>, <code>{count} items</code>"
+
+#. list item
+#, fuzzy
+msgid "Each variant is translated independently — the <code>{count}</code> variable placeholder is protected from the API"
+msgstr "Cada variante se traduce de forma independiente: el marcador de variable <code>{count}</code> está protegido de la API"
+
+#. list item
+#, fuzzy
+msgid "Results are cached in DB — the next call for the same pattern+locale costs zero API calls"
+msgstr "Los resultados se almacenan en caché en la BD: la siguiente llamada para el mismo patrón+idioma cuesta cero llamadas a la API"
+
+#. list item
+#, fuzzy
+msgid "The ICU pattern is reconstructed from translated variants and formatted with <code>count = 5</code>"
+msgstr "El patrón ICU se reconstruye a partir de las variantes traducidas y se formatea con <code>count = 5</code>"
+
+#. list item
+#, fuzzy
+msgid "Numbers keep the format of the language: <code>#</code> is stored as <code>{count, number}</code>, so <code>1000</code> prints as <code>1,000</code> / <code>1 000</code>"
+msgstr "Los números conservan el formato del idioma: <code>#</code> se almacena como <code>{count, number}</code>, por lo que <code>1000</code> se imprime como <code>1,000</code> / <code>1 000</code>"
+
+#. list item
+#, fuzzy
+msgid "Asking for the language of the message itself (<code>'en'</code> here) only registers the message and formats it — no provider is called"
+msgstr "Solicitar el idioma del mensaje mismo (<code>'en'</code> aquí) solo registra el mensaje y lo formatea: no se llama a ningún proveedor"
+
+#. heading
+#, fuzzy
+msgid "Plural forms of the target language"
+msgstr "Formas plurales del idioma de destino"
+
+#. paragraph
+#, fuzzy
+msgid "Languages have different plural categories: English has <code>one</code>/<code>other</code>, Russian <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabic six of them. Every form of the target language gets its own <b>slot</b>, and a form the message has not is machine translated with a number of that form: for Russian <code>few</code> the provider gets \"2 posts\", not \"{0} posts\", declines it as Russian declines 2, and the 2 in the answer becomes the plural's number again:"
+msgstr "Los idiomas tienen diferentes categorías de plural: inglés tiene <code>one</code>/<code>other</code>, ruso <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, árabe seis de ellas. Cada forma del idioma de destino tiene su propia <b>ranura</b>, y una forma que el mensaje no tiene se traduce automáticamente con un número de esa forma: para ruso <code>few</code> el proveedor recibe \"2 posts\", no \"{0} posts\", lo declina como el ruso declina 2, y el 2 en la respuesta vuelve a ser el número del plural:"
+
+#. list item
+#, fuzzy
+msgid "The number sent is a CLDR sample of the form (php-intl): an integer the text does not hold already, and not 0 or 1, which providers often write as words. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> and <code>#</code> under an offset are replaced; a number with a style (<code>{count, number, percent}</code>) is not."
+msgstr "El número enviado es un ejemplo CLDR de la forma (php-intl): un entero que el texto no contiene ya, y no 0 ni 1, que los proveedores suelen escribir como palabras. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> y <code>#</code> bajo un offset se reemplazan; un número con un estilo (<code>{count, number, percent}</code>) no."
+
+#. list item
+#, fuzzy
+msgid "A translation is taken only if each number comes back exactly as many times as it was sent, as digits (\"два поста\" or \"12 постов\" for \"2 posts\" are not). Otherwise, and when the variant does not show the number at all (<code>one {a post}</code>), the slot stays <b>empty</b>: it uses the translation of the variant it would fall into (<code>other</code> here), as a human would have to write it. <code>needsReview</code> marks such slots; <code>inheritedFrom</code> says from which key."
+msgstr "Una traducción se toma solo si cada número regresa exactamente tantas veces como se envió, como dígitos (\"два поста\" o \"12 постов\" para \"2 posts\" no lo son). De lo contrario, y cuando la variante no muestra el número en absoluto (<code>one {a post}</code>), la ranura se queda <b>vacía</b>: usa la traducción de la variante en la que caería (<code>other</code> aquí), como un humano tendría que escribirlo. <code>needsReview</code> marca esas ranuras; <code>inheritedFrom</code> dice de qué clave."
+
+#. list item
+#, fuzzy
+msgid "English <code>one</code> is the number 1 alone, so it is often written without the number: <code>one {One post} other {# posts}</code>. Russian <code>one</code> is 1, 21, 31…, French 0 and 1: \"Один пост\" would be shown for 21. When the form has more numbers in the target language and <code>other</code> shows the number, <code>one</code> is translated from it: the provider gets \"21 posts\", and the file has <code>one {# пост}</code>. A model's own <code>one {Этот пост}</code> is not taken for the form either, when there is a provider of texts to ask. For a text of 1 alone in every language write <code>=1 {One post}</code>: it stays exact. What a person wrote stays; <code>deleteMachineTranslations()</code> makes providers translate the older texts again."
+msgstr "Inglés <code>one</code> es el número 1 solo, por lo que a menudo se escribe sin el número: <code>one {One post} other {# posts}</code>. Ruso <code>one</code> es 1, 21, 31…, francés 0 y 1: \"Один пост\" se mostraría para 21. Cuando la forma tiene más números en el idioma de destino y <code>other</code> muestra el número, <code>one</code> se traduce a partir de él: el proveedor obtiene \"21 posts\", y el archivo tiene <code>one {# пост}</code>. Un <code>one {Этот пост}</code> propio de un modelo tampoco se toma para la forma, cuando hay un proveedor de textos al que preguntar. Para un texto de 1 solo en cada idioma escribe <code>=1 {One post}</code>: se mantiene exacto. Lo que escribió una persona se conserva; <code>deleteMachineTranslations()</code> hace que los proveedores traduzcan los textos antiguos de nuevo."
+
+#. list item
+#, fuzzy
+msgid "A form with the same text as <code>other</code> (Russian <code>many</code> is \"5 постов\" here) is not written into the file twice."
+msgstr "Una forma con el mismo texto que <code>other</code> (ruso <code>many</code> es \"5 постов\" aquí) no se escribe en el archivo dos veces."
+
+#. list item
+#, fuzzy
+msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one request with the variants, and asks again for forms that stayed empty."
+msgstr "<code>translateMessage()</code> traduce una forma una vez, la primera vez que se da formato a un número de ella; <code>getFile()</code> traduce las formas de todo el archivo en una solicitud con las variantes, y vuelve a pedir las formas que quedaron vacías."
+
+#. list item
+#, fuzzy
+msgid "A slot can be written by hand: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+msgstr "Un espacio puede escribirse a mano: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+
+#. list item
+#, fuzzy
+msgid "The forms come from CLDR rules of the target language (php-intl). Exact options (<code>=0</code>) that cover all numbers of a category make its slot unnecessary."
+msgstr "Las formas provienen de las reglas CLDR del idioma de destino (php-intl). Las opciones exactas (<code>=0</code>) que cubren todos los números de una categoría hacen innecesaria su ranura."
+
+#. list item
+#, fuzzy
+msgid "An empty slot is formatted exactly as the variant it falls into; this is checked by tests on several languages."
+msgstr "Una ranura vacía se formatea exactamente como la variante en la que cae; esto lo comprueban pruebas en varios idiomas."
+
+#. list item
+#, fuzzy
+msgid "A key with several plurals looks like <code>5@plural:n=few@plural:p=many</code>; an empty one falls back to the slot without some of its parts, then to the variant."
+msgstr "Una clave con varios plurales se ve como <code>5@plural:n=few@plural:p=many</code>; una vacía recurre a la ranura sin algunas de sus partes, y luego a la variante."
+
+#. list item
+#, fuzzy
+msgid "<code>setTranslate()</code> accepts only keys of the message and of the language (<code>UnknownTranslateKeyException</code> otherwise)."
+msgstr "<code>setTranslate()</code> acepta solo claves del mensaje y del idioma (<code>UnknownTranslateKeyException</code> de lo contrario)."
+
+#. list item
+#, fuzzy
+msgid "No database changes: slot keys are ordinary values of <code>group_translates.key</code>."
+msgstr "No hay cambios en la base de datos: las claves de ranura son valores ordinarios de <code>group_translates.key</code>."
+
+#. heading
+#, fuzzy
+msgid "Translate ICU select"
+msgstr "Traducir select de ICU"
+
+#. heading
+#, fuzzy
+msgid "Translate a string with formatting variables"
+msgstr "Traducir una cadena con variables de formato"
+
+#. heading
+#, fuzzy
+msgid "Locales"
+msgstr "Configuraciones regionales"
+
+#. paragraph
+#, fuzzy
+msgid "Locales are normalized with php-intl before use, so <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> and <code>EN-us</code> are one language (<code>en</code> / <code>en_US</code>, the ICU spelling; <code>zh-hant-tw</code> becomes <code>zh_Hant_TW</code>). An empty or malformed locale throws <code>InvalidLocaleException</code>. Data stored before this version under other spellings (<code>en-US</code>) has to be updated to the ICU spelling once, e.g. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
+msgstr "Las configuraciones regionales se normalizan con php-intl antes de usarlas, por lo que <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> y <code>EN-us</code> son un mismo idioma (<code>en</code> / <code>en_US</code>, la ortografía ICU; <code>zh-hant-tw</code> se convierte en <code>zh_Hant_TW</code>). Una configuración regional vacía o mal formada lanza <code>InvalidLocaleException</code>. Los datos almacenados antes de esta versión bajo otras ortografías (<code>en-US</code>) deben actualizarse a la ortografía ICU una vez, por ejemplo: <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."

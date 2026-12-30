@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "5.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "5.0 reads and writes the storage in lists, and has one way to ask a provider. Nothing changes for those who use <code>Translator</code> with ready packages: update them together. The tables stay as they are."
+msgstr "5.0 はストレージをリストで読み書きし、プロバイダーに問い合わせる方法を1つに統一しました。既存のパッケージで <code>Translator</code> を使用している方に変更はありません。それらを一緒に更新してください。テーブルはそのままです。"
+
+#. list item
+#, fuzzy
+msgid "<code>BatchTranslatorInterface</code> is gone: every request is a list of texts. <code>translateWithDetect()</code> is a request with <code>fromLocale</code> null."
+msgstr "<code>BatchTranslatorInterface</code> は削除されました。すべてのリクエストはテキストのリストです。<code>translateWithDetect()</code> は <code>fromLocale</code> が null のリクエストです。"
+
+#. list item
+#, fuzzy
+msgid "<code>PartialBatchException</code> is gone: return the failures in <code>TranslationResult</code>."
+msgstr "<code>PartialBatchException</code> は削除されました。失敗は <code>TranslationResult</code> に返してください。"
+
+#. list item
+#, fuzzy
+msgid "A text comes with its own context, note and keys. A request may have texts of several contexts."
+msgstr "テキストは独自のコンテキスト、注記、キーとともに提供されます。リクエストには複数のコンテキストのテキストを含めることができます。"
+
+#. list item
+#, fuzzy
+msgid "<code>new Translated($pattern, $locale)</code>: the arguments changed places, and the language is optional."
+msgstr "<code>new Translated($pattern, $locale)</code>: 引数の順序が変更され、言語はオプションです。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Repositories.</b>"
+msgstr "<b>リポジトリ。</b>"
+
+#. table cell
+#, fuzzy
+msgid "Was"
+msgstr "以前"
+
+#. table cell
+#, fuzzy
+msgid "Is"
+msgstr "現在"
+
+#. table cell
+#, fuzzy
+msgid "<code>findByPattern()</code> (any language), <code>findMany()</code>"
+msgstr "<code>findByPattern()</code>（任意の言語）、<code>findMany()</code>"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Entities\\GroupTranslate</code> holds the <code>Translate</code> itself instead of its id."
+msgstr "<code>Entities\\GroupTranslate</code> は、<code>Translate</code> 自体をその ID の代わりに保持します。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Behaviour.</b> The stored order of a file always follows the file. A text no provider translated is asked once in a call instead of twice."
+msgstr "<b>動作。</b> ファイルの保存順序は常にファイルに従います。プロバイダーが翻訳しなかったテキストは、1回の呼び出しで2回ではなく1回だけ問い合わせられます。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "4.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "4.0 lets a file say more about its messages than their text."
+msgstr "4.0 では、ファイルがメッセージのテキスト以上の情報を述べられるようになります。"
+
+#. list item
+#, fuzzy
+msgid "Leaves of <code>FilePathContainer</code> are <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) instead of <code>Types</code>: formats wrap what they parse in <code>new Message($types)</code> and read <code>$message-&gt;types</code> on export."
+msgstr "<code>FilePathContainer</code> の葉は <code>Types</code> の代わりに <code>DataTransferObjects\\Message</code>（<code>types</code>、<code>context</code>、<code>note</code>）です。形式は解析したものを <code>new Message($types)</code> でラップし、エクスポート時に <code>$message-&gt;types</code> を読み取ります。"
+
+#. list item
+#, fuzzy
+msgid "<code>Path</code> has <code>note</code>, and <code>WritePathRepositoryInterface::create()</code> takes <code>?string $note</code>: add a nullable text column <code>note</code> to the table of paths."
+msgstr "<code>Path</code> には <code>note</code> があり、<code>WritePathRepositoryInterface::create()</code> は <code>?string $note</code> を受け取ります。パスのテーブルに nullable なテキスト列 <code>note</code> を追加してください。"
+
+#. list item
+#, fuzzy
+msgid "A message whose file gives a context is stored under <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>. PO entries with <code>msgctxt</code> shared one translation per text before; after the upgrade they are translated apart, once."
+msgstr "ファイルがコンテキストを与えるメッセージは <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code> の下に保存されます。<code>msgctxt</code> を持つ PO エントリは以前はテキストごとに1つの翻訳を共有していましたが、アップグレード後は個別に、一度翻訳されます。"
+
+#. list item
+#, fuzzy
+msgid "<code>SourceMessage</code> has <code>note</code>: providers of whole messages get what the files explain (several notes of one message joined by new lines)."
+msgstr "<code>SourceMessage</code> には <code>note</code> があります。メッセージ全体のプロバイダは、ファイルが説明する内容（1つのメッセージの複数の注釈を改行で結合したもの）を取得します。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 3.x"
+msgstr "3.x へのアップグレード"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 changes how file formats work, so that a file can hold several languages (XLIFF, PO, String Catalogs) and a message syntax (Laravel, printf) is separate from the file structure."
+msgstr "3.0 ではファイル形式の仕組みが変更され、ファイルが複数の言語（XLIFF、PO、String Catalogs）を保持でき、メッセージ構文（Laravel、printf）がファイル構造から分離されます。"
+
+#. list item
+#, fuzzy
+msgid "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. A format of one language uses <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> and <code>$file-&gt;firstLocale()</code>."
+msgstr "<code>FormatterInterface</code>：<code>languages(): FileLanguages</code>、<code>parse(string $content, string $locale): TranslationFile</code>、<code>format(TranslationFile $file): string</code>。単一言語の形式は <code>TranslationFile::single($locale, $tree)</code>、<code>$file-&gt;first()</code>、<code>$file-&gt;firstLocale()</code> を使用します。"
+
+#. list item
+#, fuzzy
+msgid "Messages in <code>FilePathContainer</code> are always <code>Types</code>. A string leaf was taken as plain text, which made formats that returned ICU strings store <code>{0}</code> as text; now the type does not allow it. Parse messages with a <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> for ICU, <code>TextSyntax</code> for plain text)."
+msgstr "<code>FilePathContainer</code> のメッセージは常に <code>Types</code> です。文字列のリーフがプレーンテキストとして扱われ、ICU 文字列を返すフォーマットが <code>{0}</code> をテキストとして保存していました。現在、型ではこれを許可しません。メッセージは <code>MessageSyntaxInterface</code> でパースしてください（ICU には <code>IcuSyntax</code>、プレーンテキストには <code>TextSyntax</code>）。"
+
+#. list item
+#, fuzzy
+msgid "<code>addFile(..., asTranslation: true)</code> is <code>importTranslations($format, $name, $content, $locale)</code>."
+msgstr "<code>addFile(..., asTranslation: true)</code> は <code>importTranslations($format, $name, $content, $locale)</code> です。"
+
+#. list item
+#, fuzzy
+msgid "<code>getFile($format, $name, ...$locales)</code>: one locale as before; formats of all languages take several."
+msgstr "<code>getFile($format, $name, ...$locales)</code>: 従来どおり 1 つのロケール。すべての言語のフォーマットは複数を受け取ります。"
+
+#. list item
+#, fuzzy
+msgid "The in-memory repositories used by the tests are public in <code>EugeneErg\\IcuI18nTranslator\\Testing</code>, with <code>InMemoryTranslator</code> that wires them."
+msgstr "テストで使用されるインメモリリポジトリは <code>EugeneErg\\IcuI18nTranslator\\Testing</code> で公開されており、<code>InMemoryTranslator</code> でそれらを接続しています。"
+
+#. list item
+#, fuzzy
+msgid "Requires <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (apostrophes as in ICU: <code>Don't</code> is plain text)."
+msgstr "<code>eugene-erg/icu-message-format-parser</code> ^2.0.2 が必要です（ICU と同様のアポストロフィ: <code>Don't</code> はプレーンテキスト）。"

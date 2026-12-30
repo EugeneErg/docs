@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Translate plain text"
+msgstr "翻译纯文本"
+
+#. heading
+#, fuzzy
+msgid "Translate ICU plural"
+msgstr "翻译 ICU 复数"
+
+#. paragraph
+#, fuzzy
+msgid "What happens internally:"
+msgstr "内部发生的情况："
+
+#. list item
+#, fuzzy
+msgid "Parser produces selector <code>{count, plural, one {0} other {1}}</code> and variants <code>{count} item</code>, <code>{count} items</code>"
+msgstr "解析器生成选择器 <code>{count, plural, one {0} other {1}}</code> 和变体 <code>{count} item</code>、<code>{count} items</code>"
+
+#. list item
+#, fuzzy
+msgid "Each variant is translated independently — the <code>{count}</code> variable placeholder is protected from the API"
+msgstr "每个变体独立翻译——<code>{count}</code> 变量占位符受到 API 保护"
+
+#. list item
+#, fuzzy
+msgid "Results are cached in DB — the next call for the same pattern+locale costs zero API calls"
+msgstr "结果缓存在数据库中——下次针对相同模式+语言的调用零 API 调用成本"
+
+#. list item
+#, fuzzy
+msgid "The ICU pattern is reconstructed from translated variants and formatted with <code>count = 5</code>"
+msgstr "ICU 模式从翻译的变体重建，并使用 <code>count = 5</code> 格式化"
+
+#. list item
+#, fuzzy
+msgid "Numbers keep the format of the language: <code>#</code> is stored as <code>{count, number}</code>, so <code>1000</code> prints as <code>1,000</code> / <code>1 000</code>"
+msgstr "数字保持语言的格式：<code>#</code> 存储为 <code>{count, number}</code>，因此 <code>1000</code> 显示为 <code>1,000</code> / <code>1 000</code>"
+
+#. list item
+#, fuzzy
+msgid "Asking for the language of the message itself (<code>'en'</code> here) only registers the message and formats it — no provider is called"
+msgstr "询问消息本身的语言（此处为 <code>'en'</code>）仅注册消息并格式化它——不调用提供者"
+
+#. heading
+#, fuzzy
+msgid "Plural forms of the target language"
+msgstr "目标语言的复数形式"
+
+#. paragraph
+#, fuzzy
+msgid "Languages have different plural categories: English has <code>one</code>/<code>other</code>, Russian <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabic six of them. Every form of the target language gets its own <b>slot</b>, and a form the message has not is machine translated with a number of that form: for Russian <code>few</code> the provider gets \"2 posts\", not \"{0} posts\", declines it as Russian declines 2, and the 2 in the answer becomes the plural's number again:"
+msgstr "语言的复数类别不同：英语有 <code>one</code>/<code>other</code>，俄语有 <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>，阿拉伯语有六种。目标语言的每种形式都有自己的 <b>槽</b>，消息中没有的形式会使用该形式的数字进行机器翻译：对于俄语 <code>few</code>，提供者得到 \"2 posts\"，而不是 \"{0} posts\"，按俄语对 2 的变格进行变化，答案中的 2 又变回复数的数字："
+
+#. list item
+#, fuzzy
+msgid "The number sent is a CLDR sample of the form (php-intl): an integer the text does not hold already, and not 0 or 1, which providers often write as words. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> and <code>#</code> under an offset are replaced; a number with a style (<code>{count, number, percent}</code>) is not."
+msgstr "发送的数字是该形式的 CLDR 示例（php-intl）：文本中不存在的整数，且不是 0 或 1（提供者常将其写成单词）。<code>#</code>、<code>{count}</code>、<code>{count, number}</code> 以及偏移量下的 <code>#</code> 会被替换；带样式的数字（<code>{count, number, percent}</code>）不会被替换。"
+
+#. list item
+#, fuzzy
+msgid "A translation is taken only if each number comes back exactly as many times as it was sent, as digits (\"два поста\" or \"12 постов\" for \"2 posts\" are not). Otherwise, and when the variant does not show the number at all (<code>one {a post}</code>), the slot stays <b>empty</b>: it uses the translation of the variant it would fall into (<code>other</code> here), as a human would have to write it. <code>needsReview</code> marks such slots; <code>inheritedFrom</code> says from which key."
+msgstr "仅当每个数字返回的次数与发送次数完全相同且为数字时（“два поста”或“12 постов”对应“2 posts”均不符），才会采用翻译。否则，以及当变体根本不显示数字时（<code>one {a post}</code>），槽保持 <b>空</b>：它使用该变体会回退到的翻译（此处为 <code>other</code>），就像人类必须这样写一样。<code>needsReview</code> 标记此类槽；<code>inheritedFrom</code> 说明从哪个键继承。"
+
+#. list item
+#, fuzzy
+msgid "English <code>one</code> is the number 1 alone, so it is often written without the number: <code>one {One post} other {# posts}</code>. Russian <code>one</code> is 1, 21, 31…, French 0 and 1: \"Один пост\" would be shown for 21. When the form has more numbers in the target language and <code>other</code> shows the number, <code>one</code> is translated from it: the provider gets \"21 posts\", and the file has <code>one {# пост}</code>. A model's own <code>one {Этот пост}</code> is not taken for the form either, when there is a provider of texts to ask. For a text of 1 alone in every language write <code>=1 {One post}</code>: it stays exact. What a person wrote stays; <code>deleteMachineTranslations()</code> makes providers translate the older texts again."
+msgstr "英语 <code>one</code> 仅指数字 1，因此常不带数字书写：<code>one {One post} other {# posts}</code>。俄语 <code>one</code> 是 1、21、31…，法语是 0 和 1：“Один пост”会显示为 21。当目标语言中该形式包含更多数字且 <code>other</code> 显示数字时，<code>one</code> 从其翻译：提供者得到“21 posts”，文件中有 <code>one {# пост}</code>。模型自身的 <code>one {Этот пост}</code> 也不会为此形式采用，只要有文本提供者可询问。对于每种语言中仅 1 的文本，请写 <code>=1 {One post}</code>：它保持精确。人写的内容保持不变；<code>deleteMachineTranslations()</code> 会让提供者重新翻译旧文本。"
+
+#. list item
+#, fuzzy
+msgid "A form with the same text as <code>other</code> (Russian <code>many</code> is \"5 постов\" here) is not written into the file twice."
+msgstr "与 <code>other</code> 文本相同的形式（此处俄语 <code>many</code> 为“5 постов”）不会在文件中写两次。"
+
+#. list item
+#, fuzzy
+msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one request with the variants, and asks again for forms that stayed empty."
+msgstr "<code>translateMessage()</code> 在首次格式化该形式的数字时翻译一次；<code>getFile()</code> 在一次请求中翻译整个文件的所有形式，并针对保持空的形式再次询问。"
+
+#. list item
+#, fuzzy
+msgid "A slot can be written by hand: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+msgstr "槽可以手动编写：<code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>。"
+
+#. list item
+#, fuzzy
+msgid "The forms come from CLDR rules of the target language (php-intl). Exact options (<code>=0</code>) that cover all numbers of a category make its slot unnecessary."
+msgstr "形式来自目标语言的 CLDR 规则（php-intl）。覆盖类别所有数字的精确选项（<code>=0</code>）使其槽变得多余。"
+
+#. list item
+#, fuzzy
+msgid "An empty slot is formatted exactly as the variant it falls into; this is checked by tests on several languages."
+msgstr "空槽的格式与其回退到的变体完全相同；这已在多种语言的测试中验证。"
+
+#. list item
+#, fuzzy
+msgid "A key with several plurals looks like <code>5@plural:n=few@plural:p=many</code>; an empty one falls back to the slot without some of its parts, then to the variant."
+msgstr "带多个复数的键如 <code>5@plural:n=few@plural:p=many</code>；空键会回退到缺少部分的槽，然后回退到变体。"
+
+#. list item
+#, fuzzy
+msgid "<code>setTranslate()</code> accepts only keys of the message and of the language (<code>UnknownTranslateKeyException</code> otherwise)."
+msgstr "<code>setTranslate()</code> 仅接受消息和语言的键（否则抛出 <code>UnknownTranslateKeyException</code>）。"
+
+#. list item
+#, fuzzy
+msgid "No database changes: slot keys are ordinary values of <code>group_translates.key</code>."
+msgstr "无数据库更改：槽键是 <code>group_translates.key</code> 的普通值。"
+
+#. heading
+#, fuzzy
+msgid "Translate ICU select"
+msgstr "翻译 ICU select"
+
+#. heading
+#, fuzzy
+msgid "Translate a string with formatting variables"
+msgstr "翻译带格式化变量的字符串"
+
+#. heading
+#, fuzzy
+msgid "Locales"
+msgstr "区域设置"
+
+#. paragraph
+#, fuzzy
+msgid "Locales are normalized with php-intl before use, so <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> and <code>EN-us</code> are one language (<code>en</code> / <code>en_US</code>, the ICU spelling; <code>zh-hant-tw</code> becomes <code>zh_Hant_TW</code>). An empty or malformed locale throws <code>InvalidLocaleException</code>. Data stored before this version under other spellings (<code>en-US</code>) has to be updated to the ICU spelling once, e.g. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
+msgstr "区域设置在使用前通过 php-intl 标准化，因此 <code>EN</code>、<code>en</code>、<code>en-us</code>、<code>en_US</code> 和 <code>EN-us</code> 是一种语言（<code>en</code> / <code>en_US</code>，ICU 拼写；<code>zh-hant-tw</code> 变为 <code>zh_Hant_TW</code>）。空或格式错误的区域设置会抛出 <code>InvalidLocaleException</code>。此版本之前以其他拼写（<code>en-US</code>）存储的数据需一次性更新为 ICU 拼写，例如 <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>。"

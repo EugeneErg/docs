@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Core concept"
+msgstr "核心概念"
+
+#. paragraph
+#, fuzzy
+msgid "The translation memory is four tables, behind repository interfaces: the DBAL package and the Laravel package implement them; implement them yourself only for another storage."
+msgstr "翻译记忆是四张表，背后是存储库接口：DBAL 包和 Laravel 包实现了它们；仅为其他存储自行实现。"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>group</code> never stores translated text directly. It stores the ICU selector and points to <code>translate</code> records through <code>group_translates</code>. This means the string <code>{count} item</code> can be reused across many groups."
+msgstr "一个 <code>group</code> 永远不直接存储翻译文本。它存储 ICU 选择器，并通过 <code>group_translates</code> 指向 <code>translate</code> 记录。这意味着字符串 <code>{count} item</code> 可以在许多组中重复使用。"
+
+#. paragraph
+#, fuzzy
+msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
+msgstr "从 <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> 获取（<code>DbalStorage</code>：<code>schema()-&gt;install()</code> 创建表，<code>translator()</code> 构建 <code>Translator</code>），或从 Laravel 包获取。在其他存储上实现它们看起来像这样："
+
+#. paragraph
+#, fuzzy
+msgid "Everything is read and written in lists: <code>getFile()</code> of a file makes the same few calls (five when nothing is missing) for ten messages and for ten thousand. A list may be longer than a query of your database allows (<code>IN (…)</code>, bound parameters): split it inside the repository."
+msgstr "一切都以列表读取和写入：文件的 <code>getFile()</code> 对于十条消息和一万条消息都进行相同的少量调用（当没有缺失时为五次）。列表可能比数据库允许的查询长（<code>IN (…)</code>，绑定参数）：在存储库内拆分它。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+msgstr "<code>TransactionInterface</code> 是同一数据库的事务。它锁定更改的消息或文件："
+
+#. paragraph
+#, fuzzy
+msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+msgstr "翻译器向外部提供程序请求，因此只需几毫秒。如果没有一个（参数是可选的），在两次写入之间停止的进程可能会丢失正在替换的内容，而与机器文本同时保存的个人文本也可能丢失。"
+
+#. paragraph
+#, fuzzy
+msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+msgstr "特性 <code>Testing\\StoragePromises</code> 使用 PHPUnit 检查您的存储：一次存储的内容、随删除内容一起删除的内容、中途停止的进程、同时写入的两个进程。"
+
+#. paragraph
+#, fuzzy
+msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+msgstr "读取和写入仓库是独立的接口。这样您可以将读取指向只读副本，将写入指向主库，或仅为读取使用缓存层。在事务中，读取也必须来自主库（Doctrine 和 Laravel 会自动处理）。"
+
+#. paragraph
+#, fuzzy
+msgid "Repository contracts worth knowing:"
+msgstr "值得了解的仓库契约："
+
+#. list item
+#, fuzzy
+msgid "<code>WriteTranslateRepositoryInterface::delete()</code> also removes the group links of the translate and clears it as a source (a cascade / \"set null\" foreign key does this)."
+msgstr "<code>WriteTranslateRepositoryInterface::delete()</code> 还会删除翻译的组链接，并将其作为源清除（级联/“设为 null”外键会执行此操作）。"
+
+#. list item
+#, fuzzy
+msgid "<code>ReadTranslateRepositoryInterface::links()</code> returns the links of groups with their translates; a link with <code>source_id</code> is a machine translation."
+msgstr "<code>ReadTranslateRepositoryInterface::links()</code> 返回带有其翻译的组链接；带有 <code>source_id</code> 的链接是机器翻译。"
+
+#. list item
+#, fuzzy
+msgid "<code>ReadPathRepositoryInterface::listByParentIds()</code> keeps the order of creation: it is the order of the file."
+msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> 保持创建顺序：即文件的顺序。"
+
+#. list item
+#, fuzzy
+msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
+msgstr "文本精确比较，包括大小写和空格：注意数据库的排序规则。"
+
+#. list item
+#, fuzzy
+msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+msgstr "已有的内容不会重新创建，保持原样：消息、文本、文件键。"
+
+#. list item
+#, fuzzy
+msgid "<code>WriteGroupRepositoryInterface::delete()</code> is never called by the library: groups are shared translation memory."
+msgstr "<code>WriteGroupRepositoryInterface::delete()</code> 从未由库调用：组是共享的翻译记忆。"

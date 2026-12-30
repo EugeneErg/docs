@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Translate plain text"
+msgstr "일반 텍스트 번역"
+
+#. heading
+#, fuzzy
+msgid "Translate ICU plural"
+msgstr "ICU 복수 번역"
+
+#. paragraph
+#, fuzzy
+msgid "What happens internally:"
+msgstr "내부에서 일어나는 일:"
+
+#. list item
+#, fuzzy
+msgid "Parser produces selector <code>{count, plural, one {0} other {1}}</code> and variants <code>{count} item</code>, <code>{count} items</code>"
+msgstr "파서는 선택자 <code>{count, plural, one {0} other {1}}</code>와 변형 <code>{count} item</code>, <code>{count} items</code>을 생성합니다"
+
+#. list item
+#, fuzzy
+msgid "Each variant is translated independently — the <code>{count}</code> variable placeholder is protected from the API"
+msgstr "각 변형은 독립적으로 번역됩니다 — <code>{count}</code> 변수 플레이스홀더는 API로부터 보호됩니다"
+
+#. list item
+#, fuzzy
+msgid "Results are cached in DB — the next call for the same pattern+locale costs zero API calls"
+msgstr "결과는 DB에 캐시됩니다 — 동일한 패턴+로케일에 대한 다음 호출은 API 호출이 제로입니다"
+
+#. list item
+#, fuzzy
+msgid "The ICU pattern is reconstructed from translated variants and formatted with <code>count = 5</code>"
+msgstr "ICU 패턴은 번역된 변형에서 재구성되고 <code>count = 5</code>로 포맷됩니다"
+
+#. list item
+#, fuzzy
+msgid "Numbers keep the format of the language: <code>#</code> is stored as <code>{count, number}</code>, so <code>1000</code> prints as <code>1,000</code> / <code>1 000</code>"
+msgstr "숫자는 언어의 형식을 유지합니다: <code>#</code>는 <code>{count, number}</code>로 저장되므로, <code>1000</code>은 <code>1,000</code> / <code>1 000</code>으로 출력됩니다"
+
+#. list item
+#, fuzzy
+msgid "Asking for the language of the message itself (<code>'en'</code> here) only registers the message and formats it — no provider is called"
+msgstr "메시지 자체의 언어 (<code>'en'</code> 등)를 요청하는 것은 메시지를 등록하고 포맷할 뿐이며 — 제공자는 호출되지 않습니다"
+
+#. heading
+#, fuzzy
+msgid "Plural forms of the target language"
+msgstr "대상 언어의 복수 형태"
+
+#. paragraph
+#, fuzzy
+msgid "Languages have different plural categories: English has <code>one</code>/<code>other</code>, Russian <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabic six of them. Every form of the target language gets its own <b>slot</b>, and a form the message has not is machine translated with a number of that form: for Russian <code>few</code> the provider gets \"2 posts\", not \"{0} posts\", declines it as Russian declines 2, and the 2 in the answer becomes the plural's number again:"
+msgstr "언어마다 다른 복수 범주가 있습니다: 영어는 <code>one</code>/<code>other</code>, 러시아어는 <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, 아랍어는 여섯 개가 있습니다. 대상 언어의 모든 형태는 자체 <b>슬롯</b>을 가지며, 메시지에 없는 형태는 해당 형태의 숫자로 기계 번역됩니다: 러시아어 <code>few</code>의 경우 제공자는 \"{0} posts\"가 아닌 \"2 posts\"를 받고, 러시아어가 2를 활용한 것처럼 활용하며, 답변의 2는 다시 복수의 숫자가 됩니다:"
+
+#. list item
+#, fuzzy
+msgid "The number sent is a CLDR sample of the form (php-intl): an integer the text does not hold already, and not 0 or 1, which providers often write as words. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> and <code>#</code> under an offset are replaced; a number with a style (<code>{count, number, percent}</code>) is not."
+msgstr "전송되는 숫자는 해당 형태의 CLDR 샘플입니다 (php-intl): 텍스트에 이미 없는 정수이며, 제공자가 종종 단어로 쓰는 0이나 1이 아닙니다. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> 및 오프셋 아래의 <code>#</code>이 대체됩니다; 스타일이 있는 숫자 (<code>{count, number, percent}</code>)는 대체되지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "A translation is taken only if each number comes back exactly as many times as it was sent, as digits (\"два поста\" or \"12 постов\" for \"2 posts\" are not). Otherwise, and when the variant does not show the number at all (<code>one {a post}</code>), the slot stays <b>empty</b>: it uses the translation of the variant it would fall into (<code>other</code> here), as a human would have to write it. <code>needsReview</code> marks such slots; <code>inheritedFrom</code> says from which key."
+msgstr "번역은 각 숫자가 전송된 횟수만큼 정확히 숫자로 돌아올 때만 취해집니다 (\"2 posts\"에 대한 \"два поста\" 또는 \"12 постов\"는 해당되지 않음). 그렇지 않으며, 변형이 숫자를 전혀 표시하지 않는 경우 (<code>one {a post}</code>), 슬롯은 <b>비어 있음</b> 상태를 유지합니다: 인간이 작성해야 할 것처럼 (<code>other</code> 등) 해당 변형에 떨어지는 번역을 사용합니다. <code>needsReview</code>는 이러한 슬롯을 표시하며, <code>inheritedFrom</code>는 어떤 키에서 왔는지 알려줍니다."
+
+#. list item
+#, fuzzy
+msgid "English <code>one</code> is the number 1 alone, so it is often written without the number: <code>one {One post} other {# posts}</code>. Russian <code>one</code> is 1, 21, 31…, French 0 and 1: \"Один пост\" would be shown for 21. When the form has more numbers in the target language and <code>other</code> shows the number, <code>one</code> is translated from it: the provider gets \"21 posts\", and the file has <code>one {# пост}</code>. A model's own <code>one {Этот пост}</code> is not taken for the form either, when there is a provider of texts to ask. For a text of 1 alone in every language write <code>=1 {One post}</code>: it stays exact. What a person wrote stays; <code>deleteMachineTranslations()</code> makes providers translate the older texts again."
+msgstr "영어 <code>one</code>은 숫자 1 alone이므로 종종 숫자 없이 작성됩니다: <code>one {One post} other {# posts}</code>. 러시아어 <code>one</code>은 1, 21, 31…, 프랑스어는 0과 1입니다: \"Один пост\"는 21에 표시됩니다. 대상 언어에서 형태에 더 많은 숫자가 있고 <code>other</code>가 숫자를 표시할 때, <code>one</code>은 그것에서 번역됩니다: 제공자는 \"21 posts\"를 받고, 파일에는 <code>one {# пост}</code>가 있습니다. 모델의 자체 <code>one {Этот пост}</code>는 텍스트 제공자가 있는 경우 해당 형태에 취해지지 않습니다. 모든 언어에서 1 alone에 대한 텍스트는 <code>=1 {One post}</code>로 작성하세요: 정확하게 유지됩니다. 사람이 작성한 내용은 그대로 유지되며, <code>deleteMachineTranslations()</code>는 제공자가 이전 텍스트를 다시 번역하게 만듭니다."
+
+#. list item
+#, fuzzy
+msgid "A form with the same text as <code>other</code> (Russian <code>many</code> is \"5 постов\" here) is not written into the file twice."
+msgstr "<code>other</code>와 동일한 텍스트를 가진 형태 (러시아어 <code>many</code>는 여기에서 \"5 постов\")는 파일에 두 번 작성되지 않습니다."
+
+#. list item
+#, fuzzy
+msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one request with the variants, and asks again for forms that stayed empty."
+msgstr "<code>translateMessage()</code>는 형태를 한 번 번역하며, 해당 형태의 숫자가 처음 포맷될 때입니다; <code>getFile()</code>는 전체 파일의 형태를 하나의 요청으로 변형과 함께 번역하고, 비어 있던 형태에 대해 다시 요청합니다."
+
+#. list item
+#, fuzzy
+msgid "A slot can be written by hand: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+msgstr "슬롯은 수동으로 작성될 수 있습니다: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+
+#. list item
+#, fuzzy
+msgid "The forms come from CLDR rules of the target language (php-intl). Exact options (<code>=0</code>) that cover all numbers of a category make its slot unnecessary."
+msgstr "형식은 대상 언어의 CLDR 규칙 (php-intl)에서 옵니다. 카테고리의 모든 숫자를 다루는 정확한 옵션 (<code>=0</code>)은 해당 슬롯을 불필요하게 만듭니다."
+
+#. list item
+#, fuzzy
+msgid "An empty slot is formatted exactly as the variant it falls into; this is checked by tests on several languages."
+msgstr "비어 있는 슬롯은 해당 변형에 떨어지는 대로 정확히 포맷됩니다; 이는 여러 언어에 대한 테스트에서 확인됩니다."
+
+#. list item
+#, fuzzy
+msgid "A key with several plurals looks like <code>5@plural:n=few@plural:p=many</code>; an empty one falls back to the slot without some of its parts, then to the variant."
+msgstr "여러 복수를 가진 키는 <code>5@plural:n=few@plural:p=many</code>와 같습니다; 비어 있는 키는 일부 부분이 없는 슬롯으로, 그 다음 변형으로 대체됩니다."
+
+#. list item
+#, fuzzy
+msgid "<code>setTranslate()</code> accepts only keys of the message and of the language (<code>UnknownTranslateKeyException</code> otherwise)."
+msgstr "<code>setTranslate()</code>는 메시지와 언어의 키만 허용합니다 (<code>UnknownTranslateKeyException</code>가 아닌 경우)."
+
+#. list item
+#, fuzzy
+msgid "No database changes: slot keys are ordinary values of <code>group_translates.key</code>."
+msgstr "데이터베이스 변경 없음: 슬롯 키는 <code>group_translates.key</code>의 일반 값입니다."
+
+#. heading
+#, fuzzy
+msgid "Translate ICU select"
+msgstr "ICU select 번역"
+
+#. heading
+#, fuzzy
+msgid "Translate a string with formatting variables"
+msgstr "포맷팅 변수가 있는 문자열 번역"
+
+#. heading
+#, fuzzy
+msgid "Locales"
+msgstr "로케일"
+
+#. paragraph
+#, fuzzy
+msgid "Locales are normalized with php-intl before use, so <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> and <code>EN-us</code> are one language (<code>en</code> / <code>en_US</code>, the ICU spelling; <code>zh-hant-tw</code> becomes <code>zh_Hant_TW</code>). An empty or malformed locale throws <code>InvalidLocaleException</code>. Data stored before this version under other spellings (<code>en-US</code>) has to be updated to the ICU spelling once, e.g. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
+msgstr "로케일은 사용 전에 php-intl로 정규화되므로 <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> 및 <code>EN-us</code>는 하나의 언어(<code>en</code> / <code>en_US</code>, ICU 표기법; <code>zh-hant-tw</code>는 <code>zh_Hant_TW</code>가 됨)입니다. 빈 로케일이나 잘못된 로케일은 <code>InvalidLocaleException</code>을 발생시킵니다. 이전 버전에서 다른 표기법(<code>en-US</code>)으로 저장된 데이터는 ICU 표기법으로 한 번 업데이트해야 합니다(예: <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>)."

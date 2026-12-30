@@ -61,7 +61,7 @@ Over Doctrine DBAL all of this is `(new DbalStorage($connection))->translator(â€
 `transaction` may be left out, but then a process that stops between two writes can lose what it was replacing, and
 a translation that a person saves in the very moment a provider's is written can be lost.
 
-The [core readme](/icu-i18n/packages/translator) describes the contracts of the repositories and the transaction; its
+[Storage](/icu-i18n/packages/translator-storage) describes the contracts of the repositories and the transaction;
 `Testing\StoragePromises` checks a storage of yours with PHPUnit.
 
 ## Messages from code

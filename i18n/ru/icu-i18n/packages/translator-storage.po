@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Core concept"
+msgstr "Основная концепция"
+
+#. paragraph
+#, fuzzy
+msgid "The translation memory is four tables, behind repository interfaces: the DBAL package and the Laravel package implement them; implement them yourself only for another storage."
+msgstr "Память переводов — четыре таблицы за интерфейсами репозиториев: пакет DBAL и пакет Laravel реализуют их; реализуйте их сами только для другого хранилища."
+
+#. paragraph
+#, fuzzy
+msgid "A <code>group</code> never stores translated text directly. It stores the ICU selector and points to <code>translate</code> records through <code>group_translates</code>. This means the string <code>{count} item</code> can be reused across many groups."
+msgstr "<code>group</code> никогда не сохраняет переведенный текст напрямую. Он хранит селектор ICU и указывает на записи <code>translate</code> через <code>group_translates</code>. Это означает, что строку <code>{count} item</code> можно повторно использовать во многих группах."
+
+#. paragraph
+#, fuzzy
+msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
+msgstr "Возьмите их из <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> создаёт таблицы, <code>translator()</code> создаёт <code>Translator</code>), или из пакета Laravel. Реализация их поверх другого хранилища выглядит так:"
+
+#. paragraph
+#, fuzzy
+msgid "Everything is read and written in lists: <code>getFile()</code> of a file makes the same few calls (five when nothing is missing) for ten messages and for ten thousand. A list may be longer than a query of your database allows (<code>IN (…)</code>, bound parameters): split it inside the repository."
+msgstr "Всё читается и пишется списками: <code>getFile()</code> файла делает те же несколько вызовов (пять, если ничего не отсутствует) для десяти сообщений и для десяти тысяч. Список может быть длиннее, чем позволяет запрос вашей базы данных (<code>IN (…)</code>, связанные параметры): разбейте его внутри репозитория."
+
+#. paragraph
+#, fuzzy
+msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+msgstr "<code>TransactionInterface</code> — это транзакция той же базы данных. Она блокирует сообщения или файл, которые изменяются:"
+
+#. paragraph
+#, fuzzy
+msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+msgstr "Переводчик обращается к провайдерам за пределами себя, поэтому это занимает миллисекунды. Без одного (параметр опционален) процесс, который останавливается между двумя записями, может потерять то, что заменял, и текст человека, сохранённый в тот же момент, что и текст машины, может быть потерян."
+
+#. paragraph
+#, fuzzy
+msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+msgstr "Трейт <code>Testing\\StoragePromises</code> проверяет ваше хранилище с помощью PHPUnit: что хранится один раз, что удаляется вместе с чем, процесс, который останавливается на полпути, два процесса, которые пишут одновременно."
+
+#. paragraph
+#, fuzzy
+msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+msgstr "Репозитории чтения и записи — отдельные интерфейсы. Это позволяет направлять чтение на реплику чтения, а запись — на первичный сервер, или использовать кэш только для чтения. Внутри транзакции чтение также должно приходить с первичного сервера (Doctrine и Laravel делают это сами)."
+
+#. paragraph
+#, fuzzy
+msgid "Repository contracts worth knowing:"
+msgstr "Контракты репозитория, которые стоит знать:"
+
+#. list item
+#, fuzzy
+msgid "<code>WriteTranslateRepositoryInterface::delete()</code> also removes the group links of the translate and clears it as a source (a cascade / \"set null\" foreign key does this)."
+msgstr "<code>WriteTranslateRepositoryInterface::delete()</code> также удаляет групповые ссылки перевода и очищает его как источник (это делает внешний ключ каскада/установки нуля)."
+
+#. list item
+#, fuzzy
+msgid "<code>ReadTranslateRepositoryInterface::links()</code> returns the links of groups with their translates; a link with <code>source_id</code> is a machine translation."
+msgstr "<code>ReadTranslateRepositoryInterface::links()</code> возвращает ссылки групп с их переводами; ссылка с <code>source_id</code> — это машинный перевод."
+
+#. list item
+#, fuzzy
+msgid "<code>ReadPathRepositoryInterface::listByParentIds()</code> keeps the order of creation: it is the order of the file."
+msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> сохраняет порядок создания: это порядок файла."
+
+#. list item
+#, fuzzy
+msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
+msgstr "Тексты сравниваются точно, с учётом регистра и пробелов: следите за коллацией вашей базы данных."
+
+#. list item
+#, fuzzy
+msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+msgstr "То, что уже есть, не создаётся заново и остаётся как есть: сообщение, текст, ключ файла."
+
+#. list item
+#, fuzzy
+msgid "<code>WriteGroupRepositoryInterface::delete()</code> is never called by the library: groups are shared translation memory."
+msgstr "<code>WriteGroupRepositoryInterface::delete()</code> никогда не вызывается библиотекой: группы представляют собой общую память переводов."

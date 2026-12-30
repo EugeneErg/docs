@@ -13,7 +13,7 @@ what one cannot translate, or translates wrong, goes to the next.
 | Amazon Translate | [amazon](/icu-i18n/packages/amazon) | texts | formality, custom terminologies; signed without the AWS SDK |
 | LibreTranslate | [libretranslate](/icu-i18n/packages/libretranslate) | texts | open source, on your own server: texts never leave it |
 | Google Translate | [google-informal](/icu-i18n/packages/google-informal) | texts | free, no key; no SLA — for development and drafts |
-| Your own | `TranslatorInterface` (core) | texts | a few methods: translate, detect, say which languages it can; over HTTP, [http-provider](/icu-i18n/packages/http-provider) gives what the providers above share — retries, errors, markup placeholders, batches, a cached language list |
+| Your own | `TranslatorInterface` (core) | texts | two methods: say which languages it can, and translate a list of texts — see [writing one](/icu-i18n/packages/translator-providers#writing-one); over HTTP, [http-provider](/icu-i18n/packages/http-provider) gives what the providers above share — retries, errors, markup placeholders, batches, a cached language list |
 
 ## Texts and whole messages
 
@@ -38,3 +38,17 @@ Put the provider you trust first. A typical setup: a language model for whole me
 machine translation service) behind it for what the model could not do. Only DeepL takes the context of a message;
 the others translate the text alone. Every translation a provider made is stored as a machine one: see
 [Machine translations and review](/icu-i18n/review).
+
+## When a provider fails
+
+A wrong key, a quota that has run out, a service that is down: the texts go to the next provider, and the translation
+does not stop. The next one hides the failure of the one before it, so each is told to the log as a warning with the
+provider and the reason. On Laravel, Symfony, Yii and CodeIgniter it is the log of the application, on WordPress the
+output of the command. In code, give the translator a PSR-3 logger:
+
+```php
+$translator = new Translator(
+    // …
+    logger: $logger,
+);
+```

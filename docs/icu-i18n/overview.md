@@ -56,4 +56,5 @@ messages in your own tool:
 - [`string-parser`](/icu-i18n/packages/string-parser) came before `peg-parser`; take the newer one for new code.
 
 Every package has its own repository, version and readme; the [package pages](/icu-i18n/packages/) of this site are those
-readmes.
+readmes. The reference of the core has pages of its own beside its readme, from [files](/icu-i18n/packages/translator-files)
+to [exceptions](/icu-i18n/packages/translator-exceptions).

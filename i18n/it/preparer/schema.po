@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "The schema"
+msgstr "Lo schema"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./tables\">The description of a table</a> makes the table. DDL is statements like the others: objects or strings, compiled for both databases, run by <code>execute()</code>."
+msgstr "<a href=\"./tables\">La descrizione di una tabella</a> crea la tabella. Il DDL è costituito da istruzioni come le altre: oggetti o stringhe, compilati per entrambi i database, eseguiti da <code>execute()</code>."
+
+#. heading
+#, fuzzy
+msgid "Create"
+msgstr "Crea"
+
+#. paragraph
+#, fuzzy
+msgid "In a string <code>NULL</code> or <code>NOT NULL</code> is written at every column: SQL allows a NULL when nothing is said and the objects do not, so nothing is left to guess."
+msgstr "In una stringa <code>NULL</code> o <code>NOT NULL</code> viene scritto per ogni colonna: SQL consente un NULL quando non viene detto nulla e gli oggetti no, quindi nulla è lasciato al caso."
+
+#. paragraph
+#, fuzzy
+msgid "<code>ifNotExists: true</code>, <code>new DropTable([$letters], ifExists: true)</code>, <code>TruncateTable</code>, <code>RenameTable($letters, 'mail')</code>, <code>CreateTableAs($table, $query)</code>, <code>CreateSchema</code>, <code>CreateDatabase</code> are there too."
+msgstr "<code>ifNotExists: true</code>, <code>new DropTable([$letters], ifExists: true)</code>, <code>TruncateTable</code>, <code>RenameTable($letters, 'mail')</code>, <code>CreateTableAs($table, $query)</code>, <code>CreateSchema</code>, <code>CreateDatabase</code> ci sono anche."
+
+#. heading
+#, fuzzy
+msgid "Indexes"
+msgstr "Indici"
+
+#. paragraph
+#, fuzzy
+msgid "They stand with the table, by short names. In the database it is <code>&lt;table&gt;_&lt;name&gt;_idx</code>:"
+msgstr "Stanno con la tabella, con nomi brevi. Nel database è <code>&lt;table&gt;_&lt;name&gt;_idx</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>-&gt;unique()</code>, <code>-&gt;fulltext()</code>, <code>-&gt;spatial()</code>, <code>-&gt;gin()</code> for what is inside arrays and JSON, <code>-&gt;include('total')</code> for columns read from the index itself (PostgreSQL), <code>-&gt;where(…)</code> for a part of the rows (PostgreSQL). An index of a table in use is built aside, without stopping those who write: <code>new CreateIndex('letters_sent', $letters, [$letters-&gt;sent_at], concurrently: true)</code>."
+msgstr "<code>-&gt;unique()</code>, <code>-&gt;fulltext()</code>, <code>-&gt;spatial()</code>, <code>-&gt;gin()</code> per ciò che è dentro array e JSON, <code>-&gt;include('total')</code> per colonne lette dall'indice stesso (PostgreSQL), <code>-&gt;where(…)</code> per una parte delle righe (PostgreSQL). Un indice di una tabella in uso viene costruito a parte, senza fermare chi scrive: <code>new CreateIndex('letters_sent', $letters, [$letters-&gt;sent_at], concurrently: true)</code>."
+
+#. heading
+#, fuzzy
+msgid "Change"
+msgstr "Modifica"
+
+#. paragraph
+#, fuzzy
+msgid "Columns are said in the same form. A new one is described; for the others it is said what to do with them:"
+msgstr "Le colonne sono dette nella stessa forma. Una nuova viene descritta; per le altre si dice cosa fare con loro:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::varchar(100)-&gt;change()</code> makes a column exactly so, <code>Column::drop()</code> removes it."
+msgstr "<code>Column::varchar(100)-&gt;change()</code> rende una colonna esattamente così, <code>Column::drop()</code> la rimuove."
+
+#. paragraph
+#, fuzzy
+msgid "When the old values do not turn into the new type by themselves, <code>using:</code> says how:"
+msgstr "Quando i vecchi valori non si convertono nel nuovo tipo da soli, <code>using:</code> dice come:"
+
+#. paragraph
+#, fuzzy
+msgid "One value that does not go, and nothing is changed, in either database."
+msgstr "Un valore che non va, e nulla è cambiato, in entrambi i database."
+
+#. paragraph
+#, fuzzy
+msgid "What one database does by one statement may take the other several. <code>$db-&gt;isAtomic($statement)</code> tells beforehand whether nothing of it is left if one of them fails."
+msgstr "Ciò che un database fa con un'istruzione può richiedere all'altro diverse. <code>$db-&gt;isAtomic($statement)</code> dice in anticipo se nulla di esso rimane se una di esse fallisce."
+
+#. heading
+#, fuzzy
+msgid "Rules and comments"
+msgstr "Regole e commenti"
+
+#. paragraph
+#, fuzzy
+msgid "A room is not given twice for the same day, however many ask for it at once. PostgreSQL has a constraint for it, and needs an extension that comes with it, once for a database: <code>CREATE EXTENSION btree_gist</code>. In MySQL triggers do the same."
+msgstr "Una stanza non viene data due volte per lo stesso giorno, per quanti la chiedano in una volta. PostgreSQL ha un vincolo per questo, e necessita di un'estensione che viene con essa, una volta per database: <code>CREATE EXTENSION btree_gist</code>. In MySQL i trigger fanno lo stesso."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::integer()-&gt;references($users-&gt;id)-&gt;deferrable()</code> puts the check off to the end of the transaction, for rows that refer to one another. PostgreSQL's."
+msgstr "<code>Column::integer()-&gt;references($users-&gt;id)-&gt;deferrable()</code> rimanda il controllo alla fine della transazione, per righe che si riferiscono l'una all'altra. Di PostgreSQL."
+
+#. heading
+#, fuzzy
+msgid "Numbers from a sequence"
+msgstr "Numeri da una sequenza"
+
+#. paragraph
+#, fuzzy
+msgid "One count for several tables, or for numbers of documents:"
+msgstr "Un conteggio per diverse tabelle, o per numeri di documenti:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::integer()-&gt;default($numbers-&gt;next())</code> gives it to each new row. MySQL has no sequences: a table and a function are made there, and they do the same."
+msgstr "<code>Column::integer()-&gt;default($numbers-&gt;next())</code> lo dà a ogni nuova riga. MySQL non ha sequenze: una tabella e una funzione sono create lì, e fanno lo stesso."
+
+#. heading
+#, fuzzy
+msgid "Partitions"
+msgstr "Partizioni"
+
+#. paragraph
+#, fuzzy
+msgid "A big table lies in parts. A query by the column of the parts reads only those it needs, and a year goes at once, without a long <code>DELETE</code>:"
+msgstr "Una grande tabella giace in parti. Una query per la colonna delle parti legge solo quelle di cui ha bisogno, e un anno va via subito, senza un lungo <code>DELETE</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>partitionByList('country', ['cis' =&gt; ['ru', 'by']])</code> and <code>partitionByHash('id', 4)</code> are there too. Each key of such a table includes the column of the parts. In MySQL it has no foreign keys, and a part is added after the last one only."
+msgstr "<code>partitionByList('country', ['cis' =&gt; ['ru', 'by']])</code> e <code>partitionByHash('id', 4)</code> ci sono anche. Ogni chiave di una tale tabella include la colonna delle parti. In MySQL non ha chiavi esterne, e una parte viene aggiunta dopo l'ultima solo."
+
+#. heading
+#, fuzzy
+msgid "Temporary tables"
+msgstr "Tabelle temporanee"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new CreateTable($table, temporary: true)</code> is seen by its connection alone and goes with it; <code>onCommit: OnCommit::Drop</code> takes it away at the end of the transaction (PostgreSQL)."
+msgstr "<code>new CreateTable($table, temporary: true)</code> è visto dalla sua connessione sola e va con essa; <code>onCommit: OnCommit::Drop</code> la porta via alla fine della transazione (PostgreSQL)."
+
+#. heading
+#, fuzzy
+msgid "Read"
+msgstr "Leggi"
+
+#. paragraph
+#, fuzzy
+msgid "It is the same <code>Table</code>, with types, keys and checks: queries can be built on it, and the same table created from it in either database. <code>$db-&gt;schema()-&gt;tables()</code>, <code>-&gt;indexes('letters')</code>, <code>-&gt;views()</code>, <code>-&gt;functions()</code>, <code>-&gt;procedures()</code>, <code>-&gt;sequences()</code>."
+msgstr "È lo stesso <code>Table</code>, con tipi, chiavi e controlli: le query possono essere costruite su di esso, e la stessa tabella creata da esso in entrambi i database. <code>$db-&gt;schema()-&gt;tables()</code>, <code>-&gt;indexes('letters')</code>, <code>-&gt;views()</code>, <code>-&gt;functions()</code>, <code>-&gt;procedures()</code>, <code>-&gt;sequences()</code>."
+
+#. heading
+#, fuzzy
+msgid "Views"
+msgstr "Viste"
+
+#. paragraph
+#, fuzzy
+msgid "A view is a source, as a table is:"
+msgstr "Una vista è una fonte, come lo è una tabella:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>materialized: true</code> is PostgreSQL's."
+msgstr "<code>materialized: true</code> è di PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "Migrations, which change is done and which is not, are <a href=\"https://github.com/EugeneErg/migrations\">another package</a>."
+msgstr "Le migrazioni, che cambiano cosa è fatto e cosa no, sono <a href=\"https://github.com/EugeneErg/migrations\">un altro pacchetto</a>."
+
+#. paragraph
+#, fuzzy
+msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/ddl.md\">ddl.md</a> (in Russian)."
+msgstr "Altro: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/ddl.md\">ddl.md</a> (in russo)."

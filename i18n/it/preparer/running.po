@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Running"
+msgstr "Esecuzione"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"/preparer/packages/preparer-pdo\"><code>eugeneerg/preparer-pdo</code></a> runs queries on PDO."
+msgstr "<a href=\"/preparer/packages/preparer-pdo\"><code>eugeneerg/preparer-pdo</code></a> esegue query su PDO."
+
+#. paragraph
+#, fuzzy
+msgid "$db = new Connection($pdo);   // which database and which version is asked of the connection"
+msgstr "$db = new Connection($pdo);   // quale database e quale versione sono richiesti alla connessione"
+
+#. paragraph
+#, fuzzy
+msgid "It is committed when the function returns and rolled back when it throws. One inside another is a savepoint: its failure takes back its own changes only. After a deadlock the whole is run again, up to <code>attempts</code> times."
+msgstr "Viene eseguito il commit quando la funzione restituisce e il rollback quando genera un'eccezione. Uno dentro un altro è un savepoint: il suo fallimento annulla solo le proprie modifiche. Dopo un deadlock l'intera operazione viene ripetuta, fino a <code>attempts</code> volte."
+
+#. paragraph
+#, fuzzy
+msgid "MySQL commits an open transaction at any DDL. Here it is refused instead, and <code>$db-&gt;isTransactional($statement)</code> tells it beforehand."
+msgstr "MySQL esegue il commit di una transazione aperta a qualsiasi DDL. Qui viene invece rifiutato, e <code>$db-&gt;isTransactional($statement)</code> lo comunica in anticipo."
+
+#. heading
+#, fuzzy
+msgid "Many rows"
+msgstr "Molte righe"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fetchAll()</code> holds all of them in memory. There are two ways not to:"
+msgstr "<code>fetchAll()</code> li tiene tutti in memoria. Ci sono due modi per non farlo:"
+
+#. heading
+#, fuzzy
+msgid "Compile once"
+msgstr "Compila una volta"
+
+#. paragraph
+#, fuzzy
+msgid "The text of a query depends on the query only, not on the values. Compile it once and give them later:"
+msgstr "Il testo di una query dipende solo dalla query, non dai valori. Compilala una volta e fornisci i valori in seguito:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$compiled-&gt;printable()</code> is the same text with the values in it, for a log or a console."
+msgstr "<code>$compiled-&gt;printable()</code> è lo stesso testo con i valori al suo interno, per un log o una console."
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "Perché una query è lenta"
+
+#. paragraph
+#, fuzzy
+msgid "The database tells how it is going to do a query: which index it takes, how many rows it reads."
+msgstr "Il database comunica come intende eseguire una query: quale indice utilizza, quante righe legge."
+
+#. paragraph
+#, fuzzy
+msgid "The answer is a text in the words of the database: <code>Seq Scan</code> in PostgreSQL and <code>Table scan</code> in MySQL mean that it goes over the whole table. <b>With <code>analyze</code> a change is made</b>, in PostgreSQL; MySQL analyzes a SELECT only. In a string it is <code>EXPLAIN [ANALYZE] SELECT …</code>."
+msgstr "La risposta è un testo nelle parole del database: <code>Seq Scan</code> in PostgreSQL e <code>Table scan</code> in MySQL significano che esegue una scansione dell'intera tabella. <b>Con <code>analyze</code> viene apportata una modifica</b>, in PostgreSQL; MySQL analizza solo una SELECT. In una stringa è <code>EXPLAIN [ANALYZE] SELECT …</code>."
+
+#. paragraph
+#, fuzzy
+msgid "After a big load the database does not know of the new rows yet and may choose wrong. Tell it to look:"
+msgstr "Dopo un carico massiccio il database non conosce ancora le nuove righe e potrebbe scegliere male. Digli di guardare:"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "Uno alla volta"
+
+#. paragraph
+#, fuzzy
+msgid "A report is made for a minute, and two have asked for it at once. A lock of a name lets one in:"
+msgstr "Un report viene generato per un minuto, e due lo hanno richiesto contemporaneamente. Un blocco con un nome ne lascia entrare uno:"
+
+#. paragraph
+#, fuzzy
+msgid "Not free in 5 seconds — <code>LockNotTaken</code>; <code>wait: 0</code> does not wait, and without <code>wait</code> it waits as long as it takes. The lock is given back after the work, after a failure too, and by itself when the connection is lost. A transaction goes inside of it, not around: given back before <code>COMMIT</code>, it would let the next one in too early."
+msgstr "Non libero in 5 secondi — <code>LockNotTaken</code>; <code>wait: 0</code> non attende, e senza <code>wait</code> attende finché necessario. Il blocco viene restituito dopo il lavoro, dopo un fallimento anche, e da solo quando la connessione viene persa. Una transazione va dentro di esso, non intorno: restituito prima di <code>COMMIT</code>, lascerebbe entrare il successivo troppo presto."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table till the end of a transaction:"
+msgstr "Per impedire ad altri di scrivere in una tabella fino alla fine di una transazione:"
+
+#. paragraph
+#, fuzzy
+msgid "Take it first in the transaction: what was read before it may be old. MySQL does it by locking each row, which is long on millions of them."
+msgstr "Prendilo prima nella transazione: ciò che è stato letto prima potrebbe essere vecchio. MySQL lo fa bloccando ogni riga, il che è lungo su milioni di esse."
+
+#. heading
+#, fuzzy
+msgid "Messages between connections"
+msgstr "Messaggi tra connessioni"
+
+#. paragraph
+#, fuzzy
+msgid "A worker is woken at once instead of asking a table every second. PostgreSQL's."
+msgstr "Un worker viene svegliato immediatamente invece di interrogare una tabella ogni secondo. Di PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // listens from here on $db-&gt;execute(new Notify('orders.new', '5'));        // in life — another process"
+msgstr "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // ascolta da qui in poi $db-&gt;execute(new Notify('orders.new', '5'));        // nella vita — un altro processo"
+
+#. paragraph
+#, fuzzy
+msgid "foreach ($messages as $message) { echo $message-&gt;text; }"
+msgstr "foreach ($messages as $message) { echo $message-&gt;text; }"
+
+#. paragraph
+#, fuzzy
+msgid "The loop is over after so many quiet seconds; without <code>wait</code> it goes on. A message comes after <code>COMMIT</code>, and one that no one listens to is lost: keep the orders in a table, and only wake the worker by a message. A trigger can send it too: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+msgstr "Il ciclo termina dopo tanti secondi di silenzio; senza <code>wait</code> continua. Un messaggio arriva dopo <code>COMMIT</code>, e uno che nessuno ascolta è perso: tieni gli ordini in una tabella, e sveglia il worker solo tramite un messaggio. Un trigger può inviarlo anche: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Errori"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Quando"
+
+#. table cell
+#, fuzzy
+msgid "a string is not understood; line and column"
+msgstr "una stringa non è compresa; riga e colonna"
+
+#. table cell
+#, fuzzy
+msgid "a query cannot be built without guessing, or a database cannot do it; the code says what"
+msgstr "una query non può essere costruita senza indovinare, o un database non può farlo; il codice dice cosa"
+
+#. table cell
+#, fuzzy
+msgid "the database refused: the query, its values and <code>sqlState()</code>"
+msgstr "il database ha rifiutato: la query, i suoi valori e <code>sqlState()</code>"
+
+#. paragraph
+#, fuzzy
+msgid "The first two come before the database is asked. <code>E15</code> is \"this database cannot do it, and nothing else means the same\"."
+msgstr "I primi due arrivano prima che il database venga interpellato. <code>E15</code> è \"questo database non può farlo, e nient'altro significa lo stesso\"."
+
+#. heading
+#, fuzzy
+msgid "Another driver"
+msgstr "Un altro driver"
+
+#. paragraph
+#, fuzzy
+msgid "The library itself gives plans: which queries, one after another, and what they need of a transaction. A runner sends them. <code>preparer-pdo</code> is one; yours for another driver or a framework is some hundred lines: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (in Russian)."
+msgstr "La libreria stessa fornisce piani: quali query, una dopo l'altra, e cosa richiedono a una transazione. Un runner li invia. <code>preparer-pdo</code> è uno; il tuo per un altro driver o un framework è qualche centinaio di righe: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (in russo)."

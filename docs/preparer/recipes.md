@@ -60,27 +60,23 @@ More: [Values of related rows](./subqueries#values-of-related-rows).
 ## An order with its items in one query
 
 ```php
-use EugeneErg\Preparer\Sql;
+$lines = (new Rows())->from($items)->from($products, $products->id->equals($items->product_id))->orderBy($products->name);
 
-$lines = (new Rows())->from($items)->from($products, $products->id->equals($items->product_id));
-
-$q = (new Rows())->from($orders);
+$q = (new Rows())->from($orders)->where($orders->id->equals(1));
 $own = $q->correlate($lines, $items->order_id->equals($orders->id));
 
 $query = new SelectQuery([
     'id' => $orders->id,
-    'items' => $own->jsonArrayAgg(Sql::jsonObject(['name' => $products->name, 'quantity' => $items->quantity]), [$products->name]),
-], $q->where($orders->id->equals(1)));
-
-$row = $db->fetchOne($query);
-
-echo count(json_decode($row['items'], true)), ' items';
+    'items' => $own->list(['name' => $products->name, 'quantity' => $items->quantity]),
+], $q);
 ```
-```text
-2 items
+```json
+[
+  {"id":1,"items":[{"name":"Coffee","quantity":5},{"name":"Tea","quantity":10}]}
+]
 ```
 
-More: [JSON](./values#json).
+More: [arrays and lists inside a row](./selecting#arrays-and-lists-inside-a-row). With [a mapper](./packages/preparer-assert) they are objects at once.
 
 ## A queue of tasks
 

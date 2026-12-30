@@ -90,7 +90,19 @@ $db->fetchAll($byStatus, ['status' => 'paid']);
 $db->fetchAll($byStatus, ['status' => 'new']);
 ```
 
-A list for `IN` goes by the object, for its length changes the text of the query: `WHERE {$orders->id->in(...$ids)}`.
+A list is for `IN`. An empty one finds nothing:
+
+```php
+$query = Sql::select("SELECT id FROM {$orders} WHERE id IN (:ids) ORDER BY id", ['ids' => [1, 2]]);
+```
+```json
+[
+  {"id":1},
+  {"id":2}
+]
+```
+
+A date and [an enum](./values#enums-of-php) of PHP are values too: `['since' => new DateTimeImmutable('2026-01-01'), 'status' => Status::Paid]`.
 
 ::: warning
 PHP puts an ordinary variable into a string before anyone sees it: `"… WHERE name = '$name'"` is an injection here as anywhere. [The rule for PHPStan](./phpstan) finds these places.

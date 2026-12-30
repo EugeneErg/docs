@@ -1,0 +1,272 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "yii-icu-i18n-translator"
+msgstr "yii-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> in Yii 3:"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> in Yii 3:"
+
+#. list item
+#, fuzzy
+msgid "<code>./yii icu-i18n:sync</code> translates <code>messages/</code> into the languages you name. A file someone already wrote is written over itself: what a person changed is kept, and only what is missing is translated."
+msgstr "<code>./yii icu-i18n:sync</code> traduce <code>messages/</code> nelle lingue che indichi. Un file già scritto da qualcuno viene sovrascritto su se stesso: ciò che una persona ha modificato viene mantenuto, e solo ciò che manca viene tradotto."
+
+#. list item
+#, fuzzy
+msgid "<code>Translator</code> in the container translates ICU messages and text at run time, remembering every translation in a database so nothing is sent to a provider twice."
+msgstr "<code>Translator</code> nel container traduce messaggi ICU e testo in fase di esecuzione, ricordando ogni traduzione in un database così che nulla venga inviato a un provider due volte."
+
+#. list item
+#, fuzzy
+msgid "<code>./yii icu-i18n:install</code> creates the translator's tables."
+msgstr "<code>./yii icu-i18n:install</code> crea le tabelle del traduttore."
+
+#. paragraph
+#, fuzzy
+msgid "The files are those of <a href=\"https://github.com/yiisoft/translator-message-php\">yiisoft/translator-message-php</a> (<code>messages/{locale}/{category}.php</code>) with ICU messages, as <code>IntlMessageFormatter</code> reads them, so <code>yiisoft/translator</code> reads the written files as they are."
+msgstr "I file sono quelli di <a href=\"https://github.com/yiisoft/translator-message-php\">yiisoft/translator-message-php</a> (<code>messages/{locale}/{category}.php</code>) con messaggi ICU, come li legge <code>IntlMessageFormatter</code>, quindi <code>yiisoft/translator</code> legge i file scritti così come sono."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Installazione"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/yiisoft/config\">yiisoft/config</a> merges the package's <code>params</code> and <code>di</code>: the services go in the container and the commands in <code>yiisoft/yii-console</code>. Without a URL the memory is SQLite in <code>@runtime/icu-i18n.sqlite</code> (<code>pdo_sqlite</code> needed), enough to start; on a server name your database."
+msgstr "<a href=\"https://github.com/yiisoft/config\">yiisoft/config</a> unisce i <code>params</code> e i <code>di</code> del pacchetto: i servizi vanno nel container e i comandi in <code>yiisoft/yii-console</code>. Senza un URL la memoria è SQLite in <code>@runtime/icu-i18n.sqlite</code> (<code>pdo_sqlite</code> necessario), sufficiente per iniziare; su un server indica il tuo database."
+
+#. heading
+#, fuzzy
+msgid "Configuration"
+msgstr "Configurazione"
+
+#. paragraph
+#, fuzzy
+msgid "In <code>config/common/params.php</code>:"
+msgstr "In <code>config/common/params.php</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "There is no provider by default: a text nobody translated stays as it is. Providers: <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>; a container id needs a definition of yours (its key, for example)."
+msgstr "Non c'è alcun provider per impostazione predefinita: un testo che nessuno ha tradotto rimane così com'è. Provider: <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>; un id del container necessita di una tua definizione (la sua chiave, per esempio)."
+
+#. paragraph
+#, fuzzy
+msgid "Other files, for example XLIFF for translators, take a formatter and a pattern:"
+msgstr "Altri file, per esempio XLIFF per i traduttori, richiedono un formatter e un pattern:"
+
+#. paragraph
+#, fuzzy
+msgid "yiisoft/config appends lists, so this pattern is added to the default one, <code>messages/{locale}/{path}.php</code>."
+msgstr "yiisoft/config aggiunge le liste, quindi questo pattern viene aggiunto a quello predefinito, <code>messages/{locale}/{path}.php</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is <code>[template, format, name, keys]</code> relative to <code>root</code> (<code>@root</code>); the name is what the translator keeps the file under, the same for every language, and <code>keys</code> what stands before its keys in the <a href=\"#contexts\">contexts</a>. Both may be left out. A wrong value is reported with its key when the container is built."
+msgstr "Un pattern è <code>[template, format, name, keys]</code> relativo a <code>root</code> (<code>@root</code>); il nome è quello con cui il traduttore conserva il file, uguale per ogni lingua, e <code>keys</code> ciò che sta prima delle sue chiavi nei <a href=\"#contexts\">contexti</a>. Entrambi possono essere omessi. Un valore errato viene segnalato con la sua chiave quando il container viene costruito."
+
+#. paragraph
+#, fuzzy
+msgid "A provider that fails (an expired key, a service that is down) is a warning of the <code>Psr\\Log\\LoggerInterface</code> of the container, though the next one translates."
+msgstr "Un provider che fallisce (una chiave scaduta, un servizio non disponibile) è un avviso del <code>Psr\\Log\\LoggerInterface</code> del container, sebbene il successivo traduca."
+
+#. heading
+#, fuzzy
+msgid "Translating messages/"
+msgstr "Traduzione di messages/"
+
+#. paragraph
+#, fuzzy
+msgid "What a person changed in a written file becomes theirs and is never asked of a provider again. A text a provider wrote stays marked as machine until someone approves it with <code>Translator::approveMachineTranslations()</code>."
+msgstr "Ciò che una persona ha modificato in un file scritto diventa suo e non viene mai più richiesto a un provider. Un testo scritto da un provider rimane contrassegnato come automatico finché qualcuno non lo approva con <code>Translator::approveMachineTranslations()</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A translation that cannot be written, or that no provider made, is left out of its file and listed; the command then exits with 1, so CI sees it. The next sync asks for it again."
+msgstr "Una traduzione che non può essere scritta, o che nessun provider ha realizzato, viene esclusa dal file ed elencata; il comando esce quindi con 1, così CI lo vede. La sincronizzazione successiva la richiede di nuovo."
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "Contesti"
+
+#. paragraph
+#, fuzzy
+msgid "One text may need two translations: \"Save\" of a document and \"Save\" of money. Say what a message is about by its category and key:"
+msgstr "Un testo può richiedere due traduzioni: \"Salva\" di un documento e \"Salva\" di denaro. Indica di cosa tratta un messaggio tramite la sua categoria e chiave:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits counts. The messages that got a new context are translated again on the next sync; those a person wrote stay. Patterns no message has are named: a typo, perhaps."
+msgstr "<code>*</code> è qualsiasi parte di una chiave, punti inclusi, e il primo pattern che corrisponde conta. I messaggi che hanno ricevuto un nuovo contesto vengono tradotti di nuovo alla sincronizzazione successiva; quelli scritti da una persona restano. I pattern che nessun messaggio ha sono nominati: un refuso, forse."
+
+#. heading
+#, fuzzy
+msgid "Glossary"
+msgstr "Glossario"
+
+#. paragraph
+#, fuzzy
+msgid "Names no translation changes, and words with a translation of their own:"
+msgstr "I nomi che nessuna traduzione cambia, e le parole con una traduzione propria:"
+
+#. list item
+#, fuzzy
+msgid "Names are guaranteed with every provider: they go as placeholders and come back as they were."
+msgstr "I nomi sono garantiti con ogni provider: vanno come segnaposto e tornano come erano."
+
+#. list item
+#, fuzzy
+msgid "Terms are given to the providers that can follow them: language models, in the case and the number the sentence needs. DeepL, Google Cloud Advanced and Amazon take a glossary you made in their service, see their packages."
+msgstr "I termini vengono forniti ai provider che possono seguirli: modelli linguistici, nel caso e nel numero di cui la frase ha bisogno. DeepL, Google Cloud Advanced e Amazon accettano un glossario creato nel loro servizio, consulta i loro pacchetti."
+
+#. list item
+#, fuzzy
+msgid "What is translated already does not change by itself. Have the messages of a word translated again, but for what people wrote:"
+msgstr "Ciò che è già tradotto non cambia da solo. Fai tradurre di nuovo i messaggi di una parola, ma per ciò che le persone hanno scritto:"
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/providers.md#glossary\">Glossary</a> of the translator."
+msgstr "Vedi <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/providers.md#glossary\">Glossario</a> del traduttore."
+
+#. heading
+#, fuzzy
+msgid "At run time"
+msgstr "In fase di esecuzione"
+
+#. paragraph
+#, fuzzy
+msgid "<code>DbalStorage</code> (its <code>connection</code> and <code>schema()</code>) and <code>CatalogSync</code> are in the container too."
+msgstr "<code>DbalStorage</code> (il suo <code>connection</code> e <code>schema()</code>) e <code>CatalogSync</code> sono nel container anch'essi."
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "Test"
+
+#. paragraph
+#, fuzzy
+msgid "The tests build a <code>yiisoft/di</code> container from the package's own <code>params.php</code> and <code>di.php</code>."
+msgstr "I test costruiscono un container <code>yiisoft/di</code> dal proprio <code>params.php</code> e <code>di.php</code> del pacchetto."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.2"
+msgstr "Aggiornamento alla 2.2"
+
+#. paragraph
+#, fuzzy
+msgid "Translations are written in transactions: one that a person saves while a provider is still answering is not lost. The table of the files has a new column, bring the tables up to date (or by a migration of yours, from <code>--dump-sql</code>):"
+msgstr "Le traduzioni vengono scritte in transazioni: una che una persona salva mentre un provider sta ancora rispondendo non viene persa. La tabella dei file ha una nuova colonna, aggiorna le tabelle (o con una migrazione tua, da <code>--dump-sql</code>):"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Aggiornamento a 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5: a sync of 400 keys makes tens of queries instead of thousands. The tables stay as they were in 1.x."
+msgstr "Per <code>eugene-erg/icu-i18n-translator</code> 5: una sincronizzazione di 400 chiavi esegue decine di query invece di migliaia. Le tabelle rimangono come erano in 1.x."
+
+#. list item
+#, fuzzy
+msgid "Update the providers and formats together with this package: <code>composer update \"eugene-erg/*\" -W</code>."
+msgstr "Aggiorna i provider e i formati insieme a questo pacchetto: <code>composer update \"eugene-erg/*\" -W</code>."
+
+#. list item
+#, fuzzy
+msgid "A provider of your own has one method for texts, see <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/upgrading.md#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "Un provider tuo ha un metodo per i testi, vedi <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/upgrading.md#upgrading-to-5x\">Aggiornamento alla 5.x</a> del traduttore."
+
+#. list item
+#, fuzzy
+msgid "The sync now says which translations were left out and fails: before, they were missing without a word."
+msgstr "La sincronizzazione ora dice quali traduzioni sono state omesse e fallisce: prima, mancavano senza una parola."
+
+#. list item
+#, fuzzy
+msgid "<code>CatalogSync::sync()</code> returns a <code>SyncResult</code>: what it returned is in its <code>files</code>."
+msgstr "<code>CatalogSync::sync()</code> restituisce un <code>SyncResult</code>: ciò che ha restituito è nel suo <code>files</code>."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Versioni supportate"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Versione"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "Da"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Correzioni di bug"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Correzioni di sicurezza"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "fino alla 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "fino al 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-03"
+msgstr "fino al 2027-12-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Cosa promettono le righe, e come segnalare una vulnerabilità: la <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">policy di supporto</a> e la <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">policy di sicurezza</a>."
+
+#. paragraph
+#, fuzzy
+msgid "What changed in each version: <a href=\"https://github.com/EugeneErg/yii-icu-i18n-translator/releases\">releases</a>."
+msgstr "Cosa è cambiato in ogni versione: <a href=\"https://github.com/EugeneErg/yii-icu-i18n-translator/releases\">release</a>."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Licenza"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

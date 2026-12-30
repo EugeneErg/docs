@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "Messaggi"
+
+#. paragraph
+#, fuzzy
+msgid "A reply to a received message keeps its forum topic and business connection by itself:"
+msgstr "Una risposta a un messaggio ricevuto mantiene automaticamente il topic del forum e la connessione business:"
+
+#. paragraph
+#, fuzzy
+msgid "Edit, delete and forward by the message itself or by its address, <code>ChatMessage</code>; <code>editText()</code> also takes a <code>RichMessage</code>. Inline messages are addressed by <code>InlineMessageId</code>; Telegram does not return the message then, and the return type says so:"
+msgstr "Modifica, elimina e inoltra tramite il messaggio stesso o tramite il suo indirizzo, <code>ChatMessage</code>; <code>editText()</code> accetta anche un <code>RichMessage</code>. I messaggi inline sono indirizzati tramite <code>InlineMessageId</code>; in tal caso Telegram non restituisce il messaggio, e il tipo di ritorno lo indica:"
+
+#. paragraph
+#, fuzzy
+msgid "Any file of a message can be downloaded — a document, a photo of the size you need, a voice note, a sticker — without digging down to its <code>FileId</code>:"
+msgstr "Qualsiasi file di un messaggio può essere scaricato — un documento, una foto della dimensione desiderata, una nota vocale, un adesivo — senza dover risalire al suo <code>FileId</code>:"
+
+#. heading
+#, fuzzy
+msgid "Streaming drafts"
+msgstr "Streaming delle bozze"
+
+#. paragraph
+#, fuzzy
+msgid "While an answer is being generated (by an LLM, say), a private chat can show it as an animated draft. A draft is a 30-second preview, so <code>finish()</code> sends the real message and closes the stream:"
+msgstr "Mentre una risposta viene generata (da un LLM, per esempio), una chat privata può mostrarla come bozza animata. Una bozza è un'anteprima di 30 secondi, quindi <code>finish()</code> invia il messaggio reale e chiude lo stream:"
+
+#. paragraph
+#, fuzzy
+msgid "With <code>canStop: true</code> the user gets a stop button. Pressing it arrives as a <code>MessageGenerationStopped</code> event, and <code>$stream-&gt;isStoppedBy($event-&gt;stop)</code> tells which stream it belongs to. <code>keepOnStop</code> without <code>canStop</code> makes no sense and is rejected with an exception."
+msgstr "Con <code>canStop: true</code> l'utente riceve un pulsante di stop. La sua pressione arriva come un evento <code>MessageGenerationStopped</code>, e <code>$stream-&gt;isStoppedBy($event-&gt;stop)</code> indica a quale stream appartiene. <code>keepOnStop</code> senza <code>canStop</code> non ha senso e viene rifiutato con un'eccezione."
+
+#. paragraph
+#, fuzzy
+msgid "The stop event is an ordinary update: with single-threaded long polling it is handled only after the current handler has finished generating. To really interrupt generation, handle updates apart from generation (webhooks, a queue, workers) and pass a cancellation signal to the generator by <code>draftId</code>."
+msgstr "L'evento di stop è un normale aggiornamento: con il long polling a thread singolo viene gestito solo dopo che l'handler corrente ha terminato la generazione. Per interrompere realmente la generazione, gestisci gli aggiornamenti separatamente dalla generazione (webhook, code, worker) e passa un segnale di cancellazione al generatore tramite <code>draftId</code>."
+
+#. heading
+#, fuzzy
+msgid "Rich messages"
+msgstr "Messaggi rich"
+
+#. paragraph
+#, fuzzy
+msgid "Headings, lists, tables and embedded media are described with Telegram's rich markup (HTML or Markdown; these are dialects of their own, not the <code>parse_mode</code> of ordinary messages). They are sent like any other content:"
+msgstr "Intestazioni, elenchi, tabelle e media incorporati sono descritti con il rich markup di Telegram (HTML o Markdown; si tratta di dialetti propri, non del <code>parse_mode</code> dei messaggi ordinari). Vengono inviati come qualsiasi altro contenuto:"
+
+#. paragraph
+#, fuzzy
+msgid "Media are referenced as <code>tg://photo?id=…</code>, <code>tg://video?id=…</code>, <code>tg://document?id=…</code> and <code>tg://audio?id=…</code>. A caption on the media itself is forbidden (Telegram would silently drop it): write the text in the markup. In a draft (<code>$stream-&gt;show(RichMessage …)</code>) only files already on Telegram servers (<code>FileId</code>) are allowed."
+msgstr "I media sono referenziati come <code>tg://photo?id=…</code>, <code>tg://video?id=…</code>, <code>tg://document?id=…</code> e <code>tg://audio?id=…</code>. Una didascalia sul media stesso è vietata (Telegram la ignorerebbe silenziosamente): scrivi il testo nel markup. In una bozza (<code>$stream-&gt;show(RichMessage …)</code>) sono ammessi solo file già presenti sui server di Telegram (<code>FileId</code>)."
+
+#. paragraph
+#, fuzzy
+msgid "A received rich message arrives as <code>RichContent</code>: a tree of blocks (<code>Paragraph</code>, <code>Heading</code>, <code>ListBlock</code>, <code>Table</code>, <code>Quotation</code>, <code>Gallery</code>, <code>Details</code>, <code>MapBlock</code>, <code>ButtonRow</code>, <code>MediaBlock</code>…) with formatted text (<code>Styled</code>, <code>Linked</code>, <code>UserMention</code>, <code>FormattedDate</code>…). Any text has <code>plainText()</code>:"
+msgstr "Un messaggio rich ricevuto arriva come <code>RichContent</code>: un albero di blocchi (<code>Paragraph</code>, <code>Heading</code>, <code>ListBlock</code>, <code>Table</code>, <code>Quotation</code>, <code>Gallery</code>, <code>Details</code>, <code>MapBlock</code>, <code>ButtonRow</code>, <code>MediaBlock</code>…) con testo formattato (<code>Styled</code>, <code>Linked</code>, <code>UserMention</code>, <code>FormattedDate</code>…). Ogni testo ha <code>plainText()</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "Unknown new kinds of blocks and text arrive as <code>UnsupportedBlock</code> and <code>UnsupportedRichText</code> with their raw data, without breaking the whole message."
+msgstr "Nuovi tipi di blocchi e testi sconosciuti arrivano come <code>UnsupportedBlock</code> e <code>UnsupportedRichText</code> con i loro dati grezzi, senza interrompere l'intero messaggio."
+
+#. heading
+#, fuzzy
+msgid "From blocks"
+msgstr "Dai blocchi"
+
+#. paragraph
+#, fuzzy
+msgid "The same classes build a message without markup or escaping:"
+msgstr "Le stesse classi costruiscono un messaggio senza markup o escaping:"
+
+#. paragraph
+#, fuzzy
+msgid "A received <code>RichContent</code> can be sent back: <code>RichMessage::blocks($content-&gt;blocks)</code> sends its media by their <code>FileId</code>. What Telegram would reject or silently ignore is rejected before the request: unknown blocks, a caption on the media itself, a list item label from a received message, an icon, style or <code>disabled</code> on a button's action (the look is set by <code>RichButton</code>), game and pay buttons, and a <code>Thinking</code> block outside a draft. <code>Thinking</code> is the \"Thinking…\" placeholder for <code>$stream-&gt;show(RichMessage::blocks([...]))</code>."
+msgstr "Un <code>RichContent</code> ricevuto può essere reinviato: <code>RichMessage::blocks($content-&gt;blocks)</code> invia i suoi media tramite il loro <code>FileId</code>. Ciò che Telegram rifiuterebbe o ignorerebbe silenziosamente viene rifiutato prima della richiesta: blocchi sconosciuti, una didascalia sul media stesso, l'etichetta di un elemento di lista da un messaggio ricevuto, un'icona, uno stile o <code>disabled</code> sull'azione di un pulsante (l'aspetto è impostato da <code>RichButton</code>), pulsanti di gioco e di pagamento, e un blocco <code>Thinking</code> fuori da una bozza. <code>Thinking</code> è il segnaposto \"Thinking…\" per <code>$stream-&gt;show(RichMessage::blocks([...]))</code>."
+
+#. heading
+#, fuzzy
+msgid "Ephemeral messages"
+msgstr "Messaggi effimeri"
+
+#. paragraph
+#, fuzzy
+msgid "A message that only one user sees. It works in groups where the bot is an administrator (in a private chat Telegram answers <code>BOT_NOT_ADMIN</code>); delivery is not guaranteed, especially to users who are offline."
+msgstr "Un messaggio che vede solo un utente. Funziona nei gruppi in cui il bot è amministratore (in una chat privata Telegram risponde <code>BOT_NOT_ADMIN</code>); la consegna non è garantita, specialmente per gli utenti offline."
+
+#. paragraph
+#, fuzzy
+msgid "Text, media (except albums), stickers, locations, venues, contacts and rich messages can be ephemeral; for a poll, dice, invoice, game, checklist, album, forward or copy the option is rejected with an exception. <code>$bot-&gt;reply()</code> to a received ephemeral message makes the answer ephemeral for its author by itself, because Telegram would not accept it otherwise."
+msgstr "Testo, media (eccetto album), adesivi, posizioni, luoghi, contatti e messaggi rich possono essere effimeri; per sondaggi, dadi, fatture, giochi, checklist, album, inoltri o copie l'opzione viene rifiutata con un'eccezione. <code>$bot-&gt;reply()</code> a un messaggio effimero ricevuto rende la risposta effimera per il suo autore automaticamente, poiché Telegram non l'accetterebbe altrimenti."
+
+#. heading
+#, fuzzy
+msgid "Widgets"
+msgstr "Widget"
+
+#. paragraph
+#, fuzzy
+msgid "An HTML widget inside a message: your own code, data and queries to the bot. For now Telegram allows widgets to some bots only (others get <code>INPUT_MEDIA_WIDGET_NOT_ALLOWED</code>), in production only in private chats, and such messages are always protected from forwarding."
+msgstr "Un widget HTML all'interno di un messaggio: il tuo codice, dati e query al bot. Per ora Telegram consente i widget solo ad alcuni bot (altri ricevono <code>INPUT_MEDIA_WIDGET_NOT_ALLOWED</code>), in produzione solo nelle chat private, e tali messaggi sono sempre protetti dall'inoltro."
+
+#. paragraph
+#, fuzzy
+msgid "Telegram's limits are checked at construction: HTML up to 32768 bytes and up to 4096 bytes after zlib compression, data up to 1024 bytes. A query carries a <code>DataQuery</code> (with a TON wallet card if the user attached one), a <code>SignedDataQuery</code> (data signed by a wallet: check the signature) or a <code>SentTransactionQuery</code>. Widgets and rich messages can also be inline results (without uploading new files)."
+msgstr "I limiti di Telegram vengono controllati in fase di costruzione: HTML fino a 32768 byte e fino a 4096 byte dopo la compressione zlib, dati fino a 1024 byte. Una query trasporta una <code>DataQuery</code> (con una carta wallet TON se l'utente ne ha collegata una), una <code>SignedDataQuery</code> (dati firmati da un wallet: verifica la firma) o una <code>SentTransactionQuery</code>. I widget e i messaggi rich possono anche essere risultati inline (senza caricare nuovi file)."
+
+#. heading
+#, fuzzy
+msgid "Live photos"
+msgstr "Live photo"
+
+#. paragraph
+#, fuzzy
+msgid "A short video (up to 10 seconds and 10 MB) together with a still frame:"
+msgstr "Un breve video (fino a 10 secondi e 10 MB) insieme a un fotogramma statico:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>LivePhotoMessage</code> fits wherever photos and videos do: in albums, in <code>editMedia()</code>, in the media of a poll and of its options; in paid media use <code>PaidLivePhoto</code>. A received one arrives as <code>LivePhoto</code> (<code>$content-&gt;livePhoto</code>: the video, its size, duration and the <code>photo</code> frame)."
+msgstr "<code>LivePhotoMessage</code> si inserisce ovunque si inseriscano foto e video: negli album, in <code>editMedia()</code>, nei media di un sondaggio e delle sue opzioni; per i media a pagamento usa <code>PaidLivePhoto</code>. Una live photo ricevuta arriva come <code>LivePhoto</code> (<code>$content-&gt;livePhoto</code>: il video, la sua dimensione, durata e il fotogramma <code>photo</code>)."
+
+#. heading
+#, fuzzy
+msgid "Reactions, media edits, live location, batches"
+msgstr "Reazioni, modifiche ai media, posizione live, batch"
+
+#. paragraph
+#, fuzzy
+msgid "The <code>ReactionChanged</code> (<code>$e-&gt;change-&gt;added()</code>, <code>removed()</code>) and <code>ReactionCountsChanged</code> events need administrator rights and <code>message_reaction</code> / <code>message_reaction_count</code> in allowed updates."
+msgstr "Gli eventi <code>ReactionChanged</code> (<code>$e-&gt;change-&gt;added()</code>, <code>removed()</code>) e <code>ReactionCountsChanged</code> richiedono i diritti di amministratore e <code>message_reaction</code> / <code>message_reaction_count</code> negli aggiornamenti consentiti."
+
+#. heading
+#, fuzzy
+msgid "Text and commands"
+msgstr "Testo e comandi"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$message-&gt;text()</code> returns the text of a message or the caption of its media (<code>FormattedText</code>, castable to string). <code>$message-&gt;isCommand('start')</code> checks for a command, and <code>$message-&gt;command()</code> returns it: for <code>/start@my_bot ref-42</code> that is <code>name: 'start'</code>, <code>arguments: 'ref-42'</code>, <code>addressee: @my_bot</code>. Entity offsets are counted in UTF-16, as Telegram does, so <code>$text-&gt;substring($entity)</code> is correct for emoji."
+msgstr "<code>$message-&gt;text()</code> restituisce il testo di un messaggio o la didascalia dei suoi media (<code>FormattedText</code>, convertibile in stringa). <code>$message-&gt;isCommand('start')</code> verifica la presenza di un comando, e <code>$message-&gt;command()</code> lo restituisce: per <code>/start@my_bot ref-42</code> sarà <code>name: 'start'</code>, <code>arguments: 'ref-42'</code>, <code>addressee: @my_bot</code>. Gli offset delle entità sono contati in UTF-16, come fa Telegram, quindi <code>$text-&gt;substring($entity)</code> è corretto per le emoji."
+
+#. heading
+#, fuzzy
+msgid "Polls"
+msgstr "Sondaggi"
+
+#. paragraph
+#, fuzzy
+msgid "The Bot API rules are checked at construction: 1–12 options; a quiz has correct answers and only a quiz has an explanation; options can be added only to a non-anonymous regular poll; a poll closes either after a period or at a date. The media of the description and of the options are different sets of types (<code>PollMedia</code>, <code>PollChoiceMedia</code>), so a sticker cannot go into a poll's description. Incoming votes are <code>PollAnswered</code> events (<code>PollAnswer</code> with the voter as <code>User|Chat</code>), changes of a poll are <code>PollUpdated</code>."
+msgstr "Le regole della Bot API vengono controllate in fase di costruzione: 1–12 opzioni; un quiz ha risposte corrette e solo un quiz ha una spiegazione; le opzioni possono essere aggiunte solo a un sondaggio regolare non anonimo; un sondaggio si chiude dopo un certo periodo o a una data specifica. I media della descrizione e delle opzioni sono set di tipi diversi (<code>PollMedia</code>, <code>PollChoiceMedia</code>), quindi un adesivo non può essere inserito nella descrizione di un sondaggio. I voti in entrata sono eventi <code>PollAnswered</code> (<code>PollAnswer</code> con il votante come <code>User|Chat</code>), le modifiche a un sondaggio sono <code>PollUpdated</code>."
+
+#. heading
+#, fuzzy
+msgid "Games"
+msgstr "Giochi"
+
+#. paragraph
+#, fuzzy
+msgid "Pressing a game button is a <code>CallbackQuery</code> with a <code>GameRequest</code> in its <code>payload</code>; answer with <code>answerCallbackQuery($query, url: $gameUrl)</code>."
+msgstr "Premere un pulsante di gioco genera una <code>CallbackQuery</code> con una <code>GameRequest</code> nel suo <code>payload</code>; rispondi con <code>answerCallbackQuery($query, url: $gameUrl)</code>."
+
+#. heading
+#, fuzzy
+msgid "Checklists"
+msgstr "Checklist"
+
+#. paragraph
+#, fuzzy
+msgid "Checklists (on behalf of a business account only) are <code>new ChecklistMessage('Groceries', [new ChecklistItem(1, 'Bread')])</code> with <code>SendOptions::forBusinessConnection()</code>; edit them with <code>$bot-&gt;editChecklist($message, ...)</code>. Ticked and added tasks arrive as the <code>ChecklistTasksDone</code> and <code>ChecklistTasksAdded</code> service events."
+msgstr "Le checklist (solo per conto di un account business) sono <code>new ChecklistMessage('Groceries', [new ChecklistItem(1, 'Bread')])</code> con <code>SendOptions::forBusinessConnection()</code>; modificale con <code>$bot-&gt;editChecklist($message, ...)</code>. I task spuntati e aggiunti arrivano come eventi di servizio <code>ChecklistTasksDone</code> e <code>ChecklistTasksAdded</code>."
+
+#. heading
+#, fuzzy
+msgid "Paid media"
+msgstr "Media a pagamento"
+
+#. paragraph
+#, fuzzy
+msgid "Paid media are <code>new PaidMediaMessage(50, [new PaidPhoto($file), new PaidVideo($video)], 'Caption', payload: 'post-1')</code>; received ones are <code>PaidMedia</code> content (<code>PaidMediaPreview</code> before purchase), and a purchase is the <code>PaidMediaPurchased</code> event."
+msgstr "I media a pagamento sono <code>new PaidMediaMessage(50, [new PaidPhoto($file), new PaidVideo($video)], 'Caption', payload: 'post-1')</code>; quelli ricevuti sono contenuti <code>PaidMedia</code> (<code>PaidMediaPreview</code> prima dell'acquisto), e un acquisto è l'evento <code>PaidMediaPurchased</code>."

@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/preparer-pdo"
+msgstr "eugeneerg/preparer-pdo"
+
+#. paragraph
+#, fuzzy
+msgid "Runs the queries of <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> on PDO: PostgreSQL and MySQL 8.0, nested transactions, cursors, rows with PHP types."
+msgstr "Esegue le query di <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> su PDO: PostgreSQL e MySQL 8.0, transazioni annidate, cursori, righe con tipi PHP."
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, <code>pdo_pgsql</code> or <code>pdo_mysql</code>."
+msgstr "PHP 8.2+, <code>pdo_pgsql</code> o <code>pdo_mysql</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Values for <code>:name</code> are numbers, texts, dates, enums, and lists for <code>IN (:ids)</code>."
+msgstr "I valori per <code>:name</code> sono numeri, testi, date, enum ed elenchi per <code>IN (:ids)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The same types come from both databases: integer → <code>int</code>, numeric → <code>string</code> (no float rounding), boolean → <code>bool</code>, date and time → <code>DateTimeImmutable</code>, interval → <code>DateInterval</code>."
+msgstr "Gli stessi tipi provengono da entrambi i database: integer → <code>int</code>, numeric → <code>string</code> (nessun arrotondamento float), boolean → <code>bool</code>, data e ora → <code>DateTimeImmutable</code>, intervallo → <code>DateInterval</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What a database cannot do by one query is done by several, in one transaction: <code>RETURNING</code> and <code>MERGE</code> in MySQL. What to send is said by the core, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">as plans</a>; this package sends it and holds the transactions. For another driver, write your own runner instead of it."
+msgstr "Ciò che un database non può fare con una query viene fatto da diverse, in una transazione: <code>RETURNING</code> e <code>MERGE</code> in MySQL. Cosa inviare è detto dal core, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">come piani</a>; questo pacchetto lo invia e gestisce le transazioni. Per un altro driver, scrivi il tuo runner al suo posto."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Transazioni"
+
+#. list item
+#, fuzzy
+msgid "It is committed when the function returns, and rolled back when it throws; the exception goes on."
+msgstr "Viene confermata quando la funzione restituisce, e annullata quando genera un'eccezione; l'eccezione prosegue."
+
+#. list item
+#, fuzzy
+msgid "A nested transaction is a savepoint: its failure undoes only its own changes."
+msgstr "Una transazione annidata è un savepoint: il suo fallimento annulla solo le proprie modifiche."
+
+#. list item
+#, fuzzy
+msgid "<code>attempts</code>: after a deadlock or a serialization failure (SQLSTATE 40001, 40P01) the whole transaction is run again, up to so many times. Of the outermost one only: when the database aborts a transaction, a savepoint in it has nothing to return to."
+msgstr "<code>attempts</code>: dopo un deadlock o un fallimento di serializzazione (SQLSTATE 40001, 40P01) l'intera transazione viene eseguita di nuovo, fino a tante volte. Solo della transazione più esterna: quando il database interrompe una transazione, un savepoint al suo interno non ha nulla a cui tornare."
+
+#. list item
+#, fuzzy
+msgid "A deadlock in MySQL undoes the whole transaction, not the last savepoint. If the exception is caught on the way, the next query of that transaction is an error: otherwise it would be saved alone, without what was before it."
+msgstr "Un deadlock in MySQL annulla l'intera transazione, non l'ultimo savepoint. Se l'eccezione viene intercettata lungo il percorso, la successiva query di quella transazione è un errore: altrimenti verrebbe salvata da sola, senza ciò che c'era prima."
+
+#. list item
+#, fuzzy
+msgid "The isolation level and <code>readOnly</code> are of the outermost transaction."
+msgstr "Il livello di isolamento e <code>readOnly</code> sono della transazione più esterna."
+
+#. list item
+#, fuzzy
+msgid "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code> do the same by hand."
+msgstr "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code> fanno la stessa cosa manualmente."
+
+#. list item
+#, fuzzy
+msgid "MySQL commits an open transaction at any DDL. So DDL inside one is refused; <code>$db-&gt;isTransactional($statement)</code> tells beforehand, <code>$db-&gt;isAtomic($statement)</code> — whether after an error nothing of it is left, so it can be run again."
+msgstr "MySQL conferma una transazione aperta a qualsiasi DDL. Quindi il DDL all'interno di una viene rifiutato; <code>$db-&gt;isTransactional($statement)</code> lo dice in anticipo, <code>$db-&gt;isAtomic($statement)</code> — se dopo un errore non ne rimane nulla, così può essere eseguita di nuovo."
+
+#. list item
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">variable of the connection</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>, lives as long as the connection. Set it before a transaction: undone, PostgreSQL gives its old value back and MySQL does not."
+msgstr "Una <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">variabile della connessione</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>, vive finché dura la connessione. Impostala prima di una transazione: annullata, PostgreSQL restituisce il suo vecchio valore e MySQL no."
+
+#. heading
+#, fuzzy
+msgid "Many rows"
+msgstr "Molte righe"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fetchAll()</code> holds the whole result in memory. There are two ways not to, and they mean different things:"
+msgstr "<code>fetchAll()</code> tiene l'intero risultato in memoria. Ci sono due modi per non farlo, e significano cose diverse:"
+
+#. table cell
+#, fuzzy
+msgid "Sees"
+msgstr "Vede"
+
+#. table cell
+#, fuzzy
+msgid "the rows as they were at the start"
+msgstr "le righe come erano all'inizio"
+
+#. table cell
+#, fuzzy
+msgid "each portion as it is when read: rows changed in between may come or go"
+msgstr "ogni porzione come è quando viene letta: le righe modificate nel frattempo possono apparire o scomparire"
+
+#. table cell
+#, fuzzy
+msgid "Connection"
+msgstr "Connessione"
+
+#. table cell
+#, fuzzy
+msgid "busy until the loop is over or left: another query through it is an error"
+msgstr "occupata finché il ciclo non finisce o viene interrotto: un'altra query attraverso di essa è un errore"
+
+#. table cell
+#, fuzzy
+msgid "free between portions, no long transaction"
+msgstr "libera tra le porzioni, nessuna transazione lunga"
+
+#. table cell
+#, fuzzy
+msgid "Takes"
+msgstr "Richiede"
+
+#. table cell
+#, fuzzy
+msgid "any SELECT"
+msgstr "qualsiasi SELECT"
+
+#. table cell
+#, fuzzy
+msgid "a unique NOT NULL column of a described table"
+msgstr "una colonna NOT NULL univoca di una tabella descritta"
+
+#. table cell
+#, fuzzy
+msgid "PostgreSQL"
+msgstr "PostgreSQL"
+
+#. table cell
+#, fuzzy
+msgid "<code>DECLARE … CURSOR</code>, <code>FETCH</code> in a transaction"
+msgstr "<code>DECLARE … CURSOR</code>, <code>FETCH</code> in una transazione"
+
+#. table cell
+#, fuzzy
+msgid "MySQL"
+msgstr "MySQL"
+
+#. table cell
+#, fuzzy
+msgid "an unbuffered result"
+msgstr "un risultato non bufferizzato"
+
+#. table cell
+#, fuzzy
+msgid "the same"
+msgstr "lo stesso"
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "Perché una query è lenta"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "Uno alla volta"
+
+#. paragraph
+#, fuzzy
+msgid "The lock is given back when the function returns or throws, and by itself when the connection is lost. Transactions go inside: a lock given back before <code>COMMIT</code> would let the next one in too early, so <code>withLock()</code> inside a transaction is an error."
+msgstr "Il blocco viene restituito quando la funzione restituisce o genera un'eccezione, e da solo quando la connessione viene persa. Le transazioni vanno dentro: un blocco restituito prima di <code>COMMIT</code> lascerebbe entrare il successivo troppo presto, quindi <code>withLock()</code> all'interno di una transazione è un errore."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table: <code>$db-&gt;execute(new LockTable($orders))</code> in a transaction (<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/locks.md\">more</a>)."
+msgstr "Per impedire ad altri di scrivere in una tabella: <code>$db-&gt;execute(new LockTable($orders))</code> in una transazione (<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/locks.md\">altro</a>)."
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "Messaggi"
+
+#. paragraph
+#, fuzzy
+msgid "PostgreSQL only. A worker is woken at once instead of asking a table every second:"
+msgstr "Solo PostgreSQL. Un lavoratore viene svegliato subito invece di chiedere a una tabella ogni secondo:"
+
+#. list item
+#, fuzzy
+msgid "It listens from the call on, and stops when the loop is over or left. Several channels: <code>listen(['a', 'b'])</code>, <code>$message-&gt;channel</code>."
+msgstr "Ascolta dalla chiamata in poi, e smette quando il ciclo finisce o viene interrotto. Più canali: <code>listen(['a', 'b'])</code>, <code>$message-&gt;channel</code>."
+
+#. list item
+#, fuzzy
+msgid "A message no one listens to is lost. Keep what matters in a table, look there first, then wait for messages."
+msgstr "Un messaggio a cui nessuno ascolta è perso. Tieni ciò che conta in una tabella, guarda lì prima, poi aspetta i messaggi."
+
+#. list item
+#, fuzzy
+msgid "The connection may run queries inside the loop."
+msgstr "La connessione può eseguire query all'interno del ciclo."
+
+#. heading
+#, fuzzy
+msgid "Rows as objects"
+msgstr "Righe come oggetti"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RowMapper</code> is one method, <code>map(array $row, string $class): object</code>."
+msgstr "<code>RowMapper</code> è un metodo, <code>map(array $row, string $class): object</code>."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Errori"
+
+#. paragraph
+#, fuzzy
+msgid "What the database refuses is <code>EugeneErg\\Preparer\\Exception\\QueryException</code>: the SQL, its parameters and <code>sqlState()</code>. Values made with <code>Sql::secret()</code> are shown as <code>'***'</code>."
+msgstr "Ciò che il database rifiuta è <code>EugeneErg\\Preparer\\Exception\\QueryException</code>: la SQL, i suoi parametri e <code>sqlState()</code>. I valori creati con <code>Sql::secret()</code> vengono mostrati come <code>'***'</code>."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Sviluppo"

@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Functions, procedures and triggers"
+msgstr "Funzioni, procedure e trigger"
+
+#. paragraph
+#, fuzzy
+msgid "What runs inside the database is written once, in PHP or in the language of the standard, and becomes PL/pgSQL in PostgreSQL and its own language in MySQL."
+msgstr "Ciò che viene eseguito all'interno del database viene scritto una volta, in PHP o nel linguaggio dello standard, e diventa PL/pgSQL in PostgreSQL e il proprio linguaggio in MySQL."
+
+#. heading
+#, fuzzy
+msgid "A function"
+msgstr "Una funzione"
+
+#. paragraph
+#, fuzzy
+msgid "It is described as a table is: the parameters, what it returns, and the body if it is ours to create."
+msgstr "Viene descritta come una tabella: i parametri, ciò che restituisce e il corpo se spetta a noi crearlo."
+
+#. paragraph
+#, fuzzy
+msgid "It is called as an object, and gives a value of its type:"
+msgstr "Viene chiamata come un oggetto e restituisce un valore del suo tipo:"
+
+#. paragraph
+#, fuzzy
+msgid "A function that is there already, of an extension for example, is described without a body."
+msgstr "Una funzione già esistente, ad esempio di un'estensione, viene descritta senza corpo."
+
+#. heading
+#, fuzzy
+msgid "Steps"
+msgstr "Passaggi"
+
+#. paragraph
+#, fuzzy
+msgid "A body with a second parameter, <code>$body</code>, is a program: variables, conditions, loops."
+msgstr "Un corpo con un secondo parametro, <code>$body</code>, è un programma: variabili, condizioni, cicli."
+
+#. paragraph
+#, fuzzy
+msgid "PHP runs once, when the function is created: what stands in <code>while()</code> is written into the database. <code>$body-&gt;if()</code>, <code>forEach($query, …)</code>, <code>execute($insert)</code>, <code>fail('…')</code>."
+msgstr "PHP viene eseguito una volta, quando la funzione viene creata: ciò che sta in <code>while()</code> viene scritto nel database. <code>$body-&gt;if()</code>, <code>forEach($query, …)</code>, <code>execute($insert)</code>, <code>fail('…')</code>."
+
+#. heading
+#, fuzzy
+msgid "A procedure"
+msgstr "Una procedura"
+
+#. paragraph
+#, fuzzy
+msgid "It is an action: called by itself, and may give back several values."
+msgstr "È un'azione: chiamata da sé stessa, e può restituire diversi valori."
+
+#. paragraph
+#, fuzzy
+msgid "A failure undoes all that the procedure has done. In a string a call is <code>CALL {$take}(1, 30)</code>; inside another body it is <code>$left = $body-&gt;call($take($args-&gt;id, 1))</code>."
+msgstr "Un errore annulla tutto ciò che la procedura ha fatto. In una stringa una chiamata è <code>CALL {$take}(1, 30)</code>; all'interno di un altro corpo è <code>$left = $body-&gt;call($take($args-&gt;id, 1))</code>."
+
+#. heading
+#, fuzzy
+msgid "A trigger"
+msgstr "Un trigger"
+
+#. paragraph
+#, fuzzy
+msgid "What the database does with every row that is changed. A log of prices:"
+msgstr "Ciò che il database fa con ogni riga che viene modificata. Un registro dei prezzi:"
+
+#. paragraph
+#, fuzzy
+msgid "In <code>before:</code> a trigger can correct the row, <code>$body-&gt;set($new-&gt;name, $new-&gt;name-&gt;trim())</code>, or forbid the change by <code>$body-&gt;fail('…')</code>."
+msgstr "In <code>before:</code> un trigger può correggere la riga, <code>$body-&gt;set($new-&gt;name, $new-&gt;name-&gt;trim())</code>, o vietare la modifica tramite <code>$body-&gt;fail('…')</code>."
+
+#. heading
+#, fuzzy
+msgid "Once for a statement"
+msgstr "Una volta per istruzione"
+
+#. paragraph
+#, fuzzy
+msgid "A trigger above is run for each row. With <code>forStatement: true</code> it is run once, and the rows are tables: a thousand of them make one change of a sum, not a thousand. PostgreSQL's."
+msgstr "Un trigger di cui sopra viene eseguito per ogni riga. Con <code>forStatement: true</code> viene eseguito una volta, e le righe sono tabelle: mille di esse costituiscono una modifica di una somma, non mille. Di PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+msgstr "$sums = new Table('price_sums', columns: ['rows' =&gt; Column::integer(), 'became' =&gt; Column::decimal(10, 2)]); $db-&gt;execute(new CreateTable($sums));"
+
+#. paragraph
+#, fuzzy
+msgid "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+msgstr "$db-&gt;execute(new CreateTrigger('sums', $products, after: [Change::Update], forStatement: true, body: function (Table $new, Table $old, TriggerBody $body) use ($sums) { $q = new Rows(); $rows = $q-&gt;correlate($new); $body-&gt;execute($q-&gt;insert($sums, ['rows' =&gt; $rows-&gt;count(), 'became' =&gt; $rows-&gt;sum($new-&gt;price)])); }, )); $db-&gt;execute((new Rows())-&gt;from($products)-&gt;update($products, ['price' =&gt; 2]));"
+
+#. paragraph
+#, fuzzy
+msgid "$query = new SelectQuery($sums-&gt;all(), $sums);"
+msgstr "$query = new SelectQuery($sums-&gt;all(), $sums);"
+
+#. paragraph
+#, fuzzy
+msgid "In a string: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."
+msgstr "In una stringa: <code>CREATE TRIGGER … AFTER UPDATE ON products REFERENCING NEW TABLE AS n FOR EACH STATEMENT …</code>."
+
+#. heading
+#, fuzzy
+msgid "Variables of the connection"
+msgstr "Variabili della connessione"
+
+#. paragraph
+#, fuzzy
+msgid "What every query of the connection, and every function it calls, can read: who works now, which tenant."
+msgstr "Ciò che ogni query della connessione, e ogni funzione che essa chiama, può leggere: chi lavora ora, quale tenant."
+
+#. paragraph
+#, fuzzy
+msgid "If connections are kept between requests, set it at the start of each one."
+msgstr "Se le connessioni vengono mantenute tra le richieste, impostarla all'inizio di ciascuna."
+
+#. paragraph
+#, fuzzy
+msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (in Russian)."
+msgstr "Altro: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">routines.md</a>, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/triggers.md\">triggers.md</a> (in russo)."

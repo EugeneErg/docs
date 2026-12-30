@@ -16,7 +16,7 @@ $db = new Connection($pdo);   // which database and which version is asked of th
 | `$db->fetchValue($query)` | its first column |
 | `$db->execute($change)` | how many rows are changed |
 
-Values of a query, `:name`, are the second argument. Rows come with the types of the columns, the same from both databases: `int`, `bool`, `DateTimeImmutable`, a decimal as a `string`.
+Values of a query, `:name`, are the second argument: a number, a text, a date, an enum, a list for `IN`. Rows come with the types of the columns, the same from both databases: `int`, `bool`, `DateTimeImmutable`, a decimal as a `string`, a column of [an enum](./values#enums-of-php) as its case.
 
 ## Transactions
 

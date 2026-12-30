@@ -40,6 +40,36 @@ $db->execute(new InsertQuery($rooms, new Values(
 )));
 ```
 
+## Enums of PHP
+
+A column may have the cases of an enum. They are written into a query and come back as they are in PHP:
+
+```php
+enum Mood: string
+{
+    case Calm = 'calm';
+    case Loud = 'loud';
+}
+
+$guests = new Table('guests', columns: [
+    'id' => Column::integer()->primaryKey(),
+    'mood' => Column::enum(Mood::class)->default(Mood::Calm),
+]);
+$db->execute(new CreateTable($guests));
+$db->execute(new InsertQuery($guests, new Values(['id' => 1, 'mood' => Mood::Loud], ['id' => 2, 'mood' => Mood::Calm])));
+
+$query = new SelectQuery(['id' => $guests->id, 'mood' => $guests->mood], (new Rows())->from($guests)->where($guests->mood->equals(Mood::Loud)));
+
+echo $db->fetchOne($query)['mood']->name;
+```
+```text
+Loud
+```
+
+- `Column::enum(Mood::class)` is `ENUM` of the database: it holds nothing else, and sorts in the order of the cases.
+- `Column::integer()->cases(Level::class)` is an ordinary column, whose values are cases. An enum of numbers is kept so.
+- A case of another enum is an error, and so is a text from the database that is no case: it is not turned into something silently.
+
 ## JSON
 
 What JSON holds is described as columns are, and read as they are:

@@ -58,6 +58,54 @@ echo json_encode($compiled->params);
 
 In a string a value goes by a name, `:name`: see [Queries as strings](./strings#values).
 
+## Arrays and lists inside a row
+
+A row need not be flat. An array in the list is an array in the row:
+
+```php
+$q = (new Rows())->from($orders)->from($users, $users->id->equals($orders->user_id));
+
+$query = new SelectQuery([
+    'id' => $orders->id,
+    'user' => ['id' => $users->id, 'name' => $users->name],
+], $q->where($orders->id->equals(1)));
+```
+```json
+[
+  {"id":1,"user":{"id":1,"name":"Ann"}}
+]
+```
+
+Related rows come as a list. It is one query, not one for each user, and a user without orders has an empty list:
+
+::: code-group
+```php [Objects]
+$q = (new Rows())->from($users);
+$own = $q->correlate((new Rows())->from($orders)->where($orders->user_id->equals($users->id))->orderBy($orders->id));
+
+$query = new SelectQuery([
+    'name' => $users->name,
+    'orders' => $own->list(['id' => $orders->id, 'total' => $orders->total]),
+], $q->orderBy($users->id));
+```
+```php [A string]
+$query = Sql::select("
+    SELECT u.name, x.list(o.id, o.total) AS orders
+    FROM {$users} u CORRELATE (FROM {$orders} o WHERE o.user_id = u.id ORDER BY o.id) x
+    ORDER BY u.id
+");
+```
+:::
+```json
+[
+  {"name":"Ann","orders":[{"id":1,"total":"100.00"},{"id":2,"total":"50.00"},{"id":4,"total":"20.00"}]},
+  {"name":"Bob","orders":[{"id":3,"total":"70.00"}]},
+  {"name":"Eve","orders":[]}
+]
+```
+
+The values have the types they have anywhere else: a decimal is a `string`, a date is a `DateTimeImmutable`. A list may have lists inside. In a string an array is `ROW(u.id, u.name) AS "user"`.
+
 ## Conditions
 
 | Objects | A string |

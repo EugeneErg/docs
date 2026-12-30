@@ -67,6 +67,8 @@ $runPage = static function (string $page, string $family, string $markdown) use 
     $scope = ['db' => $db, 'pdo' => null];
     $run = static function (string $__code, array &$__scope): string {
         extract($__scope, EXTR_REFS);
+        // the page is run once in each database, and an enum is declared once
+        $__code = (string) preg_replace_callback('/^enum (\w+).*?^}$/ms', static fn (array $m): string => enum_exists($m[1]) ? '' : $m[0], $__code);
         ob_start();
 
         try {

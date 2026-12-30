@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type DefaultTheme, type LocaleSpecificConfig } from 'vitepress'
-import { products, standards } from '../../scripts/products.mjs'
+import { products, referenceOf, standards } from '../../scripts/products.mjs'
 
 type Product = (typeof products)[number]
 
@@ -72,7 +72,15 @@ function sidebar(product: Product, t: Words, prefix: string): DefaultTheme.Sideb
       items: [
         { text: t.sidebar.allPackages, link: page('packages/') },
         ...product.packages.flatMap((group) =>
-          group.packages.map((pkg) => ({ text: pkg.name.replace(/^eugene-?erg\//, ''), link: page(`packages/${pkg.slug}`) })),
+          group.packages.map((pkg) => {
+            const reference = referenceOf(pkg)
+
+            return {
+              text: pkg.name.replace(/^eugene-?erg\//, ''),
+              link: page(`packages/${pkg.slug}`),
+              ...(reference.length > 0 && { collapsed: true, items: reference.map(({ slug, text }) => item({ link: `packages/${slug}`, text })) }),
+            }
+          }),
         ),
       ],
     },

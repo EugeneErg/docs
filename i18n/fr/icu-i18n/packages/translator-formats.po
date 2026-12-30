@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. paragraph
+#, fuzzy
+msgid "A format is a <code>FormatterInterface</code>: it turns a file into trees of messages, one per language the file holds, and back. Ready ones are packages:"
+msgstr "Un format est un <code>FormatterInterface</code> : il transforme un fichier en arbres de messages, un par langue contenue dans le fichier, et inversement. Ceux déjà disponibles sont des paquets :"
+
+#. table cell
+#, fuzzy
+msgid "Package"
+msgstr "Paquet"
+
+#. table cell
+#, fuzzy
+msgid "Files"
+msgstr "Fichiers"
+
+#. table cell
+#, fuzzy
+msgid "JSON: FormatJS, i18next, vue-i18n, Laravel <code>lang/*.json</code>"
+msgstr "JSON : FormatJS, i18next, vue-i18n, Laravel <code>lang/*.json</code>"
+
+#. table cell
+#, fuzzy
+msgid "Laravel <code>lang/*/*.php</code>, parsed, never executed"
+msgstr "Laravel <code>lang/*/*.php</code>, analysé, jamais exécuté"
+
+#. table cell
+#, fuzzy
+msgid "Symfony <code>translations/*.yaml</code>"
+msgstr "Symfony <code>translations/*.yaml</code>"
+
+#. table cell
+#, fuzzy
+msgid "Android <code>strings.xml</code>"
+msgstr "Android <code>strings.xml</code>"
+
+#. table cell
+#, fuzzy
+msgid "XLIFF 1.2 and 2.0: Symfony, Crowdin, Lokalise, Phrase"
+msgstr "XLIFF 1.2 et 2.0 : Symfony, Crowdin, Lokalise, Phrase"
+
+#. table cell
+#, fuzzy
+msgid "Apple String Catalogs (<code>.xcstrings</code>)"
+msgstr "Catalogues de chaînes Apple (<code>.xcstrings</code>)"
+
+#. list item
+#, fuzzy
+msgid "<b>Messages in the tree are <code>Message</code></b>: the parsed ICU (<code>Types</code>) and, when the file has them, a <code>context</code> that tells apart the same text (gettext <code>msgctxt</code>) and a <code>note</code> for a translator (<code>#.</code>, <code>&lt;note&gt;</code>, a catalog comment). The context becomes part of what the translation is stored under (<code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>); the note is kept with the key, given to providers of whole messages and returned on export, so a format can write it. On export <code>machine</code> says whether a provider made the translation (a form of it included): a format that has a mark for it (PO <code>fuzzy</code>, an XLIFF or String Catalog state) writes it. On import that mark decides over the <code>ImportMode</code>: <code>true</code> keeps the text a machine's, <code>false</code> makes it a person's — an editor that cleared the mark approved it. <code>null</code>, the default, leaves it to the mode."
+msgstr "<b>Les messages de l'arbre sont <code>Message</code></b> : l'ICU analysé (<code>Types</code>) et, lorsque le fichier les possède, un <code>context</code> qui distingue le même texte (gettext <code>msgctxt</code>) et un <code>note</code> destiné à un traducteur (<code>#.</code>, <code>&lt;note&gt;</code>, un commentaire de catalogue). Le contexte entre dans la clé sous laquelle la traduction est stockée (<code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>) ; la note est conservée avec la clé, transmise aux fournisseurs de messages entiers et retournée à l'exportation, afin qu'un format puisse l'écrire. À l'exportation, <code>machine</code> indique si un fournisseur a réalisé la traduction (une forme de celle-ci incluse) : un format qui possède une marque à cet effet (PO <code>fuzzy</code>, un état XLIFF ou String Catalog) l'écrit. À l'importation, cette marque décide du <code>ImportMode</code> : <code>true</code> conserve le texte comme provenant d'une machine, <code>false</code> comme provenant d'une personne — un éditeur qui a effacé la marque l'a approuvé. <code>null</code>, la valeur par défaut, s'en remet au mode."
+
+#. list item
+#, fuzzy
+msgid "<b>Messages are always ICU.</b> How a file writes them is its <code>MessageSyntaxInterface</code>: <code>IcuSyntax</code> takes ICU as it is, <code>TextSyntax</code> is plain text in which <code>{</code> is a character, and packages add others (Laravel <code>:name</code> and <code>a|b</code>, printf <code>%1$s</code>)."
+msgstr "<b>Les messages sont toujours au format ICU.</b> La façon dont un fichier les écrit est son <code>MessageSyntaxInterface</code> : <code>IcuSyntax</code> prend l'ICU tel quel, <code>TextSyntax</code> est du texte brut dans lequel <code>{</code> est un caractère, et les paquets en ajoutent d'autres (Laravel <code>:name</code> et <code>a|b</code>, printf <code>%1$s</code>)."
+
+#. list item
+#, fuzzy
+msgid "<b>A file names its languages</b> in the returned <code>TranslationFile</code>: the source language and a tree for each language. Formats such as XLIFF read them from the file; <code>$locale</code> is what the caller passed."
+msgstr "<b>Un fichier nomme ses langues</b> dans le <code>TranslationFile</code> retourné : la langue source et un arbre pour chaque langue. Des formats tels que XLIFF les lisent depuis le fichier ; <code>$locale</code> est ce que l'appelant a passé."
+
+#. list item
+#, fuzzy
+msgid "<b>A format whose files hold more than texts</b> (comments, states, other languages) implements <code>MergingFormatterInterface::formatOver(TranslationFile $file, string $base)</code>: it writes the texts into the file as it is now and keeps the rest. <code>updateFile()</code> uses it."
+msgstr "<b>Un format dont les fichiers contiennent plus que des textes</b> (commentaires, états, autres langues) implémente <code>MergingFormatterInterface::formatOver(TranslationFile $file, string $base)</code> : il écrit les textes dans le fichier tel qu'il est maintenant et conserve le reste. <code>updateFile()</code> l'utilise."
+
+#. list item
+#, fuzzy
+msgid "<b>A format whose files are made from a template of their own</b> (a gettext <code>.pot</code>) implements <code>TemplateMergingFormatterInterface::formatOverTemplate(TranslationFile $file, string $base, string $template)</code>: <code>$base</code> brought up to date with the template, as msgmerge does. <code>updateFileFromTemplate()</code> uses it."
+msgstr "<b>Un format dont les fichiers sont créés à partir d'un modèle qui leur est propre</b> (un <code>.pot</code> gettext) implémente <code>TemplateMergingFormatterInterface::formatOverTemplate(TranslationFile $file, string $base, string $template)</code> : <code>$base</code> mis à jour avec le modèle, comme le fait msgmerge. <code>updateFileFromTemplate()</code> l'utilise."
+
+#. list item
+#, fuzzy
+msgid "<b>A format whose texts are XML</b> (XLIFF, Android resources) implements <code>MarkupFormatterInterface::markup()</code>: inline elements and entities stay in the message (<code>Click &lt;g id=\"1\"&gt;here&lt;/g&gt; &amp;amp; go</code>), and the translator keeps them intact. Providers of texts see only the words — every tag is a placeholder they must give back once, in an order in which the elements still nest (<code>Click {0}here{1} &amp; go</code>); a provider that breaks them is skipped like one that loses an ICU argument. A whole-message answer or an imported translation is stored only with the same tags and codes, well formed; otherwise the message is skipped with the reason. Elements named in <code>Markup::$codes</code> are codes with their content (XLIFF <code>&lt;ph&gt;</code>, Android <code>&lt;xliff:g&gt;</code>). CDATA is words: its tags are text, and a translation gives it back escaped (<code>&amp;lt;b&amp;gt;</code>). A message of such a file must be well-formed XML itself, and is given back so: when the shortest form would share a start tag between plural variants, every variant stands whole. Messages from code (<code>translateMessage()</code>) and <code>setTranslate()</code> are not checked."
+msgstr "<b>Un format dont les textes sont du XML</b> (XLIFF, ressources Android) implémente <code>MarkupFormatterInterface::markup()</code> : les éléments en ligne et les entités restent dans le message (<code>Click &lt;g id=\"1\"&gt;here&lt;/g&gt; &amp;amp; go</code>), et le traducteur les conserve intacts. Les fournisseurs de textes ne voient que les mots — chaque balise est un substitut qu'ils doivent restituer une fois, dans un ordre où les éléments restent imbriqués (<code>Click {0}here{1} &amp; go</code>) ; un fournisseur qui les rompt est ignoré comme un fournisseur qui perd un argument ICU. Une réponse de message entier ou une traduction importée n'est stockée qu'avec les mêmes balises et codes, bien formés ; sinon le message est ignoré avec le motif. Les éléments nommés dans <code>Markup::$codes</code> sont des codes avec leur contenu (XLIFF <code>&lt;ph&gt;</code>, Android <code>&lt;xliff:g&gt;</code>). Le CDATA est du texte : ses balises sont du texte, et une traduction le restitue échappé (<code>&amp;lt;b&amp;gt;</code>). Un message d'un tel fichier doit lui-même être du XML bien formé, et est restitué ainsi : lorsque la forme la plus courte partagerait une balise d'ouverture entre variantes du pluriel, chaque variante reste entière. Les messages provenant du code (<code>translateMessage()</code>) et de <code>setTranslate()</code> ne sont pas vérifiés."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Testing\\InMemoryTranslator</code></b> runs the whole import and export path in memory. Use it to test a format against the real translator, not only on its own."
+msgstr "<b><code>Testing\\InMemoryTranslator</code></b> exécute l'ensemble du parcours d'importation et d'exportation en mémoire. Utilisez-le pour tester un format face au véritable traducteur, et non pas uniquement par lui-même."

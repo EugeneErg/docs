@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Core concept"
+msgstr "コアコンセプト"
+
+#. paragraph
+#, fuzzy
+msgid "The translation memory is four tables, behind repository interfaces: the DBAL package and the Laravel package implement them; implement them yourself only for another storage."
+msgstr "翻訳メモリは 4 つのテーブルで, リポジトリインターフェースの背後にあります: DBAL パッケージと Laravel パッケージが実装します; 他のストレージのためにのみ, ご自身で実装してください。"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>group</code> never stores translated text directly. It stores the ICU selector and points to <code>translate</code> records through <code>group_translates</code>. This means the string <code>{count} item</code> can be reused across many groups."
+msgstr "<code>group</code> は翻訳テキストを直接保存しません。ICU セレクタを保存し, <code>group_translates</code> を通じて <code>translate</code> レコードを指します。つまり, 文字列 <code>{count} item</code> は多くのグループで再利用できます。"
+
+#. paragraph
+#, fuzzy
+msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
+msgstr "それらを <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> がテーブルを作成, <code>translator()</code> が <code>Translator</code> を構築) から, または Laravel パッケージから取得してください。別のストレージ上に実装する場合は次のようになります:"
+
+#. paragraph
+#, fuzzy
+msgid "Everything is read and written in lists: <code>getFile()</code> of a file makes the same few calls (five when nothing is missing) for ten messages and for ten thousand. A list may be longer than a query of your database allows (<code>IN (…)</code>, bound parameters): split it inside the repository."
+msgstr "すべてリストで読み書きされます: ファイルの <code>getFile()</code> は同じ少数の呼び出し（何も欠けていなければ5回）を10件のメッセージでも1万件のメッセージでも行います。リストはデータベースのクエリが許可する長さ（<code>IN (…)</code>、バインドパラメータ）を超える場合があります。リポジトリ内で分割してください。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+msgstr "<code>TransactionInterface</code> は同じデータベースのトランザクションです。変更するメッセージまたはファイルをロックします:"
+
+#. paragraph
+#, fuzzy
+msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+msgstr "翻訳者は外部のプロバイダに問い合わせるため、ミリ秒単位で完了します。プロバイダなし（パラメータはオプション）で、2 回の書き込みの間に停止するプロセスは置き換え中の内容を失う可能性があり、同じ瞬間に保存された人間のテキストとマシンのテキストのいずれかが失われることがあります。"
+
+#. paragraph
+#, fuzzy
+msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+msgstr "トレイト <code>Testing\\StoragePromises</code> は PHPUnit でストレージをチェックします: 一度保存されたもの、削除とともに消えるもの、途中で停止するプロセス、同時に書き込む 2 つのプロセス。"
+
+#. paragraph
+#, fuzzy
+msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+msgstr "読み取りと書き込みのリポジトリは別々のインターフェイスです。これにより、読み取りをリードレプリカに、書き込みをプライマリに向けたり、読み取り専用のキャッシュレイヤーを使用したりできます。トランザクション内では読み取りもプライマリから行う必要があります（Doctrine と Laravel は自動的に行います）。"
+
+#. paragraph
+#, fuzzy
+msgid "Repository contracts worth knowing:"
+msgstr "知っておくべきリポジトリ契約："
+
+#. list item
+#, fuzzy
+msgid "<code>WriteTranslateRepositoryInterface::delete()</code> also removes the group links of the translate and clears it as a source (a cascade / \"set null\" foreign key does this)."
+msgstr "<code>WriteTranslateRepositoryInterface::delete()</code> は翻訳のグループリンクも削除し、ソースとしてのクリアも行います（カスケード / \"set null\" 外部キーがこれを行います）。"
+
+#. list item
+#, fuzzy
+msgid "<code>ReadTranslateRepositoryInterface::links()</code> returns the links of groups with their translates; a link with <code>source_id</code> is a machine translation."
+msgstr "<code>ReadTranslateRepositoryInterface::links()</code> は、翻訳を持つグループのリンクを返します。<code>source_id</code> を持つリンクは機械翻訳です。"
+
+#. list item
+#, fuzzy
+msgid "<code>ReadPathRepositoryInterface::listByParentIds()</code> keeps the order of creation: it is the order of the file."
+msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> は作成順序を保持します。それはファイルの順序です。"
+
+#. list item
+#, fuzzy
+msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
+msgstr "テキストは大文字小文字とスペースを含めて正確に比較されます。データベースの照合順序に注意してください。"
+
+#. list item
+#, fuzzy
+msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+msgstr "既にあるものは再作成されず、そのまま残ります: メッセージ、テキスト、ファイルのキー。"
+
+#. list item
+#, fuzzy
+msgid "<code>WriteGroupRepositoryInterface::delete()</code> is never called by the library: groups are shared translation memory."
+msgstr "<code>WriteGroupRepositoryInterface::delete()</code> はライブラリによって決して呼び出されません：グループは共有翻訳メモリです。"

@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "升级到 5.x"
+
+#. paragraph
+#, fuzzy
+msgid "5.0 reads and writes the storage in lists, and has one way to ask a provider. Nothing changes for those who use <code>Translator</code> with ready packages: update them together. The tables stay as they are."
+msgstr "5.0 以列表形式读写存储，并有一种询问提供商的方式。对于使用 <code>Translator</code> 且已有现成包的用户，无需任何更改：一起更新它们。表格保持不变。"
+
+#. list item
+#, fuzzy
+msgid "<code>BatchTranslatorInterface</code> is gone: every request is a list of texts. <code>translateWithDetect()</code> is a request with <code>fromLocale</code> null."
+msgstr "<code>BatchTranslatorInterface</code> 已移除：每个请求都是文本列表。<code>translateWithDetect()</code> 是 <code>fromLocale</code> 为 null 的请求。"
+
+#. list item
+#, fuzzy
+msgid "<code>PartialBatchException</code> is gone: return the failures in <code>TranslationResult</code>."
+msgstr "<code>PartialBatchException</code> 已移除：在 <code>TranslationResult</code> 中返回失败项。"
+
+#. list item
+#, fuzzy
+msgid "A text comes with its own context, note and keys. A request may have texts of several contexts."
+msgstr "文本附带其自身的上下文、注释和键。请求可以包含多个上下文的文本。"
+
+#. list item
+#, fuzzy
+msgid "<code>new Translated($pattern, $locale)</code>: the arguments changed places, and the language is optional."
+msgstr "<code>new Translated($pattern, $locale)</code>：参数顺序互换，语言为可选。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Repositories.</b>"
+msgstr "<b>仓库。</b>"
+
+#. table cell
+#, fuzzy
+msgid "Was"
+msgstr "原值"
+
+#. table cell
+#, fuzzy
+msgid "Is"
+msgstr "现值"
+
+#. table cell
+#, fuzzy
+msgid "<code>findByPattern()</code> (any language), <code>findMany()</code>"
+msgstr "<code>findByPattern()</code>（任意语言）、<code>findMany()</code>"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Entities\\GroupTranslate</code> holds the <code>Translate</code> itself instead of its id."
+msgstr "<code>Entities\\GroupTranslate</code> 存储 <code>Translate</code> 本身，而非其 ID。"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Behaviour.</b> The stored order of a file always follows the file. A text no provider translated is asked once in a call instead of twice."
+msgstr "<b>行为。</b> 文件的存储顺序始终遵循文件。未被任何提供商翻译的文本在一次调用中只询问一次，而非两次。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "升级到 4.x"
+
+#. paragraph
+#, fuzzy
+msgid "4.0 lets a file say more about its messages than their text."
+msgstr "4.0 允许文件对其消息说明更多内容，而非仅文本。"
+
+#. list item
+#, fuzzy
+msgid "Leaves of <code>FilePathContainer</code> are <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) instead of <code>Types</code>: formats wrap what they parse in <code>new Message($types)</code> and read <code>$message-&gt;types</code> on export."
+msgstr "<code>FilePathContainer</code> 的叶子是 <code>DataTransferObjects\\Message</code>（<code>types</code>、<code>context</code>、<code>note</code>），而不是 <code>Types</code>：格式在导出时会将解析内容包装在 <code>new Message($types)</code> 中并读取 <code>$message-&gt;types</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>Path</code> has <code>note</code>, and <code>WritePathRepositoryInterface::create()</code> takes <code>?string $note</code>: add a nullable text column <code>note</code> to the table of paths."
+msgstr "<code>Path</code> 具有 <code>note</code>，且 <code>WritePathRepositoryInterface::create()</code> 接受 <code>?string $note</code>：向路径表添加可空的文本列 <code>note</code>。"
+
+#. list item
+#, fuzzy
+msgid "A message whose file gives a context is stored under <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>. PO entries with <code>msgctxt</code> shared one translation per text before; after the upgrade they are translated apart, once."
+msgstr "文件提供上下文的消息存储在 <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code> 下。PO 条目中共享 <code>msgctxt</code> 之前每个文本只有一个翻译；升级后它们被分别翻译，一次。"
+
+#. list item
+#, fuzzy
+msgid "<code>SourceMessage</code> has <code>note</code>: providers of whole messages get what the files explain (several notes of one message joined by new lines)."
+msgstr "<code>SourceMessage</code> 具有 <code>note</code>：提供整条消息的提供商获取文件说明的内容（同一消息的多个注释用换行符连接）。"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 3.x"
+msgstr "升级到 3.x"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 changes how file formats work, so that a file can hold several languages (XLIFF, PO, String Catalogs) and a message syntax (Laravel, printf) is separate from the file structure."
+msgstr "3.0 改变了文件格式的工作方式，以便文件可以包含多种语言（XLIFF、PO、String Catalogs），且消息语法（Laravel、printf）与文件结构分离。"
+
+#. list item
+#, fuzzy
+msgid "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. A format of one language uses <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> and <code>$file-&gt;firstLocale()</code>."
+msgstr "<code>FormatterInterface</code>：<code>languages(): FileLanguages</code>、<code>parse(string $content, string $locale): TranslationFile</code>、<code>format(TranslationFile $file): string</code>。一种语言的格式使用 <code>TranslationFile::single($locale, $tree)</code>、<code>$file-&gt;first()</code> 和 <code>$file-&gt;firstLocale()</code>。"
+
+#. list item
+#, fuzzy
+msgid "Messages in <code>FilePathContainer</code> are always <code>Types</code>. A string leaf was taken as plain text, which made formats that returned ICU strings store <code>{0}</code> as text; now the type does not allow it. Parse messages with a <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> for ICU, <code>TextSyntax</code> for plain text)."
+msgstr "<code>FilePathContainer</code> 中的消息始终是 <code>Types</code>。字符串叶节点曾被视为纯文本，导致返回 ICU 字符串的格式将 <code>{0}</code> 存储为文本；现在类型不允许这样做。使用 <code>MessageSyntaxInterface</code>（ICU 用 <code>IcuSyntax</code>，纯文本用 <code>TextSyntax</code>）解析消息。"
+
+#. list item
+#, fuzzy
+msgid "<code>addFile(..., asTranslation: true)</code> is <code>importTranslations($format, $name, $content, $locale)</code>."
+msgstr "<code>addFile(..., asTranslation: true)</code> 是 <code>importTranslations($format, $name, $content, $locale)</code>。"
+
+#. list item
+#, fuzzy
+msgid "<code>getFile($format, $name, ...$locales)</code>: one locale as before; formats of all languages take several."
+msgstr "<code>getFile($format, $name, ...$locales)</code>：一个区域设置与之前一样；所有语言的格式接受多个区域设置。"
+
+#. list item
+#, fuzzy
+msgid "The in-memory repositories used by the tests are public in <code>EugeneErg\\IcuI18nTranslator\\Testing</code>, with <code>InMemoryTranslator</code> that wires them."
+msgstr "测试使用的内存仓库在 <code>EugeneErg\\IcuI18nTranslator\\Testing</code> 中公开，并带有将它们连接起来的 <code>InMemoryTranslator</code>。"
+
+#. list item
+#, fuzzy
+msgid "Requires <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (apostrophes as in ICU: <code>Don't</code> is plain text)."
+msgstr "需要 <code>eugene-erg/icu-message-format-parser</code> ^2.0.2（ICU 风格的撇号：<code>Don't</code> 是纯文本）。"

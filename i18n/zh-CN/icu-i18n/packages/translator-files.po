@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. table cell
+#, fuzzy
+msgid "Files"
+msgstr "文件"
+
+#. heading
+#, fuzzy
+msgid "Import a localization file"
+msgstr "导入本地化文件"
+
+#. paragraph
+#, fuzzy
+msgid "Uploading the file again makes the stored file <b>equal to the new content</b>: a changed message points to its new text, removed keys disappear, a key may turn from a message into a nested object and back. Messages are shared: every file (and every <code>translateMessage()</code> call) with the same text uses one group and its translations, so changing one file never loses translations used by another, and groups are never deleted automatically."
+msgstr "再次上传文件会使存储的文件 <b>等于新内容</b>：更改的消息指向其新文本，删除的键消失，键可能从消息变为嵌套对象再变回。消息是共享的：每个文件（以及每个 <code>translateMessage()</code> 调用）中相同的文本使用一个组及其翻译，因此更改一个文件永远不会丢失另一文件使用的翻译，组也不会自动删除。"
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "上下文"
+
+#. paragraph
+#, fuzzy
+msgid "One text may have two meanings, \"Open\" of a menu and \"Open\" of an order, and two translations in most languages. A context tells them apart: it is a part of what a translation is stored under, and providers get it. Gettext and XLIFF files have a place for it; for formats that have not (PHP arrays, JSON) it is given by the keys:"
+msgstr "一个文本可能有两种含义，菜单的“Open”和订单的“Open”，大多数语言中有两种翻译。上下文用于区分它们：它是翻译存储依据的一部分，提供者也会收到它。Gettext 和 XLIFF 文件有专门位置；对于没有的格式（PHP 数组、JSON），它由键给出："
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. <code>context:</code> is that of the whole file; the two and the one of the message are joined: <code>\"shop / state of an order\"</code>."
+msgstr "<code>*</code> 是键的任意部分（包括点），第一个匹配的模式生效。<code>context:</code> 是整个文件的上下文；两者和消息的上下文合并：<code>\"shop / state of an order\"</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again, for it. Its old translation made by a provider is not taken back from a file read with <code>ImportMode::Changes</code>: it is what the context was given to correct. That needs the stored translations; with an empty storage nothing tells who made the text, and it counts as a person's: delete the line from the translated file once."
+msgstr "获得新上下文的消息会为其重新翻译。由提供者制作的旧翻译不会从使用 <code>ImportMode::Changes</code> 读取的文件中取回：它正是上下文要纠正的内容。这需要存储的翻译；存储为空时无法知道谁制作了文本，它会被视为人写的：从翻译文件中删除该行一次。"
+
+#. heading
+#, fuzzy
+msgid "Import ready translations"
+msgstr "导入现成翻译"
+
+#. paragraph
+#, fuzzy
+msgid "A file that is already translated (by people or another tool) can be imported as translations of the stored messages instead of replacing them:"
+msgstr "已翻译的文件（由人或其他工具翻译）可以作为存储消息的翻译导入，而不是替换它们："
+
+#. list item
+#, fuzzy
+msgid "Texts are matched by keys; the messages themselves stay unchanged and no provider is called."
+msgstr "文本按键匹配；消息本身保持不变，不调用提供者。"
+
+#. list item
+#, fuzzy
+msgid "A plural translation may have more forms than the message: <code>{count, plural, one {…} few {…} many {…} other {…}}</code> for an English <code>one/other</code> message fills the <code>few</code> and <code>many</code> form slots of Russian. A form the translation does not write stays marked <code>needsReview</code>."
+msgstr "复数翻译可能包含比消息更多的形式：英语 <code>one/other</code> 消息的 <code>{count, plural, one {…} few {…} many {…} other {…}}</code> 会填充俄语的 <code>few</code> 和 <code>many</code> 形式槽。翻译未写入的形式保持标记为 <code>needsReview</code>。"
+
+#. list item
+#, fuzzy
+msgid "A select option the translation lacks takes its <code>other</code> text."
+msgstr "翻译缺少的 select 选项采用其 <code>other</code> 文本。"
+
+#. list item
+#, fuzzy
+msgid "Skipped, with the reason in <code>$result-&gt;skipped</code>: keys the file does not have, a message where the file has an object (and back), translations selecting on other arguments than the message, unknown arguments, and messages that are themselves in that language."
+msgstr "已跳过，原因在 <code>$result-&gt;skipped</code> 中：文件不存在的键、文件中有对象（反之亦然）的消息、基于除消息以外的参数进行选择的翻译、未知参数，以及本身就是该语言的消息。"
+
+#. list item
+#, fuzzy
+msgid "A file that holds its source language too (XLIFF, PO from an agency) contributes only its translations."
+msgstr "包含其源语言的文件（XLIFF、来自代理的 PO）仅贡献其翻译。"
+
+#. list item
+#, fuzzy
+msgid "<code>addFile()</code> of such a file stores the source and imports the translations at once; its result lists both."
+msgstr "<code>addFile()</code> 对此类文件同时存储源并导入翻译；其结果同时列出两者。"
+
+#. list item
+#, fuzzy
+msgid "From a file of several languages (a String Catalog) every language is taken, or only those in <code>only:</code>: <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
+msgstr "来自多语言文件（String Catalog）时，会提取每种语言，或仅提取 <code>only:</code> 中的语言：<code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>。"
+
+#. heading
+#, fuzzy
+msgid "Export a translated file"
+msgstr "导出已翻译文件"
+
+#. paragraph
+#, fuzzy
+msgid "A format that holds a source and a target (XLIFF, PO) gets the source language from the translator, so it is asked for the target only. A format of all languages takes any number of them: <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
+msgstr "同时包含源语言和目标语言的格式（XLIFF、PO）从翻译器处获取源语言，因此只需请求目标语言。包含所有语言的格式可接受任意数量的语言：<code>getFile('xcstrings', 'app', 'de', 'ru')</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code> builds the file from the stored texts alone. A file that holds more — comments, states, notes, languages not asked for, strings that are not translated — is updated instead, from the file as it is in the project:"
+msgstr "<code>getFile()</code> 仅从存储的文本构建文件。包含更多内容（注释、状态、备注、未请求的语言、未翻译的字符串）的文件会根据项目中的文件进行更新："
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> needs a format implementing <code>MergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise), and a language for a format of one language: <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
+msgstr "<code>updateFile()</code> 需要实现 <code>MergingFormatterInterface</code> 的格式（否则抛出 <code>FormatCannotMergeException</code>），以及单语言格式的语言：<code>updateFile('android', 'strings', $ruXml, 'ru')</code>。"
+
+#. paragraph
+#, fuzzy
+msgid "A file made from a template of its own is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the messages, their order and what the template says of each (notes for translators, references, flags) come from the template, what only the file says (its header, a translator's comments) stays:"
+msgstr "由其自身模板生成的文件会与模板同步更新，如 <code>msgmerge</code> 如何从 <code>.pot</code> 更新 <code>.po</code>：消息、顺序以及模板对每个消息的说明（翻译备注、引用、标志）来自模板，仅文件拥有的内容（其标题、翻译者的注释）保持不变："
+
+#. paragraph
+#, fuzzy
+msgid "It needs a format implementing <code>TemplateMergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise)."
+msgstr "它需要实现 <code>TemplateMergingFormatterInterface</code> 的格式（否则抛出 <code>FormatCannotMergeException</code>）。"
+
+#. paragraph
+#, fuzzy
+msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file, and neither does a text no provider translates (every model broke one of its placeholders). It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), the next call asks for it again, and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
+msgstr "格式无法写入的翻译——例如提供者在 Laravel 行中放入了 <code>|</code>——不会导致整个文件失败，未被任何提供者翻译的文本也不会（每个模型都破坏了其一个占位符）。它会被省略，仿佛尚未翻译（Laravel 将显示其回退语言的文本），下次调用会再次请求它，其余文件随 <code>UnwritableMessagesException</code> 一起返回，该异常说明哪些被省略以及原因："
+
+#. paragraph
+#, fuzzy
+msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was. A request of several texts that every provider fails as a whole is thrown too (<code>TranslationFailedException</code>): they are down or out of their quota, and it is not the texts."
+msgstr "然后逐个尝试每个翻译以找出失败的翻译；没有任何翻译单独失败的故障（源消息、整个文件）会按原样抛出。多个文本且每个提供者都整体失败的请求也会抛出（<code>TranslationFailedException</code>）：它们宕机或超出配额，而非文本问题。"

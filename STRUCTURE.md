@@ -65,6 +65,8 @@ A readme is a reference: it says all a package can do. The guide says when to ta
 - A package that adds an ability of its own has a page: what it is for, the shortest use, what else it can do, and
   when it is not needed. Packages of one kind (formats, providers) share a page with a table to choose by.
 - `guide` of the package in `scripts/products.mjs` is that page; the page of the package links to it.
+- A readme too long to read keeps its reference in `docs/` of its repository; `reference` of the package names those
+  pages, and the site has each beside the readme.
 
 ## recipes.md — Recipes
 

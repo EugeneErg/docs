@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. table cell
+#, fuzzy
+msgid "Files"
+msgstr "Fichiers"
+
+#. heading
+#, fuzzy
+msgid "Import a localization file"
+msgstr "Importer un fichier de localisation"
+
+#. paragraph
+#, fuzzy
+msgid "Uploading the file again makes the stored file <b>equal to the new content</b>: a changed message points to its new text, removed keys disappear, a key may turn from a message into a nested object and back. Messages are shared: every file (and every <code>translateMessage()</code> call) with the same text uses one group and its translations, so changing one file never loses translations used by another, and groups are never deleted automatically."
+msgstr "Télécharger à nouveau le fichier rend le fichier stocké <b>égal au nouveau contenu</b> : un message modifié pointe vers son nouveau texte, les clés supprimées disparaissent, une clé peut passer d'un message à un objet imbriqué et inversement. Les messages sont partagés : chaque fichier (et chaque appel à <code>translateMessage()</code>) ayant le même texte utilise un seul groupe et ses traductions, donc modifier un fichier ne fait jamais perdre les traductions utilisées par un autre, et les groupes ne sont jamais supprimés automatiquement."
+
+#. heading
+#, fuzzy
+msgid "Contexts"
+msgstr "Contextes"
+
+#. paragraph
+#, fuzzy
+msgid "One text may have two meanings, \"Open\" of a menu and \"Open\" of an order, and two translations in most languages. A context tells them apart: it is a part of what a translation is stored under, and providers get it. Gettext and XLIFF files have a place for it; for formats that have not (PHP arrays, JSON) it is given by the keys:"
+msgstr "Un texte peut avoir deux sens, \"Open\" d'un menu et \"Open\" d'une commande, et deux traductions dans la plupart des langues. Un contexte les distingue : il fait partie de ce sous quoi une traduction est stockée, et les fournisseurs le reçoivent. Les fichiers Gettext et XLIFF ont une place pour lui ; pour les formats qui n'en ont pas (tableaux PHP, JSON) il est donné par les clés :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. <code>context:</code> is that of the whole file; the two and the one of the message are joined: <code>\"shop / state of an order\"</code>."
+msgstr "<code>*</code> est n'importe quelle partie d'une clé, points inclus, et le premier motif qui correspond à une clé compte. <code>context:</code> est celui du fichier entier ; les deux et celui du message sont joints : <code>\"shop / state of an order\"</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A message that gets a new context is translated again, for it. Its old translation made by a provider is not taken back from a file read with <code>ImportMode::Changes</code>: it is what the context was given to correct. That needs the stored translations; with an empty storage nothing tells who made the text, and it counts as a person's: delete the line from the translated file once."
+msgstr "Un message qui reçoit un nouveau contexte est traduit à nouveau, pour celui-ci. Son ancienne traduction faite par un fournisseur n'est pas reprise d'un fichier lu avec <code>ImportMode::Changes</code> : c'est ce que le contexte a été donné pour corriger. Cela nécessite les traductions stockées ; avec un stockage vide, rien ne dit qui a fait le texte, et il compte comme celui d'une personne : supprimez la ligne du fichier traduit une fois."
+
+#. heading
+#, fuzzy
+msgid "Import ready translations"
+msgstr "Importer des traductions prêtes"
+
+#. paragraph
+#, fuzzy
+msgid "A file that is already translated (by people or another tool) can be imported as translations of the stored messages instead of replacing them:"
+msgstr "Un fichier déjà traduit (par des personnes ou un autre outil) peut être importé comme traductions des messages stockés au lieu de les remplacer :"
+
+#. list item
+#, fuzzy
+msgid "Texts are matched by keys; the messages themselves stay unchanged and no provider is called."
+msgstr "Les textes sont appariés par clés ; les messages eux-mêmes restent inchangés et aucun fournisseur n'est appelé."
+
+#. list item
+#, fuzzy
+msgid "A plural translation may have more forms than the message: <code>{count, plural, one {…} few {…} many {…} other {…}}</code> for an English <code>one/other</code> message fills the <code>few</code> and <code>many</code> form slots of Russian. A form the translation does not write stays marked <code>needsReview</code>."
+msgstr "Une traduction au pluriel peut avoir plus de formes que le message : <code>{count, plural, one {…} few {…} many {…} other {…}}</code> pour un message anglais <code>one/other</code> remplit les emplacements de forme <code>few</code> et <code>many</code> du russe. Une forme que la traduction n'écrit pas reste marquée <code>needsReview</code>."
+
+#. list item
+#, fuzzy
+msgid "A select option the translation lacks takes its <code>other</code> text."
+msgstr "Une option de sélecteur absente de la traduction reprend son texte <code>other</code>."
+
+#. list item
+#, fuzzy
+msgid "Skipped, with the reason in <code>$result-&gt;skipped</code>: keys the file does not have, a message where the file has an object (and back), translations selecting on other arguments than the message, unknown arguments, and messages that are themselves in that language."
+msgstr "Ignorés, avec le motif dans <code>$result-&gt;skipped</code> : les clés que le fichier ne possède pas, un message là où le fichier a un objet (et inversement), les traductions sélectionnant sur d'autres arguments que le message, les arguments inconnus, et les messages qui sont eux-mêmes dans cette langue."
+
+#. list item
+#, fuzzy
+msgid "A file that holds its source language too (XLIFF, PO from an agency) contributes only its translations."
+msgstr "Un fichier qui contient aussi sa langue source (XLIFF, PO d'une agence) n'apporte que ses traductions."
+
+#. list item
+#, fuzzy
+msgid "<code>addFile()</code> of such a file stores the source and imports the translations at once; its result lists both."
+msgstr "<code>addFile()</code> d'un tel fichier stocke la source et importe les traductions en une fois ; son résultat liste les deux."
+
+#. list item
+#, fuzzy
+msgid "From a file of several languages (a String Catalog) every language is taken, or only those in <code>only:</code>: <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
+msgstr "À partir d'un fichier de plusieurs langues (un catalogue de chaînes), toutes les langues sont prises, ou seulement celles de <code>only:</code> : <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
+
+#. heading
+#, fuzzy
+msgid "Export a translated file"
+msgstr "Exporter un fichier traduit"
+
+#. paragraph
+#, fuzzy
+msgid "A format that holds a source and a target (XLIFF, PO) gets the source language from the translator, so it is asked for the target only. A format of all languages takes any number of them: <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
+msgstr "Un format qui contient une source et une cible (XLIFF, PO) obtient la langue source auprès du traducteur, donc on ne lui demande que la cible. Un format de toutes les langues en accepte n'importe quel nombre : <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code> builds the file from the stored texts alone. A file that holds more — comments, states, notes, languages not asked for, strings that are not translated — is updated instead, from the file as it is in the project:"
+msgstr "<code>getFile()</code> construit le fichier à partir des seuls textes stockés. Un fichier qui contient plus — commentaires, états, notes, langues non demandées, chaînes non traduites — est plutôt mis à jour, à partir du fichier tel qu'il est dans le projet :"
+
+#. paragraph
+#, fuzzy
+msgid "<code>updateFile()</code> needs a format implementing <code>MergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise), and a language for a format of one language: <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
+msgstr "<code>updateFile()</code> nécessite un format implémentant <code>MergingFormatterInterface</code> (<code>FormatCannotMergeException</code> sinon), et une langue pour un format à une seule langue : <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A file made from a template of its own is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the messages, their order and what the template says of each (notes for translators, references, flags) come from the template, what only the file says (its header, a translator's comments) stays:"
+msgstr "Un fichier créé à partir d'un modèle qui lui est propre est mis à jour avec celui-ci, comme <code>msgmerge</code> met à jour un <code>.po</code> à partir de son <code>.pot</code> : les messages, leur ordre et ce que le modèle dit de chacun (notes pour traducteurs, références, drapeaux) proviennent du modèle, ce que seul le fichier dit (son en-tête, les commentaires d'un traducteur) reste :"
+
+#. paragraph
+#, fuzzy
+msgid "It needs a format implementing <code>TemplateMergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise)."
+msgstr "Il nécessite un format implémentant <code>TemplateMergingFormatterInterface</code> (<code>FormatCannotMergeException</code> sinon)."
+
+#. paragraph
+#, fuzzy
+msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file, and neither does a text no provider translates (every model broke one of its placeholders). It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), the next call asks for it again, and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
+msgstr "Une traduction que le format ne peut pas écrire — un fournisseur a mis <code>|</code> dans une ligne Laravel, par exemple — ne coûte pas tout le fichier, et non plus un texte qu'aucun fournisseur ne traduit (chaque modèle a cassé un de ses espaces réservés). Il est laissé de côté, comme s'il n'était pas encore traduit (Laravel affiche alors le texte de sa langue de secours), l'appel suivant le redemande, et le reste du fichier vient avec <code>UnwritableMessagesException</code>, qui dit ce qui a été laissé de côté et pourquoi :"
+
+#. paragraph
+#, fuzzy
+msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was. A request of several texts that every provider fails as a whole is thrown too (<code>TranslationFailedException</code>): they are down or out of their quota, and it is not the texts."
+msgstr "Chaque traduction est ensuite essayée seule pour trouver celles qui échouent ; un échec qu'aucune traduction n'a seule (un message de la source, le fichier dans son ensemble) est lancé tel quel. Une requête de plusieurs textes que chaque fournisseur échoue dans son ensemble est lancée aussi (<code>TranslationFailedException</code>) : ils sont en panne ou hors de leur quota, et ce ne sont pas les textes."

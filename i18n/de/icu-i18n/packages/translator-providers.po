@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. paragraph
+#, fuzzy
+msgid "Ready ones are packages: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (any OpenAI-compatible model), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (free, for drafts). Over HTTP, <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a> gives what they share. Writing one — here over DeepL's own client:"
+msgstr "Fertige sind Pakete: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (jedes OpenAI-kompatible Modell), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (kostenlos, für Entwürfe). Über HTTP liefert <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a>, was sie gemeinsam haben. Einen schreiben — hier über DeepLs eigenen Client:"
+
+#. list item
+#, fuzzy
+msgid "<code>$request-&gt;texts</code> are all the texts to translate at once, each once; the result names them by the same numbers."
+msgstr "<code>$request-&gt;texts</code> sind alle Texte, die auf einmal zu übersetzen sind, jeder einmal; das Ergebnis benennt sie mit denselben Nummern."
+
+#. list item
+#, fuzzy
+msgid "<code>$request-&gt;fromLocale</code> is null when the language is not known (<code>translateText('Hello', 'de')</code>): detect it and return it in <code>Translated::$locale</code>."
+msgstr "<code>$request-&gt;fromLocale</code> ist null, wenn die Sprache nicht bekannt ist (<code>translateText('Hello', 'de')</code>): erkennen und in <code>Translated::$locale</code> zurückgeben."
+
+#. list item
+#, fuzzy
+msgid "<code>SourceText</code> has what is known of the text: <code>context</code>, <code>note</code> (what the file explains to translators) and <code>keys</code> (its names in the file), <code>terms</code> (those of your <a href=\"#glossary\">glossary</a> it has). Use what your service has a place for."
+msgstr "<code>SourceText</code> hat, was vom Text bekannt ist: <code>context</code>, <code>note</code> (was die Datei Übersetzern erklärt) und <code>keys</code> (seine Namen in der Datei), <code>terms</code> (die Ihres <a href=\"#glossary\">Glossars</a>, die es hat). Nutzen Sie, wofür Ihr Dienst einen Platz hat."
+
+#. heading
+#, fuzzy
+msgid "Whole messages"
+msgstr "Ganze Nachrichten"
+
+#. paragraph
+#, fuzzy
+msgid "A provider that understands ICU — a language model, say — can translate a message whole: every plural form and select branch at once, agreed with the grammar of the target language, including forms the source language lacks (Russian <code>few</code> and <code>many</code> for an English <code>one</code>/<code>other</code>). It implements <code>MessageTranslatorInterface</code> and goes into the same <code>translators</code> list; one object may implement both interfaces:"
+msgstr "Ein Anbieter, der ICU versteht — ein Sprachmodell zum Beispiel — kann eine Nachricht als Ganzes übersetzen: jede Pluralform und jeden Select-Zweig auf einmal, abgestimmt auf die Grammatik der Zielsprache, einschließlich Formen, die die Quellsprache nicht hat (Russisches <code>few</code> und <code>many</code> für ein englisches <code>one</code>/<code>other</code>). Es implementiert <code>MessageTranslatorInterface</code> und gelangt in dieselbe <code>translators</code>-Liste; ein Objekt kann beide Schnittstellen implementieren:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. A variant that lost an argument of its own (a <code>{name}</code>, or the number where the form has several) is translated by itself, when there is a provider of texts. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."
+msgstr "<code>getFile()</code>, <code>updateFile()</code> und <code>translateMessage()</code> fragen diese Anbieter zuerst, für Nachrichten, denen Varianten in der Sprache fehlen. Jede Antwort wird wie eine importierte Übersetzung geprüft: dieselben Argumente, dieselben Selektoren, Pluralformen der Zielsprache. Eine Variante, die ein eigenes Argument verloren hat (ein <code>{name}</code> oder die Zahl, wo die Form mehrere hat), wird von selbst übersetzt, wenn es einen Anbieter von Texten gibt. Eine Antwort, die die Prüfung nicht besteht, wird ausgelassen oder kommt von einem Anbieter, der eine Ausnahme wirft, geht zum nächsten Nachrichtenanbieter und schließlich zu den <code>TranslatorInterface</code>-Anbietern Variante für Variante. Antworten werden als maschinelle Übersetzungen gespeichert; manuelle Übersetzungen der Nachricht bleiben. <code>translateText()</code> verwendet sie nicht: Klartext hat keine Formen zur Übereinstimmung."
+
+#. table cell
+#, fuzzy
+msgid "Glossary"
+msgstr "Glossar"
+
+#. paragraph
+#, fuzzy
+msgid "Say once how the words of your project are translated:"
+msgstr "Sagen Sie einmal, wie die Wörter Ihres Projekts übersetzt werden:"
+
+#. list item
+#, fuzzy
+msgid "<b>Names</b> (<code>keep</code>) are guaranteed with every provider: a name goes as a placeholder, like an argument, and is put back as it was. A provider of whole messages sees the name; an answer without it is not taken."
+msgstr "<b>Namen</b> (<code>keep</code>) sind bei jedem Anbieter garantiert: ein Name wird als Platzhalter übergeben, wie ein Argument, und so zurückgesetzt, wie er war. Ein Anbieter ganzer Nachrichten sieht den Namen; eine Antwort ohne ihn wird nicht übernommen."
+
+#. list item
+#, fuzzy
+msgid "<b>Terms</b> are a request: a provider gets the terms each text has (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), and only it can write them in the case and the number of the sentence. Language models follow them; a provider with glossaries of its own (DeepL, Google Cloud Advanced, Amazon) takes the one you made in its service; the others do not know terms."
+msgstr "<b>Begriffe</b> sind eine Anfrage: ein Anbieter erhält die Begriffe, die jeder Text hat (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), und nur er kann sie in der Kasus und der Zahl des Satzes schreiben. Sprachmodelle befolgen sie; ein Anbieter mit eigenen Glossaren (DeepL, Google Cloud Advanced, Amazon) nimmt den, den Sie in seinem Dienst erstellt haben; die anderen kennen keine Begriffe."
+
+#. list item
+#, fuzzy
+msgid "Names are found as they are written, terms in any case; both as whole words: \"checkouts\" is another word. A translation for <code>pt</code> is for <code>pt_BR</code> too, when that has none of its own."
+msgstr "Namen werden so gefunden, wie sie geschrieben sind, Begriffe in jeder Schreibweise; beide als ganze Wörter: \"checkouts\" ist ein anderes Wort. Eine Übersetzung für <code>pt</code> gilt auch für <code>pt_BR</code>, wenn diese keine eigenen hat."
+
+#. list item
+#, fuzzy
+msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
+msgstr "Ein geändertes Glossar ändert nichts, was bereits übersetzt ist. Lassen Sie die Nachrichten eines Wortes erneut übersetzen:"

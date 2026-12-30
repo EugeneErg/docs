@@ -95,3 +95,73 @@ msgstr "다른 드라이버"
 #, fuzzy
 msgid "The library itself gives plans: which queries, one after another, and what they need of a transaction. A runner sends them. <code>preparer-pdo</code> is one; yours for another driver or a framework is some hundred lines: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (in Russian)."
 msgstr "라이브러리 자체는 계획(어떤 쿼리, 순서대로, 트랜잭션에 필요한 것)을 제공합니다. 러너가 이를 전송합니다. <code>preparer-pdo</code>는 그 중 하나입니다; 다른 드라이버나 프레임워크를 위한 귀하의 것은 수백 줄입니다: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (러시아어)."
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "쿼리가 느린 이유"
+
+#. paragraph
+#, fuzzy
+msgid "The database tells how it is going to do a query: which index it takes, how many rows it reads."
+msgstr "데이터베이스가 쿼리를 어떻게 수행할지 알려줍니다: 어떤 인덱스를 사용하는지, 몇 개의 행을 읽는지."
+
+#. paragraph
+#, fuzzy
+msgid "The answer is a text in the words of the database: <code>Seq Scan</code> in PostgreSQL and <code>Table scan</code> in MySQL mean that it goes over the whole table. <b>With <code>analyze</code> a change is made</b>, in PostgreSQL; MySQL analyzes a SELECT only. In a string it is <code>EXPLAIN [ANALYZE] SELECT …</code>."
+msgstr "답변은 데이터베이스의 용어로 된 텍스트입니다: PostgreSQL의 <code>Seq Scan</code>과 MySQL의 <code>Table scan</code>은 전체 테이블을 순회한다는 의미입니다. <b>With <code>analyze</code> a change is made</b>, PostgreSQL에서; MySQL은 SELECT만 분석합니다. 문자열에서는 <code>EXPLAIN [ANALYZE] SELECT …</code>입니다."
+
+#. paragraph
+#, fuzzy
+msgid "After a big load the database does not know of the new rows yet and may choose wrong. Tell it to look:"
+msgstr "큰 로드 후 데이터베이스는 새로운 행을 아직 알지 못하고 잘못된 선택을 할 수 있습니다. 보게 하세요:"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "한 번에 하나씩"
+
+#. paragraph
+#, fuzzy
+msgid "A report is made for a minute, and two have asked for it at once. A lock of a name lets one in:"
+msgstr "1분 동안 보고서가 만들어지고, 두 명이 동시에 요청했습니다. 이름의 잠금이 한 명만 들게 합니다:"
+
+#. paragraph
+#, fuzzy
+msgid "Not free in 5 seconds — <code>LockNotTaken</code>; <code>wait: 0</code> does not wait, and without <code>wait</code> it waits as long as it takes. The lock is given back after the work, after a failure too, and by itself when the connection is lost. A transaction goes inside of it, not around: given back before <code>COMMIT</code>, it would let the next one in too early."
+msgstr "5초 안에 자유롭지 않음 — <code>LockNotTaken</code>; <code>wait: 0</code>는 기다리지 않으며, <code>wait</code> 없이 끝까지 기다립니다. 잠금은 작업 후, 실패 후에도 반환되며, 연결이 끊길 때 자동으로 반환됩니다. 트랜잭션은 그 안에 들어가지, 그 주위를 감싸지 않습니다: <code>COMMIT</code> 전에 반환되면 다음 트랜잭션이 너무 일찍 들어갈 수 있습니다."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table till the end of a transaction:"
+msgstr "다른 이들이 트랜잭션 종료까지 테이블에 쓰는 것을 막으려면:"
+
+#. paragraph
+#, fuzzy
+msgid "Take it first in the transaction: what was read before it may be old. MySQL does it by locking each row, which is long on millions of them."
+msgstr "트랜잭션에서 먼저 가져오세요: 그 전에 읽은 내용은 구식이 될 수 있습니다. MySQL은 각 행을 잠금으로써 수행하며, 수백만 개의 행에서는 오래 걸립니다."
+
+#. heading
+#, fuzzy
+msgid "Messages between connections"
+msgstr "연결 간의 메시지"
+
+#. paragraph
+#, fuzzy
+msgid "A worker is woken at once instead of asking a table every second. PostgreSQL's."
+msgstr "작업자가 매초 테이블을 묻는 대신 즉시 깨웁니다. PostgreSQL 전용입니다."
+
+#. paragraph
+#, fuzzy
+msgid "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // listens from here on $db-&gt;execute(new Notify('orders.new', '5'));        // in life — another process"
+msgstr "$messages = $db->listen('orders.new', wait: 0.1);   // listens from here on $db->execute(new Notify('orders.new', '5'));        // in life — another process"
+
+#. paragraph
+#, fuzzy
+msgid "foreach ($messages as $message) { echo $message-&gt;text; }"
+msgstr "foreach ($messages as $message) { echo $message->text; }"
+
+#. paragraph
+#, fuzzy
+msgid "The loop is over after so many quiet seconds; without <code>wait</code> it goes on. A message comes after <code>COMMIT</code>, and one that no one listens to is lost: keep the orders in a table, and only wake the worker by a message. A trigger can send it too: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+msgstr "지정된 조용한 시간이 지나면 루프가 종료되며, <code>wait</code>가 없으면 계속 진행됩니다. <code>COMMIT</code> 이후에 메시지가 오고, 듣는 이가 없는 메시지는 손실됩니다: 주문을 테이블에 보관하고 메시지로만 작업자를 깨우십시오. 트리거가 이를 보낼 수도 있습니다: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."

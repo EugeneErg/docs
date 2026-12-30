@@ -28,556 +28,6 @@ msgstr "PHP 8.2+"
 
 #. heading
 #, fuzzy
-msgid "Core concept"
-msgstr "Kernkonzept"
-
-#. paragraph
-#, fuzzy
-msgid "A <code>group</code> never stores translated text directly. It stores the ICU selector and points to <code>translate</code> records through <code>group_translates</code>. This means the string <code>{count} item</code> can be reused across many groups."
-msgstr "Ein <code>group</code> speichert niemals übersetzten Text direkt. Es speichert den ICU-Selektor und verweist über <code>group_translates</code> auf <code>translate</code>-Datensätze. Das bedeutet, dass der String <code>{count} item</code> über viele Gruppen hinweg wiederverwendet werden kann."
-
-#. heading
-#, fuzzy
-msgid "Setup"
-msgstr "Einrichtung"
-
-#. heading
-#, fuzzy
-msgid "3. Choose file formats"
-msgstr "3. Dateiformate wählen"
-
-#. paragraph
-#, fuzzy
-msgid "A format is a <code>FormatterInterface</code>: it turns a file into trees of messages, one per language the file holds, and back. Ready ones are packages:"
-msgstr "Ein Format ist ein <code>FormatterInterface</code>: Es verwandelt eine Datei in Bäume von Nachrichten, eine pro Sprache, die die Datei enthält, und zurück. Fertige sind Pakete:"
-
-#. table cell
-#, fuzzy
-msgid "Package"
-msgstr "Paket"
-
-#. table cell
-#, fuzzy
-msgid "Files"
-msgstr "Dateien"
-
-#. table cell
-#, fuzzy
-msgid "JSON: FormatJS, i18next, vue-i18n, Laravel <code>lang/*.json</code>"
-msgstr "JSON: FormatJS, i18next, vue-i18n, Laravel <code>lang/*.json</code>"
-
-#. table cell
-#, fuzzy
-msgid "Laravel <code>lang/*/*.php</code>, parsed, never executed"
-msgstr "Laravel <code>lang/*/*.php</code>, geparst, nie ausgeführt"
-
-#. table cell
-#, fuzzy
-msgid "Symfony <code>translations/*.yaml</code>"
-msgstr "Symfony <code>translations/*.yaml</code>"
-
-#. table cell
-#, fuzzy
-msgid "Android <code>strings.xml</code>"
-msgstr "Android <code>strings.xml</code>"
-
-#. table cell
-#, fuzzy
-msgid "XLIFF 1.2 and 2.0: Symfony, Crowdin, Lokalise, Phrase"
-msgstr "XLIFF 1.2 and 2.0: Symfony, Crowdin, Lokalise, Phrase"
-
-#. table cell
-#, fuzzy
-msgid "Apple String Catalogs (<code>.xcstrings</code>)"
-msgstr "Apple String Catalogs (<code>.xcstrings</code>)"
-
-#. paragraph
-#, fuzzy
-msgid "Writing one:"
-msgstr "Eines schreiben:"
-
-#. list item
-#, fuzzy
-msgid "<b>Messages in the tree are <code>Message</code></b>: the parsed ICU (<code>Types</code>) and, when the file has them, a <code>context</code> that tells apart the same text (gettext <code>msgctxt</code>) and a <code>note</code> for a translator (<code>#.</code>, <code>&lt;note&gt;</code>, a catalog comment). The context becomes part of what the translation is stored under (<code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>); the note is kept with the key, given to providers of whole messages and returned on export, so a format can write it. On export <code>machine</code> says whether a provider made the translation (a form of it included): a format that has a mark for it (PO <code>fuzzy</code>, an XLIFF or String Catalog state) writes it. On import that mark decides over the <code>ImportMode</code>: <code>true</code> keeps the text a machine's, <code>false</code> makes it a person's — an editor that cleared the mark approved it. <code>null</code>, the default, leaves it to the mode."
-msgstr "<b>Nachrichten im Baum sind <code>Message</code></b>: das geparste ICU (<code>Types</code>) und, wenn die Datei sie hat, ein <code>context</code>, der denselben Text unterscheidet (gettext <code>msgctxt</code>) und eine <code>note</code> für einen Übersetzer (<code>#.</code>, <code>&lt;note&gt;</code>, ein Katalogkommentar). Der Context wird Teil dessen, worunter die Übersetzung gespeichert wird (<code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>); die Notiz wird mit dem Schlüssel aufbewahrt, Anbietern ganzer Nachrichten übergeben und bei Export zurückgegeben, sodass ein Format sie schreiben kann. Bei Export gibt <code>machine</code> an, ob ein Anbieter die Übersetzung erstellt hat (eine Form davon eingeschlossen): ein Format, das eine Markierung dafür hat (PO <code>fuzzy</code>, ein XLIFF- oder String-Catalog-Status), schreibt sie. Bei Import entscheidet diese Markierung über den <code>ImportMode</code>: <code>true</code> behält den Text als maschinellen bei, <code>false</code> macht ihn zu einem menschlichen — ein Editor, der die Markierung gelöscht hat, hat ihn genehmigt. <code>null</code>, der Standard, überlässt es dem Modus."
-
-#. list item
-#, fuzzy
-msgid "<b>Messages are always ICU.</b> How a file writes them is its <code>MessageSyntaxInterface</code>: <code>IcuSyntax</code> takes ICU as it is, <code>TextSyntax</code> is plain text in which <code>{</code> is a character, and packages add others (Laravel <code>:name</code> and <code>a|b</code>, printf <code>%1$s</code>)."
-msgstr "<b>Nachrichten sind immer ICU.</b> Wie eine Datei sie schreibt, ist ihr <code>MessageSyntaxInterface</code>: <code>IcuSyntax</code> nimmt ICU so, wie es ist, <code>TextSyntax</code> ist Klartext, in dem <code>{</code> ein Zeichen ist, und Pakete fügen andere hinzu (Laravel <code>:name</code> und <code>a|b</code>, printf <code>%1$s</code>)."
-
-#. list item
-#, fuzzy
-msgid "<b>A file names its languages</b> in the returned <code>TranslationFile</code>: the source language and a tree for each language. Formats such as XLIFF read them from the file; <code>$locale</code> is what the caller passed."
-msgstr "<b>Eine Datei benennt ihre Sprachen</b> in der zurückgegebenen <code>TranslationFile</code>: die Quellsprache und einen Baum für jede Sprache. Formate wie XLIFF lesen sie aus der Datei; <code>$locale</code> ist das, was der Aufrufer übergeben hat."
-
-#. list item
-#, fuzzy
-msgid "<b>A format whose files hold more than texts</b> (comments, states, other languages) implements <code>MergingFormatterInterface::formatOver(TranslationFile $file, string $base)</code>: it writes the texts into the file as it is now and keeps the rest. <code>updateFile()</code> uses it."
-msgstr "<b>Ein Format, dessen Dateien mehr als Texte enthalten</b> (Kommentare, Status, andere Sprachen) implementiert <code>MergingFormatterInterface::formatOver(TranslationFile $file, string $base)</code>: Es schreibt die Texte in die Datei, wie sie jetzt ist, und behält den Rest bei. <code>updateFile()</code> verwendet es."
-
-#. list item
-#, fuzzy
-msgid "<b>A format whose files are made from a template of their own</b> (a gettext <code>.pot</code>) implements <code>TemplateMergingFormatterInterface::formatOverTemplate(TranslationFile $file, string $base, string $template)</code>: <code>$base</code> brought up to date with the template, as msgmerge does. <code>updateFileFromTemplate()</code> uses it."
-msgstr "<b>Ein Format, dessen Dateien aus einer eigenen Vorlage erstellt werden</b> (ein gettext-<code>.pot</code>) implementiert <code>TemplateMergingFormatterInterface::formatOverTemplate(TranslationFile $file, string $base, string $template)</code>: <code>$base</code> wird mit der Vorlage auf den neuesten Stand gebracht, wie es msgmerge tut. <code>updateFileFromTemplate()</code> verwendet es."
-
-#. list item
-#, fuzzy
-msgid "<b>A format whose texts are XML</b> (XLIFF, Android resources) implements <code>MarkupFormatterInterface::markup()</code>: inline elements and entities stay in the message (<code>Click &lt;g id=\"1\"&gt;here&lt;/g&gt; &amp;amp; go</code>), and the translator keeps them intact. Providers of texts see only the words — every tag is a placeholder they must give back once, in an order in which the elements still nest (<code>Click {0}here{1} &amp; go</code>); a provider that breaks them is skipped like one that loses an ICU argument. A whole-message answer or an imported translation is stored only with the same tags and codes, well formed; otherwise the message is skipped with the reason. Elements named in <code>Markup::$codes</code> are codes with their content (XLIFF <code>&lt;ph&gt;</code>, Android <code>&lt;xliff:g&gt;</code>). CDATA is words: its tags are text, and a translation gives it back escaped (<code>&amp;lt;b&amp;gt;</code>). A message of such a file must be well-formed XML itself, and is given back so: when the shortest form would share a start tag between plural variants, every variant stands whole. Messages from code (<code>translateMessage()</code>) and <code>setTranslate()</code> are not checked."
-msgstr "<b>Ein Format, dessen Texte XML sind</b> (XLIFF, Android-Ressourcen) implementiert <code>MarkupFormatterInterface::markup()</code>: Inline-Elemente und Entitäten bleiben in der Nachricht (<code>Click &lt;g id=\"1\"&gt;here&lt;/g&gt; &amp;amp; go</code>), und der Übersetzer behält sie intakt. Anbieter von Texten sehen nur die Wörter — jedes Tag ist ein Platzhalter, den sie einmal zurückgeben müssen, in einer Reihenfolge, in der die Elemente noch verschachtelt sind (<code>Click {0}here{1} &amp; go</code>); ein Anbieter, der sie beschädigt, wird übersprungen wie einer, der ein ICU-Argument verliert. Eine Antwort für die ganze Nachricht oder eine importierte Übersetzung wird nur mit denselben Tags und Codes gespeichert, wohlgeformt; andernfalls wird die Nachricht mit dem Grund übersprungen. Elemente, die in <code>Markup::$codes</code> benannt sind, sind Codes mit ihrem Inhalt (XLIFF <code>&lt;ph&gt;</code>, Android <code>&lt;xliff:g&gt;</code>). CDATA sind Wörter: ihre Tags sind Text, und eine Übersetzung gibt sie escaped zurück (<code>&amp;lt;b&amp;gt;</code>). Eine Nachricht einer solchen Datei muss selbst wohlgeformtes XML sein und wird so zurückgegeben: Wenn die kürzeste Form ein Start-Tag zwischen Plural-Varianten teilen würde, steht jede Variante für sich. Nachrichten aus Code (<code>translateMessage()</code>) und <code>setTranslate()</code> werden nicht geprüft."
-
-#. list item
-#, fuzzy
-msgid "<b><code>Testing\\InMemoryTranslator</code></b> runs the whole import and export path in memory. Use it to test a format against the real translator, not only on its own."
-msgstr "<b><code>Testing\\InMemoryTranslator</code></b> führt den gesamten Import- und Exportpfad im Arbeitsspeicher aus. Verwenden Sie es, um ein Format gegen den echten Übersetzer zu testen, nicht nur für sich allein."
-
-#. heading
-#, fuzzy
-msgid "4. Wire everything together"
-msgstr "4. Alles zusammen verdrahten"
-
-#. heading
-#, fuzzy
-msgid "Usage"
-msgstr "Verwendung"
-
-#. heading
-#, fuzzy
-msgid "Translate plain text"
-msgstr "Klartext übersetzen"
-
-#. heading
-#, fuzzy
-msgid "Translate ICU plural"
-msgstr "ICU-Plural übersetzen"
-
-#. paragraph
-#, fuzzy
-msgid "What happens internally:"
-msgstr "Was intern passiert:"
-
-#. list item
-#, fuzzy
-msgid "Parser produces selector <code>{count, plural, one {0} other {1}}</code> and variants <code>{count} item</code>, <code>{count} items</code>"
-msgstr "Der Parser erzeugt den Selektor <code>{count, plural, one {0} other {1}}</code> und die Varianten <code>{count} item</code>, <code>{count} items</code>"
-
-#. list item
-#, fuzzy
-msgid "Each variant is translated independently — the <code>{count}</code> variable placeholder is protected from the API"
-msgstr "Jede Variante wird unabhängig übersetzt — der Variablen-Platzhalter <code>{count}</code> ist vor der API geschützt"
-
-#. list item
-#, fuzzy
-msgid "Results are cached in DB — the next call for the same pattern+locale costs zero API calls"
-msgstr "Ergebnisse werden in der DB gecacht — der nächste Aufruf für dasselbe Muster+Locale kostet null API-Aufrufe"
-
-#. list item
-#, fuzzy
-msgid "The ICU pattern is reconstructed from translated variants and formatted with <code>count = 5</code>"
-msgstr "Das ICU-Muster wird aus den übersetzten Varianten rekonstruiert und mit <code>count = 5</code> formatiert"
-
-#. list item
-#, fuzzy
-msgid "Numbers keep the format of the language: <code>#</code> is stored as <code>{count, number}</code>, so <code>1000</code> prints as <code>1,000</code> / <code>1 000</code>"
-msgstr "Zahlen behalten das Format der Sprache: <code>#</code> wird als <code>{count, number}</code> gespeichert, sodass <code>1000</code> als <code>1,000</code> / <code>1 000</code> ausgegeben wird."
-
-#. list item
-#, fuzzy
-msgid "Asking for the language of the message itself (<code>'en'</code> here) only registers the message and formats it — no provider is called"
-msgstr "Die Anfrage nach der Sprache der Nachricht selbst (<code>'en'</code> hier) registriert die Nachricht nur und formatiert sie — kein Anbieter wird aufgerufen"
-
-#. heading
-#, fuzzy
-msgid "Plural forms of the target language"
-msgstr "Pluralformen der Zielsprache"
-
-#. list item
-#, fuzzy
-msgid "The forms come from CLDR rules of the target language (php-intl). Exact options (<code>=0</code>) that cover all numbers of a category make its slot unnecessary."
-msgstr "Die Formen stammen aus den CLDR-Regeln der Zielsprache (php-intl). Exakte Optionen (<code>=0</code>), die alle Zahlen einer Kategorie abdecken, machen ihren Slot überflüssig."
-
-#. list item
-#, fuzzy
-msgid "A key with several plurals looks like <code>5@plural:n=few@plural:p=many</code>; an empty one falls back to the slot without some of its parts, then to the variant."
-msgstr "Ein Schlüssel mit mehreren Plurals sieht so aus: <code>5@plural:n=few@plural:p=many</code>; ein leerer fällt zurück auf den Slot ohne einige seiner Teile, dann auf die Variante."
-
-#. list item
-#, fuzzy
-msgid "<code>setTranslate()</code> accepts only keys of the message and of the language (<code>UnknownTranslateKeyException</code> otherwise)."
-msgstr "<code>setTranslate()</code> akzeptiert nur Schlüssel der Nachricht und der Sprache (andernfalls <code>UnknownTranslateKeyException</code>)."
-
-#. list item
-#, fuzzy
-msgid "No database changes: slot keys are ordinary values of <code>group_translates.key</code>."
-msgstr "Keine Datenbankänderungen: Slot-Schlüssel sind gewöhnliche Werte von <code>group_translates.key</code>."
-
-#. heading
-#, fuzzy
-msgid "Translate ICU select"
-msgstr "ICU-Select übersetzen"
-
-#. heading
-#, fuzzy
-msgid "Translate a string with formatting variables"
-msgstr "Einen String mit Formatierungsvariablen übersetzen"
-
-#. heading
-#, fuzzy
-msgid "Import a localization file"
-msgstr "Eine Lokalisierungsdatei importieren"
-
-#. paragraph
-#, fuzzy
-msgid "Uploading the file again makes the stored file <b>equal to the new content</b>: a changed message points to its new text, removed keys disappear, a key may turn from a message into a nested object and back. Messages are shared: every file (and every <code>translateMessage()</code> call) with the same text uses one group and its translations, so changing one file never loses translations used by another, and groups are never deleted automatically."
-msgstr "Das erneute Hochladen der Datei macht die gespeicherte Datei <b>gleich dem neuen Inhalt</b>: eine geänderte Nachricht verweist auf ihren neuen Text, entfernte Schlüssel verschwinden, ein Schlüssel kann von einer Nachricht in ein verschachteltes Objekt und zurück wechseln. Nachrichten werden geteilt: jede Datei (und jeder <code>translateMessage()</code>-Aufruf) mit demselben Text verwendet eine Gruppe und deren Übersetzungen, sodass das Ändern einer Datei niemals Übersetzungen verliert, die von einer anderen verwendet werden, und Gruppen niemals automatisch gelöscht werden."
-
-#. heading
-#, fuzzy
-msgid "Import ready translations"
-msgstr "Fertige Übersetzungen importieren"
-
-#. paragraph
-#, fuzzy
-msgid "A file that is already translated (by people or another tool) can be imported as translations of the stored messages instead of replacing them:"
-msgstr "Eine bereits übersetzte Datei (von Personen oder einem anderen Tool) kann als Übersetzungen der gespeicherten Nachrichten importiert werden, anstatt sie zu ersetzen:"
-
-#. list item
-#, fuzzy
-msgid "Texts are matched by keys; the messages themselves stay unchanged and no provider is called."
-msgstr "Texte werden nach Schlüsseln abgeglichen; die Nachrichten selbst bleiben unverändert und kein Anbieter wird aufgerufen."
-
-#. list item
-#, fuzzy
-msgid "A plural translation may have more forms than the message: <code>{count, plural, one {…} few {…} many {…} other {…}}</code> for an English <code>one/other</code> message fills the <code>few</code> and <code>many</code> form slots of Russian. A form the translation does not write stays marked <code>needsReview</code>."
-msgstr "Eine Pluralübersetzung kann mehr Formen haben als die Nachricht: <code>{count, plural, one {…} few {…} many {…} other {…}}</code> für eine englische <code>one/other</code>-Nachricht füllt die <code>few</code>- und <code>many</code>-Form-Slots des Russischen. Eine Form, die die Übersetzung nicht schreibt, bleibt mit <code>needsReview</code> markiert."
-
-#. list item
-#, fuzzy
-msgid "A select option the translation lacks takes its <code>other</code> text."
-msgstr "Eine Select-Option, die die Übersetzung nicht hat, übernimmt ihren <code>other</code>-Text."
-
-#. list item
-#, fuzzy
-msgid "Skipped, with the reason in <code>$result-&gt;skipped</code>: keys the file does not have, a message where the file has an object (and back), translations selecting on other arguments than the message, unknown arguments, and messages that are themselves in that language."
-msgstr "Übersprungen, mit dem Grund in <code>$result-&gt;skipped</code>: Schlüssel, die die Datei nicht hat, eine Nachricht, wo die Datei ein Objekt hat (und zurück), Übersetzungen, die auf andere Argumente als die Nachricht selektieren, unbekannte Argumente und Nachrichten, die selbst in dieser Sprache sind."
-
-#. list item
-#, fuzzy
-msgid "A file that holds its source language too (XLIFF, PO from an agency) contributes only its translations."
-msgstr "Eine Datei, die auch ihre Quellsprache enthält (XLIFF, PO von einer Agentur), trägt nur ihre Übersetzungen bei."
-
-#. list item
-#, fuzzy
-msgid "<code>addFile()</code> of such a file stores the source and imports the translations at once; its result lists both."
-msgstr "<code>addFile()</code> einer solchen Datei speichert die Quelle und importiert die Übersetzungen auf einmal; sein Ergebnis listet beide auf."
-
-#. list item
-#, fuzzy
-msgid "From a file of several languages (a String Catalog) every language is taken, or only those in <code>only:</code>: <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
-msgstr "Von einer Datei mit mehreren Sprachen (einem String Catalog) wird jede Sprache übernommen, oder nur die in <code>only:</code>: <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
-
-#. heading
-#, fuzzy
-msgid "Export a translated file"
-msgstr "Eine übersetzte Datei exportieren"
-
-#. paragraph
-#, fuzzy
-msgid "A format that holds a source and a target (XLIFF, PO) gets the source language from the translator, so it is asked for the target only. A format of all languages takes any number of them: <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
-msgstr "Ein Format, das eine Quelle und ein Ziel enthält (XLIFF, PO), erhält die Quellsprache vom Übersetzer, sodass es nur nach dem Ziel gefragt wird. Ein Format aller Sprachen nimmt eine beliebige Anzahl davon: <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
-
-#. paragraph
-#, fuzzy
-msgid "<code>getFile()</code> builds the file from the stored texts alone. A file that holds more — comments, states, notes, languages not asked for, strings that are not translated — is updated instead, from the file as it is in the project:"
-msgstr "<code>getFile()</code> erstellt die Datei allein aus den gespeicherten Texten. Eine Datei, die mehr enthält — Kommentare, Status, Notizen, nicht angeforderte Sprachen, nicht übersetzte Strings — wird stattdessen aktualisiert, aus der Datei, wie sie im Projekt ist:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>updateFile()</code> needs a format implementing <code>MergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise), and a language for a format of one language: <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
-msgstr "<code>updateFile()</code> benötigt ein Format, das <code>MergingFormatterInterface</code> implementiert (andernfalls <code>FormatCannotMergeException</code>), und eine Sprache für ein Format einer Sprache: <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
-
-#. paragraph
-#, fuzzy
-msgid "A file made from a template of its own is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the messages, their order and what the template says of each (notes for translators, references, flags) come from the template, what only the file says (its header, a translator's comments) stays:"
-msgstr "Eine Datei, die aus einer eigenen Vorlage erstellt wurde, wird damit auf den neuesten Stand gebracht, wie <code>msgmerge</code> eine <code>.po</code> von ihrer <code>.pot</code> aktualisiert: die Nachrichten, ihre Reihenfolge und das, was die Vorlage über jede sagt (Notizen für Übersetzer, Verweise, Flags) stammen aus der Vorlage, was nur die Datei sagt (ihre Kopfzeile, Kommentare eines Übersetzers) bleibt:"
-
-#. paragraph
-#, fuzzy
-msgid "It needs a format implementing <code>TemplateMergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise)."
-msgstr "Es benötigt ein Format, das <code>TemplateMergingFormatterInterface</code> implementiert (andernfalls <code>FormatCannotMergeException</code>)."
-
-#. heading
-#, fuzzy
-msgid "Browse and edit translations"
-msgstr "Übersetzungen durchsuchen und bearbeiten"
-
-#. heading
-#, fuzzy
-msgid "Multiple translation backends"
-msgstr "Mehrere Übersetzungs-Backends"
-
-#. heading
-#, fuzzy
-msgid "Machine and manual translations"
-msgstr "Maschinelle und manuelle Übersetzungen"
-
-#. paragraph
-#, fuzzy
-msgid "<code>importTranslations()</code> says who the imported texts are from with <code>mode:</code>:"
-msgstr "<code>importTranslations()</code> gibt mit <code>mode:</code> an, von wem die importierten Texte stammen:"
-
-#. table cell
-#, fuzzy
-msgid "Imported texts become"
-msgstr "Importierte Texte werden"
-
-#. table cell
-#, fuzzy
-msgid "<code>Manual</code> (default)"
-msgstr "<code>Manual</code> (Standard)"
-
-#. table cell
-#, fuzzy
-msgid "manual, all of them: the same text too — importing approves it"
-msgstr "manuell, alle: derselbe Text ebenfalls — der Import genehmigt ihn"
-
-#. table cell
-#, fuzzy
-msgid "manual where they differ from the stored text; the same text keeps who made it (a file the translator wrote, read back)"
-msgstr "manuell, wo sie vom gespeicherten Text abweichen; derselbe Text behält seinen Urheber bei (eine vom Übersetzer geschriebene Datei, zurückgelesen)"
-
-#. table cell
-#, fuzzy
-msgid "machine translations (another tool's); manual ones stay"
-msgstr "maschinelle Übersetzungen (eines anderen Tools); manuelle bleiben"
-
-#. paragraph
-#, fuzzy
-msgid "A file whose format marks machine translations (<code>Message::$machine</code>) decides by its marks, message by message; the mode applies to the messages it leaves unmarked."
-msgstr "Eine Datei, deren Format maschinelle Übersetzungen (<code>Message::$machine</code>) markiert, entscheidet anhand ihrer Markierungen, Nachricht für Nachricht; der Modus gilt für die Nachrichten, die es unmarkiert lässt."
-
-#. paragraph
-#, fuzzy
-msgid "To refresh machine translations — after switching to a better provider, say — remove them; manual ones stay and the removed ones are translated again when requested:"
-msgstr "Um maschinelle Übersetzungen zu aktualisieren — nach dem Wechsel zu einem besseren Anbieter zum Beispiel — entfernen Sie sie; manuelle bleiben und die entfernten werden bei Bedarf erneut übersetzt:"
-
-#. paragraph
-#, fuzzy
-msgid "A person who checked machine translations approves them: they become manual, their texts stay, and refreshing no longer removes them (a corrected text is approved with <code>setTranslate()</code> or an import):"
-msgstr "Eine Person, die maschinelle Übersetzungen geprüft hat, genehmigt sie: sie werden manuell, ihre Texte bleiben, und die Aktualisierung entfernt sie nicht länger (ein korrigierter Text wird mit <code>setTranslate()</code> oder einem Import genehmigt):"
-
-#. heading
-#, fuzzy
-msgid "Whole messages"
-msgstr "Ganze Nachrichten"
-
-#. paragraph
-#, fuzzy
-msgid "A provider that understands ICU — a language model, say — can translate a message whole: every plural form and select branch at once, agreed with the grammar of the target language, including forms the source language lacks (Russian <code>few</code> and <code>many</code> for an English <code>one</code>/<code>other</code>). It implements <code>MessageTranslatorInterface</code> and goes into the same <code>translators</code> list; one object may implement both interfaces:"
-msgstr "Ein Anbieter, der ICU versteht — ein Sprachmodell zum Beispiel — kann eine Nachricht als Ganzes übersetzen: jede Pluralform und jeden Select-Zweig auf einmal, abgestimmt auf die Grammatik der Zielsprache, einschließlich Formen, die die Quellsprache nicht hat (Russisches <code>few</code> und <code>many</code> für ein englisches <code>one</code>/<code>other</code>). Es implementiert <code>MessageTranslatorInterface</code> und gelangt in dieselbe <code>translators</code>-Liste; ein Objekt kann beide Schnittstellen implementieren:"
-
-#. heading
-#, fuzzy
-msgid "Locales"
-msgstr "Gebietsschemata"
-
-#. paragraph
-#, fuzzy
-msgid "Locales are normalized with php-intl before use, so <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> and <code>EN-us</code> are one language (<code>en</code> / <code>en_US</code>, the ICU spelling; <code>zh-hant-tw</code> becomes <code>zh_Hant_TW</code>). An empty or malformed locale throws <code>InvalidLocaleException</code>. Data stored before this version under other spellings (<code>en-US</code>) has to be updated to the ICU spelling once, e.g. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
-msgstr "Gebietschemata werden vor der Verwendung mit php-intl normalisiert, sodass <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> und <code>EN-us</code> eine Sprache sind (<code>en</code> / <code>en_US</code>, die ICU-Schreibweise; <code>zh-hant-tw</code> wird zu <code>zh_Hant_TW</code>). Ein leeres oder fehlerhaftes Gebietschema löst <code>InvalidLocaleException</code> aus. Vor dieser Version unter anderen Schreibweisen (<code>en-US</code>) gespeicherte Daten müssen einmal auf die ICU-Schreibweise aktualisiert werden, z. B. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
-
-#. heading
-#, fuzzy
-msgid "Upgrading to 4.x"
-msgstr "Upgrade auf 4.x"
-
-#. paragraph
-#, fuzzy
-msgid "4.0 lets a file say more about its messages than their text."
-msgstr "4.0 erlaubt es einer Datei, mehr über ihre Nachrichten zu sagen als nur ihren Text."
-
-#. list item
-#, fuzzy
-msgid "Leaves of <code>FilePathContainer</code> are <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) instead of <code>Types</code>: formats wrap what they parse in <code>new Message($types)</code> and read <code>$message-&gt;types</code> on export."
-msgstr "Blätter von <code>FilePathContainer</code> sind <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) statt <code>Types</code>: Formate umschließen das, was sie parsen, in <code>new Message($types)</code> und lesen <code>$message-&gt;types</code> beim Export."
-
-#. list item
-#, fuzzy
-msgid "<code>Path</code> has <code>note</code>, and <code>WritePathRepositoryInterface::create()</code> takes <code>?string $note</code>: add a nullable text column <code>note</code> to the table of paths."
-msgstr "<code>Path</code> hat <code>note</code>, und <code>WritePathRepositoryInterface::create()</code> akzeptiert <code>?string $note</code>: fügen Sie der Pfadtabelle eine nullable Textspalte <code>note</code> hinzu."
-
-#. list item
-#, fuzzy
-msgid "A message whose file gives a context is stored under <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>. PO entries with <code>msgctxt</code> shared one translation per text before; after the upgrade they are translated apart, once."
-msgstr "Eine Nachricht, deren Datei einen Kontext angibt, wird unter <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code> gespeichert. PO-Einträge mit <code>msgctxt</code> teilten sich zuvor eine Übersetzung pro Text; nach dem Upgrade werden sie separat, einmal übersetzt."
-
-#. list item
-#, fuzzy
-msgid "<code>SourceMessage</code> has <code>note</code>: providers of whole messages get what the files explain (several notes of one message joined by new lines)."
-msgstr "<code>SourceMessage</code> hat <code>note</code>: Anbieter ganzer Nachrichten erhalten, was die Dateien erklären (mehrere Notizen einer Nachricht, verbunden durch Zeilenumbrüche)."
-
-#. heading
-#, fuzzy
-msgid "Upgrading to 3.x"
-msgstr "Upgrade auf 3.x"
-
-#. paragraph
-#, fuzzy
-msgid "3.0 changes how file formats work, so that a file can hold several languages (XLIFF, PO, String Catalogs) and a message syntax (Laravel, printf) is separate from the file structure."
-msgstr "3.0 ändert die Funktionsweise von Dateiformaten, sodass eine Datei mehrere Sprachen enthalten kann (XLIFF, PO, String Catalogs) und eine Nachrichtensyntax (Laravel, printf) von der Dateistruktur getrennt ist."
-
-#. list item
-#, fuzzy
-msgid "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. A format of one language uses <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> and <code>$file-&gt;firstLocale()</code>."
-msgstr "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. Ein Format einer Sprache verwendet <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> und <code>$file-&gt;firstLocale()</code>."
-
-#. list item
-#, fuzzy
-msgid "Messages in <code>FilePathContainer</code> are always <code>Types</code>. A string leaf was taken as plain text, which made formats that returned ICU strings store <code>{0}</code> as text; now the type does not allow it. Parse messages with a <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> for ICU, <code>TextSyntax</code> for plain text)."
-msgstr "Nachrichten in <code>FilePathContainer</code> sind immer <code>Types</code>. Ein String-Blatt wurde als Klartext behandelt, wodurch Formate, die ICU-Strings zurückgaben, <code>{0}</code> als Text speicherten; jetzt erlaubt der Typ dies nicht. Parsen Sie Nachrichten mit einer <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> für ICU, <code>TextSyntax</code> für Klartext)."
-
-#. list item
-#, fuzzy
-msgid "<code>addFile(..., asTranslation: true)</code> is <code>importTranslations($format, $name, $content, $locale)</code>."
-msgstr "<code>addFile(..., asTranslation: true)</code> ist <code>importTranslations($format, $name, $content, $locale)</code>."
-
-#. list item
-#, fuzzy
-msgid "<code>getFile($format, $name, ...$locales)</code>: one locale as before; formats of all languages take several."
-msgstr "<code>getFile($format, $name, ...$locales)</code>: ein Gebietsschema wie zuvor; Formate aller Sprachen nehmen mehrere an."
-
-#. list item
-#, fuzzy
-msgid "The in-memory repositories used by the tests are public in <code>EugeneErg\\IcuI18nTranslator\\Testing</code>, with <code>InMemoryTranslator</code> that wires them."
-msgstr "Die für die Tests verwendeten In-Memory-Repositorys sind in <code>EugeneErg\\IcuI18nTranslator\\Testing</code> öffentlich, mit <code>InMemoryTranslator</code>, das sie verdrahtet."
-
-#. list item
-#, fuzzy
-msgid "Requires <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (apostrophes as in ICU: <code>Don't</code> is plain text)."
-msgstr "Erfordert <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (Apostrophe wie in ICU: <code>Don't</code> ist Klartext)."
-
-#. heading
-#, fuzzy
-msgid "Exceptions"
-msgstr "Ausnahmen"
-
-#. paragraph
-#, fuzzy
-msgid "All exceptions implement <code>TranslatorExceptionInterface</code>:"
-msgstr "Alle Ausnahmen implementieren <code>TranslatorExceptionInterface</code>:"
-
-#. table cell
-#, fuzzy
-msgid "Exception"
-msgstr "Ausnahme"
-
-#. table cell
-#, fuzzy
-msgid "When"
-msgstr "Wenn"
-
-#. table cell
-#, fuzzy
-msgid "Unknown file format key passed to <code>addFile()</code>/<code>getFile()</code>"
-msgstr "Unbekannter Dateiformat-Schlüssel, übergeben an <code>addFile()</code>/<code>getFile()</code>"
-
-#. table cell
-#, fuzzy
-msgid "<code>updateFile()</code> for a format that only writes files from scratch, <code>updateFileFromTemplate()</code> for one without templates"
-msgstr "<code>updateFile()</code> für ein Format, das nur Dateien von Grund auf schreibt, <code>updateFileFromTemplate()</code> für eines ohne Vorlagen"
-
-#. table cell
-#, fuzzy
-msgid "File not found in DB when calling <code>getFile()</code>"
-msgstr "Datei nicht in der DB gefunden beim Aufruf von <code>getFile()</code>"
-
-#. table cell
-#, fuzzy
-msgid "Group not found when calling <code>getTranslates()</code> or <code>setTranslate()</code>"
-msgstr "Gruppe nicht gefunden beim Aufruf von <code>getTranslates()</code> oder <code>setTranslate()</code>"
-
-#. table cell
-#, fuzzy
-msgid "<code>setTranslate()</code> called with a key that is neither a variant nor a plural form slot of the language"
-msgstr "<code>setTranslate()</code> aufgerufen mit einem Schlüssel, der weder eine Variante noch ein Pluralform-Slot der Sprache ist"
-
-#. table cell
-#, fuzzy
-msgid "Invalid ICU pattern or argument values, or <code>setTranslate()</code> called with a multi-variant pattern"
-msgstr "Ungültiges ICU-Muster oder ungültige Argumentwerte, oder <code>setTranslate()</code> aufgerufen mit einem mehrvariante Muster"
-
-#. table cell
-#, fuzzy
-msgid "No registered translator supports the requested locale pair"
-msgstr "Kein registrierter Übersetzer unterstützt das angeforderte Gebietsschema-Paar"
-
-#. table cell
-#, fuzzy
-msgid "Every translator supporting the locale pair failed (last error in <code>getPrevious()</code>)"
-msgstr "Jeder Übersetzer, der das Gebietsschema-Paar unterstützt, ist fehlgeschlagen (letzter Fehler in <code>getPrevious()</code>)"
-
-#. table cell
-#, fuzzy
-msgid "A translator dropped or invented an argument placeholder (reported as the cause of <code>TranslationFailedException</code>)"
-msgstr "Ein Übersetzer hat einen Argument-Platzhalter entfernt oder erfunden (gemeldet als Ursache von <code>TranslationFailedException</code>)"
-
-#. table cell
-#, fuzzy
-msgid "A translator repeated a tag or broke the nesting of the markup (the cause of <code>TranslationFailedException</code>); a subclass of <code>IncorrectTransferPatternException</code>"
-msgstr "Ein Übersetzer hat ein Tag wiederholt oder die Verschachtelung der Auszeichnung gebrochen (die Ursache von <code>TranslationFailedException</code>); eine Unterklasse von <code>IncorrectTransferPatternException</code>"
-
-#. table cell
-#, fuzzy
-msgid "An empty or malformed locale"
-msgstr "Ein leeres oder fehlerhaftes Gebietsschema"
-
-#. table cell
-#, fuzzy
-msgid "<code>getGroups()</code>/<code>getFiles()</code> called with a page or page size below 1"
-msgstr "<code>getGroups()</code>/<code>getFiles()</code> aufgerufen mit einer Seite oder Seitengröße unter 1"
-
-#. table cell
-#, fuzzy
-msgid "<code>getFile()</code> asked for more languages than the format holds, or for none"
-msgstr "<code>getFile()</code> hat mehr Sprachen angefordert, als das Format enthält, oder gar keine"
-
-#. table cell
-#, fuzzy
-msgid "<code>addFile()</code> of a file without its source language (a translation: use <code>importTranslations()</code>)"
-msgstr "<code>addFile()</code> einer Datei ohne ihre Quellsprache (eine Übersetzung: verwenden Sie <code>importTranslations()</code>)"
-
-#. heading
-#, fuzzy
-msgid "Architecture"
-msgstr "Architektur"
-
-#. paragraph
-#, fuzzy
-msgid "Repository contracts worth knowing:"
-msgstr "Wissenswerte Repository-Verträge:"
-
-#. list item
-#, fuzzy
-msgid "<code>WriteTranslateRepositoryInterface::delete()</code> also removes the group links of the translate and clears it as a source (a cascade / \"set null\" foreign key does this)."
-msgstr "<code>WriteTranslateRepositoryInterface::delete()</code> entfernt auch die Gruppenverknüpfungen der Übersetzung und löscht sie als Quelle (ein Kaskaden- / „set null“-Fremdschlüssel erledigt dies)."
-
-#. list item
-#, fuzzy
-msgid "<code>WriteGroupRepositoryInterface::delete()</code> is never called by the library: groups are shared translation memory."
-msgstr "<code>WriteGroupRepositoryInterface::delete()</code> wird von der Bibliothek nie aufgerufen: Gruppen sind gemeinsamer Übersetzungs-Speicher."
-
-#. paragraph
-#, fuzzy
-msgid "The services are <code>@internal</code>: use them through <code>Translator</code>."
-msgstr "Die Dienste sind <code>@internal</code>: verwenden Sie sie über <code>Translator</code>."
-
-#. heading
-#, fuzzy
-msgid "Static analysis &amp; tests"
-msgstr "Statische Analyse &amp; Tests"
-
-#. heading
-#, fuzzy
 msgid "License"
 msgstr "Lizenz"
 
@@ -841,11 +291,6 @@ msgstr "Jedes Paket wird in CI auf jeder unterstützten PHP-Version geprüft (8.
 msgid "Using the core directly"
 msgstr "Direkte Verwendung des Kerns"
 
-#. paragraph
-#, fuzzy
-msgid "The rest of this readme is the core package itself — what the framework packages wire for you: its storage contracts, providers and formats, and every method of <code>Translator</code>."
-msgstr "Der Rest dieser Readme ist das Kernpaket selbst — was die Framework-Pakete für Sie verdrahten: seine Speicherverträge, Anbieter und Formate und jede Methode von <code>Translator</code>."
-
 #. list item
 #, fuzzy
 msgid "A storage for the translation memory: <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">Doctrine DBAL</a> (MySQL, MariaDB, PostgreSQL, SQLite), the Eloquent models of the Laravel package, or the repository interfaces implemented over your own database"
@@ -855,26 +300,6 @@ msgstr "Ein Speicher für den Übersetzungsspeicher: <a href=\"https://github.co
 #, fuzzy
 msgid "One or more providers (<code>TranslatorInterface</code>): the packages above, or your own"
 msgstr "Ein oder mehrere Anbieter (<code>TranslatorInterface</code>): die oben genannten Pakete oder Ihr eigener"
-
-#. paragraph
-#, fuzzy
-msgid "The translation memory is four tables, behind repository interfaces: the DBAL package and the Laravel package implement them; implement them yourself only for another storage."
-msgstr "Der Übersetzungsspeicher besteht aus vier Tabellen hinter Repository-Schnittstellen: das DBAL-Paket und das Laravel-Paket implementieren sie; implementieren Sie sie selbst nur für einen anderen Speicher."
-
-#. paragraph
-#, fuzzy
-msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
-msgstr "Nehmen Sie sie von <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> erstellt die Tabellen, <code>translator()</code> erstellt den <code>Translator</code>), oder vom Laravel-Paket. Die Implementierung über einen anderen Speicher sieht so aus:"
-
-#. heading
-#, fuzzy
-msgid "2. Providers: TranslatorInterface"
-msgstr "2. Anbieter: TranslatorInterface"
-
-#. paragraph
-#, fuzzy
-msgid "Ready ones are packages: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (any OpenAI-compatible model), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (free, for drafts). Over HTTP, <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a> gives what they share. Writing one — here over DeepL's own client:"
-msgstr "Fertige sind Pakete: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (jedes OpenAI-kompatible Modell), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (kostenlos, für Entwürfe). Über HTTP liefert <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a>, was sie gemeinsam haben. Einen schreiben — hier über DeepLs eigenen Client:"
 
 #. heading
 #, fuzzy
@@ -921,36 +346,6 @@ msgstr "Was die Zeilen versprechen und wie Sie eine Sicherheitslücke melden: di
 msgid "Laravel's own syntax stays as it is: <code>:name</code> is never translated, and plurals get the forms of each language — <code>'{0} Your cart is empty|{1} :count item|[2,*] :count items'</code> comes back in Russian with three forms, for 1, 3 and 5. The command says how many texts of each file a provider made: review them before you commit. The free Google endpoint refuses addresses it takes for a data centre (CI runners, some servers): there, put another provider first. The languages and the source can be kept in <code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>)."
 msgstr "Laravels eigene Syntax bleibt unverändert: <code>:name</code> wird nie übersetzt, und Pluralformen erhalten die Formen jeder Sprache — <code>'{0} Your cart is empty|{1} :count item|[2,*] :count items'</code> kommt auf Russisch mit drei Formen zurück, für 1, 3 und 5. Der Befehl sagt, wie viele Texte jeder Datei ein Anbieter erstellt hat: überprüfen Sie diese, bevor Sie committen. Der kostenlose Google-Endpunkt lehnt Adressen ab, die er für ein Rechenzentrum hält (CI-Runner, einige Server): setzen Sie dort einen anderen Anbieter zuerst ein. Die Sprachen und die Quelle können in <code>config/icu-i18n.php</code> (<code>php artisan vendor:publish --tag=icu-i18n-config</code>) gespeichert werden."
 
-#. paragraph
-#, fuzzy
-msgid "Languages have different plural categories: English has <code>one</code>/<code>other</code>, Russian <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabic six of them. Every form of the target language gets its own <b>slot</b>, and a form the message has not is machine translated with a number of that form: for Russian <code>few</code> the provider gets \"2 posts\", not \"{0} posts\", declines it as Russian declines 2, and the 2 in the answer becomes the plural's number again:"
-msgstr "Sprachen haben unterschiedliche Pluralkategorien: Englisch hat <code>one</code>/<code>other</code>, Russisch <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabisch sechs davon. Jede Form der Zielsprache erhält einen eigenen <b>Slot</b>, und eine Form, die die Nachricht nicht hat, wird maschinell mit einer Zahl dieser Form übersetzt: für Russisch <code>few</code> erhält der Anbieter \"2 posts\", nicht \"{0} posts\", dekliniert es so, wie Russisch 2 dekliniert, und die 2 in der Antwort wird wieder zur Zahl des Plurals:"
-
-#. list item
-#, fuzzy
-msgid "The number sent is a CLDR sample of the form (php-intl): an integer the text does not hold already, and not 0 or 1, which providers often write as words. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> and <code>#</code> under an offset are replaced; a number with a style (<code>{count, number, percent}</code>) is not."
-msgstr "Die gesendete Zahl ist ein CLDR-Beispiel der Form (php-intl): eine ganze Zahl, die der Text nicht bereits enthält, und nicht 0 oder 1, die Anbieter oft als Wörter schreiben. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> und <code>#</code> unter einem Offset werden ersetzt; eine Zahl mit einem Stil (<code>{count, number, percent}</code>) nicht."
-
-#. list item
-#, fuzzy
-msgid "A translation is taken only if each number comes back exactly as many times as it was sent, as digits (\"два поста\" or \"12 постов\" for \"2 posts\" are not). Otherwise, and when the variant does not show the number at all (<code>one {a post}</code>), the slot stays <b>empty</b>: it uses the translation of the variant it would fall into (<code>other</code> here), as a human would have to write it. <code>needsReview</code> marks such slots; <code>inheritedFrom</code> says from which key."
-msgstr "Eine Übersetzung wird nur übernommen, wenn jede Zahl genau so oft zurückkommt, wie sie gesendet wurde, als Ziffern (\"два поста\" oder \"12 постов\" für \"2 posts\" sind es nicht). Andernfalls, und wenn die Variante die Zahl überhaupt nicht zeigt (<code>one {a post}</code>), bleibt der Slot <b>leer</b>: er verwendet die Übersetzung der Variante, in die er fallen würde (<code>other</code> hier), wie ein Mensch es schreiben müsste. <code>needsReview</code> markiert solche Slots; <code>inheritedFrom</code> sagt, von welchem Schlüssel."
-
-#. list item
-#, fuzzy
-msgid "A form with the same text as <code>other</code> (Russian <code>many</code> is \"5 постов\" here) is not written into the file twice."
-msgstr "Eine Form mit demselben Text wie <code>other</code> (Russisch <code>many</code> ist hier \"5 постов\") wird nicht zweimal in die Datei geschrieben."
-
-#. list item
-#, fuzzy
-msgid "A slot can be written by hand: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
-msgstr "Ein Slot kann von Hand geschrieben werden: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
-
-#. list item
-#, fuzzy
-msgid "An empty slot is formatted exactly as the variant it falls into; this is checked by tests on several languages."
-msgstr "Ein leerer Slot wird genau so formatiert wie die Variante, in die er fällt; dies wird durch Tests in mehreren Sprachen geprüft."
-
 #. table cell
 #, fuzzy
 msgid "Glossary"
@@ -965,191 +360,6 @@ msgstr "✅ Namen bei jedem Anbieter garantiert, Begriffe, soweit sie diese übe
 #, fuzzy
 msgid "the service's own"
 msgstr "eigenen des Dienstes"
-
-#. paragraph
-#, fuzzy
-msgid "Everything is read and written in lists: <code>getFile()</code> of a file makes the same few calls (five when nothing is missing) for ten messages and for ten thousand. A list may be longer than a query of your database allows (<code>IN (…)</code>, bound parameters): split it inside the repository."
-msgstr "Alles wird in Listen gelesen und geschrieben: <code>getFile()</code> einer Datei macht dieselben wenigen Aufrufe (fünf, wenn nichts fehlt) für zehn Nachrichten und für zehntausend. Eine Liste kann länger sein, als eine Datenbankabfrage erlaubt (<code>IN (…)</code>, gebundene Parameter): teilen Sie sie im Repository auf."
-
-#. list item
-#, fuzzy
-msgid "<code>$request-&gt;texts</code> are all the texts to translate at once, each once; the result names them by the same numbers."
-msgstr "<code>$request-&gt;texts</code> sind alle Texte, die auf einmal zu übersetzen sind, jeder einmal; das Ergebnis benennt sie mit denselben Nummern."
-
-#. list item
-#, fuzzy
-msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key): when every provider throws, so does <code>getFile()</code>."
-msgstr "Ein Text, den es nicht übersetzen konnte, geht mit dem Grund an <code>failures</code> oder wird weggelassen: die anderen bleiben, und nur dieser geht zum nächsten Anbieter. Werfen Sie nur, wenn die gesamte Anfrage fehlschlägt (der Dienst ist down, ein falscher Schlüssel): wenn jeder Anbieter wirft, wirft auch <code>getFile()</code>."
-
-#. list item
-#, fuzzy
-msgid "<code>$request-&gt;fromLocale</code> is null when the language is not known (<code>translateText('Hello', 'de')</code>): detect it and return it in <code>Translated::$locale</code>."
-msgstr "<code>$request-&gt;fromLocale</code> ist null, wenn die Sprache nicht bekannt ist (<code>translateText('Hello', 'de')</code>): erkennen und in <code>Translated::$locale</code> zurückgeben."
-
-#. list item
-#, fuzzy
-msgid "<code>SourceText</code> has what is known of the text: <code>context</code>, <code>note</code> (what the file explains to translators) and <code>keys</code> (its names in the file), <code>terms</code> (those of your <a href=\"#glossary\">glossary</a> it has). Use what your service has a place for."
-msgstr "<code>SourceText</code> hat, was vom Text bekannt ist: <code>context</code>, <code>note</code> (was die Datei Übersetzern erklärt) und <code>keys</code> (seine Namen in der Datei), <code>terms</code> (die Ihres <a href=\"#glossary\">Glossars</a>, die es hat). Nutzen Sie, wofür Ihr Dienst einen Platz hat."
-
-#. list item
-#, fuzzy
-msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one request with the variants, and asks again for forms that stayed empty."
-msgstr "<code>translateMessage()</code> übersetzt eine Form einmal, beim ersten Mal, wenn eine Zahl davon formatiert wird; <code>getFile()</code> übersetzt die Formen der gesamten Datei in einer Anfrage mit den Varianten und fragt erneut nach Formen, die leer geblieben sind."
-
-#. heading
-#, fuzzy
-msgid "Contexts"
-msgstr "Kontexte"
-
-#. paragraph
-#, fuzzy
-msgid "One text may have two meanings, \"Open\" of a menu and \"Open\" of an order, and two translations in most languages. A context tells them apart: it is a part of what a translation is stored under, and providers get it. Gettext and XLIFF files have a place for it; for formats that have not (PHP arrays, JSON) it is given by the keys:"
-msgstr "Ein Text kann zwei Bedeutungen haben, \"Open\" eines Menüs und \"Open\" einer Bestellung, und in den meisten Sprachen zwei Übersetzungen. Ein Kontext unterscheidet sie: er ist ein Teil dessen, worunter eine Übersetzung gespeichert wird, und Anbieter erhalten ihn. Gettext- und XLIFF-Dateien haben einen Platz dafür; für Formate, die keinen haben (PHP-Arrays, JSON), wird er durch die Schlüssel angegeben:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. <code>context:</code> is that of the whole file; the two and the one of the message are joined: <code>\"shop / state of an order\"</code>."
-msgstr "<code>*</code> ist ein beliebiger Teil eines Schlüssels, Punkte eingeschlossen, und das erste Muster, das auf einen Schlüssel passt, zählt. <code>context:</code> ist das der gesamten Datei; die beiden und das der Nachricht werden verbunden: <code>\"shop / state of an order\"</code>."
-
-#. paragraph
-#, fuzzy
-msgid "A message that gets a new context is translated again, for it. Its old translation made by a provider is not taken back from a file read with <code>ImportMode::Changes</code>: it is what the context was given to correct. That needs the stored translations; with an empty storage nothing tells who made the text, and it counts as a person's: delete the line from the translated file once."
-msgstr "Eine Nachricht, die einen neuen Kontext erhält, wird erneut übersetzt, dafür. Ihre alte Übersetzung durch einen Anbieter wird nicht aus einer Datei, die mit <code>ImportMode::Changes</code> gelesen wird, zurückgenommen: sie ist es, was der Kontext zu korrigieren gegeben wurde. Das erfordert die gespeicherten Übersetzungen; mit einem leeren Speicher sagt nichts, wer den Text gemacht hat, und er zählt als einer eines Menschen: löschen Sie die Zeile aus der übersetzten Datei einmal."
-
-#. paragraph
-#, fuzzy
-msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file, and neither does a text no provider translates (every model broke one of its placeholders). It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), the next call asks for it again, and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
-msgstr "Eine Übersetzung, die das Format nicht schreiben kann – ein Anbieter hat <code>|</code> in eine Laravel-Zeile gesetzt, sagen wir – kostet nicht die ganze Datei, und auch nicht ein Text, den kein Anbieter übersetzt (jedes Modell hat einen seiner Platzhalter zerbrochen). Er wird weggelassen, als wäre er noch nicht übersetzt (Laravel zeigt dann den Text seiner Fallback-Sprache), der nächste Aufruf fragt ihn erneut an, und der Rest der Datei kommt mit <code>UnwritableMessagesException</code>, die sagt, was weggelassen wurde und warum:"
-
-#. paragraph
-#, fuzzy
-msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was. A request of several texts that every provider fails as a whole is thrown too (<code>TranslationFailedException</code>): they are down or out of their quota, and it is not the texts."
-msgstr "Jede Übersetzung wird dann einzeln versucht, um die zu finden, die fehlschlagen; ein Fehler, den keine Übersetzung allein hat (eine Nachricht der Quelle, die Datei als Ganzes), wird so geworfen, wie er war. Eine Anfrage mehrerer Texte, die jeder Anbieter als Ganzes fehlschlagen lässt, wird ebenfalls geworfen (<code>TranslationFailedException</code>): sie sind down oder haben ihr Kontingent ausgeschöpft, und es sind nicht die Texte."
-
-#. paragraph
-#, fuzzy
-msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
-msgstr "Wenn Sie mehrere API-Schlüssel haben oder eine Fallback-Kette wünschen, registrieren Sie mehrere Übersetzer. Sie werden in der Reihenfolge unter denen versucht, deren <code>canTranslate()</code> <code>true</code> zurückgibt, Text für Text: ein Text, den ein Anbieter fehlschlagen lässt, auslässt oder verdirbt (verliert oder erfindet einen Argument-Platzhalter: der übersetzte <code>{count}</code> muss exakt zurückkommen), geht zum nächsten, der Rest wird behalten. Wenn jeder geeignete Anbieter fehlschlägt, wird <code>TranslationFailedException</code> mit dem letzten Fehler als <code>getPrevious()</code> geworfen:"
-
-#. paragraph
-#, fuzzy
-msgid "<code>getMachineKeys()</code> lists the keys of a file that wait for a person, for a review:"
-msgstr "<code>getMachineKeys()</code> listet die Schlüssel einer Datei auf, die auf eine Person warten, auf eine Überprüfung:"
-
-#. paragraph
-#, fuzzy
-msgid "Say once how the words of your project are translated:"
-msgstr "Sagen Sie einmal, wie die Wörter Ihres Projekts übersetzt werden:"
-
-#. list item
-#, fuzzy
-msgid "<b>Names</b> (<code>keep</code>) are guaranteed with every provider: a name goes as a placeholder, like an argument, and is put back as it was. A provider of whole messages sees the name; an answer without it is not taken."
-msgstr "<b>Namen</b> (<code>keep</code>) sind bei jedem Anbieter garantiert: ein Name wird als Platzhalter übergeben, wie ein Argument, und so zurückgesetzt, wie er war. Ein Anbieter ganzer Nachrichten sieht den Namen; eine Antwort ohne ihn wird nicht übernommen."
-
-#. list item
-#, fuzzy
-msgid "<b>Terms</b> are a request: a provider gets the terms each text has (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), and only it can write them in the case and the number of the sentence. Language models follow them; a provider with glossaries of its own (DeepL, Google Cloud Advanced, Amazon) takes the one you made in its service; the others do not know terms."
-msgstr "<b>Begriffe</b> sind eine Anfrage: ein Anbieter erhält die Begriffe, die jeder Text hat (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), und nur er kann sie in der Kasus und der Zahl des Satzes schreiben. Sprachmodelle befolgen sie; ein Anbieter mit eigenen Glossaren (DeepL, Google Cloud Advanced, Amazon) nimmt den, den Sie in seinem Dienst erstellt haben; die anderen kennen keine Begriffe."
-
-#. list item
-#, fuzzy
-msgid "Names are found as they are written, terms in any case; both as whole words: \"checkouts\" is another word. A translation for <code>pt</code> is for <code>pt_BR</code> too, when that has none of its own."
-msgstr "Namen werden so gefunden, wie sie geschrieben sind, Begriffe in jeder Schreibweise; beide als ganze Wörter: \"checkouts\" ist ein anderes Wort. Eine Übersetzung für <code>pt</code> gilt auch für <code>pt_BR</code>, wenn diese keine eigenen hat."
-
-#. list item
-#, fuzzy
-msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
-msgstr "Ein geändertes Glossar ändert nichts, was bereits übersetzt ist. Lassen Sie die Nachrichten eines Wortes erneut übersetzen:"
-
-#. paragraph
-#, fuzzy
-msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
-msgstr "Die Schlüssel sagen einem Modell, was ein kurzer Text ist, wo die Datei nichts erklärt (PHP-Arrays, JSON): \"Open\" unter <code>menu.open</code> ist ein Verb. Sie sind ein Hinweis und nicht Teil dessen, worunter eine Übersetzung gespeichert wird: das Umbenennen eines Schlüssels behält die Übersetzung, und ein Text unter mehreren Schlüsseln hat eine Übersetzung, die alle erhält; ein <a href=\"#contexts\">Kontext</a> unterscheidet solche Texte. Ein Schlüssel, der der Text selbst ist (gettext, die JSON-Dateien von Laravel), wird nicht übergeben, noch Schlüssel in <code>translateMessage()</code>, die keine hat."
-
-#. heading
-#, fuzzy
-msgid "Upgrading to 5.x"
-msgstr "Upgrade auf 5.x"
-
-#. paragraph
-#, fuzzy
-msgid "5.0 reads and writes the storage in lists, and has one way to ask a provider. Nothing changes for those who use <code>Translator</code> with ready packages: update them together. The tables stay as they are."
-msgstr "5.0 liest und schreibt den Speicher in Listen und hat eine Möglichkeit, einen Anbieter zu fragen. Nichts ändert sich für diejenigen, die <code>Translator</code> mit fertigen Paketen verwenden: aktualisieren Sie sie gemeinsam. Die Tabellen bleiben, wie sie sind."
-
-#. paragraph
-#, fuzzy
-msgid "<b>Providers.</b> <code>TranslatorInterface</code> is <code>canTranslate()</code> and <code>translate(TranslationRequest $request): TranslationResult</code> (see <a href=\"#2-providers-translatorinterface\">Providers</a>):"
-msgstr "<b>Anbieter.</b> <code>TranslatorInterface</code> ist <code>canTranslate()</code> und <code>translate(TranslationRequest $request): TranslationResult</code> (siehe <a href=\"#2-providers-translatorinterface\">Anbieter</a>):"
-
-#. list item
-#, fuzzy
-msgid "<code>BatchTranslatorInterface</code> is gone: every request is a list of texts. <code>translateWithDetect()</code> is a request with <code>fromLocale</code> null."
-msgstr "<code>BatchTranslatorInterface</code> ist weg: jede Anfrage ist eine Liste von Texten. <code>translateWithDetect()</code> ist eine Anfrage mit <code>fromLocale</code> null."
-
-#. list item
-#, fuzzy
-msgid "<code>PartialBatchException</code> is gone: return the failures in <code>TranslationResult</code>."
-msgstr "<code>PartialBatchException</code> ist weg: geben Sie die Fehler in <code>TranslationResult</code> zurück."
-
-#. list item
-#, fuzzy
-msgid "A text comes with its own context, note and keys. A request may have texts of several contexts."
-msgstr "Ein Text kommt mit seinem eigenen Kontext, seiner Notiz und seinen Schlüsseln. Eine Anfrage kann Texte mehrerer Kontexte haben."
-
-#. list item
-#, fuzzy
-msgid "<code>new Translated($pattern, $locale)</code>: the arguments changed places, and the language is optional."
-msgstr "<code>new Translated($pattern, $locale)</code>: die Argumente haben die Plätze getauscht, und die Sprache ist optional."
-
-#. paragraph
-#, fuzzy
-msgid "<b>Repositories.</b>"
-msgstr "<b>Repositorys.</b>"
-
-#. table cell
-#, fuzzy
-msgid "Was"
-msgstr "War"
-
-#. table cell
-#, fuzzy
-msgid "Is"
-msgstr "Ist"
-
-#. table cell
-#, fuzzy
-msgid "<code>findByPattern()</code> (any language), <code>findMany()</code>"
-msgstr "<code>findByPattern()</code> (jede Sprache), <code>findMany()</code>"
-
-#. paragraph
-#, fuzzy
-msgid "<code>Entities\\GroupTranslate</code> holds the <code>Translate</code> itself instead of its id."
-msgstr "<code>Entities\\GroupTranslate</code> hält die <code>Translate</code> selbst statt ihrer ID."
-
-#. paragraph
-#, fuzzy
-msgid "<b>Behaviour.</b> The stored order of a file always follows the file. A text no provider translated is asked once in a call instead of twice."
-msgstr "<b>Verhalten.</b> Die gespeicherte Reihenfolge einer Datei folgt immer der Datei. Ein Text, den kein Anbieter übersetzt hat, wird in einem Aufruf einmal statt zweimal gefragt."
-
-#. table cell
-#, fuzzy
-msgid "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: some translations are left out — the format cannot write them, or no provider made them; <code>$content</code> is the file without them, <code>$messages</code> what was left out and why"
-msgstr "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: einige Übersetzungen werden weggelassen – das Format kann sie nicht schreiben, oder kein Anbieter hat sie gemacht; <code>$content</code> ist die Datei ohne sie, <code>$messages</code> was weggelassen wurde und warum"
-
-#. list item
-#, fuzzy
-msgid "<code>ReadTranslateRepositoryInterface::links()</code> returns the links of groups with their translates; a link with <code>source_id</code> is a machine translation."
-msgstr "<code>ReadTranslateRepositoryInterface::links()</code> gibt die Links von Gruppen mit ihren Übersetzungen zurück; ein Link mit <code>source_id</code> ist eine Maschinenübersetzung."
-
-#. list item
-#, fuzzy
-msgid "<code>ReadPathRepositoryInterface::listByParentIds()</code> keeps the order of creation: it is the order of the file."
-msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> behält die Erstellungsreihenfolge bei: es ist die Reihenfolge der Datei."
-
-#. list item
-#, fuzzy
-msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
-msgstr "Texte werden exakt verglichen, Groß- und Kleinschreibung und Leerzeichen eingeschlossen: achten Sie auf die Kollation Ihrer Datenbank."
 
 #. table cell
 #, fuzzy
@@ -1181,60 +391,801 @@ msgstr "bis 2027-12-01"
 msgid "Documentation: <b>https://eugeneerg.github.io/docs/icu-i18n/</b> — itself translated by this library."
 msgstr "Dokumentation: <b>https://eugeneerg.github.io/docs/icu-i18n/</b> — selbst von dieser Bibliothek übersetzt."
 
-#. list item
-#, fuzzy
-msgid "English <code>one</code> is the number 1 alone, so it is often written without the number: <code>one {One post} other {# posts}</code>. Russian <code>one</code> is 1, 21, 31…, French 0 and 1: \"Один пост\" would be shown for 21. When the form has more numbers in the target language and <code>other</code> shows the number, <code>one</code> is translated from it: the provider gets \"21 posts\", and the file has <code>one {# пост}</code>. A model's own <code>one {Этот пост}</code> is not taken for the form either, when there is a provider of texts to ask. For a text of 1 alone in every language write <code>=1 {One post}</code>: it stays exact. What a person wrote stays; <code>deleteMachineTranslations()</code> makes providers translate the older texts again."
-msgstr "Englisch <code>one</code> ist die Zahl 1 allein, daher wird sie oft ohne die Zahl geschrieben: <code>one {One post} other {# posts}</code>. Russisch <code>one</code> ist 1, 21, 31…, Französisch 0 und 1: \"Один пост\" würde für 21 angezeigt werden. Wenn die Form im Zielsprache mehr Zahlen hat und <code>other</code> die Zahl anzeigt, wird <code>one</code> daraus übersetzt: der Anbieter erhält \"21 posts\", und die Datei hat <code>one {# пост}</code>. Ein eigenes <code>one {Этот пост}</code> eines Modells wird ebenfalls nicht für die Form übernommen, wenn es einen Anbieter von Texten gibt, den man fragen kann. Für einen Text von 1 allein in jeder Sprache schreiben Sie <code>=1 {One post}</code>: er bleibt exakt. Was eine Person geschrieben hat, bleibt; <code>deleteMachineTranslations()</code> lässt Anbieter die älteren Texte erneut übersetzen."
-
 #. paragraph
 #, fuzzy
-msgid "<code>except:</code> names keys to leave as they are stored: <code>importTranslations('json', 'messages', $json, 'ru', except: ['cart.items'])</code>."
-msgstr "<code>except:</code> nennt Schlüssel, die so belassen werden, wie sie gespeichert sind: <code>importTranslations('json', 'messages', $json, 'ru', except: ['cart.items'])</code>."
-
-#. paragraph
-#, fuzzy
-msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. A variant that lost an argument of its own (a <code>{name}</code>, or the number where the form has several) is translated by itself, when there is a provider of texts. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."
-msgstr "<code>getFile()</code>, <code>updateFile()</code> und <code>translateMessage()</code> fragen diese Anbieter zuerst, für Nachrichten, denen Varianten in der Sprache fehlen. Jede Antwort wird wie eine importierte Übersetzung geprüft: dieselben Argumente, dieselben Selektoren, Pluralformen der Zielsprache. Eine Variante, die ein eigenes Argument verloren hat (ein <code>{name}</code> oder die Zahl, wo die Form mehrere hat), wird von selbst übersetzt, wenn es einen Anbieter von Texten gibt. Eine Antwort, die die Prüfung nicht besteht, wird ausgelassen oder kommt von einem Anbieter, der eine Ausnahme wirft, geht zum nächsten Nachrichtenanbieter und schließlich zu den <code>TranslatorInterface</code>-Anbietern Variante für Variante. Antworten werden als maschinelle Übersetzungen gespeichert; manuelle Übersetzungen der Nachricht bleiben. <code>translateText()</code> verwendet sie nicht: Klartext hat keine Formen zur Übereinstimmung."
+msgid "The core package is what the framework packages wire for you: storage, providers, formats and the <code>Translator</code>."
+msgstr "Das Core-Paket ist das, was die Framework-Pakete für Sie verdrahten: Speicher, Provider, Formate und der <code>Translator</code>."
 
 #. heading
 #, fuzzy
-msgid "1. Storage: the repositories (7 interfaces) and the transaction"
-msgstr "1. Speicher: die Repositories (7 Interfaces) und die Transaktion"
+msgid "An example"
+msgstr "Ein Beispiel"
 
 #. paragraph
 #, fuzzy
-msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
-msgstr "<code>TransactionInterface</code> ist eine Transaktion derselben Datenbank. Sie sperrt die Nachrichten oder die Datei, die sich ändern:"
+msgid "With the DBAL storage, a provider and a format:"
+msgstr "Mit dem DBAL-Speicher, einem Provider und einem Format:"
 
 #. paragraph
 #, fuzzy
-msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
-msgstr "Der Übersetzer fragt Anbieter außerhalb von ihm ab, sodass es Millisekunden dauert. Ohne einen (der Parameter ist optional) kann ein Prozess, der zwischen zwei Schreibvorgängen stoppt, verlieren, was er ersetzt, und ein Text einer Person, der im selben Moment wie einer einer Maschine gespeichert wird, kann verloren gehen."
+msgid "To try it without a database, <code>Testing\\InMemoryTranslator</code> keeps everything in memory. Over a storage of your own:"
+msgstr "Um es ohne Datenbank auszuprobieren, behält <code>Testing\\InMemoryTranslator</code> alles im Speicher. Über einen eigenen Speicher:"
+
+#. heading
+#, fuzzy
+msgid "In detail"
+msgstr "Im Detail"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/files.md\">Files</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/files.md\">Dateien</a>"
+
+#. table cell
+#, fuzzy
+msgid "importing, contexts, ready translations, exporting and updating files"
+msgstr "Importieren, Kontexte, fertige Übersetzungen, Exportieren und Aktualisieren von Dateien"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/messages.md\">Texts and messages from code</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/messages.md\">Texte und Nachrichten aus dem Code</a>"
+
+#. table cell
+#, fuzzy
+msgid "<code>translateText()</code>, <code>translateMessage()</code>, plural forms of each language, locales"
+msgstr "<code>translateText()</code>, <code>translateMessage()</code>, Pluralformen jeder Sprache, Locale"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/review.md\">Reviewing and editing</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/review.md\">Überprüfen und Bearbeiten</a>"
+
+#. table cell
+#, fuzzy
+msgid "what a machine made, approving, translating again"
+msgstr "Was eine Maschine gemacht hat, genehmigen, erneut übersetzen"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/providers.md\">Providers</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/providers.md\">Provider</a>"
+
+#. table cell
+#, fuzzy
+msgid "writing one, several in order, whole messages, the glossary"
+msgstr "Einen schreiben, mehrere in einer Reihe, ganze Nachrichten, das Glossar"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/formats.md\">File formats</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/formats.md\">Dateiformate</a>"
+
+#. table cell
+#, fuzzy
+msgid "the ready ones, writing one"
+msgstr "die fertigen, einen schreiben"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/storage.md\">Storage</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/storage.md\">Speicher</a>"
+
+#. table cell
+#, fuzzy
+msgid "the tables, the repositories and the transaction"
+msgstr "die Tabellen, die Repositories und die Transaktion"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/exceptions.md\">Exceptions</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/exceptions.md\">Ausnahmen</a>"
+
+#. table cell
+#, fuzzy
+msgid "what is thrown and when"
+msgstr "was geworfen wird und wann"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/upgrading.md\">Upgrading</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/upgrading.md\">Aktualisierung</a>"
+
+#. table cell
+#, fuzzy
+msgid "from 4.x, 3.x and 2.x"
+msgstr "von 4.x, 3.x und 2.x"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/architecture.md\">Architecture</a>"
+msgstr "<a href=\"https://github.com/EugeneErg/icu-i18n-translator/blob/main/docs/architecture.md\">Architektur</a>"
+
+#. table cell
+#, fuzzy
+msgid "the classes inside, checks and tests"
+msgstr "die Klassen darin, Prüfungen und Tests"
 
 #. paragraph
 #, fuzzy
-msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
-msgstr "Das Trait <code>Testing\\StoragePromises</code> prüft einen Speicher von dir mit PHPUnit: was einmal gespeichert wird, was mit dem gelöscht wird, ein Prozess, der in der Mitte stoppt, zwei, die gleichzeitig schreiben."
+msgid "What changed in each version: <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/releases\">releases</a>."
+msgstr "Was sich in jeder Version geändert hat: <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/releases\">Releases</a>."
 
-#. paragraph
 #, fuzzy
-msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation: one that a person saves while a provider is still answering stays too."
-msgstr "<code>getTranslates()</code> sagt, wer jede Übersetzung erstellt hat: <code>machine: true</code> für Anbieter, <code>false</code> für Übersetzungen, die mit <code>setTranslate()</code> geschrieben oder mit <code>importTranslations()</code> importiert wurden (und für die Nachricht selbst), <code>null</code>, wenn der Slot keine eigene Übersetzung hat. Anbieter füllen nur leere Slots, sodass sie niemals eine manuelle Übersetzung überschreiben: eine, die eine Person speichert, während ein Anbieter noch antwortet, bleibt erhalten."
+#~ msgid "Core concept"
+#~ msgstr "Kernkonzept"
 
-#. paragraph
 #, fuzzy
-msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
-msgstr "Lese- und Schreib-Repositories sind separate Interfaces. Dadurch kannst du Lesungen auf eine Read-Replica und Schreibvorgänge auf einen Primärserver richten oder eine Cache-Ebene nur für Lesungen verwenden. Innerhalb einer Transaktion müssen die Lesungen ebenfalls vom Primärserver stammen (Doctrine und Laravel erledigen das von selbst)."
+#~ msgid "A <code>group</code> never stores translated text directly. It stores the ICU selector and points to <code>translate</code> records through <code>group_translates</code>. This means the string <code>{count} item</code> can be reused across many groups."
+#~ msgstr "Ein <code>group</code> speichert niemals übersetzten Text direkt. Es speichert den ICU-Selektor und verweist über <code>group_translates</code> auf <code>translate</code>-Datensätze. Das bedeutet, dass der String <code>{count} item</code> über viele Gruppen hinweg wiederverwendet werden kann."
 
-#. list item
 #, fuzzy
-msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
-msgstr "Was bereits vorhanden ist, wird nicht erneut erstellt und bleibt so, wie es ist: eine Nachricht, ein Text, ein Schlüssel einer Datei."
+#~ msgid "Setup"
+#~ msgstr "Einrichtung"
 
-#. paragraph
 #, fuzzy
-msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>), which keep the promises of <code>StoragePromises</code> as every storage does. <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
-msgstr "Die Tests führen den Übersetzer end-to-end auf In-Memory-Repositories (<code>src/Testing</code>) aus, die die Versprechen von <code>StoragePromises</code> einhalten, wie jeder Speicher es tut. <code>tests/StorageCallsTest.php</code> prüft, dass die Anzahl der Aufrufe nicht mit der Datei wächst; <code>tests/PluralSlotsTest.php</code> prüft die Ausgabe mit php-intl (<code>EquivalenceChecker</code> des Parsers)."
+#~ msgid "3. Choose file formats"
+#~ msgstr "3. Dateiformate wählen"
+
+#, fuzzy
+#~ msgid "A format is a <code>FormatterInterface</code>: it turns a file into trees of messages, one per language the file holds, and back. Ready ones are packages:"
+#~ msgstr "Ein Format ist ein <code>FormatterInterface</code>: Es verwandelt eine Datei in Bäume von Nachrichten, eine pro Sprache, die die Datei enthält, und zurück. Fertige sind Pakete:"
+
+#, fuzzy
+#~ msgid "Package"
+#~ msgstr "Paket"
+
+#, fuzzy
+#~ msgid "Files"
+#~ msgstr "Dateien"
+
+#, fuzzy
+#~ msgid "JSON: FormatJS, i18next, vue-i18n, Laravel <code>lang/*.json</code>"
+#~ msgstr "JSON: FormatJS, i18next, vue-i18n, Laravel <code>lang/*.json</code>"
+
+#, fuzzy
+#~ msgid "Laravel <code>lang/*/*.php</code>, parsed, never executed"
+#~ msgstr "Laravel <code>lang/*/*.php</code>, geparst, nie ausgeführt"
+
+#, fuzzy
+#~ msgid "Symfony <code>translations/*.yaml</code>"
+#~ msgstr "Symfony <code>translations/*.yaml</code>"
+
+#, fuzzy
+#~ msgid "Android <code>strings.xml</code>"
+#~ msgstr "Android <code>strings.xml</code>"
+
+#, fuzzy
+#~ msgid "XLIFF 1.2 and 2.0: Symfony, Crowdin, Lokalise, Phrase"
+#~ msgstr "XLIFF 1.2 and 2.0: Symfony, Crowdin, Lokalise, Phrase"
+
+#, fuzzy
+#~ msgid "Apple String Catalogs (<code>.xcstrings</code>)"
+#~ msgstr "Apple String Catalogs (<code>.xcstrings</code>)"
+
+#, fuzzy
+#~ msgid "Writing one:"
+#~ msgstr "Eines schreiben:"
+
+#, fuzzy
+#~ msgid "<b>Messages in the tree are <code>Message</code></b>: the parsed ICU (<code>Types</code>) and, when the file has them, a <code>context</code> that tells apart the same text (gettext <code>msgctxt</code>) and a <code>note</code> for a translator (<code>#.</code>, <code>&lt;note&gt;</code>, a catalog comment). The context becomes part of what the translation is stored under (<code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>); the note is kept with the key, given to providers of whole messages and returned on export, so a format can write it. On export <code>machine</code> says whether a provider made the translation (a form of it included): a format that has a mark for it (PO <code>fuzzy</code>, an XLIFF or String Catalog state) writes it. On import that mark decides over the <code>ImportMode</code>: <code>true</code> keeps the text a machine's, <code>false</code> makes it a person's — an editor that cleared the mark approved it. <code>null</code>, the default, leaves it to the mode."
+#~ msgstr "<b>Nachrichten im Baum sind <code>Message</code></b>: das geparste ICU (<code>Types</code>) und, wenn die Datei sie hat, ein <code>context</code>, der denselben Text unterscheidet (gettext <code>msgctxt</code>) und eine <code>note</code> für einen Übersetzer (<code>#.</code>, <code>&lt;note&gt;</code>, ein Katalogkommentar). Der Context wird Teil dessen, worunter die Übersetzung gespeichert wird (<code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>); die Notiz wird mit dem Schlüssel aufbewahrt, Anbietern ganzer Nachrichten übergeben und bei Export zurückgegeben, sodass ein Format sie schreiben kann. Bei Export gibt <code>machine</code> an, ob ein Anbieter die Übersetzung erstellt hat (eine Form davon eingeschlossen): ein Format, das eine Markierung dafür hat (PO <code>fuzzy</code>, ein XLIFF- oder String-Catalog-Status), schreibt sie. Bei Import entscheidet diese Markierung über den <code>ImportMode</code>: <code>true</code> behält den Text als maschinellen bei, <code>false</code> macht ihn zu einem menschlichen — ein Editor, der die Markierung gelöscht hat, hat ihn genehmigt. <code>null</code>, der Standard, überlässt es dem Modus."
+
+#, fuzzy
+#~ msgid "<b>Messages are always ICU.</b> How a file writes them is its <code>MessageSyntaxInterface</code>: <code>IcuSyntax</code> takes ICU as it is, <code>TextSyntax</code> is plain text in which <code>{</code> is a character, and packages add others (Laravel <code>:name</code> and <code>a|b</code>, printf <code>%1$s</code>)."
+#~ msgstr "<b>Nachrichten sind immer ICU.</b> Wie eine Datei sie schreibt, ist ihr <code>MessageSyntaxInterface</code>: <code>IcuSyntax</code> nimmt ICU so, wie es ist, <code>TextSyntax</code> ist Klartext, in dem <code>{</code> ein Zeichen ist, und Pakete fügen andere hinzu (Laravel <code>:name</code> und <code>a|b</code>, printf <code>%1$s</code>)."
+
+#, fuzzy
+#~ msgid "<b>A file names its languages</b> in the returned <code>TranslationFile</code>: the source language and a tree for each language. Formats such as XLIFF read them from the file; <code>$locale</code> is what the caller passed."
+#~ msgstr "<b>Eine Datei benennt ihre Sprachen</b> in der zurückgegebenen <code>TranslationFile</code>: die Quellsprache und einen Baum für jede Sprache. Formate wie XLIFF lesen sie aus der Datei; <code>$locale</code> ist das, was der Aufrufer übergeben hat."
+
+#, fuzzy
+#~ msgid "<b>A format whose files hold more than texts</b> (comments, states, other languages) implements <code>MergingFormatterInterface::formatOver(TranslationFile $file, string $base)</code>: it writes the texts into the file as it is now and keeps the rest. <code>updateFile()</code> uses it."
+#~ msgstr "<b>Ein Format, dessen Dateien mehr als Texte enthalten</b> (Kommentare, Status, andere Sprachen) implementiert <code>MergingFormatterInterface::formatOver(TranslationFile $file, string $base)</code>: Es schreibt die Texte in die Datei, wie sie jetzt ist, und behält den Rest bei. <code>updateFile()</code> verwendet es."
+
+#, fuzzy
+#~ msgid "<b>A format whose files are made from a template of their own</b> (a gettext <code>.pot</code>) implements <code>TemplateMergingFormatterInterface::formatOverTemplate(TranslationFile $file, string $base, string $template)</code>: <code>$base</code> brought up to date with the template, as msgmerge does. <code>updateFileFromTemplate()</code> uses it."
+#~ msgstr "<b>Ein Format, dessen Dateien aus einer eigenen Vorlage erstellt werden</b> (ein gettext-<code>.pot</code>) implementiert <code>TemplateMergingFormatterInterface::formatOverTemplate(TranslationFile $file, string $base, string $template)</code>: <code>$base</code> wird mit der Vorlage auf den neuesten Stand gebracht, wie es msgmerge tut. <code>updateFileFromTemplate()</code> verwendet es."
+
+#, fuzzy
+#~ msgid "<b>A format whose texts are XML</b> (XLIFF, Android resources) implements <code>MarkupFormatterInterface::markup()</code>: inline elements and entities stay in the message (<code>Click &lt;g id=\"1\"&gt;here&lt;/g&gt; &amp;amp; go</code>), and the translator keeps them intact. Providers of texts see only the words — every tag is a placeholder they must give back once, in an order in which the elements still nest (<code>Click {0}here{1} &amp; go</code>); a provider that breaks them is skipped like one that loses an ICU argument. A whole-message answer or an imported translation is stored only with the same tags and codes, well formed; otherwise the message is skipped with the reason. Elements named in <code>Markup::$codes</code> are codes with their content (XLIFF <code>&lt;ph&gt;</code>, Android <code>&lt;xliff:g&gt;</code>). CDATA is words: its tags are text, and a translation gives it back escaped (<code>&amp;lt;b&amp;gt;</code>). A message of such a file must be well-formed XML itself, and is given back so: when the shortest form would share a start tag between plural variants, every variant stands whole. Messages from code (<code>translateMessage()</code>) and <code>setTranslate()</code> are not checked."
+#~ msgstr "<b>Ein Format, dessen Texte XML sind</b> (XLIFF, Android-Ressourcen) implementiert <code>MarkupFormatterInterface::markup()</code>: Inline-Elemente und Entitäten bleiben in der Nachricht (<code>Click &lt;g id=\"1\"&gt;here&lt;/g&gt; &amp;amp; go</code>), und der Übersetzer behält sie intakt. Anbieter von Texten sehen nur die Wörter — jedes Tag ist ein Platzhalter, den sie einmal zurückgeben müssen, in einer Reihenfolge, in der die Elemente noch verschachtelt sind (<code>Click {0}here{1} &amp; go</code>); ein Anbieter, der sie beschädigt, wird übersprungen wie einer, der ein ICU-Argument verliert. Eine Antwort für die ganze Nachricht oder eine importierte Übersetzung wird nur mit denselben Tags und Codes gespeichert, wohlgeformt; andernfalls wird die Nachricht mit dem Grund übersprungen. Elemente, die in <code>Markup::$codes</code> benannt sind, sind Codes mit ihrem Inhalt (XLIFF <code>&lt;ph&gt;</code>, Android <code>&lt;xliff:g&gt;</code>). CDATA sind Wörter: ihre Tags sind Text, und eine Übersetzung gibt sie escaped zurück (<code>&amp;lt;b&amp;gt;</code>). Eine Nachricht einer solchen Datei muss selbst wohlgeformtes XML sein und wird so zurückgegeben: Wenn die kürzeste Form ein Start-Tag zwischen Plural-Varianten teilen würde, steht jede Variante für sich. Nachrichten aus Code (<code>translateMessage()</code>) und <code>setTranslate()</code> werden nicht geprüft."
+
+#, fuzzy
+#~ msgid "<b><code>Testing\\InMemoryTranslator</code></b> runs the whole import and export path in memory. Use it to test a format against the real translator, not only on its own."
+#~ msgstr "<b><code>Testing\\InMemoryTranslator</code></b> führt den gesamten Import- und Exportpfad im Arbeitsspeicher aus. Verwenden Sie es, um ein Format gegen den echten Übersetzer zu testen, nicht nur für sich allein."
+
+#, fuzzy
+#~ msgid "4. Wire everything together"
+#~ msgstr "4. Alles zusammen verdrahten"
+
+#, fuzzy
+#~ msgid "Usage"
+#~ msgstr "Verwendung"
+
+#, fuzzy
+#~ msgid "Translate plain text"
+#~ msgstr "Klartext übersetzen"
+
+#, fuzzy
+#~ msgid "Translate ICU plural"
+#~ msgstr "ICU-Plural übersetzen"
+
+#, fuzzy
+#~ msgid "What happens internally:"
+#~ msgstr "Was intern passiert:"
+
+#, fuzzy
+#~ msgid "Parser produces selector <code>{count, plural, one {0} other {1}}</code> and variants <code>{count} item</code>, <code>{count} items</code>"
+#~ msgstr "Der Parser erzeugt den Selektor <code>{count, plural, one {0} other {1}}</code> und die Varianten <code>{count} item</code>, <code>{count} items</code>"
+
+#, fuzzy
+#~ msgid "Each variant is translated independently — the <code>{count}</code> variable placeholder is protected from the API"
+#~ msgstr "Jede Variante wird unabhängig übersetzt — der Variablen-Platzhalter <code>{count}</code> ist vor der API geschützt"
+
+#, fuzzy
+#~ msgid "Results are cached in DB — the next call for the same pattern+locale costs zero API calls"
+#~ msgstr "Ergebnisse werden in der DB gecacht — der nächste Aufruf für dasselbe Muster+Locale kostet null API-Aufrufe"
+
+#, fuzzy
+#~ msgid "The ICU pattern is reconstructed from translated variants and formatted with <code>count = 5</code>"
+#~ msgstr "Das ICU-Muster wird aus den übersetzten Varianten rekonstruiert und mit <code>count = 5</code> formatiert"
+
+#, fuzzy
+#~ msgid "Numbers keep the format of the language: <code>#</code> is stored as <code>{count, number}</code>, so <code>1000</code> prints as <code>1,000</code> / <code>1 000</code>"
+#~ msgstr "Zahlen behalten das Format der Sprache: <code>#</code> wird als <code>{count, number}</code> gespeichert, sodass <code>1000</code> als <code>1,000</code> / <code>1 000</code> ausgegeben wird."
+
+#, fuzzy
+#~ msgid "Asking for the language of the message itself (<code>'en'</code> here) only registers the message and formats it — no provider is called"
+#~ msgstr "Die Anfrage nach der Sprache der Nachricht selbst (<code>'en'</code> hier) registriert die Nachricht nur und formatiert sie — kein Anbieter wird aufgerufen"
+
+#, fuzzy
+#~ msgid "Plural forms of the target language"
+#~ msgstr "Pluralformen der Zielsprache"
+
+#, fuzzy
+#~ msgid "The forms come from CLDR rules of the target language (php-intl). Exact options (<code>=0</code>) that cover all numbers of a category make its slot unnecessary."
+#~ msgstr "Die Formen stammen aus den CLDR-Regeln der Zielsprache (php-intl). Exakte Optionen (<code>=0</code>), die alle Zahlen einer Kategorie abdecken, machen ihren Slot überflüssig."
+
+#, fuzzy
+#~ msgid "A key with several plurals looks like <code>5@plural:n=few@plural:p=many</code>; an empty one falls back to the slot without some of its parts, then to the variant."
+#~ msgstr "Ein Schlüssel mit mehreren Plurals sieht so aus: <code>5@plural:n=few@plural:p=many</code>; ein leerer fällt zurück auf den Slot ohne einige seiner Teile, dann auf die Variante."
+
+#, fuzzy
+#~ msgid "<code>setTranslate()</code> accepts only keys of the message and of the language (<code>UnknownTranslateKeyException</code> otherwise)."
+#~ msgstr "<code>setTranslate()</code> akzeptiert nur Schlüssel der Nachricht und der Sprache (andernfalls <code>UnknownTranslateKeyException</code>)."
+
+#, fuzzy
+#~ msgid "No database changes: slot keys are ordinary values of <code>group_translates.key</code>."
+#~ msgstr "Keine Datenbankänderungen: Slot-Schlüssel sind gewöhnliche Werte von <code>group_translates.key</code>."
+
+#, fuzzy
+#~ msgid "Translate ICU select"
+#~ msgstr "ICU-Select übersetzen"
+
+#, fuzzy
+#~ msgid "Translate a string with formatting variables"
+#~ msgstr "Einen String mit Formatierungsvariablen übersetzen"
+
+#, fuzzy
+#~ msgid "Import a localization file"
+#~ msgstr "Eine Lokalisierungsdatei importieren"
+
+#, fuzzy
+#~ msgid "Uploading the file again makes the stored file <b>equal to the new content</b>: a changed message points to its new text, removed keys disappear, a key may turn from a message into a nested object and back. Messages are shared: every file (and every <code>translateMessage()</code> call) with the same text uses one group and its translations, so changing one file never loses translations used by another, and groups are never deleted automatically."
+#~ msgstr "Das erneute Hochladen der Datei macht die gespeicherte Datei <b>gleich dem neuen Inhalt</b>: eine geänderte Nachricht verweist auf ihren neuen Text, entfernte Schlüssel verschwinden, ein Schlüssel kann von einer Nachricht in ein verschachteltes Objekt und zurück wechseln. Nachrichten werden geteilt: jede Datei (und jeder <code>translateMessage()</code>-Aufruf) mit demselben Text verwendet eine Gruppe und deren Übersetzungen, sodass das Ändern einer Datei niemals Übersetzungen verliert, die von einer anderen verwendet werden, und Gruppen niemals automatisch gelöscht werden."
+
+#, fuzzy
+#~ msgid "Import ready translations"
+#~ msgstr "Fertige Übersetzungen importieren"
+
+#, fuzzy
+#~ msgid "A file that is already translated (by people or another tool) can be imported as translations of the stored messages instead of replacing them:"
+#~ msgstr "Eine bereits übersetzte Datei (von Personen oder einem anderen Tool) kann als Übersetzungen der gespeicherten Nachrichten importiert werden, anstatt sie zu ersetzen:"
+
+#, fuzzy
+#~ msgid "Texts are matched by keys; the messages themselves stay unchanged and no provider is called."
+#~ msgstr "Texte werden nach Schlüsseln abgeglichen; die Nachrichten selbst bleiben unverändert und kein Anbieter wird aufgerufen."
+
+#, fuzzy
+#~ msgid "A plural translation may have more forms than the message: <code>{count, plural, one {…} few {…} many {…} other {…}}</code> for an English <code>one/other</code> message fills the <code>few</code> and <code>many</code> form slots of Russian. A form the translation does not write stays marked <code>needsReview</code>."
+#~ msgstr "Eine Pluralübersetzung kann mehr Formen haben als die Nachricht: <code>{count, plural, one {…} few {…} many {…} other {…}}</code> für eine englische <code>one/other</code>-Nachricht füllt die <code>few</code>- und <code>many</code>-Form-Slots des Russischen. Eine Form, die die Übersetzung nicht schreibt, bleibt mit <code>needsReview</code> markiert."
+
+#, fuzzy
+#~ msgid "A select option the translation lacks takes its <code>other</code> text."
+#~ msgstr "Eine Select-Option, die die Übersetzung nicht hat, übernimmt ihren <code>other</code>-Text."
+
+#, fuzzy
+#~ msgid "Skipped, with the reason in <code>$result-&gt;skipped</code>: keys the file does not have, a message where the file has an object (and back), translations selecting on other arguments than the message, unknown arguments, and messages that are themselves in that language."
+#~ msgstr "Übersprungen, mit dem Grund in <code>$result-&gt;skipped</code>: Schlüssel, die die Datei nicht hat, eine Nachricht, wo die Datei ein Objekt hat (und zurück), Übersetzungen, die auf andere Argumente als die Nachricht selektieren, unbekannte Argumente und Nachrichten, die selbst in dieser Sprache sind."
+
+#, fuzzy
+#~ msgid "A file that holds its source language too (XLIFF, PO from an agency) contributes only its translations."
+#~ msgstr "Eine Datei, die auch ihre Quellsprache enthält (XLIFF, PO von einer Agentur), trägt nur ihre Übersetzungen bei."
+
+#, fuzzy
+#~ msgid "<code>addFile()</code> of such a file stores the source and imports the translations at once; its result lists both."
+#~ msgstr "<code>addFile()</code> einer solchen Datei speichert die Quelle und importiert die Übersetzungen auf einmal; sein Ergebnis listet beide auf."
+
+#, fuzzy
+#~ msgid "From a file of several languages (a String Catalog) every language is taken, or only those in <code>only:</code>: <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
+#~ msgstr "Von einer Datei mit mehreren Sprachen (einem String Catalog) wird jede Sprache übernommen, oder nur die in <code>only:</code>: <code>importTranslations('xcstrings', 'app', $catalog, 'en', only: ['de'])</code>."
+
+#, fuzzy
+#~ msgid "Export a translated file"
+#~ msgstr "Eine übersetzte Datei exportieren"
+
+#, fuzzy
+#~ msgid "A format that holds a source and a target (XLIFF, PO) gets the source language from the translator, so it is asked for the target only. A format of all languages takes any number of them: <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
+#~ msgstr "Ein Format, das eine Quelle und ein Ziel enthält (XLIFF, PO), erhält die Quellsprache vom Übersetzer, sodass es nur nach dem Ziel gefragt wird. Ein Format aller Sprachen nimmt eine beliebige Anzahl davon: <code>getFile('xcstrings', 'app', 'de', 'ru')</code>."
+
+#, fuzzy
+#~ msgid "<code>getFile()</code> builds the file from the stored texts alone. A file that holds more — comments, states, notes, languages not asked for, strings that are not translated — is updated instead, from the file as it is in the project:"
+#~ msgstr "<code>getFile()</code> erstellt die Datei allein aus den gespeicherten Texten. Eine Datei, die mehr enthält — Kommentare, Status, Notizen, nicht angeforderte Sprachen, nicht übersetzte Strings — wird stattdessen aktualisiert, aus der Datei, wie sie im Projekt ist:"
+
+#, fuzzy
+#~ msgid "<code>updateFile()</code> needs a format implementing <code>MergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise), and a language for a format of one language: <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
+#~ msgstr "<code>updateFile()</code> benötigt ein Format, das <code>MergingFormatterInterface</code> implementiert (andernfalls <code>FormatCannotMergeException</code>), und eine Sprache für ein Format einer Sprache: <code>updateFile('android', 'strings', $ruXml, 'ru')</code>."
+
+#, fuzzy
+#~ msgid "A file made from a template of its own is brought up to date with it, as <code>msgmerge</code> updates a <code>.po</code> from its <code>.pot</code>: the messages, their order and what the template says of each (notes for translators, references, flags) come from the template, what only the file says (its header, a translator's comments) stays:"
+#~ msgstr "Eine Datei, die aus einer eigenen Vorlage erstellt wurde, wird damit auf den neuesten Stand gebracht, wie <code>msgmerge</code> eine <code>.po</code> von ihrer <code>.pot</code> aktualisiert: die Nachrichten, ihre Reihenfolge und das, was die Vorlage über jede sagt (Notizen für Übersetzer, Verweise, Flags) stammen aus der Vorlage, was nur die Datei sagt (ihre Kopfzeile, Kommentare eines Übersetzers) bleibt:"
+
+#, fuzzy
+#~ msgid "It needs a format implementing <code>TemplateMergingFormatterInterface</code> (<code>FormatCannotMergeException</code> otherwise)."
+#~ msgstr "Es benötigt ein Format, das <code>TemplateMergingFormatterInterface</code> implementiert (andernfalls <code>FormatCannotMergeException</code>)."
+
+#, fuzzy
+#~ msgid "Browse and edit translations"
+#~ msgstr "Übersetzungen durchsuchen und bearbeiten"
+
+#, fuzzy
+#~ msgid "Multiple translation backends"
+#~ msgstr "Mehrere Übersetzungs-Backends"
+
+#, fuzzy
+#~ msgid "Machine and manual translations"
+#~ msgstr "Maschinelle und manuelle Übersetzungen"
+
+#, fuzzy
+#~ msgid "<code>importTranslations()</code> says who the imported texts are from with <code>mode:</code>:"
+#~ msgstr "<code>importTranslations()</code> gibt mit <code>mode:</code> an, von wem die importierten Texte stammen:"
+
+#, fuzzy
+#~ msgid "Imported texts become"
+#~ msgstr "Importierte Texte werden"
+
+#, fuzzy
+#~ msgid "<code>Manual</code> (default)"
+#~ msgstr "<code>Manual</code> (Standard)"
+
+#, fuzzy
+#~ msgid "manual, all of them: the same text too — importing approves it"
+#~ msgstr "manuell, alle: derselbe Text ebenfalls — der Import genehmigt ihn"
+
+#, fuzzy
+#~ msgid "manual where they differ from the stored text; the same text keeps who made it (a file the translator wrote, read back)"
+#~ msgstr "manuell, wo sie vom gespeicherten Text abweichen; derselbe Text behält seinen Urheber bei (eine vom Übersetzer geschriebene Datei, zurückgelesen)"
+
+#, fuzzy
+#~ msgid "machine translations (another tool's); manual ones stay"
+#~ msgstr "maschinelle Übersetzungen (eines anderen Tools); manuelle bleiben"
+
+#, fuzzy
+#~ msgid "A file whose format marks machine translations (<code>Message::$machine</code>) decides by its marks, message by message; the mode applies to the messages it leaves unmarked."
+#~ msgstr "Eine Datei, deren Format maschinelle Übersetzungen (<code>Message::$machine</code>) markiert, entscheidet anhand ihrer Markierungen, Nachricht für Nachricht; der Modus gilt für die Nachrichten, die es unmarkiert lässt."
+
+#, fuzzy
+#~ msgid "To refresh machine translations — after switching to a better provider, say — remove them; manual ones stay and the removed ones are translated again when requested:"
+#~ msgstr "Um maschinelle Übersetzungen zu aktualisieren — nach dem Wechsel zu einem besseren Anbieter zum Beispiel — entfernen Sie sie; manuelle bleiben und die entfernten werden bei Bedarf erneut übersetzt:"
+
+#, fuzzy
+#~ msgid "A person who checked machine translations approves them: they become manual, their texts stay, and refreshing no longer removes them (a corrected text is approved with <code>setTranslate()</code> or an import):"
+#~ msgstr "Eine Person, die maschinelle Übersetzungen geprüft hat, genehmigt sie: sie werden manuell, ihre Texte bleiben, und die Aktualisierung entfernt sie nicht länger (ein korrigierter Text wird mit <code>setTranslate()</code> oder einem Import genehmigt):"
+
+#, fuzzy
+#~ msgid "Whole messages"
+#~ msgstr "Ganze Nachrichten"
+
+#, fuzzy
+#~ msgid "A provider that understands ICU — a language model, say — can translate a message whole: every plural form and select branch at once, agreed with the grammar of the target language, including forms the source language lacks (Russian <code>few</code> and <code>many</code> for an English <code>one</code>/<code>other</code>). It implements <code>MessageTranslatorInterface</code> and goes into the same <code>translators</code> list; one object may implement both interfaces:"
+#~ msgstr "Ein Anbieter, der ICU versteht — ein Sprachmodell zum Beispiel — kann eine Nachricht als Ganzes übersetzen: jede Pluralform und jeden Select-Zweig auf einmal, abgestimmt auf die Grammatik der Zielsprache, einschließlich Formen, die die Quellsprache nicht hat (Russisches <code>few</code> und <code>many</code> für ein englisches <code>one</code>/<code>other</code>). Es implementiert <code>MessageTranslatorInterface</code> und gelangt in dieselbe <code>translators</code>-Liste; ein Objekt kann beide Schnittstellen implementieren:"
+
+#, fuzzy
+#~ msgid "Locales"
+#~ msgstr "Gebietsschemata"
+
+#, fuzzy
+#~ msgid "Locales are normalized with php-intl before use, so <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> and <code>EN-us</code> are one language (<code>en</code> / <code>en_US</code>, the ICU spelling; <code>zh-hant-tw</code> becomes <code>zh_Hant_TW</code>). An empty or malformed locale throws <code>InvalidLocaleException</code>. Data stored before this version under other spellings (<code>en-US</code>) has to be updated to the ICU spelling once, e.g. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
+#~ msgstr "Gebietschemata werden vor der Verwendung mit php-intl normalisiert, sodass <code>EN</code>, <code>en</code>, <code>en-us</code>, <code>en_US</code> und <code>EN-us</code> eine Sprache sind (<code>en</code> / <code>en_US</code>, die ICU-Schreibweise; <code>zh-hant-tw</code> wird zu <code>zh_Hant_TW</code>). Ein leeres oder fehlerhaftes Gebietschema löst <code>InvalidLocaleException</code> aus. Vor dieser Version unter anderen Schreibweisen (<code>en-US</code>) gespeicherte Daten müssen einmal auf die ICU-Schreibweise aktualisiert werden, z. B. <code>UPDATE … SET locale = 'en_US' WHERE locale = 'en-US'</code>."
+
+#, fuzzy
+#~ msgid "Upgrading to 4.x"
+#~ msgstr "Upgrade auf 4.x"
+
+#, fuzzy
+#~ msgid "4.0 lets a file say more about its messages than their text."
+#~ msgstr "4.0 erlaubt es einer Datei, mehr über ihre Nachrichten zu sagen als nur ihren Text."
+
+#, fuzzy
+#~ msgid "Leaves of <code>FilePathContainer</code> are <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) instead of <code>Types</code>: formats wrap what they parse in <code>new Message($types)</code> and read <code>$message-&gt;types</code> on export."
+#~ msgstr "Blätter von <code>FilePathContainer</code> sind <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) statt <code>Types</code>: Formate umschließen das, was sie parsen, in <code>new Message($types)</code> und lesen <code>$message-&gt;types</code> beim Export."
+
+#, fuzzy
+#~ msgid "<code>Path</code> has <code>note</code>, and <code>WritePathRepositoryInterface::create()</code> takes <code>?string $note</code>: add a nullable text column <code>note</code> to the table of paths."
+#~ msgstr "<code>Path</code> hat <code>note</code>, und <code>WritePathRepositoryInterface::create()</code> akzeptiert <code>?string $note</code>: fügen Sie der Pfadtabelle eine nullable Textspalte <code>note</code> hinzu."
+
+#, fuzzy
+#~ msgid "A message whose file gives a context is stored under <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>. PO entries with <code>msgctxt</code> shared one translation per text before; after the upgrade they are translated apart, once."
+#~ msgstr "Eine Nachricht, deren Datei einen Kontext angibt, wird unter <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code> gespeichert. PO-Einträge mit <code>msgctxt</code> teilten sich zuvor eine Übersetzung pro Text; nach dem Upgrade werden sie separat, einmal übersetzt."
+
+#, fuzzy
+#~ msgid "<code>SourceMessage</code> has <code>note</code>: providers of whole messages get what the files explain (several notes of one message joined by new lines)."
+#~ msgstr "<code>SourceMessage</code> hat <code>note</code>: Anbieter ganzer Nachrichten erhalten, was die Dateien erklären (mehrere Notizen einer Nachricht, verbunden durch Zeilenumbrüche)."
+
+#, fuzzy
+#~ msgid "Upgrading to 3.x"
+#~ msgstr "Upgrade auf 3.x"
+
+#, fuzzy
+#~ msgid "3.0 changes how file formats work, so that a file can hold several languages (XLIFF, PO, String Catalogs) and a message syntax (Laravel, printf) is separate from the file structure."
+#~ msgstr "3.0 ändert die Funktionsweise von Dateiformaten, sodass eine Datei mehrere Sprachen enthalten kann (XLIFF, PO, String Catalogs) und eine Nachrichtensyntax (Laravel, printf) von der Dateistruktur getrennt ist."
+
+#, fuzzy
+#~ msgid "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. A format of one language uses <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> and <code>$file-&gt;firstLocale()</code>."
+#~ msgstr "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. Ein Format einer Sprache verwendet <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> und <code>$file-&gt;firstLocale()</code>."
+
+#, fuzzy
+#~ msgid "Messages in <code>FilePathContainer</code> are always <code>Types</code>. A string leaf was taken as plain text, which made formats that returned ICU strings store <code>{0}</code> as text; now the type does not allow it. Parse messages with a <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> for ICU, <code>TextSyntax</code> for plain text)."
+#~ msgstr "Nachrichten in <code>FilePathContainer</code> sind immer <code>Types</code>. Ein String-Blatt wurde als Klartext behandelt, wodurch Formate, die ICU-Strings zurückgaben, <code>{0}</code> als Text speicherten; jetzt erlaubt der Typ dies nicht. Parsen Sie Nachrichten mit einer <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> für ICU, <code>TextSyntax</code> für Klartext)."
+
+#, fuzzy
+#~ msgid "<code>addFile(..., asTranslation: true)</code> is <code>importTranslations($format, $name, $content, $locale)</code>."
+#~ msgstr "<code>addFile(..., asTranslation: true)</code> ist <code>importTranslations($format, $name, $content, $locale)</code>."
+
+#, fuzzy
+#~ msgid "<code>getFile($format, $name, ...$locales)</code>: one locale as before; formats of all languages take several."
+#~ msgstr "<code>getFile($format, $name, ...$locales)</code>: ein Gebietsschema wie zuvor; Formate aller Sprachen nehmen mehrere an."
+
+#, fuzzy
+#~ msgid "The in-memory repositories used by the tests are public in <code>EugeneErg\\IcuI18nTranslator\\Testing</code>, with <code>InMemoryTranslator</code> that wires them."
+#~ msgstr "Die für die Tests verwendeten In-Memory-Repositorys sind in <code>EugeneErg\\IcuI18nTranslator\\Testing</code> öffentlich, mit <code>InMemoryTranslator</code>, das sie verdrahtet."
+
+#, fuzzy
+#~ msgid "Requires <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (apostrophes as in ICU: <code>Don't</code> is plain text)."
+#~ msgstr "Erfordert <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (Apostrophe wie in ICU: <code>Don't</code> ist Klartext)."
+
+#, fuzzy
+#~ msgid "Exceptions"
+#~ msgstr "Ausnahmen"
+
+#, fuzzy
+#~ msgid "All exceptions implement <code>TranslatorExceptionInterface</code>:"
+#~ msgstr "Alle Ausnahmen implementieren <code>TranslatorExceptionInterface</code>:"
+
+#, fuzzy
+#~ msgid "Exception"
+#~ msgstr "Ausnahme"
+
+#, fuzzy
+#~ msgid "When"
+#~ msgstr "Wenn"
+
+#, fuzzy
+#~ msgid "Unknown file format key passed to <code>addFile()</code>/<code>getFile()</code>"
+#~ msgstr "Unbekannter Dateiformat-Schlüssel, übergeben an <code>addFile()</code>/<code>getFile()</code>"
+
+#, fuzzy
+#~ msgid "<code>updateFile()</code> for a format that only writes files from scratch, <code>updateFileFromTemplate()</code> for one without templates"
+#~ msgstr "<code>updateFile()</code> für ein Format, das nur Dateien von Grund auf schreibt, <code>updateFileFromTemplate()</code> für eines ohne Vorlagen"
+
+#, fuzzy
+#~ msgid "File not found in DB when calling <code>getFile()</code>"
+#~ msgstr "Datei nicht in der DB gefunden beim Aufruf von <code>getFile()</code>"
+
+#, fuzzy
+#~ msgid "Group not found when calling <code>getTranslates()</code> or <code>setTranslate()</code>"
+#~ msgstr "Gruppe nicht gefunden beim Aufruf von <code>getTranslates()</code> oder <code>setTranslate()</code>"
+
+#, fuzzy
+#~ msgid "<code>setTranslate()</code> called with a key that is neither a variant nor a plural form slot of the language"
+#~ msgstr "<code>setTranslate()</code> aufgerufen mit einem Schlüssel, der weder eine Variante noch ein Pluralform-Slot der Sprache ist"
+
+#, fuzzy
+#~ msgid "Invalid ICU pattern or argument values, or <code>setTranslate()</code> called with a multi-variant pattern"
+#~ msgstr "Ungültiges ICU-Muster oder ungültige Argumentwerte, oder <code>setTranslate()</code> aufgerufen mit einem mehrvariante Muster"
+
+#, fuzzy
+#~ msgid "No registered translator supports the requested locale pair"
+#~ msgstr "Kein registrierter Übersetzer unterstützt das angeforderte Gebietsschema-Paar"
+
+#, fuzzy
+#~ msgid "Every translator supporting the locale pair failed (last error in <code>getPrevious()</code>)"
+#~ msgstr "Jeder Übersetzer, der das Gebietsschema-Paar unterstützt, ist fehlgeschlagen (letzter Fehler in <code>getPrevious()</code>)"
+
+#, fuzzy
+#~ msgid "A translator dropped or invented an argument placeholder (reported as the cause of <code>TranslationFailedException</code>)"
+#~ msgstr "Ein Übersetzer hat einen Argument-Platzhalter entfernt oder erfunden (gemeldet als Ursache von <code>TranslationFailedException</code>)"
+
+#, fuzzy
+#~ msgid "A translator repeated a tag or broke the nesting of the markup (the cause of <code>TranslationFailedException</code>); a subclass of <code>IncorrectTransferPatternException</code>"
+#~ msgstr "Ein Übersetzer hat ein Tag wiederholt oder die Verschachtelung der Auszeichnung gebrochen (die Ursache von <code>TranslationFailedException</code>); eine Unterklasse von <code>IncorrectTransferPatternException</code>"
+
+#, fuzzy
+#~ msgid "An empty or malformed locale"
+#~ msgstr "Ein leeres oder fehlerhaftes Gebietsschema"
+
+#, fuzzy
+#~ msgid "<code>getGroups()</code>/<code>getFiles()</code> called with a page or page size below 1"
+#~ msgstr "<code>getGroups()</code>/<code>getFiles()</code> aufgerufen mit einer Seite oder Seitengröße unter 1"
+
+#, fuzzy
+#~ msgid "<code>getFile()</code> asked for more languages than the format holds, or for none"
+#~ msgstr "<code>getFile()</code> hat mehr Sprachen angefordert, als das Format enthält, oder gar keine"
+
+#, fuzzy
+#~ msgid "<code>addFile()</code> of a file without its source language (a translation: use <code>importTranslations()</code>)"
+#~ msgstr "<code>addFile()</code> einer Datei ohne ihre Quellsprache (eine Übersetzung: verwenden Sie <code>importTranslations()</code>)"
+
+#, fuzzy
+#~ msgid "Architecture"
+#~ msgstr "Architektur"
+
+#, fuzzy
+#~ msgid "Repository contracts worth knowing:"
+#~ msgstr "Wissenswerte Repository-Verträge:"
+
+#, fuzzy
+#~ msgid "<code>WriteTranslateRepositoryInterface::delete()</code> also removes the group links of the translate and clears it as a source (a cascade / \"set null\" foreign key does this)."
+#~ msgstr "<code>WriteTranslateRepositoryInterface::delete()</code> entfernt auch die Gruppenverknüpfungen der Übersetzung und löscht sie als Quelle (ein Kaskaden- / „set null“-Fremdschlüssel erledigt dies)."
+
+#, fuzzy
+#~ msgid "<code>WriteGroupRepositoryInterface::delete()</code> is never called by the library: groups are shared translation memory."
+#~ msgstr "<code>WriteGroupRepositoryInterface::delete()</code> wird von der Bibliothek nie aufgerufen: Gruppen sind gemeinsamer Übersetzungs-Speicher."
+
+#, fuzzy
+#~ msgid "The services are <code>@internal</code>: use them through <code>Translator</code>."
+#~ msgstr "Die Dienste sind <code>@internal</code>: verwenden Sie sie über <code>Translator</code>."
+
+#, fuzzy
+#~ msgid "Static analysis &amp; tests"
+#~ msgstr "Statische Analyse &amp; Tests"
+
+#, fuzzy
+#~ msgid "The rest of this readme is the core package itself — what the framework packages wire for you: its storage contracts, providers and formats, and every method of <code>Translator</code>."
+#~ msgstr "Der Rest dieser Readme ist das Kernpaket selbst — was die Framework-Pakete für Sie verdrahten: seine Speicherverträge, Anbieter und Formate und jede Methode von <code>Translator</code>."
+
+#, fuzzy
+#~ msgid "The translation memory is four tables, behind repository interfaces: the DBAL package and the Laravel package implement them; implement them yourself only for another storage."
+#~ msgstr "Der Übersetzungsspeicher besteht aus vier Tabellen hinter Repository-Schnittstellen: das DBAL-Paket und das Laravel-Paket implementieren sie; implementieren Sie sie selbst nur für einen anderen Speicher."
+
+#, fuzzy
+#~ msgid "Take them from <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> creates the tables, <code>translator()</code> builds the <code>Translator</code>), or from the Laravel package. Implementing them over another storage looks like this:"
+#~ msgstr "Nehmen Sie sie von <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator\">dbal-icu-i18n-translator</a> (<code>DbalStorage</code>: <code>schema()-&gt;install()</code> erstellt die Tabellen, <code>translator()</code> erstellt den <code>Translator</code>), oder vom Laravel-Paket. Die Implementierung über einen anderen Speicher sieht so aus:"
+
+#, fuzzy
+#~ msgid "2. Providers: TranslatorInterface"
+#~ msgstr "2. Anbieter: TranslatorInterface"
+
+#, fuzzy
+#~ msgid "Ready ones are packages: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (any OpenAI-compatible model), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (free, for drafts). Over HTTP, <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a> gives what they share. Writing one — here over DeepL's own client:"
+#~ msgstr "Fertige sind Pakete: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (jedes OpenAI-kompatible Modell), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (kostenlos, für Entwürfe). Über HTTP liefert <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a>, was sie gemeinsam haben. Einen schreiben — hier über DeepLs eigenen Client:"
+
+#, fuzzy
+#~ msgid "Languages have different plural categories: English has <code>one</code>/<code>other</code>, Russian <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabic six of them. Every form of the target language gets its own <b>slot</b>, and a form the message has not is machine translated with a number of that form: for Russian <code>few</code> the provider gets \"2 posts\", not \"{0} posts\", declines it as Russian declines 2, and the 2 in the answer becomes the plural's number again:"
+#~ msgstr "Sprachen haben unterschiedliche Pluralkategorien: Englisch hat <code>one</code>/<code>other</code>, Russisch <code>one</code>/<code>few</code>/<code>many</code>/<code>other</code>, Arabisch sechs davon. Jede Form der Zielsprache erhält einen eigenen <b>Slot</b>, und eine Form, die die Nachricht nicht hat, wird maschinell mit einer Zahl dieser Form übersetzt: für Russisch <code>few</code> erhält der Anbieter \"2 posts\", nicht \"{0} posts\", dekliniert es so, wie Russisch 2 dekliniert, und die 2 in der Antwort wird wieder zur Zahl des Plurals:"
+
+#, fuzzy
+#~ msgid "The number sent is a CLDR sample of the form (php-intl): an integer the text does not hold already, and not 0 or 1, which providers often write as words. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> and <code>#</code> under an offset are replaced; a number with a style (<code>{count, number, percent}</code>) is not."
+#~ msgstr "Die gesendete Zahl ist ein CLDR-Beispiel der Form (php-intl): eine ganze Zahl, die der Text nicht bereits enthält, und nicht 0 oder 1, die Anbieter oft als Wörter schreiben. <code>#</code>, <code>{count}</code>, <code>{count, number}</code> und <code>#</code> unter einem Offset werden ersetzt; eine Zahl mit einem Stil (<code>{count, number, percent}</code>) nicht."
+
+#, fuzzy
+#~ msgid "A translation is taken only if each number comes back exactly as many times as it was sent, as digits (\"два поста\" or \"12 постов\" for \"2 posts\" are not). Otherwise, and when the variant does not show the number at all (<code>one {a post}</code>), the slot stays <b>empty</b>: it uses the translation of the variant it would fall into (<code>other</code> here), as a human would have to write it. <code>needsReview</code> marks such slots; <code>inheritedFrom</code> says from which key."
+#~ msgstr "Eine Übersetzung wird nur übernommen, wenn jede Zahl genau so oft zurückkommt, wie sie gesendet wurde, als Ziffern (\"два поста\" oder \"12 постов\" für \"2 posts\" sind es nicht). Andernfalls, und wenn die Variante die Zahl überhaupt nicht zeigt (<code>one {a post}</code>), bleibt der Slot <b>leer</b>: er verwendet die Übersetzung der Variante, in die er fallen würde (<code>other</code> hier), wie ein Mensch es schreiben müsste. <code>needsReview</code> markiert solche Slots; <code>inheritedFrom</code> sagt, von welchem Schlüssel."
+
+#, fuzzy
+#~ msgid "A form with the same text as <code>other</code> (Russian <code>many</code> is \"5 постов\" here) is not written into the file twice."
+#~ msgstr "Eine Form mit demselben Text wie <code>other</code> (Russisch <code>many</code> ist hier \"5 постов\") wird nicht zweimal in die Datei geschrieben."
+
+#, fuzzy
+#~ msgid "A slot can be written by hand: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+#~ msgstr "Ein Slot kann von Hand geschrieben werden: <code>setTranslate($group-&gt;id, '1@plural:count=few', 'ru', '{count} поста')</code>."
+
+#, fuzzy
+#~ msgid "An empty slot is formatted exactly as the variant it falls into; this is checked by tests on several languages."
+#~ msgstr "Ein leerer Slot wird genau so formatiert wie die Variante, in die er fällt; dies wird durch Tests in mehreren Sprachen geprüft."
+
+#, fuzzy
+#~ msgid "Everything is read and written in lists: <code>getFile()</code> of a file makes the same few calls (five when nothing is missing) for ten messages and for ten thousand. A list may be longer than a query of your database allows (<code>IN (…)</code>, bound parameters): split it inside the repository."
+#~ msgstr "Alles wird in Listen gelesen und geschrieben: <code>getFile()</code> einer Datei macht dieselben wenigen Aufrufe (fünf, wenn nichts fehlt) für zehn Nachrichten und für zehntausend. Eine Liste kann länger sein, als eine Datenbankabfrage erlaubt (<code>IN (…)</code>, gebundene Parameter): teilen Sie sie im Repository auf."
+
+#, fuzzy
+#~ msgid "<code>$request-&gt;texts</code> are all the texts to translate at once, each once; the result names them by the same numbers."
+#~ msgstr "<code>$request-&gt;texts</code> sind alle Texte, die auf einmal zu übersetzen sind, jeder einmal; das Ergebnis benennt sie mit denselben Nummern."
+
+#, fuzzy
+#~ msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key): when every provider throws, so does <code>getFile()</code>."
+#~ msgstr "Ein Text, den es nicht übersetzen konnte, geht mit dem Grund an <code>failures</code> oder wird weggelassen: die anderen bleiben, und nur dieser geht zum nächsten Anbieter. Werfen Sie nur, wenn die gesamte Anfrage fehlschlägt (der Dienst ist down, ein falscher Schlüssel): wenn jeder Anbieter wirft, wirft auch <code>getFile()</code>."
+
+#, fuzzy
+#~ msgid "<code>$request-&gt;fromLocale</code> is null when the language is not known (<code>translateText('Hello', 'de')</code>): detect it and return it in <code>Translated::$locale</code>."
+#~ msgstr "<code>$request-&gt;fromLocale</code> ist null, wenn die Sprache nicht bekannt ist (<code>translateText('Hello', 'de')</code>): erkennen und in <code>Translated::$locale</code> zurückgeben."
+
+#, fuzzy
+#~ msgid "<code>SourceText</code> has what is known of the text: <code>context</code>, <code>note</code> (what the file explains to translators) and <code>keys</code> (its names in the file), <code>terms</code> (those of your <a href=\"#glossary\">glossary</a> it has). Use what your service has a place for."
+#~ msgstr "<code>SourceText</code> hat, was vom Text bekannt ist: <code>context</code>, <code>note</code> (was die Datei Übersetzern erklärt) und <code>keys</code> (seine Namen in der Datei), <code>terms</code> (die Ihres <a href=\"#glossary\">Glossars</a>, die es hat). Nutzen Sie, wofür Ihr Dienst einen Platz hat."
+
+#, fuzzy
+#~ msgid "<code>translateMessage()</code> translates a form once, the first time a number of it is formatted; <code>getFile()</code> translates the forms of the whole file in one request with the variants, and asks again for forms that stayed empty."
+#~ msgstr "<code>translateMessage()</code> übersetzt eine Form einmal, beim ersten Mal, wenn eine Zahl davon formatiert wird; <code>getFile()</code> übersetzt die Formen der gesamten Datei in einer Anfrage mit den Varianten und fragt erneut nach Formen, die leer geblieben sind."
+
+#, fuzzy
+#~ msgid "Contexts"
+#~ msgstr "Kontexte"
+
+#, fuzzy
+#~ msgid "One text may have two meanings, \"Open\" of a menu and \"Open\" of an order, and two translations in most languages. A context tells them apart: it is a part of what a translation is stored under, and providers get it. Gettext and XLIFF files have a place for it; for formats that have not (PHP arrays, JSON) it is given by the keys:"
+#~ msgstr "Ein Text kann zwei Bedeutungen haben, \"Open\" eines Menüs und \"Open\" einer Bestellung, und in den meisten Sprachen zwei Übersetzungen. Ein Kontext unterscheidet sie: er ist ein Teil dessen, worunter eine Übersetzung gespeichert wird, und Anbieter erhalten ihn. Gettext- und XLIFF-Dateien haben einen Platz dafür; für Formate, die keinen haben (PHP-Arrays, JSON), wird er durch die Schlüssel angegeben:"
+
+#, fuzzy
+#~ msgid "<code>*</code> is any part of a key, dots included, and the first pattern that fits a key counts. <code>context:</code> is that of the whole file; the two and the one of the message are joined: <code>\"shop / state of an order\"</code>."
+#~ msgstr "<code>*</code> ist ein beliebiger Teil eines Schlüssels, Punkte eingeschlossen, und das erste Muster, das auf einen Schlüssel passt, zählt. <code>context:</code> ist das der gesamten Datei; die beiden und das der Nachricht werden verbunden: <code>\"shop / state of an order\"</code>."
+
+#, fuzzy
+#~ msgid "A message that gets a new context is translated again, for it. Its old translation made by a provider is not taken back from a file read with <code>ImportMode::Changes</code>: it is what the context was given to correct. That needs the stored translations; with an empty storage nothing tells who made the text, and it counts as a person's: delete the line from the translated file once."
+#~ msgstr "Eine Nachricht, die einen neuen Kontext erhält, wird erneut übersetzt, dafür. Ihre alte Übersetzung durch einen Anbieter wird nicht aus einer Datei, die mit <code>ImportMode::Changes</code> gelesen wird, zurückgenommen: sie ist es, was der Kontext zu korrigieren gegeben wurde. Das erfordert die gespeicherten Übersetzungen; mit einem leeren Speicher sagt nichts, wer den Text gemacht hat, und er zählt als einer eines Menschen: löschen Sie die Zeile aus der übersetzten Datei einmal."
+
+#, fuzzy
+#~ msgid "A translation the format cannot write — a provider put <code>|</code> into a Laravel line, say — does not cost the whole file, and neither does a text no provider translates (every model broke one of its placeholders). It is left out, as if it were not translated yet (Laravel then shows the text of its fallback language), the next call asks for it again, and the rest of the file comes with <code>UnwritableMessagesException</code>, which says what was left out and why:"
+#~ msgstr "Eine Übersetzung, die das Format nicht schreiben kann – ein Anbieter hat <code>|</code> in eine Laravel-Zeile gesetzt, sagen wir – kostet nicht die ganze Datei, und auch nicht ein Text, den kein Anbieter übersetzt (jedes Modell hat einen seiner Platzhalter zerbrochen). Er wird weggelassen, als wäre er noch nicht übersetzt (Laravel zeigt dann den Text seiner Fallback-Sprache), der nächste Aufruf fragt ihn erneut an, und der Rest der Datei kommt mit <code>UnwritableMessagesException</code>, die sagt, was weggelassen wurde und warum:"
+
+#, fuzzy
+#~ msgid "Each translation is then tried alone to find those that fail; a failure no translation has alone (a message of the source, the file as a whole) is thrown as it was. A request of several texts that every provider fails as a whole is thrown too (<code>TranslationFailedException</code>): they are down or out of their quota, and it is not the texts."
+#~ msgstr "Jede Übersetzung wird dann einzeln versucht, um die zu finden, die fehlschlagen; ein Fehler, den keine Übersetzung allein hat (eine Nachricht der Quelle, die Datei als Ganzes), wird so geworfen, wie er war. Eine Anfrage mehrerer Texte, die jeder Anbieter als Ganzes fehlschlagen lässt, wird ebenfalls geworfen (<code>TranslationFailedException</code>): sie sind down oder haben ihr Kontingent ausgeschöpft, und es sind nicht die Texte."
+
+#, fuzzy
+#~ msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+#~ msgstr "Wenn Sie mehrere API-Schlüssel haben oder eine Fallback-Kette wünschen, registrieren Sie mehrere Übersetzer. Sie werden in der Reihenfolge unter denen versucht, deren <code>canTranslate()</code> <code>true</code> zurückgibt, Text für Text: ein Text, den ein Anbieter fehlschlagen lässt, auslässt oder verdirbt (verliert oder erfindet einen Argument-Platzhalter: der übersetzte <code>{count}</code> muss exakt zurückkommen), geht zum nächsten, der Rest wird behalten. Wenn jeder geeignete Anbieter fehlschlägt, wird <code>TranslationFailedException</code> mit dem letzten Fehler als <code>getPrevious()</code> geworfen:"
+
+#, fuzzy
+#~ msgid "<code>getMachineKeys()</code> lists the keys of a file that wait for a person, for a review:"
+#~ msgstr "<code>getMachineKeys()</code> listet die Schlüssel einer Datei auf, die auf eine Person warten, auf eine Überprüfung:"
+
+#, fuzzy
+#~ msgid "Say once how the words of your project are translated:"
+#~ msgstr "Sagen Sie einmal, wie die Wörter Ihres Projekts übersetzt werden:"
+
+#, fuzzy
+#~ msgid "<b>Names</b> (<code>keep</code>) are guaranteed with every provider: a name goes as a placeholder, like an argument, and is put back as it was. A provider of whole messages sees the name; an answer without it is not taken."
+#~ msgstr "<b>Namen</b> (<code>keep</code>) sind bei jedem Anbieter garantiert: ein Name wird als Platzhalter übergeben, wie ein Argument, und so zurückgesetzt, wie er war. Ein Anbieter ganzer Nachrichten sieht den Namen; eine Antwort ohne ihn wird nicht übernommen."
+
+#, fuzzy
+#~ msgid "<b>Terms</b> are a request: a provider gets the terms each text has (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), and only it can write them in the case and the number of the sentence. Language models follow them; a provider with glossaries of its own (DeepL, Google Cloud Advanced, Amazon) takes the one you made in its service; the others do not know terms."
+#~ msgstr "<b>Begriffe</b> sind eine Anfrage: ein Anbieter erhält die Begriffe, die jeder Text hat (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), und nur er kann sie in der Kasus und der Zahl des Satzes schreiben. Sprachmodelle befolgen sie; ein Anbieter mit eigenen Glossaren (DeepL, Google Cloud Advanced, Amazon) nimmt den, den Sie in seinem Dienst erstellt haben; die anderen kennen keine Begriffe."
+
+#, fuzzy
+#~ msgid "Names are found as they are written, terms in any case; both as whole words: \"checkouts\" is another word. A translation for <code>pt</code> is for <code>pt_BR</code> too, when that has none of its own."
+#~ msgstr "Namen werden so gefunden, wie sie geschrieben sind, Begriffe in jeder Schreibweise; beide als ganze Wörter: \"checkouts\" ist ein anderes Wort. Eine Übersetzung für <code>pt</code> gilt auch für <code>pt_BR</code>, wenn diese keine eigenen hat."
+
+#, fuzzy
+#~ msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
+#~ msgstr "Ein geändertes Glossar ändert nichts, was bereits übersetzt ist. Lassen Sie die Nachrichten eines Wortes erneut übersetzen:"
+
+#, fuzzy
+#~ msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
+#~ msgstr "Die Schlüssel sagen einem Modell, was ein kurzer Text ist, wo die Datei nichts erklärt (PHP-Arrays, JSON): \"Open\" unter <code>menu.open</code> ist ein Verb. Sie sind ein Hinweis und nicht Teil dessen, worunter eine Übersetzung gespeichert wird: das Umbenennen eines Schlüssels behält die Übersetzung, und ein Text unter mehreren Schlüsseln hat eine Übersetzung, die alle erhält; ein <a href=\"#contexts\">Kontext</a> unterscheidet solche Texte. Ein Schlüssel, der der Text selbst ist (gettext, die JSON-Dateien von Laravel), wird nicht übergeben, noch Schlüssel in <code>translateMessage()</code>, die keine hat."
+
+#, fuzzy
+#~ msgid "Upgrading to 5.x"
+#~ msgstr "Upgrade auf 5.x"
+
+#, fuzzy
+#~ msgid "5.0 reads and writes the storage in lists, and has one way to ask a provider. Nothing changes for those who use <code>Translator</code> with ready packages: update them together. The tables stay as they are."
+#~ msgstr "5.0 liest und schreibt den Speicher in Listen und hat eine Möglichkeit, einen Anbieter zu fragen. Nichts ändert sich für diejenigen, die <code>Translator</code> mit fertigen Paketen verwenden: aktualisieren Sie sie gemeinsam. Die Tabellen bleiben, wie sie sind."
+
+#, fuzzy
+#~ msgid "<b>Providers.</b> <code>TranslatorInterface</code> is <code>canTranslate()</code> and <code>translate(TranslationRequest $request): TranslationResult</code> (see <a href=\"#2-providers-translatorinterface\">Providers</a>):"
+#~ msgstr "<b>Anbieter.</b> <code>TranslatorInterface</code> ist <code>canTranslate()</code> und <code>translate(TranslationRequest $request): TranslationResult</code> (siehe <a href=\"#2-providers-translatorinterface\">Anbieter</a>):"
+
+#, fuzzy
+#~ msgid "<code>BatchTranslatorInterface</code> is gone: every request is a list of texts. <code>translateWithDetect()</code> is a request with <code>fromLocale</code> null."
+#~ msgstr "<code>BatchTranslatorInterface</code> ist weg: jede Anfrage ist eine Liste von Texten. <code>translateWithDetect()</code> ist eine Anfrage mit <code>fromLocale</code> null."
+
+#, fuzzy
+#~ msgid "<code>PartialBatchException</code> is gone: return the failures in <code>TranslationResult</code>."
+#~ msgstr "<code>PartialBatchException</code> ist weg: geben Sie die Fehler in <code>TranslationResult</code> zurück."
+
+#, fuzzy
+#~ msgid "A text comes with its own context, note and keys. A request may have texts of several contexts."
+#~ msgstr "Ein Text kommt mit seinem eigenen Kontext, seiner Notiz und seinen Schlüsseln. Eine Anfrage kann Texte mehrerer Kontexte haben."
+
+#, fuzzy
+#~ msgid "<code>new Translated($pattern, $locale)</code>: the arguments changed places, and the language is optional."
+#~ msgstr "<code>new Translated($pattern, $locale)</code>: die Argumente haben die Plätze getauscht, und die Sprache ist optional."
+
+#, fuzzy
+#~ msgid "<b>Repositories.</b>"
+#~ msgstr "<b>Repositorys.</b>"
+
+#, fuzzy
+#~ msgid "Was"
+#~ msgstr "War"
+
+#, fuzzy
+#~ msgid "Is"
+#~ msgstr "Ist"
+
+#, fuzzy
+#~ msgid "<code>findByPattern()</code> (any language), <code>findMany()</code>"
+#~ msgstr "<code>findByPattern()</code> (jede Sprache), <code>findMany()</code>"
+
+#, fuzzy
+#~ msgid "<code>Entities\\GroupTranslate</code> holds the <code>Translate</code> itself instead of its id."
+#~ msgstr "<code>Entities\\GroupTranslate</code> hält die <code>Translate</code> selbst statt ihrer ID."
+
+#, fuzzy
+#~ msgid "<b>Behaviour.</b> The stored order of a file always follows the file. A text no provider translated is asked once in a call instead of twice."
+#~ msgstr "<b>Verhalten.</b> Die gespeicherte Reihenfolge einer Datei folgt immer der Datei. Ein Text, den kein Anbieter übersetzt hat, wird in einem Aufruf einmal statt zweimal gefragt."
+
+#, fuzzy
+#~ msgid "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: some translations are left out — the format cannot write them, or no provider made them; <code>$content</code> is the file without them, <code>$messages</code> what was left out and why"
+#~ msgstr "<code>getFile()</code>/<code>updateFile()</code>/<code>updateFileFromTemplate()</code>: einige Übersetzungen werden weggelassen – das Format kann sie nicht schreiben, oder kein Anbieter hat sie gemacht; <code>$content</code> ist die Datei ohne sie, <code>$messages</code> was weggelassen wurde und warum"
+
+#, fuzzy
+#~ msgid "<code>ReadTranslateRepositoryInterface::links()</code> returns the links of groups with their translates; a link with <code>source_id</code> is a machine translation."
+#~ msgstr "<code>ReadTranslateRepositoryInterface::links()</code> gibt die Links von Gruppen mit ihren Übersetzungen zurück; ein Link mit <code>source_id</code> ist eine Maschinenübersetzung."
+
+#, fuzzy
+#~ msgid "<code>ReadPathRepositoryInterface::listByParentIds()</code> keeps the order of creation: it is the order of the file."
+#~ msgstr "<code>ReadPathRepositoryInterface::listByParentIds()</code> behält die Erstellungsreihenfolge bei: es ist die Reihenfolge der Datei."
+
+#, fuzzy
+#~ msgid "Texts are compared exactly, case and spaces included: mind the collation of your database."
+#~ msgstr "Texte werden exakt verglichen, Groß- und Kleinschreibung und Leerzeichen eingeschlossen: achten Sie auf die Kollation Ihrer Datenbank."
+
+#, fuzzy
+#~ msgid "English <code>one</code> is the number 1 alone, so it is often written without the number: <code>one {One post} other {# posts}</code>. Russian <code>one</code> is 1, 21, 31…, French 0 and 1: \"Один пост\" would be shown for 21. When the form has more numbers in the target language and <code>other</code> shows the number, <code>one</code> is translated from it: the provider gets \"21 posts\", and the file has <code>one {# пост}</code>. A model's own <code>one {Этот пост}</code> is not taken for the form either, when there is a provider of texts to ask. For a text of 1 alone in every language write <code>=1 {One post}</code>: it stays exact. What a person wrote stays; <code>deleteMachineTranslations()</code> makes providers translate the older texts again."
+#~ msgstr "Englisch <code>one</code> ist die Zahl 1 allein, daher wird sie oft ohne die Zahl geschrieben: <code>one {One post} other {# posts}</code>. Russisch <code>one</code> ist 1, 21, 31…, Französisch 0 und 1: \"Один пост\" würde für 21 angezeigt werden. Wenn die Form im Zielsprache mehr Zahlen hat und <code>other</code> die Zahl anzeigt, wird <code>one</code> daraus übersetzt: der Anbieter erhält \"21 posts\", und die Datei hat <code>one {# пост}</code>. Ein eigenes <code>one {Этот пост}</code> eines Modells wird ebenfalls nicht für die Form übernommen, wenn es einen Anbieter von Texten gibt, den man fragen kann. Für einen Text von 1 allein in jeder Sprache schreiben Sie <code>=1 {One post}</code>: er bleibt exakt. Was eine Person geschrieben hat, bleibt; <code>deleteMachineTranslations()</code> lässt Anbieter die älteren Texte erneut übersetzen."
+
+#, fuzzy
+#~ msgid "<code>except:</code> names keys to leave as they are stored: <code>importTranslations('json', 'messages', $json, 'ru', except: ['cart.items'])</code>."
+#~ msgstr "<code>except:</code> nennt Schlüssel, die so belassen werden, wie sie gespeichert sind: <code>importTranslations('json', 'messages', $json, 'ru', except: ['cart.items'])</code>."
+
+#, fuzzy
+#~ msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. A variant that lost an argument of its own (a <code>{name}</code>, or the number where the form has several) is translated by itself, when there is a provider of texts. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."
+#~ msgstr "<code>getFile()</code>, <code>updateFile()</code> und <code>translateMessage()</code> fragen diese Anbieter zuerst, für Nachrichten, denen Varianten in der Sprache fehlen. Jede Antwort wird wie eine importierte Übersetzung geprüft: dieselben Argumente, dieselben Selektoren, Pluralformen der Zielsprache. Eine Variante, die ein eigenes Argument verloren hat (ein <code>{name}</code> oder die Zahl, wo die Form mehrere hat), wird von selbst übersetzt, wenn es einen Anbieter von Texten gibt. Eine Antwort, die die Prüfung nicht besteht, wird ausgelassen oder kommt von einem Anbieter, der eine Ausnahme wirft, geht zum nächsten Nachrichtenanbieter und schließlich zu den <code>TranslatorInterface</code>-Anbietern Variante für Variante. Antworten werden als maschinelle Übersetzungen gespeichert; manuelle Übersetzungen der Nachricht bleiben. <code>translateText()</code> verwendet sie nicht: Klartext hat keine Formen zur Übereinstimmung."
+
+#, fuzzy
+#~ msgid "1. Storage: the repositories (7 interfaces) and the transaction"
+#~ msgstr "1. Speicher: die Repositories (7 Interfaces) und die Transaktion"
+
+#, fuzzy
+#~ msgid "<code>TransactionInterface</code> is a transaction of the same database. It locks the messages or the file that change:"
+#~ msgstr "<code>TransactionInterface</code> ist eine Transaktion derselben Datenbank. Sie sperrt die Nachrichten oder die Datei, die sich ändern:"
+
+#, fuzzy
+#~ msgid "The translator asks providers outside of it, so it takes milliseconds. Without one (the parameter is optional) a process that stops between two writes can lose what it was replacing, and a text of a person saved in the same moment as one of a machine can be lost."
+#~ msgstr "Der Übersetzer fragt Anbieter außerhalb von ihm ab, sodass es Millisekunden dauert. Ohne einen (der Parameter ist optional) kann ein Prozess, der zwischen zwei Schreibvorgängen stoppt, verlieren, was er ersetzt, und ein Text einer Person, der im selben Moment wie einer einer Maschine gespeichert wird, kann verloren gehen."
+
+#, fuzzy
+#~ msgid "The trait <code>Testing\\StoragePromises</code> checks a storage of yours with PHPUnit: what is stored once, what goes with what is deleted, a process that stops in the middle, two that write at once."
+#~ msgstr "Das Trait <code>Testing\\StoragePromises</code> prüft einen Speicher von dir mit PHPUnit: was einmal gespeichert wird, was mit dem gelöscht wird, ein Prozess, der in der Mitte stoppt, zwei, die gleichzeitig schreiben."
+
+#, fuzzy
+#~ msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation: one that a person saves while a provider is still answering stays too."
+#~ msgstr "<code>getTranslates()</code> sagt, wer jede Übersetzung erstellt hat: <code>machine: true</code> für Anbieter, <code>false</code> für Übersetzungen, die mit <code>setTranslate()</code> geschrieben oder mit <code>importTranslations()</code> importiert wurden (und für die Nachricht selbst), <code>null</code>, wenn der Slot keine eigene Übersetzung hat. Anbieter füllen nur leere Slots, sodass sie niemals eine manuelle Übersetzung überschreiben: eine, die eine Person speichert, während ein Anbieter noch antwortet, bleibt erhalten."
+
+#, fuzzy
+#~ msgid "Read and Write repositories are separate interfaces. This lets you point reads at a read replica and writes at a primary, or use a cache layer for reads only. Inside a transaction the reads have to come from the primary too (Doctrine and Laravel do that by themselves)."
+#~ msgstr "Lese- und Schreib-Repositories sind separate Interfaces. Dadurch kannst du Lesungen auf eine Read-Replica und Schreibvorgänge auf einen Primärserver richten oder eine Cache-Ebene nur für Lesungen verwenden. Innerhalb einer Transaktion müssen die Lesungen ebenfalls vom Primärserver stammen (Doctrine und Laravel erledigen das von selbst)."
+
+#, fuzzy
+#~ msgid "What is there already is not created again and stays as it is: a message, a text, a key of a file."
+#~ msgstr "Was bereits vorhanden ist, wird nicht erneut erstellt und bleibt so, wie es ist: eine Nachricht, ein Text, ein Schlüssel einer Datei."
+
+#, fuzzy
+#~ msgid "The tests run the translator end to end on in-memory repositories (<code>src/Testing</code>), which keep the promises of <code>StoragePromises</code> as every storage does. <code>tests/StorageCallsTest.php</code> checks that the number of calls does not grow with the file; <code>tests/PluralSlotsTest.php</code> checks the output with php-intl (<code>EquivalenceChecker</code> of the parser)."
+#~ msgstr "Die Tests führen den Übersetzer end-to-end auf In-Memory-Repositories (<code>src/Testing</code>) aus, die die Versprechen von <code>StoragePromises</code> einhalten, wie jeder Speicher es tut. <code>tests/StorageCallsTest.php</code> prüft, dass die Anzahl der Aufrufe nicht mit der Datei wächst; <code>tests/PluralSlotsTest.php</code> prüft die Ausgabe mit php-intl (<code>EquivalenceChecker</code> des Parsers)."
 
 #, fuzzy
 #~ msgid "<code>getTranslates()</code> tells who made each translation: <code>machine: true</code> for providers, <code>false</code> for translations written with <code>setTranslate()</code> or imported with <code>importTranslations()</code> (and for the message itself), <code>null</code> when the slot has no own translation. Providers only fill empty slots, so they never overwrite a manual translation."

@@ -95,3 +95,73 @@ msgstr "Un autre pilote"
 #, fuzzy
 msgid "The library itself gives plans: which queries, one after another, and what they need of a transaction. A runner sends them. <code>preparer-pdo</code> is one; yours for another driver or a framework is some hundred lines: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (in Russian)."
 msgstr "La bibliothèque elle-même donne des plans : quelles requêtes, l'une après l'autre, et ce dont elles ont besoin d'une transaction. Un exécuteur les envoie. <code>preparer-pdo</code> en est un ; le vôtre pour un autre pilote ou un framework fait quelques centaines de lignes : <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (en russe)."
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "Pourquoi une requête est lente"
+
+#. paragraph
+#, fuzzy
+msgid "The database tells how it is going to do a query: which index it takes, how many rows it reads."
+msgstr "La base de données explique comment elle va exécuter une requête : quel index elle utilise, combien de lignes elle lit."
+
+#. paragraph
+#, fuzzy
+msgid "The answer is a text in the words of the database: <code>Seq Scan</code> in PostgreSQL and <code>Table scan</code> in MySQL mean that it goes over the whole table. <b>With <code>analyze</code> a change is made</b>, in PostgreSQL; MySQL analyzes a SELECT only. In a string it is <code>EXPLAIN [ANALYZE] SELECT …</code>."
+msgstr "La réponse est un texte dans les termes de la base de données : <code>Seq Scan</code> dans PostgreSQL et <code>Table scan</code> dans MySQL signifient qu'elle parcourt toute la table. <b>Avec <code>analyze</code>, un changement est effectué</b>, dans PostgreSQL ; MySQL n'analyse qu'un SELECT. Dans une chaîne, c'est <code>EXPLAIN [ANALYZE] SELECT …</code>."
+
+#. paragraph
+#, fuzzy
+msgid "After a big load the database does not know of the new rows yet and may choose wrong. Tell it to look:"
+msgstr "Après une grosse charge, la base de données ne connaît pas encore les nouvelles lignes et peut choisir mal. Dites-lui de regarder :"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "Un par un"
+
+#. paragraph
+#, fuzzy
+msgid "A report is made for a minute, and two have asked for it at once. A lock of a name lets one in:"
+msgstr "Un rapport est généré pour une minute, et deux personnes l'ont demandé en même temps. Un verrou nommé en laisse entrer une :"
+
+#. paragraph
+#, fuzzy
+msgid "Not free in 5 seconds — <code>LockNotTaken</code>; <code>wait: 0</code> does not wait, and without <code>wait</code> it waits as long as it takes. The lock is given back after the work, after a failure too, and by itself when the connection is lost. A transaction goes inside of it, not around: given back before <code>COMMIT</code>, it would let the next one in too early."
+msgstr "Non libre en 5 secondes — <code>LockNotTaken</code> ; <code>wait: 0</code> n'attend pas, et sans <code>wait</code>, il attend aussi longtemps que nécessaire. Le verrou est restitué après le travail, après un échec aussi, et de lui-même lorsque la connexion est perdue. Une transaction est à l'intérieur de celui-ci, pas autour : restitué avant <code>COMMIT</code>, il laisserait entrer la suivante trop tôt."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table till the end of a transaction:"
+msgstr "Pour empêcher les autres d'écrire dans une table jusqu'à la fin d'une transaction :"
+
+#. paragraph
+#, fuzzy
+msgid "Take it first in the transaction: what was read before it may be old. MySQL does it by locking each row, which is long on millions of them."
+msgstr "Prenez-le d'abord dans la transaction : ce qui a été lu avant peut être obsolète. MySQL le fait en verrouillant chaque ligne, ce qui est long sur des millions d'entre elles."
+
+#. heading
+#, fuzzy
+msgid "Messages between connections"
+msgstr "Messages entre connexions"
+
+#. paragraph
+#, fuzzy
+msgid "A worker is woken at once instead of asking a table every second. PostgreSQL's."
+msgstr "Un travailleur est réveillé immédiatement au lieu d'interroger une table toutes les secondes. Spécifique à PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // listens from here on $db-&gt;execute(new Notify('orders.new', '5'));        // in life — another process"
+msgstr "$messages = $db->listen('orders.new', wait: 0.1);   // écoute à partir d'ici $db->execute(new Notify('orders.new', '5'));        // dans la vie — un autre processus"
+
+#. paragraph
+#, fuzzy
+msgid "foreach ($messages as $message) { echo $message-&gt;text; }"
+msgstr "foreach ($messages as $message) { echo $message->text; }"
+
+#. paragraph
+#, fuzzy
+msgid "The loop is over after so many quiet seconds; without <code>wait</code> it goes on. A message comes after <code>COMMIT</code>, and one that no one listens to is lost: keep the orders in a table, and only wake the worker by a message. A trigger can send it too: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+msgstr "La boucle s'arrête après <code>wait</code> secondes d'inactivité ; sans elle, elle continue. Un message arrive après <code>COMMIT</code>, et celui que personne n'écoute est perdu : conservez les commandes dans une table, et ne réveillez le worker que par un message. Un déclencheur peut aussi l'envoyer : <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."

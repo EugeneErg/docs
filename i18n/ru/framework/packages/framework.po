@@ -16,11 +16,6 @@ msgstr "eugene-erg/framework"
 msgid "A PHP framework assembled from independent libraries: explicit modules, the whole wiring checked before the first request, no facades and no global state."
 msgstr "PHP-фреймворк, собранный из независимых библиотек: явные модули, вся проводка проверяется до первого запроса, без фасадов и без глобального состояния."
 
-#. quote
-#, fuzzy
-msgid "<b>Here are the modules, the settings, the check, HTTP, the console, migrations, the storage of sync, the jobs of the background, and signing in.</b> Nothing is stable before 1.0."
-msgstr "<b>Вот модули, настройки, проверка, HTTP, консоль, миграции, хранилище синхронизации, фоновые задачи и вход в систему.</b> Ничего не стабильно до версии 1.0."
-
 #. heading
 #, fuzzy
 msgid "Built from"
@@ -395,11 +390,6 @@ msgstr "<code>serve()</code> читает запрос, отвечает на н
 #, fuzzy
 msgid "<b><code>sync()</code></b> names the classes with the attributes of <a href=\"https://github.com/EugeneErg/sync\">sync</a>. They are answered under <code>/sync/</code>, whatever module they are of."
 msgstr "<b><code>sync()</code></b> называет классы с атрибутами <a href=\"https://github.com/EugeneErg/sync\">sync</a>. Они отвечают под <code>/sync/</code>, независимо от того, к какому модулю они относятся."
-
-#. paragraph
-#, fuzzy
-msgid "<b><code>route()</code></b> is for what does not go through sync: a webhook, a file, the check of health. The last argument says who may open the address and cannot be left out; <code>new ForEveryone()</code> says aloud that all may. See <a href=\"https://github.com/EugeneErg/router\">router</a>."
-msgstr "<b><code>route()</code></b> предназначено для того, что не проходит через синхронизацию: вебхук, файл, проверка работоспособности. Последний аргумент говорит, кто может открыть адрес, и не может быть опущен; <code>new ForEveryone()</code> говорит вслух, что все могут. См. <a href=\"https://github.com/EugeneErg/router\">router</a>."
 
 #. paragraph
 #, fuzzy
@@ -975,6 +965,194 @@ msgstr "<code>Users</code> и <code>Addresses</code> привязываются 
 #, fuzzy
 msgid "Another way to sign in"
 msgstr "Другой способ входа"
+
+#. quote
+#, fuzzy
+msgid "<b>Here are the modules, the settings, the check, HTTP, the console, migrations, the storage of sync, the jobs of the background, and signing in.</b> <a href=\"#what-is-promised\">What is promised</a> may change in a minor version until 1.0."
+msgstr "<b>Вот модули, настройки, проверка, HTTP, консоль, миграции, хранилище синхронизации, фоновые задачи и вход в систему.</b> <a href=\"#what-is-promised\">Что обещано</a> может измениться в минорной версии до 1.0."
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"#health\">whether the site works</a>: the address <code>/health</code> and the command <code>health</code>"
+msgstr "<a href=\"#health\">работоспособность сайта</a>: адрес <code>/health</code> и команда <code>health</code>"
+
+#. heading
+#, fuzzy
+msgid "Rights"
+msgstr "Права"
+
+#. paragraph
+#, fuzzy
+msgid "What only some of the users may do is a <code>Right</code>, one class for sync and for the routes:"
+msgstr "То, что могут делать не все пользователи, — это <code>Right</code>, один класс для синхронизации и для маршрутов:"
+
+#. list item
+#, fuzzy
+msgid "<b>It is asked for at every request</b>, so a right taken away does not work at once."
+msgstr "<b>Оно запрашивается при каждом запросе</b>, поэтому отозванное право не перестаёт действовать сразу."
+
+#. list item
+#, fuzzy
+msgid "<b>Who has not signed in</b> gets 401 from such a route, and who has no right 403. The handler gets the <code>Session</code>, as with <code>SignedIn</code>; <code>new Having(Moderator::class, by: SignedInByCookie::class)</code> looks for it in the cookie."
+msgstr "<b>Кто не вошёл в систему</b>, получает 401 от такого маршрута, а кто не имеет права — 403. Обработчик получает <code>Session</code>, как с <code>SignedIn</code>; <code>new Having(Moderator::class, by: SignedInByCookie::class)</code> ищет его в куки."
+
+#. list item
+#, fuzzy
+msgid "<b>A read of sync is closed to a guest</b> until its method says <code>#[ForGuests]</code>: <a href=\"https://github.com/EugeneErg/sync#who-may\">who may</a>."
+msgstr "<b>Чтение синхронизации закрыто для гостя</b>, пока его метод не скажет <code>#[ForGuests]</code>: <a href=\"https://github.com/EugeneErg/sync#who-may\">кто может</a>."
+
+#. list item
+#, fuzzy
+msgid "<b><a href=\"#the-check\">The check</a> tells</b> a right that cannot be made, and one of another module that is not shared."
+msgstr "<b><a href=\"#the-check\">Проверка</a> сообщает</b> о праве, которое невозможно создать, и о праве из другого модуля, которое не разделяется."
+
+#. list item
+#, fuzzy
+msgid "<b>Whether a record is his is not a right</b>: take his records only, by the query."
+msgstr "<b>Принадлежность записи не является правом</b>: берите только его записи через запрос."
+
+#. paragraph
+#, fuzzy
+msgid "There is no table of roles: where they are kept is up to you."
+msgstr "Нет таблицы ролей: где они хранятся — решать вам."
+
+#. paragraph
+#, fuzzy
+msgid "<b><code>route()</code></b> is for what does not go through sync: a webhook, a file, a page. The last argument says who may open the address and cannot be left out; <code>new ForEveryone()</code> says aloud that all may. See <a href=\"https://github.com/EugeneErg/router\">router</a>."
+msgstr "<b><code>route()</code></b> предназначено для того, что не проходит через синхронизацию: вебхук, файл, страница. Последний аргумент указывает, кто может открыть адрес, и не может быть опущен; <code>new ForEveryone()</code> явно говорит, что все могут. См. <a href=\"https://github.com/EugeneErg/router\">router</a>."
+
+#. heading
+#, fuzzy
+msgid "The number of a request"
+msgstr "Номер запроса"
+
+#. paragraph
+#, fuzzy
+msgid "Every answer has a header <code>X-Request-Id</code>, and every line that was told to the log meanwhile has the same number:"
+msgstr "У каждого ответа есть заголовок <code>X-Request-Id</code>, а у каждой строки, записанной в лог в это время, тот же номер:"
+
+#. paragraph
+#, fuzzy
+msgid "Show it with an error, and a user who sends it to you has named the line. When the web server gives a number in the same header, that one is taken: <code>fastcgi_param HTTP_X_REQUEST_ID $request_id;</code> makes one number for the log of nginx too."
+msgstr "Покажите его с ошибкой, и пользователь, который прислал её вам, назовёт строку. Когда веб-сервер выдаёт номер в том же заголовке, берётся тот: <code>fastcgi_param HTTP_X_REQUEST_ID $request_id;</code> создаёт один номер для лога nginx тоже."
+
+#. paragraph
+#, fuzzy
+msgid "A logger of your own gets the number from <code>NumberedLog</code>:"
+msgstr "Свой логгер получает номер из <code>NumberedLog</code>:"
+
+#. heading
+#, fuzzy
+msgid "Slow requests"
+msgstr "Медленные запросы"
+
+#. paragraph
+#, fuzzy
+msgid "A request that took longer than a second is told to the log as a warning, one to sync with the names of what it asked for:"
+msgstr "Запрос, который занял больше секунды, записывается в лог как предупреждение, вместе с именами того, о чём он запрашивал:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new WebModule(slowAfter: 0.3)</code> says otherwise."
+msgstr "<code>new WebModule(slowAfter: 0.3)</code> говорит иначе."
+
+#. heading
+#, fuzzy
+msgid "Health"
+msgstr "Здоровье"
+
+#. paragraph
+#, fuzzy
+msgid "<code>HealthModule</code> answers the service that watches the site: <code>GET /health</code> is 200 while it works and 503 while it does not. Anybody may open it, so it says no word more. What is wrong is in the log, and here:"
+msgstr "<code>HealthModule</code> отвечает сервису, который следит за сайтом: <code>GET /health</code> возвращает 200, пока он работает, и 503, пока нет. Любой может открыть его, поэтому он не говорит ничего лишнего. Что не так, записано в логе, и здесь:"
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 then. What is asked:"
+msgstr "Тогда он завершается с кодом 1. Что запрашивается:"
+
+#. list item
+#, fuzzy
+msgid "<b>The database</b> answers, and all the migrations are done."
+msgstr "<b>База данных</b> отвечает, и все миграции выполнены."
+
+#. list item
+#, fuzzy
+msgid "<b>The jobs</b> do not wait: one that could be taken more than ten minutes ago means that <code>jobs:work</code> does not run, or cannot keep up. <code>new JobsModule(lateAfter: 60)</code> says otherwise. The jobs that this version of the code does not know do not count."
+msgstr "<b>Задачи</b> не ждут: задача, которую можно было взять более десяти минут назад, означает, что <code>jobs:work</code> не запущен или не справляется. <code>new JobsModule(lateAfter: 60)</code> говорит иначе. Задачи, которые эта версия кода не знает, не учитываются."
+
+#. list item
+#, fuzzy
+msgid "<b>The files</b> can be written, read and removed."
+msgstr "<b>Файлы</b> можно записывать, читать и удалять."
+
+#. paragraph
+#, fuzzy
+msgid "Jobs that have failed for good do not make the site ill: the console tells of them, and exits with 0."
+msgstr "Задачи, которые потерпели неудачу окончательно, не делают сайт неисправным: консоль сообщает о них и завершается с кодом 0."
+
+#. paragraph
+#, fuzzy
+msgid "<b><code>health()</code></b> names a check of your own:"
+msgstr "<b><code>health()</code></b> задаёт вашу собственную проверку:"
+
+#. paragraph
+#, fuzzy
+msgid "Name only that without which the site is of no use: a server that answers 503 may be taken out of work."
+msgstr "Называйте только то, без чего сайт бесполезен: сервер, отвечающий 503, может быть выведен из эксплуатации."
+
+#. heading
+#, fuzzy
+msgid "What is promised"
+msgstr "Обещанное"
+
+#. paragraph
+#, fuzzy
+msgid "From 1.0 only a major version changes this; until then a minor one may, and its description says so:"
+msgstr "С 1.0 только мажорная версия меняет это; до этого может минорная, и её описание об этом говорит:"
+
+#. list item
+#, fuzzy
+msgid "<b>The classes</b> without <code>@internal</code>, their public methods and the names of the parameters. PHPStan tells when you take one that is <code>@internal</code>, if you switch <code>featureToggles: internalTag: true</code> on. <code>Definition</code> is for calling only: it gets new methods in any version, so do not implement it."
+msgstr "<b>Классы</b> без <code>@internal</code>, их публичные методы и имена параметров. PHPStan сообщает, когда вы берёте тот, что помечен как <code>@internal</code>, если вы включили <code>featureToggles: internalTag: true</code>. <code>Definition</code> предназначен только для вызова: он получает новые методы в любой версии, поэтому не реализуйте его."
+
+#. list item
+#, fuzzy
+msgid "<b>The ready modules</b>: the parameters of their constructors, the contracts they share, and those that give way to a binding of yours."
+msgstr "<b>Готовые модули</b>: параметры их конструкторов, контракты, которыми они делятся, и те, что уступают место привязке вашей."
+
+#. list item
+#, fuzzy
+msgid "<b>The variables of the environment</b>, their names and meaning."
+msgstr "<b>Переменные окружения</b>, их имена и значение."
+
+#. list item
+#, fuzzy
+msgid "<b>The commands of the console</b>, their names, options and exit codes. Their words are for people and may change."
+msgstr "<b>Команды консоли</b>, их имена, опции и коды выхода. Их слова предназначены для людей и могут меняться."
+
+#. list item
+#, fuzzy
+msgid "<b>The addresses</b> and what goes through them: <code>/sync</code>, <code>/files</code>, <code>/sign-in</code>, <code>/sign-out</code>, <code>/health</code>, the errors, the header <code>X-Request-Id</code>."
+msgstr "<b>Адреса</b> и то, что через них проходит: <code>/sync</code>, <code>/files</code>, <code>/sign-in</code>, <code>/sign-out</code>, <code>/health</code>, ошибки, заголовок <code>X-Request-Id</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>The data</b>: a new version brings a migration for the tables it changes, and understands what the old one has written. The columns themselves are not promised: do not read these tables, ask the services."
+msgstr "<b>Данные</b>: новая версия приносит миграцию для таблиц, которые она меняет, и понимает, что записала старая. Сами столбцы не обещаны: не читайте эти таблицы, обращайтесь к сервисам."
+
+#. paragraph
+#, fuzzy
+msgid "The texts of the log and of <code>check</code> may change in any version."
+msgstr "Тексты лога и <code>check</code> могут меняться в любой версии."
+
+#, fuzzy
+#~ msgid "<b>Here are the modules, the settings, the check, HTTP, the console, migrations, the storage of sync, the jobs of the background, and signing in.</b> Nothing is stable before 1.0."
+#~ msgstr "<b>Вот модули, настройки, проверка, HTTP, консоль, миграции, хранилище синхронизации, фоновые задачи и вход в систему.</b> Ничего не стабильно до версии 1.0."
+
+#, fuzzy
+#~ msgid "<b><code>route()</code></b> is for what does not go through sync: a webhook, a file, the check of health. The last argument says who may open the address and cannot be left out; <code>new ForEveryone()</code> says aloud that all may. See <a href=\"https://github.com/EugeneErg/router\">router</a>."
+#~ msgstr "<b><code>route()</code></b> предназначено для того, что не проходит через синхронизацию: вебхук, файл, проверка работоспособности. Последний аргумент говорит, кто может открыть адрес, и не может быть опущен; <code>new ForEveryone()</code> говорит вслух, что все могут. См. <a href=\"https://github.com/EugeneErg/router\">router</a>."
 
 #, fuzzy
 #~ msgid "<b>A part of it</b>: bind that contract in a module of yours. <code>WebModule</code>, <code>SyncModule</code>, <code>JobsModule</code>, <code>SignInModule</code> and <code>UploadsModule</code> do not <code>bind()</code> but <code>offer()</code>: an offer is taken when nobody binds. So does <code>DatabaseModule</code> with the <code>RowMapper</code>. So may a module that you write for others; the settings that only an offer needs are named with it, <code>offer(Bytes::class, …, UploadSettings::class)</code>, and are not asked for when it is not taken."

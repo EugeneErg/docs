@@ -70,3 +70,43 @@ msgstr "Les noms sont trouvés tels qu'ils sont écrits, les termes dans n'impor
 #, fuzzy
 msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
 msgstr "Un glossaire modifié ne change rien de ce qui est déjà traduit. Faites traduire à nouveau les messages d'un mot :"
+
+#. heading
+#, fuzzy
+msgid "Providers"
+msgstr "Fournisseurs"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./translator\">← Readme</a>"
+msgstr "<a href=\"./translator\">← Lisez-moi</a>"
+
+#. heading
+#, fuzzy
+msgid "Writing one"
+msgstr "Écriture d'un"
+
+#. list item
+#, fuzzy
+msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key), from <code>canTranslate()</code> as well when it asks the service: the next provider is tried. When every provider throws, so does <code>getFile()</code>."
+msgstr "Un texte qu'il n'a pu traduire va dans <code>failures</code> avec la raison, ou est omis : les autres sont conservés, et seul celui-ci passe au fournisseur suivant. Ne lancez une exception que lorsque toute la requête a échoué (le service est hors service, une clé incorrecte), depuis <code>canTranslate()</code> également lorsqu'il interroge le service : le fournisseur suivant est essayé. Lorsque chaque fournisseur lève une exception, <code>getFile()</code> en fait de même."
+
+#. heading
+#, fuzzy
+msgid "Several in order"
+msgstr "Plusieurs dans l'ordre"
+
+#. paragraph
+#, fuzzy
+msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. So does everything when a provider throws, in <code>canTranslate()</code> too: a wrong key, a service that is down. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+msgstr "Si vous avez plusieurs clés API ou souhaitez une chaîne de secours, enregistrez plusieurs traducteurs. Ils sont essayés dans l'ordre parmi ceux dont <code>canTranslate()</code> retourne <code>true</code>, texte par texte : un texte qu'un fournisseur échoue, omet ou gâte (perd ou invente un argument de remplacement : le traduit <code>{count}</code> doit revenir exactement) passe au suivant, le reste est conservé. Il en va de même pour tout lorsque un fournisseur lève une exception, dans <code>canTranslate()</code> également : une clé incorrecte, un service hors service. Si chaque fournisseur approprié échoue, <code>TranslationFailedException</code> est lancée avec la dernière défaillance comme <code>getPrevious()</code> :"
+
+#. paragraph
+#, fuzzy
+msgid "The next provider hides the failure of the one before it. Give the translator a PSR-3 logger to learn of an expired key or a service that is down: <code>new Translator(…, logger: $logger)</code> gets a warning with the provider and the reason."
+msgstr "Le fournisseur suivant masque l'échec du précédent. Donnez au traducteur un logger PSR-3 pour apprendre une clé expirée ou un service hors service : <code>new Translator(…, logger: $logger)</code> reçoit un avertissement avec le fournisseur et la raison."
+
+#. paragraph
+#, fuzzy
+msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"./translator-files#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
+msgstr "Les clés indiquent à un modèle ce qu'est un court texte là où le fichier n'explique rien (tableaux PHP, JSON) : \"Open\" sous <code>menu.open</code> est un verbe. Ce sont un indice et non pas ce sous quoi une traduction est stockée : renommer une clé conserve la traduction, et un texte sous plusieurs clés a une seule traduction, toutes données ; un <a href=\"./translator-files#contexts\">contexte</a> distingue ces textes. Une clé qui est le texte lui-même (gettext, les fichiers JSON de Laravel) n'est pas donnée, ni les clés dans <code>translateMessage()</code>, qui n'en a aucune."

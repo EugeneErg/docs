@@ -1,0 +1,197 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "Генерація рядків"
+
+#. paragraph
+#, fuzzy
+msgid "The methods of <code>Generation\\StringGenerator</code>, each given the <code>RegularExpression</code>:"
+msgstr "Методи <code>Generation\\StringGenerator</code>, кожній з яких надано <code>RegularExpression</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Method"
+msgstr "Метод"
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "Дає"
+
+#. table cell
+#, fuzzy
+msgid "one string the whole pattern matches"
+msgstr "один рядок, який відповідає усьому шаблону"
+
+#. table cell
+#, fuzzy
+msgid "one string it does not match"
+msgstr "один рядок, який не відповідає шаблону"
+
+#. table cell
+#, fuzzy
+msgid "one string the pattern finds a match in, as <code>preg_match()</code> searches"
+msgstr "один рядок, у якому шаблон знаходить збіг, як шукає <code>preg_match()</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>$count</code> different strings, matching or not"
+msgstr "<code>$count</code> різних рядків, що відповідають або ні"
+
+#. table cell
+#, fuzzy
+msgid "the simplest matching string, the same every time: for people to read"
+msgstr "найпростіший відповідний рядок, завжди однаковий: для читання людиною"
+
+#. paragraph
+#, fuzzy
+msgid "The generator's own settings are in its constructor (see <a href=\"#settings\">settings</a>). Every string is matched against the whole pattern by PCRE before it is returned; when none is found, <code>Generation\\NoStringFoundException</code> says why."
+msgstr "Власні налаштування генератора знаходяться в його конструкторі (дивись <a href=\"#settings\">settings</a>). Кожен рядок перевіряється за допомогою PCRE на відповідність усьому шаблону перед тим, як бути поверненим; якщо жодного не знайдено, <code>Generation\\NoStringFoundException</code> пояснює чому."
+
+#. heading
+#, fuzzy
+msgid "The simplest string"
+msgstr "Найпростіший рядок"
+
+#. paragraph
+#, fuzzy
+msgid "For an example in documentation or in an error message, where a random string would change every run and read worse: the first branch, the fewest repeats, the plainest character of each class (a small letter, a capital, a digit, other printable ASCII, then a small letter beyond ASCII, the lowest), the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed. A test holds the string of each of 671 real patterns, so it does not change within 3.x. A pattern that cannot match (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>) throws <code>NoStringFoundException</code>."
+msgstr "Для прикладу в документації або повідомленні про помилку, де випадковий рядок змінюється кожен раз і читається гірше: перша гілка, найменша кількість повторів, найпростіший символ кожного класу (мала літера, велика літра, цифра, інші друковані символи ASCII, потім мала літура поза ASCII, найменший), регістр як написано. Де lookaround або backreference відхиляють такий рядок, пошук продовжується з фіксованим сидом. Тест зберігає рядок для кожного з 671 реальних шаблонів, тому він не змінюється в межах 3.x. Шаблон, який не може збігатися (<code>[^\\s\\S]</code>, <code>a(?!a)a</code>), викликає <code>NoStringFoundException</code>."
+
+#. heading
+#, fuzzy
+msgid "How a string is made"
+msgstr "Як створюється рядок"
+
+#. paragraph
+#, fuzzy
+msgid "The syntax tree of the pattern is walked with random choices: a branch of an alternation, a repeat count, a character from those a class allows. On the way:"
+msgstr "Дерево синтаксису шаблону обходить з випадковими виборами: гілка альтернативи, кількість повторів, символ з тих, що дозволяє клас. У процесі:"
+
+#. list item
+#, fuzzy
+msgid "<b>backreferences</b> repeat what their group made, <b>subroutine calls</b> and <b>recursion</b> make the group again, and a call like <code>(?1(2))</code> keeps the groups it returns;"
+msgstr "<b>backreferences</b> повторюють те, що створила їх група, <b>виклики підпрограм</b> та <b>рекурсія</b> створюють групу знову, а виклик на кшталт <code>(?1(2))</code> зберігає групи, які він повертає;"
+
+#. list item
+#, fuzzy
+msgid "<b>conditionals</b> follow their condition — a group set or not, recursion, the PCRE version;"
+msgstr "<b>умовні конструкції</b> дотримуються своєї умови — група встановлена чи ні, рекурсія, версія PCRE;"
+
+#. list item
+#, fuzzy
+msgid "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a part that breaks one is made again; a positive lookbehind may write its text over what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> is met at once;"
+msgstr "<b>lookarounds</b>, <code>\\b</code>, <code>^</code> та <code>$</code> перевіряються на своєму місці, і частина, що порушує один з них, створюється знову; позитивний lookbehind може записати свій текст поверх того, що було раніше, тому <code>(?&gt;.*)(?&lt;=abcd)</code> зустрічається одразу;"
+
+#. list item
+#, fuzzy
+msgid "a branch with an end anchor that more text must follow is not taken: <code>(?:\\d+(?:\\s|$)){30}\\w+</code> never picks <code>$</code> too early;"
+msgstr "гілка з кінцевою якоринкою, за якою має слідувати ще текст, не вибирається: <code>(?:\\d+(?:\\s|$)){30}\\w+</code> ніколи не обирає <code>$</code> занадто рано;"
+
+#. list item
+#, fuzzy
+msgid "<b><code>(*ACCEPT)</code></b> ends the call or the match, <b><code>(*FAIL)</code></b> abandons the attempt; <b>scan substrings</b> <code>(*scs:…)</code> make their group fit."
+msgstr "<b><code>(*ACCEPT)</code></b> завершує виклик або збіг, <b><code>(*FAIL)</code></b> відмовляється від спроби; <b>сканування підрядків</b> <code>(*scs:…)</code> роблять свою групу підходящою."
+
+#. paragraph
+#, fuzzy
+msgid "Characters come from printable ASCII first, then from the rest of Latin-1 or, with the <code>u</code> modifier, Unicode, when a class (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) allows nothing simpler:"
+msgstr "Символи беруться спочатку з друкованого ASCII, потім з решти Latin-1 або, з модифікатором <code>u</code>, Unicode, коли клас (<code>\\p{Cyrillic}</code>, <code>[^\\x00-\\x7f]</code>) не дозволяє нічого простішого:"
+
+#. heading
+#, fuzzy
+msgid "Lengths"
+msgstr "Довжини"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points with the <code>u</code> modifier, bytes without. The generator does not make strings and throw away the wrong ones: it picks a length between the bounds, then branches and repeat counts so that the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups."
+msgstr "Довжини вимірюються в символах: кодових точках з модифікатором <code>u</code>, байтах без нього. Генератор не створює рядки і не викидає неправильні: він обирає довжину між межами, потім гілки та кількість повторів так, щоб частини додавалися до неї. Виклики підпрограм та backreferences рахуються за довжинами своїх груп."
+
+#. paragraph
+#, fuzzy
+msgid "A length the pattern cannot have is refused before any attempt:"
+msgstr "Довжину, яку шаблон не може мати, відхиляють ще до будь-якої спроби:"
+
+#. paragraph
+#, fuzzy
+msgid "When the lengths are only known roughly — <code>(?:ab)+</code> cannot have 3 characters, but its bounds are 2 to unlimited — the generator tries <code>attempts</code> times and then says it found nothing."
+msgstr "Коли довжини відомі лише наближено — <code>(?:ab)+</code> не може мати 3 символи, але її межі 2 до необмеженості — генератор спробує <code>attempts</code> разів і потім скаже, що нічого не знайшов."
+
+#. heading
+#, fuzzy
+msgid "Near misses"
+msgstr "Близькі промахи"
+
+#. paragraph
+#, fuzzy
+msgid "Three times in four, a non-matching string is a matching one with one change — sometimes two or three: a character taken out, put in, replaced, or two swapped. The characters put in come from the pattern itself and from printable ASCII, so <code>\\d</code> gets a letter and <code>-</code> goes missing. The rest are random strings. Without the <code>u</code> modifier no byte beyond ASCII is made up, so the strings stay valid UTF-8."
+msgstr "Тричі з чотирьох, рядок, що не збігається, — це рядок, що збігається, з однією зміною — іноді двома або трьома: символ вилучений, доданий, замінений, або два поміняні місцями. Символи, що додаються, беруться з самого шаблону та з друкованого ASCII, тому <code>\\d</code> отримує літеру, а <code>-</code> пропадає. Решта — випадкові рядки. Без модифікатора <code>u</code> жоден байт поза ASCII не створюється, тому рядки залишаються дійсними UTF-8."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern that matches every string, such as <code>/.*/s</code>, has no non-matching string: the generator throws after <code>attempts</code> tries."
+msgstr "Шаблон, що відповідає будь-якому рядку, на кшталт <code>/.*/s</code>, не має неповідомого рядка: генератор викликає виняток після <code>attempts</code> спроб."
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "Шаблони для пошуку"
+
+#. paragraph
+#, fuzzy
+msgid "Some patterns are written for <code>preg_match()</code> to find something inside a text, and no string matches them as a whole: <code>(And|Or)(?=[A-Z])</code> wants a capital letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in — a leading lookbehind and a trailing lookahead become text around the match:"
+msgstr "Деякі шаблони написані для <code>preg_match()</code>, щоб знайти щось всередині тексту, і жоден рядок не відповідає їм цілком: <code>(And|Or)(?=[A-Z])</code> хоче велику літеру після збігу. <code>generateContaining()</code> створює рядок, у якому шаблон знаходить збіг — попередній lookbehind та наступний lookahead стають текстом навколо збігу:"
+
+#. paragraph
+#, fuzzy
+msgid "Every string is checked with <code>preg_match()</code> before it is returned. The lengths count the whole string, the context included."
+msgstr "Кожен рядок перевіряється за допомогою <code>preg_match()</code> перед поверненням. Довжини рахуються для всього рядка, з урахуванням контексту."
+
+#. heading
+#, fuzzy
+msgid "Many different strings"
+msgstr "Багато різних рядків"
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> stops when <code>attempts</code> strings in a row repeat ones it already has, and says how many it found."
+msgstr "<code>generateMany()</code> зупиняється, коли <code>attempts</code> рядків підряд повторюють ті, що вже є, і каже, скільки знайшло."
+
+#. heading
+#, fuzzy
+msgid "Settings"
+msgstr "Налаштування"
+
+#. paragraph
+#, fuzzy
+msgid "A length you ask for overrides <code>maxRepetition</code>: <code>generate(minLength: 200)</code> on <code>\\d+</code> makes 200 digits."
+msgstr "Довжина, яку ви просите, перевизначає <code>maxRepetition</code>: <code>generate(minLength: 200)</code> на <code>\\d+</code> робить 200 цифр."
+
+#. heading
+#, fuzzy
+msgid "Faker"
+msgstr "Faker"
+
+#. paragraph
+#, fuzzy
+msgid "The strings follow <code>$faker-&gt;seed()</code>, so seeded factories and tests stay repeatable. Unlike Faker's own <code>regexify()</code>, which covers classes and quantifiers, the provider takes any PCRE2 pattern."
+msgstr "Рядки дотримуються <code>$faker-&gt;seed()</code>, тому засеяні фабрики та тести залишаються повторюваними. На відміну від власного <code>regexify()</code> Faker, який охоплює класи та квантори, провайдер приймає будь-який шаблон PCRE2."
+
+#. heading
+#, fuzzy
+msgid "How well it works"
+msgstr "Наскільки добре це працює"
+
+#. paragraph
+#, fuzzy
+msgid "On the PCRE2 test suite — every pattern that some subject of the suite matches as a whole, 1 378 of them — the generator finds a string for all of them, with each of the three seeds tried. With a length picked among those a pattern was seen to make, it hits the length in 677 cases of 678. The <a href=\"/regex/comparison\">comparison</a> runs the same patterns through other generators."
+msgstr "На наборі тестів PCRE2 — кожен шаблон, який якийсь предмет набору відповідає цілком, 1 378 з них — генератор знаходить рядок для всіх них, з кожним із трьох зерен, що спробували. З довжиною, обраною серед тих, що шаблон бачили створювати, він влучає в довжину в 677 випадках з 678. <a href=\"/regex/comparison\">порівняння</a> запускає ті самі шаблони через інші генератори."

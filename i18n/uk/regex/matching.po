@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "Пошук та заміна"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpression</code> wraps <code>preg_*</code> with two differences: results are objects, and every error is an exception."
+msgstr "<code>RegularExpression</code> обгортає <code>preg_*</code> з двома відмінностями: результати — це об'єкти, а кожна помилка — це виняток."
+
+#. heading
+#, fuzzy
+msgid "Making a pattern"
+msgstr "Створення шаблону"
+
+#. paragraph
+#, fuzzy
+msgid "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> and <code>closeDelimiter</code> are public read-only properties, <code>(string) $pattern</code> is the pattern as <code>preg_*</code> take it. The delimiter is escaped where the pattern has it unescaped, so <code>'a/b'</code> and <code>'a\\/b'</code> both work."
+msgstr "<code>pattern</code>, <code>modifiers</code>, <code>openDelimiter</code> і <code>closeDelimiter</code> — публічні властивості лише для читання, <code>(string) $pattern</code> — це шаблон, як його сприймають <code>preg_*</code>. Розділювач екранується там, де у шаблоні він не екранований, тому <code>'a/b'</code> і <code>'a\\/b'</code> обидва працюють."
+
+#. heading
+#, fuzzy
+msgid "Values in a pattern"
+msgstr "Значення в шаблоні"
+
+#. paragraph
+#, fuzzy
+msgid "Text from users or settings goes into a pattern through <code>template()</code>, never by joining strings:"
+msgstr "Текст від користувачів або з налаштувань потрапляє в шаблон через <code>template()</code>, а не шляхом об'єднання рядків:"
+
+#. paragraph
+#, fuzzy
+msgid "An empty list matches nothing (<code>(*FAIL)</code>). A placeholder with no value, or a value with no placeholder, throws. <code>\\{{</code> is a literal <code>{{</code>. Whitespace is escaped as well, so the values stay literal under the <code>x</code> modifier — <code>RegularExpression::quote()</code> does the same for one text, and <code>literal()</code> uses it."
+msgstr "Порожній список нічого не знаходить (<code>(*FAIL)</code>). Плейсхолдер без значення або значення без плейсхолдера викликає виняток. <code>\\{{</code> — це буквальний <code>{{</code>. Пробіли також екрануються, тому значення залишаються буквальними під модифікатором <code>x</code> — <code>RegularExpression::quote()</code> робить те саме для одного тексту, а <code>literal()</code> використовує її."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "Шаблон із шаблонів"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Joined as strings, patterns break without a word: <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over the rest or is lost, two <code>(?&lt;h&gt;…)</code> do not compile. Here each part keeps its meaning:"
+msgstr "<code>RegularExpression</code>, переданий у <code>template()</code>, потрапляє як частина шаблону, а не як текст. Об'єднані як рядки, шаблони ламаються без попередження: <code>\\1</code> другого вказує на групу першого, <code>i</code> розповсюджується на решту або втрачається, два <code>(?&lt;h&gt;…)</code> не компілюються. Тут кожна частина зберігає своє значення:"
+
+#. list item
+#, fuzzy
+msgid "<b>Groups.</b> Numbers move to where the groups now stand, in the parts and in the template after them, and the syntax tree does it, not a regex over the text: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. A number in the template is a group of the template; a group of a part is referred to by its name."
+msgstr "<b>Групи.</b> Номери переміщуються туди, де тепер знаходяться групи, у частинах та в шаблоні після них, і це робить дерево синтаксису, а не регулярний вираз над текстом: <code>\\1</code>, <code>(?1)</code>, <code>(?(1)…)</code>, <code>(?(R1)…)</code>. Номер у шаблоні — це група шаблону; посилання на групу частини здійснюється за її ім'ям."
+
+#. list item
+#, fuzzy
+msgid "<b>Options.</b> A part's <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> hold inside it only, and the template's do not reach in. A part is grouped where it needs to be — for options, a quantifier (<code>{{part}}+</code> repeats it whole), branches — and goes in bare otherwise."
+msgstr "<b>Параметри.</b> Параметри частини <code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code> діяють лише всередині неї, а параметри шаблону не проникають всередину. Частина групується там, де це необхідно — для параметрів, квантифікатора (<code>{{part}}+</code> повторює її цілком), гілок — і потрапляє без змін у інших випадках."
+
+#. list item
+#, fuzzy
+msgid "<b>What throws</b> rather than builds something else: a part in a character class, <code>\\Q…\\E</code> or <code>(?|…)</code>; a part calling the whole pattern with <code>(?R)</code> or with start options such as <code>(*UTF)</code>; a part and a template that disagree on <code>u</code>, <code>D</code> or <code>A</code>; a group name given twice, unless the template has <code>J</code>."
+msgstr "<b>Що викликає виняток</b> замість створення чогось іншого: частина в класі символів, <code>\\Q…\\E</code> або <code>(?|…)</code>; частина, що викликає весь шаблон за допомогою <code>(?R)</code> або з початковими параметрами, такими як <code>(*UTF)</code>; частина і шаблон, що не узгоджуються за <code>u</code>, <code>D</code> або <code>A</code>; ім'я групи, дане двічі, якщо шаблон не має <code>J</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Anchors</b> stay as written: <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code>, and the linter points out one that can no longer match where it stands."
+msgstr "<b>Якорі</b> залишаються як написано: <code>/^\\d{4}$/</code> зберігає свої <code>^</code> і <code>$</code>, а лінтер вказує на той, що більше не може збігатися на своєму місці."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text, and PHPStan and Psalm know the groups of a template made of constants."
+msgstr "Список може поєднувати частини і текст, а PHPStan і Psalm знають групи шаблону, зробленого з констант."
+
+#. heading
+#, fuzzy
+msgid "Matching"
+msgstr "Співпадіння"
+
+#. paragraph
+#, fuzzy
+msgid "A group that took no part in the match is missing, not <code>''</code>: <code>(a)?b</code> on <code>\"b\"</code> has no group 1, while <code>(a*)b</code> has group 1 equal to <code>''</code>."
+msgstr "Група, що не брала участь у збігу, відсутня, а не <code>''</code>: <code>(a)?b</code> на <code>\"b\"</code> не має групи 1, тоді як <code>(a*)b</code> має групу 1, рівну <code>''</code>."
+
+#. heading
+#, fuzzy
+msgid "Replacing"
+msgstr "Заміна"
+
+#. paragraph
+#, fuzzy
+msgid "One method for strings and arrays (keys kept), with a replacement string — <code>$1</code>, <code>${name}</code> — or a callback that gets a <code>MatchResult</code> with offsets. The return type follows the subject."
+msgstr "Один метод для рядків і масивів (ключі зберігаються), з рядком заміни — <code>$1</code>, <code>${name}</code> — або функцією зворотного виклику, яка отримує <code>MatchResult</code> зі зміщеннями. Тип повернення залежить від об'єкта пошуку."
+
+#. heading
+#, fuzzy
+msgid "Filtering and splitting"
+msgstr "Фільтрація та розділення"
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Помилки"
+
+#. paragraph
+#, fuzzy
+msgid "<code>preg_*</code> reports a failure — the backtrack or recursion limit, broken UTF-8 in a <code>u</code> pattern — by returning <code>false</code> or <code>null</code>, which code easily reads as \"no match\". Here every method throws <code>RegularExpressionException</code> with PCRE's message and error code:"
+msgstr "<code>preg_*</code> повідомляє про помилку — ліміт відстеження або рекурсії, пошкоджений UTF-8 у шаблоні <code>u</code> — поверненням <code>false</code> або <code>null</code>, що легко сприймається як \"немає збігу\". Тут кожен метод викликає виняток <code>RegularExpressionException</code> з повідомленням та кодом помилки PCRE:"
+
+#. heading
+#, fuzzy
+msgid "Several patterns"
+msgstr "Декілька шаблонів"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies patterns one after another, each to what the ones before it made, as <code>preg_replace()</code> does with an array of patterns:"
+msgstr "<code>RegularExpressions</code> застосовує шаблони один за одним, кожен до того, що створили попередні, як <code>preg_replace()</code> робить з масивом шаблонів:"
+
+#. paragraph
+#, fuzzy
+msgid "Replacements may be strings and callbacks mixed, one for each pattern."
+msgstr "Заміни можуть бути рядками та функціями зворотного виклику, по одній для кожного шаблону."

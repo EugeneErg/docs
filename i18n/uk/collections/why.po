@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Why typed collections"
+msgstr "Чому типові колекції"
+
+#. paragraph
+#, fuzzy
+msgid "A PHP array says nothing about what is in it. <code>array $users</code> may hold users, ids, <code>null</code>, or a user and an order, and every function that receives it either trusts the caller or checks again. PHPDoc (<code>list&lt;User&gt;</code>) helps static analysis, but nothing stops a wrong value at runtime, and nothing carries the rules of the domain: that an order has at least one line, that a cart has one line per product, that a transaction balances."
+msgstr "PHP-масив нічого не говорить про те, що в ньому знаходиться. <code>array $users</code> може містити користувачів, ідентифікатори, <code>null</code> або користувача і замовлення одночасно, і кожна функція, яка його отримує, або довіряє викликачеві, або перевіряє знову. PHPDoc (<code>list&lt;User&gt;</code>) допомагає статичному аналізу, але нічого не заважає неправильному значенню під час виконання, і нічого не переносить правила домену: що замовлення має принаймні один рядок, що в кошику один рядок на продукт, що транзакція збалансована."
+
+#. paragraph
+#, fuzzy
+msgid "A collection class fixes both:"
+msgstr "Клас колекції виправляє обидва аспекти:"
+
+#. list item
+#, fuzzy
+msgid "<b>The type is checked when data enters.</b> <code>Users::of($order)</code> throws <code>InvalidElementType: Users[0] expects User, got Order.</code> The rest of the code never checks again."
+msgstr "<b>Тип перевіряється при введенні даних.</b> <code>Users::of($order)</code> викликає <code>InvalidElementType: Users[0] expects User, got Order.</code> Решта коду більше не перевіряє це."
+
+#. list item
+#, fuzzy
+msgid "<b>PHPStan knows it too.</b> <code>Users::of($order)</code> is an error before you run anything; <code>$users-&gt;first()</code> is a <code>User</code>; <code>$users-&gt;filter(...)</code> is still <code>Users</code>."
+msgstr "<b>PHPStan знає це також.</b> <code>Users::of($order)</code> є помилкою ще до запуску коду; <code>$users-&gt;first()</code> є <code>User</code>; <code>$users-&gt;filter(...)</code> залишається <code>Users</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>The domain rules live with the data.</b> An invariant in <code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>remove()</code> and <code>slice()</code>, so no operation can produce a broken collection."
+msgstr "<b>Правила домену живуть разом із даними.</b> Інваріант у <code>assertInvariants()</code> виконується для кожного нового екземпляра, включаючи результати <code>filter()</code>, <code>remove()</code> та <code>slice()</code>, тому жодна операція не може створити пошкоджену колекцію."
+
+#. list item
+#, fuzzy
+msgid "<b>Nothing changes behind your back.</b> A collection passed to another function or stored in an object stays as it was. Every operation returns a new one."
+msgstr "<b>Нічого не змінюється за вашими спинами.</b> Колекція, передана іншій функції або збережена в об'єкті, залишається такою ж. Кожна операція повертає нову."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Коли не слід його використовувати"
+
+#. list item
+#, fuzzy
+msgid "<b>Hot loops over millions of scalars.</b> A collection is an object around an array; for raw number crunching, an array is faster. The numbers are in <a href=\"./performance\">Performance</a>."
+msgstr "<b>Гарячі цикли над мільйонами скалярів.</b> Колекція — це об'єкт навколо масиву; для швидких обчислень з числами масив швидший. Числа наведено в <a href=\"./performance\">Performance</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>Data you only pass through.</b> A decoded JSON payload that goes straight into a template does not need a type."
+msgstr "<b>Дані, які ви лише передаєте далі.</b> Декодований навантаження JSON, яке відразу потрапляє в шаблон, не потребує типу."
+
+#. list item
+#, fuzzy
+msgid "<b>You need mutation.</b> These collections are immutable by design; there is no mutable variant."
+msgstr "<b>Вам потрібна мутація.</b> Ці колекції незмінні за дизайном; немає змінюваного варіанту."
+
+#. paragraph
+#, fuzzy
+msgid "How it compares with ramsey/collection, loophp/collection, noctud/collection and eboreum/collections: <a href=\"/collections/comparison\">Comparison</a>."
+msgstr "Як це порівнюється з ramsey/collection, loophp/collection, noctud/collection та eboreum/collections: <a href=\"/collections/comparison\">Comparison</a>."

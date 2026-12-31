@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "Таблиці"
+
+#. paragraph
+#, fuzzy
+msgid "A table is an object. Its columns are written once, and the description serves three times: it types the values of a query, it makes <code>CREATE TABLE</code>, and it tells the compiler what it may rely on, a key or a column without NULL."
+msgstr "Таблиця — це об'єкт. Її стовпці описуються один раз, а опис працює тричі: типізує значення запиту, формує <code>CREATE TABLE</code> і каже компілятору, на що він може покладатися, на ключ або стовпець без NULL."
+
+#. paragraph
+#, fuzzy
+msgid "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$users = new Table('users', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'       =&gt; Column::varchar(100), 'email'      =&gt; Column::varchar(255)-&gt;unique(), 'active'     =&gt; Column::boolean()-&gt;default(true), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+msgstr "$products = new Table('products', columns: [ 'id'       =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'name'     =&gt; Column::varchar(100), 'category' =&gt; Column::varchar(50), 'price'    =&gt; Column::decimal(10, 2), 'stock'    =&gt; Column::integer()-&gt;default(0), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+msgstr "$orders = new Table('orders', columns: [ 'id'         =&gt; Column::integer()-&gt;identity()-&gt;primaryKey(), 'user_id'    =&gt; Column::integer()-&gt;references($users-&gt;id), 'status'     =&gt; Column::varchar(20)-&gt;default('new'), 'total'      =&gt; Column::decimal(10, 2), 'note'       =&gt; Column::text()-&gt;nullable(), 'created_at' =&gt; Column::timestamp()-&gt;default(Sql::now()), ]);"
+
+#. paragraph
+#, fuzzy
+msgid "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+msgstr "$items = new Table('order_items', columns: [ 'order_id'   =&gt; Column::integer()-&gt;references($orders-&gt;id), 'product_id' =&gt; Column::integer()-&gt;references($products-&gt;id), 'quantity'   =&gt; Column::integer(), ]); $items-&gt;primaryKey('order_id', 'product_id');"
+
+#. paragraph
+#, fuzzy
+msgid "A name with a word of PHP or another character in it is read as <code>$t-&gt;get…('group-id')</code>: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>, <code>getTime()</code>."
+msgstr "Ім'я зі словом PHP або іншим символом читається як <code>$t-&gt;get…('group-id')</code>: <code>getInteger()</code>, <code>getNumeric()</code>, <code>getString()</code>, <code>getBoolean()</code>, <code>getDateTime()</code>, <code>getTime()</code>."
+
+#. heading
+#, fuzzy
+msgid "Types"
+msgstr "Типи"
+
+#. table cell
+#, fuzzy
+msgid "Column"
+msgstr "Стовпець"
+
+#. table cell
+#, fuzzy
+msgid "In PHP"
+msgstr "У PHP"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>: a float would round it"
+msgstr "<code>string</code>: число з плаваючою точкою округлить його"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>, <code>'10:30:00'</code>; in a query a <a href=\"./functions#times-of-day\">time of day</a>"
+msgstr "<code>string</code>, <code>'10:30:00'</code>; в запиті значення <a href=\"./functions#times-of-day\">часу доби</a>"
+
+#. table cell
+#, fuzzy
+msgid "<code>string</code>; in a query a value with <a href=\"./values#json\">paths and parts</a>"
+msgstr "<code>string</code>; в запиті значення з <a href=\"./values#json\">шляхами та частинами</a>"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./values\">types of their own</a>"
+msgstr "<a href=\"./values\">власні типи</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Where one of the databases has no such type, the nearest is taken with a <code>CHECK</code>, and it means the same in a query: an address in MySQL, a <code>SET</code> in PostgreSQL. Strings tell case and accents apart in both databases, as PHP does; <code>-&gt;caseInsensitive()</code> is an option of the column."
+msgstr "Де одне з баз даних не має такого типу, береться найближчий з <code>CHECK</code>, і це означає те саме в запиті: адреса в MySQL, <code>SET</code> в PostgreSQL. Рядки розрізняють регістр та акценти в обох базах даних, як робить PHP; <code>-&gt;caseInsensitive()</code> — опція стовпця."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Columns are required by default.</b> A NULL is allowed by <code>-&gt;nullable()</code> only."
+msgstr "<b>Стовпці обов'язкові за замовчуванням.</b> NULL дозволяється лише за допомогою <code>-&gt;nullable()</code>."
+
+#. heading
+#, fuzzy
+msgid "Keys and checks"
+msgstr "Ключі та перевірки"
+
+#. paragraph
+#, fuzzy
+msgid "One of a single column stands at the column: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. One of several columns, and a <code>CHECK</code>, at the table:"
+msgstr "Один із одного стовпця стоїть на стовпці: <code>-&gt;primaryKey()</code>, <code>-&gt;unique()</code>, <code>-&gt;references($users-&gt;id, onDelete: ReferenceAction::Cascade)</code>. Один із кількох стовпців і <code>CHECK</code> — на таблиці:"
+
+#. paragraph
+#, fuzzy
+msgid "Several rows may have NULL in a unique key: it equals nothing. <code>-&gt;unique(nullsEqual: true)</code>, of a column, a table or an index, takes a second one for a duplicate, <code>NULLS NOT DISTINCT</code>; PostgreSQL from version 15."
+msgstr "Декілька рядків можуть мати NULL в унікальному ключі: він не дорівнює нічому. <code>-&gt;unique(nullsEqual: true)</code>, для стовпця, таблиці або індексу, бере другий для дублювача, <code>NULLS NOT DISTINCT</code>; PostgreSQL з версії 15."
+
+#. paragraph
+#, fuzzy
+msgid "How the tables are created, changed and read from a database: <a href=\"./schema\">The schema</a>."
+msgstr "Як таблиці створюються, змінюються та зчитуються з бази даних: <a href=\"./schema\">Схема</a>."
+
+#. heading
+#, fuzzy
+msgid "A computed column"
+msgstr "Обчислюваний стовпець"
+
+#. paragraph
+#, fuzzy
+msgid "The database counts it of the other columns of the row:"
+msgstr "База даних рахує його з інших стовпців рядка:"
+
+#. paragraph
+#, fuzzy
+msgid "Writing into it is an error of PHP."
+msgstr "Запис у нього — помилка PHP."
+
+#. heading
+#, fuzzy
+msgid "A table without a description"
+msgstr "Таблиця без опису"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new Table('logs')</code> is a name only. Its columns can be selected and compared; their values come typed by what the database says of the result. What needs a type asks for it at the column, in the same words:"
+msgstr "<code>new Table('logs')</code> — це лише ім'я. Її стовпці можна вибирати та порівнювати; їхні значення типізуються тим, що база даних каже про результат. Що потребує типу, просить його на стовпці, тими ж словами:"
+
+#. heading
+#, fuzzy
+msgid "The same table twice"
+msgstr "Та сама таблиця двічі"
+
+#. paragraph
+#, fuzzy
+msgid "An object stands in a query of objects once. For the second time take a copy, it is a table of its own with the same columns:"
+msgstr "Об'єкт стоїть у запиті об'єктів один раз. Для другого разу возьміть копію, це таблиця сама по собі з тими ж стовпцями:"

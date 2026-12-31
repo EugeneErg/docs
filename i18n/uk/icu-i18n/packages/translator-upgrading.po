@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Upgrading"
+msgstr "Оновлення"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./translator\">← Readme</a>"
+msgstr "<a href=\"./translator\">← Readme</a>"
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 5.x"
+msgstr "Оновлення до 5.x"
+
+#. paragraph
+#, fuzzy
+msgid "5.0 reads and writes the storage in lists, and has one way to ask a provider. Nothing changes for those who use <code>Translator</code> with ready packages: update them together. The tables stay as they are."
+msgstr "5.0 читає та записує сховище у вигляді списків і має один спосіб звернення до провайдера. Нічого не змінюється для тих, хто використовує <code>Translator</code> з готовими пакетами: оновлюйте їх разом. Таблиці залишаються без змін."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Providers.</b> <code>TranslatorInterface</code> is <code>canTranslate()</code> and <code>translate(TranslationRequest $request): TranslationResult</code> (see <a href=\"./translator-providers#writing-one\">Providers</a>):"
+msgstr "<b>Провайдери.</b> <code>TranslatorInterface</code> — це <code>canTranslate()</code> та <code>translate(TranslationRequest $request): TranslationResult</code> (див. <a href=\"./translator-providers#writing-one\">Провайдери</a>):"
+
+#. list item
+#, fuzzy
+msgid "<code>BatchTranslatorInterface</code> is gone: every request is a list of texts. <code>translateWithDetect()</code> is a request with <code>fromLocale</code> null."
+msgstr "<code>BatchTranslatorInterface</code> видалено: кожен запит — це список текстів. <code>translateWithDetect()</code> — це запит із <code>fromLocale</code> null."
+
+#. list item
+#, fuzzy
+msgid "<code>PartialBatchException</code> is gone: return the failures in <code>TranslationResult</code>."
+msgstr "<code>PartialBatchException</code> видалено: повертайте помилки у <code>TranslationResult</code>."
+
+#. list item
+#, fuzzy
+msgid "A text comes with its own context, note and keys. A request may have texts of several contexts."
+msgstr "Текст має власний контекст, примітку та ключі. Запит може містити тексти з різних контекстів."
+
+#. list item
+#, fuzzy
+msgid "<code>new Translated($pattern, $locale)</code>: the arguments changed places, and the language is optional."
+msgstr "<code>new Translated($pattern, $locale)</code>: аргументи поміняли місцями, а мова є необов'язковою."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Repositories.</b>"
+msgstr "<b>Репозиторії.</b>"
+
+#. table cell
+#, fuzzy
+msgid "Was"
+msgstr "Було"
+
+#. table cell
+#, fuzzy
+msgid "Is"
+msgstr "Стало"
+
+#. table cell
+#, fuzzy
+msgid "<code>findByPattern()</code> (any language), <code>findMany()</code>"
+msgstr "<code>findByPattern()</code> (будь-яка мова), <code>findMany()</code>"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Entities\\GroupTranslate</code> holds the <code>Translate</code> itself instead of its id."
+msgstr "<code>Entities\\GroupTranslate</code> містить сам <code>Translate</code> замість його ідентифікатора."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Behaviour.</b> The stored order of a file always follows the file. A text no provider translated is asked once in a call instead of twice."
+msgstr "<b>Поведінка.</b> Збережений порядок файлів завжди слідує за файлом. Текст, який не перекладав жоден провайдер, запитується один раз за виклик замість двох."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 4.x"
+msgstr "Оновлення до 4.x"
+
+#. paragraph
+#, fuzzy
+msgid "4.0 lets a file say more about its messages than their text."
+msgstr "4.0 дозволяє файлу надавати більше інформації про свої повідомлення, ніж лише їх текст."
+
+#. list item
+#, fuzzy
+msgid "Leaves of <code>FilePathContainer</code> are <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) instead of <code>Types</code>: formats wrap what they parse in <code>new Message($types)</code> and read <code>$message-&gt;types</code> on export."
+msgstr "Листя <code>FilePathContainer</code> — це <code>DataTransferObjects\\Message</code> (<code>types</code>, <code>context</code>, <code>note</code>) замість <code>Types</code>: формати обгортають те, що розбирають, у <code>new Message($types)</code> і читають <code>$message-&gt;types</code> при експорті."
+
+#. list item
+#, fuzzy
+msgid "<code>Path</code> has <code>note</code>, and <code>WritePathRepositoryInterface::create()</code> takes <code>?string $note</code>: add a nullable text column <code>note</code> to the table of paths."
+msgstr "<code>Path</code> має <code>note</code>, а <code>WritePathRepositoryInterface::create()</code> приймає <code>?string $note</code>: додайте nullable-стовпець <code>note</code> до таблиці шляхів."
+
+#. list item
+#, fuzzy
+msgid "A message whose file gives a context is stored under <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>. PO entries with <code>msgctxt</code> shared one translation per text before; after the upgrade they are translated apart, once."
+msgstr "Повідомлення, яке надає файл з контекстом, зберігається під <code>\"&lt;file context&gt; / &lt;message context&gt;\"</code>. Записи PO із спільним <code>msgctxt</code> раніше мали один переклад на текст; після оновлення вони перекладаються окремо, по одному разу."
+
+#. list item
+#, fuzzy
+msgid "<code>SourceMessage</code> has <code>note</code>: providers of whole messages get what the files explain (several notes of one message joined by new lines)."
+msgstr "<code>SourceMessage</code> має <code>note</code>: провайдери цілих повідомлень отримують те, що пояснюють файли (декілька приміток одного повідомлення об'єднуються через нові рядки)."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 3.x"
+msgstr "Оновлення до 3.x"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 changes how file formats work, so that a file can hold several languages (XLIFF, PO, String Catalogs) and a message syntax (Laravel, printf) is separate from the file structure."
+msgstr "3.0 змінює спосіб роботи форматів файлів, щоб файл міг містити кілька мов (XLIFF, PO, String Catalogs), а синтаксис повідомлень (Laravel, printf) був окремим від структури файлу."
+
+#. list item
+#, fuzzy
+msgid "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. A format of one language uses <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> and <code>$file-&gt;firstLocale()</code>."
+msgstr "<code>FormatterInterface</code>: <code>languages(): FileLanguages</code>, <code>parse(string $content, string $locale): TranslationFile</code>, <code>format(TranslationFile $file): string</code>. Формат однієї мови використовує <code>TranslationFile::single($locale, $tree)</code>, <code>$file-&gt;first()</code> та <code>$file-&gt;firstLocale()</code>."
+
+#. list item
+#, fuzzy
+msgid "Messages in <code>FilePathContainer</code> are always <code>Types</code>. A string leaf was taken as plain text, which made formats that returned ICU strings store <code>{0}</code> as text; now the type does not allow it. Parse messages with a <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> for ICU, <code>TextSyntax</code> for plain text)."
+msgstr "Повідомлення в <code>FilePathContainer</code> завжди є <code>Types</code>. Рядкове листя розглядалося як простий текст, що призводило до того, що формати, що повертають рядки ICU, зберігали <code>{0}</code> як текст; зараз тип цього не дозволяє. Розбирайте повідомлення за допомогою <code>MessageSyntaxInterface</code> (<code>IcuSyntax</code> для ICU, <code>TextSyntax</code> для простого тексту)."
+
+#. list item
+#, fuzzy
+msgid "<code>addFile(..., asTranslation: true)</code> is <code>importTranslations($format, $name, $content, $locale)</code>."
+msgstr "<code>addFile(..., asTranslation: true)</code> — це <code>importTranslations($format, $name, $content, $locale)</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>getFile($format, $name, ...$locales)</code>: one locale as before; formats of all languages take several."
+msgstr "<code>getFile($format, $name, ...$locales)</code>: одна мова, як раніше; формати всіх мов приймають кілька."
+
+#. list item
+#, fuzzy
+msgid "The in-memory repositories used by the tests are public in <code>EugeneErg\\IcuI18nTranslator\\Testing</code>, with <code>InMemoryTranslator</code> that wires them."
+msgstr "Ін-ме모ри репозиторії, що використовуються в тестах, публічні в <code>EugeneErg\\IcuI18nTranslator\\Testing</code>, з <code>InMemoryTranslator</code>, що їх підключає."
+
+#. list item
+#, fuzzy
+msgid "Requires <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (apostrophes as in ICU: <code>Don't</code> is plain text)."
+msgstr "Потребує <code>eugene-erg/icu-message-format-parser</code> ^2.0.2 (апострофи, як у ICU: <code>Don't</code> — це простий текст)."

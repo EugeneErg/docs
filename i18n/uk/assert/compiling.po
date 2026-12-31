@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Compiling"
+msgstr "Компіляція"
+
+#. paragraph
+#, fuzzy
+msgid "A rule that runs many times can be compiled: its check is written once as plain PHP code that reads the data directly, with no objects per rule."
+msgstr "Правило, яке виконується багато разів, можна скомпілювати: його перевірка пишеться один раз як звичайний код PHP, який читає дані безпосередньо, без об'єктів на кожне правило."
+
+#. heading
+#, fuzzy
+msgid "How it works"
+msgstr "Як це працює"
+
+#. paragraph
+#, fuzzy
+msgid "The compiled code only answers one question: do the data pass? For the rule above it looks like this:"
+msgstr "Скомпільований код відповідає лише на одне питання: чи проходять дані? Для правила вище це виглядає так:"
+
+#. paragraph
+#, fuzzy
+msgid "When the answer is no, the rule itself is asked for the violations. So messages, paths, translations and <code>anyOf</code> alternatives are always those of the rule: there is no second implementation to drift apart. Invalid data take as long as without compiling; the code stops at the first failure."
+msgstr "Коли відповідь — ні, саме правило запитується про порушення. Отже, повідомлення, шляхи, переклади та альтернативи <code>anyOf</code> завжди належать правилу: немає другої реалізації, яка б розбіглась. Недійсні дані займають стільки ж часу, що й без компіляції; код зупиняється на першому ж помилці."
+
+#. heading
+#, fuzzy
+msgid "What becomes code"
+msgstr "Що стає кодом"
+
+#. paragraph
+#, fuzzy
+msgid "Types, comparisons and <code>between</code>, strict <code>equal</code> and <code>in</code>, <code>empty</code>, <code>exists</code>, patterns, formats, <code>length()</code>, <code>byteLength()</code> and <code>count()</code>, callbacks (called as they are), chains with <code>optional()</code> and <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> and <code>some</code>, references up the data with <code>parent()</code>."
+msgstr "Типи, порівняння та <code>between</code>, суворе <code>equal</code> та <code>in</code>, <code>empty</code>, <code>exists</code>, шаблони, формати, <code>length()</code>, <code>byteLength()</code> та <code>count()</code>, зворотні виклики (викликаються як є), ланцюжки з <code>optional()</code> та <code>nullable()</code>, <code>all</code>, <code>any</code>, <code>not</code>, <code>when</code>, <code>each</code> та <code>some</code>, посилання вище по даним за допомогою <code>parent()</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Everything else still works: a rule or an expression class of your own, loose comparisons, <code>keys()</code> and <code>eachKey()</code> are called from the code as objects, in the node of the data they stand in."
+msgstr "Все інше все ще працює: власне правило або клас виразу, нестрогі порівняння, <code>keys()</code> та <code>eachKey()</code> викликаються з коду як об'єкти, в вузлі даних, де вони знаходяться."
+
+#. paragraph
+#, fuzzy
+msgid "The code is pruned as it is written: a check already made on the same path is not made again (<code>isString()-&gt;length()</code> checks the type once), and a length, a count or a proven int needs no guard before a comparison. Data that pass make no object at all: the node of the data is made only when a rule of your own asks for it."
+msgstr "Код обрізується під час запису: перевірка, вже зроблена на тому ж шляху, не повторюється (<code>isString()-&gt;length()</code> перевіряє тип один раз), а довжина, кількість або доведений int не потребують захисту перед порівнянням. Дані, що проходять, не створюють жодного об'єкта: вузол даних створюється лише тоді, коли ваше власне правило просить про нього."
+
+#. heading
+#, fuzzy
+msgid "A plain function"
+msgstr "Звичайна функція"
+
+#. paragraph
+#, fuzzy
+msgid "For a hot path, the check alone, with no method call around it:"
+msgstr "Для швидкого шляху, лише перевірка, без виклику методу навколо неї:"
+
+#. paragraph
+#, fuzzy
+msgid "A string of 1 to 64 characters takes about 75 ns this way, against 25–40 ns for the same <code>if</code> written by hand."
+msgstr "Рядок від 1 до 64 символів займає близько 75 нс таким чином, проти 25–40 нс для того ж <code>if</code>, написаного вручну."
+
+#. heading
+#, fuzzy
+msgid "When to compile"
+msgstr "Коли компілювати"
+
+#. list item
+#, fuzzy
+msgid "<b>The rule is reused</b>: a request body checked on every call, a list of records. Compiling takes longer than one check, so build the compiled rule once and keep it, as you keep the rule."
+msgstr "<b>Правило використовується повторно</b>: тіло запиту перевіряється при кожному виклику, список записів. Компіляція займає більше часу, ніж одна перевірка, тому створюйте скомпільоване правило один раз і зберігайте його, як і саме правило."
+
+#. list item
+#, fuzzy
+msgid "<b>Most data are valid</b>: that is where the time goes. On invalid data compiling changes nothing."
+msgstr "<b>Більшість даних дійсні</b>: саме туди йде час. На недійсних даних компіляція нічого не змінює."
+
+#. paragraph
+#, fuzzy
+msgid "A long list needs no call. <code>each()</code> compiles the rule of its elements in the process after 40 checks, about what compiling costs, and a <a href=\"./classes\">class with attributes</a> is compiled the same way, in <code>Assert::attributes()</code> and <code>Assert::hydrate()</code>. A request with a few rows compiles nothing; a list of 1 000 rows is checked about 6× faster and becomes objects about 4× faster. There is nothing to set up, no files to write and none to clear. A rule with a callback or a rule class of your own is never compiled by itself: your code is called once for each value."
+msgstr "Довгий список не потребує виклику. <code>each()</code> компілює правило своїх елементів у процесі після 40 перевірок, що приблизно дорівнює вартості компіляції, а <a href=\"./classes\">клас з атрибутами</a> компілюється аналогічно, в <code>Assert::attributes()</code> та <code>Assert::hydrate()</code>. Запит з кількома рядками нічого не компілює; список з 1 000 рядків перевіряється приблизно в 6 разів швидше і стає об'єктами приблизно в 4 рази швидше. Немає нічого налаштовувати, немає файлів для запису і жодного для очищення. Правило з зворотним викликом або власний клас правила ніколи не компілюється самостійно: ваш код викликається один раз для кожного значення."
+
+#. paragraph
+#, fuzzy
+msgid "A compiled rule is a rule: it can be put inside other rules, negated, and translated like any other."
+msgstr "Скомпільоване правило — це правило: його можна помістити всередину інших правил, заперечити і перекласти, як будь-яке інше."
+
+#. heading
+#, fuzzy
+msgid "Speed"
+msgstr "Швидкість"
+
+#. paragraph
+#, fuzzy
+msgid "1 000 lines of a valid order, from the <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">benchmark</a>:"
+msgstr "1 000 рядків дійсного замовлення, з <a href=\"https://github.com/EugeneErg/Assert/tree/main/benchmarks\">бенчмарку</a>:"
+
+#. table cell
+#, fuzzy
+msgid "Assert"
+msgstr "Assert"
+
+#. table cell
+#, fuzzy
+msgid "Assert, compiled"
+msgstr "Assert, скомпільований"
+
+#. table cell
+#, fuzzy
+msgid "Respect\\Validation"
+msgstr "Respect\\Validation"
+
+#. table cell
+#, fuzzy
+msgid "Laravel"
+msgstr "Laravel"
+
+#. table cell
+#, fuzzy
+msgid "2.4 ms"
+msgstr "2.4 мс"
+
+#. table cell
+#, fuzzy
+msgid "0.75 ms"
+msgstr "0.75 мс"
+
+#. table cell
+#, fuzzy
+msgid "7.1 ms"
+msgstr "7.1 мс"
+
+#. table cell
+#, fuzzy
+msgid "234 ms"
+msgstr "234 мс"

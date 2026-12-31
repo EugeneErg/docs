@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "The schema"
+msgstr "Схема"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./tables\">The description of a table</a> makes the table. DDL is statements like the others: objects or strings, compiled for both databases, run by <code>execute()</code>."
+msgstr "<a href=\"./tables\">Опис таблиці</a> створює таблицю. DDL — це вирази, як і інші: об’єкти або рядки, скомпільовані для обох баз даних та виконані за допомогою <code>execute()</code>."
+
+#. heading
+#, fuzzy
+msgid "Create"
+msgstr "Створити"
+
+#. paragraph
+#, fuzzy
+msgid "In a string <code>NULL</code> or <code>NOT NULL</code> is written at every column: SQL allows a NULL when nothing is said and the objects do not, so nothing is left to guess."
+msgstr "У рядку <code>NULL</code> або <code>NOT NULL</code> пишуть для кожного стовпця: SQL дозволяє NULL, якщо нічого не сказано, а об’єкти — ні, тому нічого не треба гадати."
+
+#. paragraph
+#, fuzzy
+msgid "<code>ifNotExists: true</code>, <code>new DropTable([$letters], ifExists: true)</code>, <code>TruncateTable</code>, <code>RenameTable($letters, 'mail')</code>, <code>CreateTableAs($table, $query)</code>, <code>CreateSchema</code>, <code>CreateDatabase</code> are there too."
+msgstr "<code>ifNotExists: true</code>, <code>new DropTable([$letters], ifExists: true)</code>, <code>TruncateTable</code>, <code>RenameTable($letters, 'mail')</code>, <code>CreateTableAs($table, $query)</code>, <code>CreateSchema</code>, <code>CreateDatabase</code> також є."
+
+#. heading
+#, fuzzy
+msgid "Indexes"
+msgstr "Індекси"
+
+#. paragraph
+#, fuzzy
+msgid "They stand with the table, by short names. In the database it is <code>&lt;table&gt;_&lt;name&gt;_idx</code>:"
+msgstr "Вони стоять з таблицею, за короткими іменами. У базі даних це <code>&lt;table&gt;_&lt;name&gt;_idx</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>-&gt;unique()</code>, <code>-&gt;fulltext()</code>, <code>-&gt;spatial()</code>, <code>-&gt;gin()</code> for what is inside arrays and JSON, <code>-&gt;include('total')</code> for columns read from the index itself (PostgreSQL), <code>-&gt;where(…)</code> for a part of the rows (PostgreSQL). An index of a table in use is built aside, without stopping those who write: <code>new CreateIndex('letters_sent', $letters, [$letters-&gt;sent_at], concurrently: true)</code>."
+msgstr "<code>-&gt;unique()</code>, <code>-&gt;fulltext()</code>, <code>-&gt;spatial()</code>, <code>-&gt;gin()</code> для того, що всередині масивів і JSON, <code>-&gt;include('total')</code> для стовпців, які читаються з самого індексу (PostgreSQL), <code>-&gt;where(…)</code> для частини рядків (PostgreSQL). Індекс таблиці в роботі будується окремо, без зупинки тих, хто пише: <code>new CreateIndex('letters_sent', $letters, [$letters-&gt;sent_at], concurrently: true)</code>."
+
+#. heading
+#, fuzzy
+msgid "Change"
+msgstr "Зміна"
+
+#. paragraph
+#, fuzzy
+msgid "Columns are said in the same form. A new one is described; for the others it is said what to do with them:"
+msgstr "Стовпці описуються в такій же формі. Новий описується; для інших каже, що з ними робити:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::varchar(100)-&gt;change()</code> makes a column exactly so, <code>Column::drop()</code> removes it."
+msgstr "<code>Column::varchar(100)-&gt;change()</code> робить стовпець саме таким, <code>Column::drop()</code> видаляє його."
+
+#. paragraph
+#, fuzzy
+msgid "When the old values do not turn into the new type by themselves, <code>using:</code> says how:"
+msgstr "Коли старі значення не перетворюються на новий тип самі, <code>using:</code> каже, як:"
+
+#. paragraph
+#, fuzzy
+msgid "One value that does not go, and nothing is changed, in either database."
+msgstr "Один варт, що не підходить, і нічого не змінюється, в будь-якій базі даних."
+
+#. paragraph
+#, fuzzy
+msgid "What one database does by one statement may take the other several. <code>$db-&gt;isAtomic($statement)</code> tells beforehand whether nothing of it is left if one of them fails."
+msgstr "Те, що одна база робить одним виразом, інша може робити кількома. <code>$db-&gt;isAtomic($statement)</code> повідомляє заздалегідь, чи залишиться щось від нього, якщо один з них не вдасться."
+
+#. heading
+#, fuzzy
+msgid "Rules and comments"
+msgstr "Правила та коментарі"
+
+#. paragraph
+#, fuzzy
+msgid "A room is not given twice for the same day, however many ask for it at once. PostgreSQL has a constraint for it, and needs an extension that comes with it, once for a database: <code>CREATE EXTENSION btree_gist</code>. In MySQL triggers do the same."
+msgstr "Місце не дається двічі для одного дня, скільки б ні просили його одночасно. PostgreSQL має обмеження для цього і потребує розширення, що йде разом з ним, один раз для бази даних: <code>CREATE EXTENSION btree_gist</code>. У MySQL тригери роблять те саме."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::integer()-&gt;references($users-&gt;id)-&gt;deferrable()</code> puts the check off to the end of the transaction, for rows that refer to one another. PostgreSQL's."
+msgstr "<code>Column::integer()-&gt;references($users-&gt;id)-&gt;deferrable()</code> відкладає перевірку до кінця транзакції, для рядків, що посилаються один на одного. PostgreSQL."
+
+#. heading
+#, fuzzy
+msgid "Numbers from a sequence"
+msgstr "Числа з послідовності"
+
+#. paragraph
+#, fuzzy
+msgid "One count for several tables, or for numbers of documents:"
+msgstr "Один рахунок для кількох таблиць, або для номерів документів:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::integer()-&gt;default($numbers-&gt;next())</code> gives it to each new row. MySQL has no sequences: a table and a function are made there, and they do the same."
+msgstr "<code>Column::integer()-&gt;default($numbers-&gt;next())</code> дає його кожному новому рядку. У MySQL немає послідовностей: там створюють таблицю та функцію, і вони роблять те саме."
+
+#. heading
+#, fuzzy
+msgid "Partitions"
+msgstr "Секції"
+
+#. paragraph
+#, fuzzy
+msgid "A big table lies in parts. A query by the column of the parts reads only those it needs, and a year goes at once, without a long <code>DELETE</code>:"
+msgstr "Велика таблиця лежить частинами. Запит за стовпцем частин читає лише ті, що потрібні, і рік йде одразу, без довгого <code>DELETE</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>partitionByList('country', ['cis' =&gt; ['ru', 'by']])</code> and <code>partitionByHash('id', 4)</code> are there too. Each key of such a table includes the column of the parts. In MySQL it has no foreign keys, and a part is added after the last one only."
+msgstr "<code>partitionByList('country', ['cis' =&gt; ['ru', 'by']])</code> і <code>partitionByHash('id', 4)</code> також є. Кожен ключ такої таблиці включає стовпець частин. У MySQL немає зовнішніх ключів, і частину додають лише після останньої."
+
+#. heading
+#, fuzzy
+msgid "Temporary tables"
+msgstr "Тимчасові таблиці"
+
+#. paragraph
+#, fuzzy
+msgid "<code>new CreateTable($table, temporary: true)</code> is seen by its connection alone and goes with it; <code>onCommit: OnCommit::Drop</code> takes it away at the end of the transaction (PostgreSQL)."
+msgstr "<code>new CreateTable($table, temporary: true)</code> бачить лише своє з’єднання і йде з ним; <code>onCommit: OnCommit::Drop</code> видаляє її в кінці транзакції (PostgreSQL)."
+
+#. heading
+#, fuzzy
+msgid "Read"
+msgstr "Читати"
+
+#. paragraph
+#, fuzzy
+msgid "It is the same <code>Table</code>, with types, keys and checks: queries can be built on it, and the same table created from it in either database. <code>$db-&gt;schema()-&gt;tables()</code>, <code>-&gt;indexes('letters')</code>, <code>-&gt;views()</code>, <code>-&gt;functions()</code>, <code>-&gt;procedures()</code>, <code>-&gt;sequences()</code>."
+msgstr "Це та сама <code>Table</code>, з типами, ключами та перевірками: запити можна будувати на ній, і ту саму таблицю можна створити з неї в будь-якій базі даних. <code>$db-&gt;schema()-&gt;tables()</code>, <code>-&gt;indexes('letters')</code>, <code>-&gt;views()</code>, <code>-&gt;functions()</code>, <code>-&gt;procedures()</code>, <code>-&gt;sequences()</code>."
+
+#. heading
+#, fuzzy
+msgid "Views"
+msgstr "Представлення"
+
+#. paragraph
+#, fuzzy
+msgid "A view is a source, as a table is:"
+msgstr "Представлення — це джерело, як і таблиця:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>materialized: true</code> is PostgreSQL's."
+msgstr "<code>materialized: true</code> — це PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "Migrations, which change is done and which is not, are <a href=\"https://github.com/EugeneErg/migrations\">another package</a>."
+msgstr "Міграції, які змінюють, що зроблено, а що ні, — це <a href=\"https://github.com/EugeneErg/migrations\">інший пакет</a>."
+
+#. paragraph
+#, fuzzy
+msgid "More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/ddl.md\">ddl.md</a> (in Russian)."
+msgstr "Більше: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/ddl.md\">ddl.md</a> (російською)."

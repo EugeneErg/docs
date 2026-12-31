@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "http-provider-icu-i18n-translator"
+msgstr "http-provider-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "What the HTTP translation providers of <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> share, so a fix lands in one place: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">DeepL</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">Google Cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">Azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">Amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">LibreTranslate</a>. An application takes one of them; this package comes along. It is for writing a provider of your own."
+msgstr "Ще спільне для HTTP-провайдерів перекладів <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a>, щоб виправлення вносилося в одне місце: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">DeepL</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">Google Cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">Azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">Amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">LibreTranslate</a>. Додаток використовує одного з них; цей пакет йде разом. Він призначений для написання власного провайдера."
+
+#. heading
+#, fuzzy
+msgid "The HTTP client"
+msgstr "HTTP-клієнт"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Http\\HttpJsonClient</code> sends through any <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> client and decodes the JSON answer: <code>post()</code> (JSON), <code>postRaw()</code> (a body the caller signs), <code>postForm()</code>, <code>get()</code>. A provider names it after its service, so its errors say whose they are:"
+msgstr "<code>Http\\HttpJsonClient</code> надсилає через будь-який <a href=\"https://www.php-fig.org/psr/psr-18/\">PSR-18</a> клієнт і декодує JSON-відповідь: <code>post()</code> (JSON), <code>postRaw()</code> (тіло, яке підписує викликач), <code>postForm()</code>, <code>get()</code>. Провайдер називає його по своєму сервісу, щоб помилки вказували, до кого вони належать:"
+
+#. list item
+#, fuzzy
+msgid "Temporary errors are asked again (<code>Http\\RetryPolicy</code>): 408, 429, 5xx and 529, and the throttling errors Amazon answers with 400 (by the error type). Waits double each time, the server's <code>Retry-After</code> wins, at most 30 s; <code>RetryPolicy::none()</code> turns retries off."
+msgstr "Тимчасові помилки повторюються (<code>Http\\RetryPolicy</code>): 408, 429, 5xx і 529, а також помилки обмеження частоти, з якими Amazon відповідає 400 (за типом помилки). Пауза подвоюється кожен раз, пріоритет надається <code>Retry-After</code> сервера, максимум 30 с; <code>RetryPolicy::none()</code> вимикає повторні спроби."
+
+#. list item
+#, fuzzy
+msgid "The message of an error answer is read in the shapes the services use (<code>Http\\ErrorAnswer</code>): Google and Azure <code>{\"error\": {\"message\"}}</code>, OAuth <code>{\"error\", \"error_description\"}</code>, LibreTranslate <code>{\"error\"}</code>, DeepL <code>{\"message\"}</code>, Amazon <code>{\"__type\", \"message\"}</code>. The type is kept in <code>TransportException::$errorType</code>. The start of the answer as it came is in <code>TransportException::$answer</code>: some services put the real reason beside the message."
+msgstr "Повідомлення помилки відповіді зчитується у форматах, які використовують сервіси (<code>Http\\ErrorAnswer</code>): Google і Azure <code>{\"error\": {\"message\"}}</code>, OAuth <code>{\"error\", \"error_description\"}</code>, LibreTranslate <code>{\"error\"}</code>, DeepL <code>{\"message\"}</code>, Amazon <code>{\"__type\", \"message\"}</code>. Тип зберігається в <code>TransportException::$errorType</code>. Початок відповіді, як вона надійшла, знаходиться в <code>TransportException::$answer</code>: деякі сервіси додають справжню причину поруч із повідомленням."
+
+#. list item
+#, fuzzy
+msgid "Headers never get into exceptions: keys, tokens and signatures stay out of logs."
+msgstr "Заголовки ніколи не потрапляють у винятки: ключі, токени та підписи не потрапляють у логи."
+
+#. heading
+#, fuzzy
+msgid "Placeholders"
+msgstr "Місцезнашувачі"
+
+#. paragraph
+#, fuzzy
+msgid "A text provider gets arguments (and markup tags) as variables; <code>Markup\\PlaceholderCodecInterface</code> turns them into markup the service leaves untranslated, and back:"
+msgstr "Текстовий провайдер отримує аргументи (і теги розмітки) як змінні; <code>Markup\\PlaceholderCodecInterface</code> перетворює їх у розмітку, яку сервіс залишає без перекладу, і назад:"
+
+#. table cell
+#, fuzzy
+msgid "Encodes <code>Hello, {0}!</code> as"
+msgstr "Кодує <code>Hello, {0}!</code> як"
+
+#. table cell
+#, fuzzy
+msgid "For"
+msgstr "Для"
+
+#. table cell
+#, fuzzy
+msgid "Google, Azure, Amazon, LibreTranslate (<code>translate=\"no\"</code> in HTML)"
+msgstr "Google, Azure, Amazon, LibreTranslate (<code>translate=\"no\"</code> в HTML)"
+
+#. table cell
+#, fuzzy
+msgid "DeepL (<code>tag_handling=xml</code>, <code>ignore_tags=x</code>)"
+msgstr "DeepL (<code>tag_handling=xml</code>, <code>ignore_tags=x</code>)"
+
+#. paragraph
+#, fuzzy
+msgid "The answer is read leniently: what the service did to the placeholders is checked by the translator, text by text, so one bad text of a request fails alone and goes to the next provider. The spaces around the source are kept, line breaks survive HTML, entities are decoded. <code>Markup\\Words::in($pattern)</code> tells whether a text has words at all; one of digits and punctuation is not worth a request."
+msgstr "Відповідь зчитується ліберально: те, що сервіс зробив із місцезнашувачами, перевіряє перекладач, текст за текстом, тому один поганий текст запиту виходить окремо і передається наступному провайдеру. Пробіли навколо вихідного тексту зберігаються, переноси рядків виживають у HTML, сутності декодуються. <code>Markup\\Words::in($pattern)</code> повідомляє, чи має текст хоча б одне слово; текст лише з цифр і пунктуації не варто надсилати."
+
+#. heading
+#, fuzzy
+msgid "Languages"
+msgstr "Мови"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Languages\\LocaleMatcher</code> picks the closest code a service has for an ICU locale, case aside: by script (<code>sr_Latn</code> → <code>sr-Latn</code>), by region (<code>pt_PT</code> → <code>pt-PT</code>), else the language (<code>de_AT</code> → <code>de</code>), else a fallback of the service (<code>new LocaleMatcher(['en' =&gt; 'EN-US'])</code> for DeepL). Chinese is traditional in Hant or in Taiwan, Hong Kong and Macau (<code>zh-Hant</code>, else <code>zh-TW</code>), simplified otherwise (<code>zh-Hans</code>, <code>zh-CN</code>, <code>zh</code>). <code>LocaleMatcher::locale()</code> turns a code back into a locale."
+msgstr "<code>Languages\\LocaleMatcher</code> обирає найближчий код, який має сервіс для ICU-локалі, без урахування регістру: за скриптом (<code>sr_Latn</code> → <code>sr-Latn</code>), за регіоном (<code>pt_PT</code> → <code>pt-PT</code>), інакше мовою (<code>de_AT</code> → <code>de</code>), інакше резервним кодом сервісу (<code>new LocaleMatcher(['en' =&gt; 'EN-US'])</code> для DeepL). Китайська традиційна в Hant або в Тайвані, Гонконзі і Макаю (<code>zh-Hant</code>, інакше <code>zh-TW</code>), спрощена в інших випадках (<code>zh-Hans</code>, <code>zh-CN</code>, <code>zh</code>). <code>LocaleMatcher::locale()</code> перетворює код назад у локаль."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Cache\\CachedValue</code> asks for a value (the language list) once per object, and once per TTL with a PSR-16 cache, so the processes of a web server share it."
+msgstr "<code>Cache\\CachedValue</code> запитує значення (список мов) один раз на об'єкт і один раз на TTL з PSR-16 кешем, щоб процеси веб-сервера могли ним ділитися."
+
+#. heading
+#, fuzzy
+msgid "Batches"
+msgstr "Пакетні запити"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Batch\\Chunks</code> splits texts into requests a service takes: at most so many texts and so much size, the keys kept."
+msgstr "<code>Batch\\Chunks</code> розбиває тексти на запити, які приймає сервіс: не більше стільки текстів і такого розміру, ключі зберігаються."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Batch\\Requests</code> answers a <code>TranslationRequest</code> with it, so a provider only says how to send a list of texts:"
+msgstr "<code>Batch\\Requests</code> відповідає на <code>TranslationRequest</code> ним, тому провайдер лише каже, як надіслати список текстів:"
+
+#. list item
+#, fuzzy
+msgid "Texts without words are not sent. With <code>contexts: true</code> (DeepL) texts of different contexts go in requests of their own."
+msgstr "Тексти без слів не надсилаються. З <code>contexts: true</code> (DeepL) тексти різних контекстівходять у власні запити."
+
+#. list item
+#, fuzzy
+msgid "When the service fails midway (its quota has run out), what it translated is kept and the rest goes to the next provider; when it translated nothing, its exception is thrown."
+msgstr "Коли сервіс здає на півдорозі (квота вичерпана), перекладене зберігається, а решта йде до наступного провайдера; коли він нічого не переклав, викидається його виняток."
+
+#. list item
+#, fuzzy
+msgid "A text missing in the answer fails alone."
+msgstr "Текст, відсутній у відповіді, виходить окремо."
+
+#. heading
+#, fuzzy
+msgid "Testing"
+msgstr "Тестування"
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Підтримувані версії"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Версія"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "З"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Виправлення помилок"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Виправлення в безпеці"
+
+#. table cell
+#, fuzzy
+msgid "1.x — LTS"
+msgstr "1.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 2.0"
+msgstr "до 2.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-03"
+msgstr "до 2028-12-03"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Що обіцяють рядки і як повідомити про вразливість: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">політика підтримки</a> та <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">політика безпеки</a>."
+
+#. paragraph
+#, fuzzy
+msgid "What changed in each version: <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator/releases\">releases</a>."
+msgstr "Що змінилося в кожній версії: <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator/releases\">релізи</a>."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Ліцензія"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

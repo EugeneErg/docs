@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Running"
+msgstr "Запуск"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"/preparer/packages/preparer-pdo\"><code>eugeneerg/preparer-pdo</code></a> runs queries on PDO."
+msgstr "<a href=\"/preparer/packages/preparer-pdo\"><code>eugeneerg/preparer-pdo</code></a> виконує запити на PDO."
+
+#. paragraph
+#, fuzzy
+msgid "$db = new Connection($pdo);   // which database and which version is asked of the connection"
+msgstr "$db = new Connection($pdo);   // яку базу даних і яку версію запитують з підключення"
+
+#. paragraph
+#, fuzzy
+msgid "It is committed when the function returns and rolled back when it throws. One inside another is a savepoint: its failure takes back its own changes only. After a deadlock the whole is run again, up to <code>attempts</code> times."
+msgstr "Фіксується, коли функція повертається, і скасовується, коли вона викидає виняток. Один всередині іншого — це точковий збереження: його помилка скасовує лише свої зміни. Після блокування все виконується знову, до <code>attempts</code> разів."
+
+#. paragraph
+#, fuzzy
+msgid "MySQL commits an open transaction at any DDL. Here it is refused instead, and <code>$db-&gt;isTransactional($statement)</code> tells it beforehand."
+msgstr "MySQL фіксує відкриту транзакцію при будь-якій DDL. Тут це заборонено, а <code>$db-&gt;isTransactional($statement)</code> повідомляє про це заздалегідь."
+
+#. heading
+#, fuzzy
+msgid "Many rows"
+msgstr "Багато рядків"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fetchAll()</code> holds all of them in memory. There are two ways not to:"
+msgstr "<code>fetchAll()</code> тримає їх усі в пам'яті. Є два способи цього не робити:"
+
+#. heading
+#, fuzzy
+msgid "Compile once"
+msgstr "Компілювати один раз"
+
+#. paragraph
+#, fuzzy
+msgid "The text of a query depends on the query only, not on the values. Compile it once and give them later:"
+msgstr "Текст запиту залежить лише від самого запиту, а не від значень. Скомпілюйте його один раз і передайте значення пізніше:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$compiled-&gt;printable()</code> is the same text with the values in it, for a log or a console."
+msgstr "<code>$compiled-&gt;printable()</code> — той самий текст із значеннями всередині, для логу або консолі."
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "Чому запит повільний"
+
+#. paragraph
+#, fuzzy
+msgid "The database tells how it is going to do a query: which index it takes, how many rows it reads."
+msgstr "База даних повідомляє, як вона збирається виконати запит: який індекс використовує, скільки рядків читає."
+
+#. paragraph
+#, fuzzy
+msgid "The answer is a text in the words of the database: <code>Seq Scan</code> in PostgreSQL and <code>Table scan</code> in MySQL mean that it goes over the whole table. <b>With <code>analyze</code> a change is made</b>, in PostgreSQL; MySQL analyzes a SELECT only. In a string it is <code>EXPLAIN [ANALYZE] SELECT …</code>."
+msgstr "Відповідь — це текст словами бази даних: <code>Seq Scan</code> в PostgreSQL і <code>Table scan</code> в MySQL означають, що вона проходить по всій таблиці. <b>З <code>analyze</code> вносяться зміни</b>, в PostgreSQL; MySQL аналізує лише SELECT. У рядку це <code>EXPLAIN [ANALYZE] SELECT …</code>."
+
+#. paragraph
+#, fuzzy
+msgid "After a big load the database does not know of the new rows yet and may choose wrong. Tell it to look:"
+msgstr "Після великої завантаження база даних ще не знає про нові рядки і може обрати неправильно. Скажіть їй подивитися:"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "Один за раз"
+
+#. paragraph
+#, fuzzy
+msgid "A report is made for a minute, and two have asked for it at once. A lock of a name lets one in:"
+msgstr "Звіт робиться на хвилину, і двоє попросили його одночасно. Блокування імен впускає одного:"
+
+#. paragraph
+#, fuzzy
+msgid "Not free in 5 seconds — <code>LockNotTaken</code>; <code>wait: 0</code> does not wait, and without <code>wait</code> it waits as long as it takes. The lock is given back after the work, after a failure too, and by itself when the connection is lost. A transaction goes inside of it, not around: given back before <code>COMMIT</code>, it would let the next one in too early."
+msgstr "Не вільно за 5 секунд — <code>LockNotTaken</code>; <code>wait: 0</code> не чекає, а без <code>wait</code> чекає стільки, скільки потрібно. Блок повертається після роботи, після помилки також, і сам собою, коли з'єднання втрачено. Транзакція йде всередині нього, а не навколо: повернутий до <code>COMMIT</code>, він би впустив наступний занадто рано."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table till the end of a transaction:"
+msgstr "Щоб не дати іншим писати в таблицю до кінця транзакції:"
+
+#. paragraph
+#, fuzzy
+msgid "Take it first in the transaction: what was read before it may be old. MySQL does it by locking each row, which is long on millions of them."
+msgstr "Візьміть його першим у транзакції: те, що було прочитане до нього, може бути застарілим. MySQL робить це блокуванням кожного рядка, що є довгим на мільйонах рядків."
+
+#. heading
+#, fuzzy
+msgid "Messages between connections"
+msgstr "Повідомлення між підключеннями"
+
+#. paragraph
+#, fuzzy
+msgid "A worker is woken at once instead of asking a table every second. PostgreSQL's."
+msgstr "Працівника будить відразу, а не запитує таблицю кожну секунду. PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // listens from here on $db-&gt;execute(new Notify('orders.new', '5'));        // in life — another process"
+msgstr "$messages = $db-&gt;listen('orders.new', wait: 0.1);   // слухає з цього моменту $db-&gt;execute(new Notify('orders.new', '5'));        // в житті — інший процес"
+
+#. paragraph
+#, fuzzy
+msgid "foreach ($messages as $message) { echo $message-&gt;text; }"
+msgstr "foreach ($messages as $message) { echo $message-&gt;text; }"
+
+#. paragraph
+#, fuzzy
+msgid "The loop is over after so many quiet seconds; without <code>wait</code> it goes on. A message comes after <code>COMMIT</code>, and one that no one listens to is lost: keep the orders in a table, and only wake the worker by a message. A trigger can send it too: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+msgstr "Цикл закінчується після стольких тихих секунд; без <code>wait</code> він триває далі. Повідомлення приходить після <code>COMMIT</code>, і те, до якого ніхто не слухає, втрачається: тримайте замовлення в таблиці і лише будьте працівника повідомленням. Тригер може надіслати його також: <code>$body-&gt;notify('orders.new', $new-&gt;number)</code>."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Помилки"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Коли"
+
+#. table cell
+#, fuzzy
+msgid "a string is not understood; line and column"
+msgstr "рядок не розуміється; рядок і стовпець"
+
+#. table cell
+#, fuzzy
+msgid "a query cannot be built without guessing, or a database cannot do it; the code says what"
+msgstr "запит неможливо побудувати без вгадування, або база даних не може це зробити; код каже, що"
+
+#. table cell
+#, fuzzy
+msgid "the database refused: the query, its values and <code>sqlState()</code>"
+msgstr "база даних відхилила: запит, його значення і <code>sqlState()</code>"
+
+#. paragraph
+#, fuzzy
+msgid "The first two come before the database is asked. <code>E15</code> is \"this database cannot do it, and nothing else means the same\"."
+msgstr "Перші дві відбуваються до того, як звертаються до бази даних. <code>E15</code> — це \"ця база даних не може це зробити, і нічого іншого не означає те саме\"."
+
+#. heading
+#, fuzzy
+msgid "Another driver"
+msgstr "Інший драйвер"
+
+#. paragraph
+#, fuzzy
+msgid "The library itself gives plans: which queries, one after another, and what they need of a transaction. A runner sends them. <code>preparer-pdo</code> is one; yours for another driver or a framework is some hundred lines: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (in Russian)."
+msgstr "Бібліотека сама надає плани: які запити, один за одним, і чого вони вимагають від транзакції. Ранер надсилає їх. <code>preparer-pdo</code> — один з них; ваш для іншого драйвера або фреймворку — кілька сотень рядків: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">plan.md</a> (російською)."

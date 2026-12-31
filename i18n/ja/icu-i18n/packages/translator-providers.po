@@ -70,3 +70,43 @@ msgstr "名前は書かれた通りに見つけられ、用語は大文字小文
 #, fuzzy
 msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
 msgstr "用語集を変更しても、既に翻訳されたものは何も変わりません。単語のメッセージを再翻訳してください:"
+
+#. heading
+#, fuzzy
+msgid "Providers"
+msgstr "プロバイダ"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./translator\">← Readme</a>"
+msgstr "<a href=\"./translator\">← Readme</a>"
+
+#. heading
+#, fuzzy
+msgid "Writing one"
+msgstr "1 つ書き込む"
+
+#. list item
+#, fuzzy
+msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key), from <code>canTranslate()</code> as well when it asks the service: the next provider is tried. When every provider throws, so does <code>getFile()</code>."
+msgstr "翻訳できなかったテキストは、理由とともに <code>failures</code> に送られるか、除外されます。他のテキストは保持され、そのテキストだけが次のプロバイダに渡されます。リクエスト全体が失敗した場合（サービスダウン、不正なキーなど）のみ例外をスローします。<code>canTranslate()</code> からサービスに問い合わせる場合も同様で、次のプロバイダが試されます。すべてのプロバイダが例外をスローした場合、<code>getFile()</code> も例外をスローします。"
+
+#. heading
+#, fuzzy
+msgid "Several in order"
+msgstr "複数を順に"
+
+#. paragraph
+#, fuzzy
+msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. So does everything when a provider throws, in <code>canTranslate()</code> too: a wrong key, a service that is down. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+msgstr "複数の API キーをお持ちの場合やフォールバックチェーンを構築したい場合は、複数の翻訳者を登録してください。それらは、<code>canTranslate()</code> が <code>true</code> を返すものの中で順に試され、テキストごとに処理されます。プロバイダがテキストを失敗させ、除外し、または損傷させた場合（引数のプレースホルダを失う、または捏造する：翻訳された <code>{count}</code> は正確に戻ってくる必要があります）、そのテキストは次のプロバイダに渡され、残りは保持されます。プロバイダが例外をスローした場合も同様で、<code>canTranslate()</code> でも同様です。不正なキー、サービスダウンなど。すべての適切なプロバイダが失敗した場合、<code>TranslationFailedException</code> がスローされ、最後の失敗が <code>getPrevious()</code> として設定されます："
+
+#. paragraph
+#, fuzzy
+msgid "The next provider hides the failure of the one before it. Give the translator a PSR-3 logger to learn of an expired key or a service that is down: <code>new Translator(…, logger: $logger)</code> gets a warning with the provider and the reason."
+msgstr "次のプロバイダは、その前のプロバイダの失敗を隠します。期限切れのキーやサービスダウンを把握するために、翻訳者に PSR-3 ロガーを渡してください：<code>new Translator(…, logger: $logger)</code> は、プロバイダと理由とともに警告を受け取ります。"
+
+#. paragraph
+#, fuzzy
+msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"./translator-files#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
+msgstr "キーは、ファイルが何も説明しない短いテキストが何であるかをモデルに伝えます（PHP 配列、JSON）：<code>menu.open</code> の「Open」は動詞です。これらはヒントであり、翻訳が保存される一部ではありません：キーの名前を変更しても翻訳は保持され、複数のキーの下にある一つのテキストは、それらすべてに対して一つの翻訳を持ちます。<a href=\"./translator-files#contexts\">コンテキスト</a> がそのようなテキストを区別します。キーがテキストそのものである場合（gettext、Laravel の JSON ファイルなど）は渡されず、<code>translateMessage()</code> のキーも渡されません。これにはキーがありません。"

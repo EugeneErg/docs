@@ -70,3 +70,43 @@ msgstr "名称按原样查找，术语不区分大小写；两者均作为完整
 #, fuzzy
 msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
 msgstr "更改术语表不会改变已翻译的内容。重新翻译某个单词的消息："
+
+#. heading
+#, fuzzy
+msgid "Providers"
+msgstr "提供者"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./translator\">← Readme</a>"
+msgstr "<a href=\"./translator\">← Readme</a>"
+
+#. heading
+#, fuzzy
+msgid "Writing one"
+msgstr "写入一个"
+
+#. list item
+#, fuzzy
+msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key), from <code>canTranslate()</code> as well when it asks the service: the next provider is tried. When every provider throws, so does <code>getFile()</code>."
+msgstr "无法翻译的文本连同原因进入 <code>failures</code>，或被忽略：其余文本保留，只有该文本会进入下一个提供程序。仅在整个请求失败时抛出（服务不可用、密钥错误），<code>canTranslate()</code> 在请求服务时也会抛出：会尝试下一个提供程序。当所有提供程序都抛出异常时，<code>getFile()</code> 也会抛出。"
+
+#. heading
+#, fuzzy
+msgid "Several in order"
+msgstr "按顺序排列多个"
+
+#. paragraph
+#, fuzzy
+msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. So does everything when a provider throws, in <code>canTranslate()</code> too: a wrong key, a service that is down. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+msgstr "如果你有多个 API 密钥或需要回退链，请注册多个翻译器。它们会按顺序尝试，仅限于 <code>canTranslate()</code> 返回 <code>true</code> 的提供程序，逐文本处理：某个提供程序失败、忽略或损坏（丢失或伪造了参数占位符：翻译后的 <code>{count}</code> 必须完全一致）的文本会进入下一个提供程序，其余文本保留。当提供程序抛出异常时，所有文本也会如此，<code>canTranslate()</code> 中也是如此：密钥错误、服务不可用。如果所有合适的提供程序都失败，则会抛出 <code>TranslationFailedException</code>，并将最后一次失败作为 <code>getPrevious()</code>："
+
+#. paragraph
+#, fuzzy
+msgid "The next provider hides the failure of the one before it. Give the translator a PSR-3 logger to learn of an expired key or a service that is down: <code>new Translator(…, logger: $logger)</code> gets a warning with the provider and the reason."
+msgstr "下一个提供程序会隐藏前一个提供程序的失败。为翻译器提供一个 PSR-3 日志记录器，以便了解密钥过期或服务不可用的情况：<code>new Translator(…, logger: $logger)</code> 会记录一条包含提供程序和原因的警告。"
+
+#. paragraph
+#, fuzzy
+msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"./translator-files#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
+msgstr "键告诉模型一段短文本的含义，而文件中未作说明（PHP 数组、JSON）：<code>menu.open</code> 下的 \"Open\" 是一个动词。它们只是提示，并非存储翻译所依据的内容：重命名键会保留翻译，多个键对应同一文本时，只有一个翻译，前提是所有键都给出；<a href=\"./translator-files#contexts\">上下文</a> 用于区分此类文本。作为文本本身的键（gettext、Laravel 的 JSON 文件）不会给出，<code>translateMessage()</code> 中的键也不会给出，因为它没有键。"

@@ -1,0 +1,327 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/collections"
+msgstr "eugeneerg/collections"
+
+#. paragraph
+#, fuzzy
+msgid "<b>English</b> | <a href=\"https://github.com/EugeneErg/Collections/blob/main/README.ru.md\">Русский</a>"
+msgstr "<b>English</b> | <a href=\"https://github.com/EugeneErg/Collections/blob/main/README.ru.md\">Русский</a>"
+
+#. paragraph
+#, fuzzy
+msgid "Immutable typed collections for PHP 8.2+. The element type is checked twice:"
+msgstr "Невидимі типові колекції для PHP 8.2+. Тип елемента перевіряється двічі:"
+
+#. list item
+#, fuzzy
+msgid "<b>at runtime</b>: <code>Users::of($order)</code> throws <code>InvalidElementType</code>;"
+msgstr "<b>під час виконання</b>: <code>Users::of($order)</code> викликає <code>InvalidElementType</code>;"
+
+#. list item
+#, fuzzy
+msgid "<b>statically</b>: PHPStan knows that <code>Users</code> holds <code>User</code> objects, and it checks the declared type against <code>@extends</code> on its own."
+msgstr "<b>статично</b>: PHPStan знає, що <code>Users</code> містить об'єкти <code>User</code>, і перевіряє оголошений тип проти <code>@extends</code> самостійно."
+
+#. paragraph
+#, fuzzy
+msgid "The main use case is domain collections such as <code>Users</code>, <code>OrderLines</code> or <code>Tags</code>, each with its own type and invariants."
+msgstr "Основний випадок використання — доменні колекції, такі як <code>Users</code>, <code>OrderLines</code> або <code>Tags</code>, кожна зі своїм типом та інваріантами."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> <a href=\"https://eugeneerg.github.io/docs/collections/\">https://eugeneerg.github.io/docs/collections/</a> — guides, recipes and this reference."
+msgstr "<b>Документація:</b> <a href=\"https://eugeneerg.github.io/docs/collections/\">https://eugeneerg.github.io/docs/collections/</a> — посібники, рецепти та цей довідник."
+
+#. heading
+#, fuzzy
+msgid "Installation"
+msgstr "Інсталяція"
+
+#. paragraph
+#, fuzzy
+msgid "It requires PHP 8.2+. If your project uses PHPStan, you need version 2.3.7 or newer. Older versions report false errors for the <code>TYPE</code> check, so Composer refuses to install the package next to them."
+msgstr "Потрібен PHP 8.2+. Якщо ваш проєкт використовує PHPStan, потрібна версія 2.3.7 або новіша. Старіші версії видають хибні помилки для перевірки <code>TYPE</code>, тому Composer відмовляється інсталювати пакет поруч з ними."
+
+#. heading
+#, fuzzy
+msgid "A domain list"
+msgstr "Доменний список"
+
+#. paragraph
+#, fuzzy
+msgid "<code>TYPE</code> is a class, interface or enum name, or one of <code>'int'</code>, <code>'float'</code>, <code>'string'</code>, <code>'bool'</code> and <code>'null'</code>. For a union, use a non-empty list:"
+msgstr "<code>TYPE</code> — це ім'я класу, інтерфейсу або перелічення, або одне з <code>'int'</code>, <code>'float'</code>, <code>'string'</code>, <code>'bool'</code> та <code>'null'</code>. Для об'єднання використовуйте непорожній список:"
+
+#. paragraph
+#, fuzzy
+msgid "With the library's PHPStan extension (see <a href=\"#static-analysis\">Static analysis</a>), PHPStan checks that <code>TYPE</code> matches <code>@extends</code>: <code>TYPE = Order::class</code> with <code>@extends ImmutableList&lt;User&gt;</code> is a <code>classConstant.phpDocType</code> error, and a class without <code>@extends</code> is a <code>missingType.generics</code> error. A subclass that forgets <code>TYPE</code> throws <code>InvalidTypeDeclaration</code> the first time it is created."
+msgstr "З розширенням PHPStan бібліотеки (див. <a href=\"#static-analysis\">Статичний аналіз</a>), PHPStan перевіряє, чи відповідає <code>TYPE</code> <code>@extends</code>: <code>TYPE = Order::class</code> з <code>@extends ImmutableList&lt;User&gt;</code> є помилкою <code>classConstant.phpDocType</code>, а клас без <code>@extends</code> — помилкою <code>missingType.generics</code>. Підклас, який забув <code>TYPE</code>, викликає <code>InvalidTypeDeclaration</code> при першому створенні."
+
+#. paragraph
+#, fuzzy
+msgid "For types that <code>TYPE</code> cannot express, override <code>elementType()</code>:"
+msgstr "Для типів, які не може виразити <code>TYPE</code>, перевизначте <code>elementType()</code>:"
+
+#. heading
+#, fuzzy
+msgid "Invariants"
+msgstr "Інваріанти"
+
+#. paragraph
+#, fuzzy
+msgid "<code>assertInvariants()</code> runs for every new instance, including the results of <code>filter()</code>, <code>slice()</code> and <code>remove()</code>, so no operation can produce a broken collection:"
+msgstr "<code>assertInvariants()</code> виконується для кожного нового екземпляра, включаючи результати <code>filter()</code>, <code>slice()</code> та <code>remove()</code>, тому жодна операція не може створити пошкоджену колекцію:"
+
+#. paragraph
+#, fuzzy
+msgid "Invariants may use the collection's own operations; see <a href=\"https://eugeneerg.github.io/docs/collections/domain-collections\">Domain collections</a>."
+msgstr "Інваріанти можуть використовувати власні операції колекції; див. <a href=\"https://eugeneerg.github.io/docs/collections/domain-collections\">Доменні колекції</a>."
+
+#. heading
+#, fuzzy
+msgid "Immutability"
+msgstr "Невимінність"
+
+#. paragraph
+#, fuzzy
+msgid "The classes are <code>readonly</code>, and so are their subclasses. Every operation returns a new instance; there is no <code>ArrayAccess</code>. Operations check only what they add, and invariants run for every new instance. To build a collection in a loop, use <code>X::builder()</code>: it is O(n) where <code>append()</code> in a loop is O(n²). See <a href=\"https://eugeneerg.github.io/docs/collections/lists-sets-maps\">Lists, sets and maps</a>."
+msgstr "Класи є <code>readonly</code>, і так само їхні підкласи. Кожна операція повертає новий екземпляр; немає <code>ArrayAccess</code>. Операції перевіряють лише те, що додають, а інваріанти виконуються для кожного нового екземпляра. Щоб побудувати колекцію в циклі, використовуйте <code>X::builder()</code>: це O(n), тоді як <code>append()</code> в циклі — O(n²). Див. <a href=\"https://eugeneerg.github.io/docs/collections/lists-sets-maps\">Списки, множини та мапи</a>."
+
+#. heading
+#, fuzzy
+msgid "JSON, serialization and frameworks"
+msgstr "JSON, серіалізація та фреймворки"
+
+#. paragraph
+#, fuzzy
+msgid "Collections implement <code>JsonSerializable</code>; <code>serialize()</code>/<code>unserialize()</code> work and check the data. To build collections from JSON, use <a href=\"https://github.com/CuyZ/Valinor\">Valinor</a> (works out of the box), <a href=\"https://github.com/EugeneErg/collections-symfony\">eugeneerg/collections-symfony</a> for Symfony Serializer, or <code>Hydrator</code> with any mapper; <code>CollectionShape</code> describes a collection class for your own bridge. See <a href=\"https://eugeneerg.github.io/docs/collections/json-and-frameworks\">JSON and frameworks</a>."
+msgstr "Колекції реалізують <code>JsonSerializable</code>; <code>serialize()</code>/<code>unserialize()</code> працюють і перевіряють дані. Щоб побудувати колекції з JSON, використовуйте <a href=\"https://github.com/CuyZ/Valinor\">Valinor</a> (працює відразу), <a href=\"https://github.com/EugeneErg/collections-symfony\">eugeneerg/collections-symfony</a> для Symfony Serializer, або <code>Hydrator</code> з будь-яким маппером; <code>CollectionShape</code> описує клас колекції для вашого власного моста. Див. <a href=\"https://eugeneerg.github.io/docs/collections/json-and-frameworks\">JSON та фреймворки</a>."
+
+#. heading
+#, fuzzy
+msgid "ImmutableList"
+msgstr "ImmutableList"
+
+#. table cell
+#, fuzzy
+msgid "Create"
+msgstr "Створити"
+
+#. table cell
+#, fuzzy
+msgid "Read"
+msgstr "Читати"
+
+#. table cell
+#, fuzzy
+msgid "Same class"
+msgstr "Ті самі класи"
+
+#. table cell
+#, fuzzy
+msgid "Other type"
+msgstr "Інший тип"
+
+#. paragraph
+#, fuzzy
+msgid "<code>sort()</code>, <code>sortBy()</code> keys, and <code>sortByKey()</code>/<code>sortByValue()</code> without a comparator use natural order (<code>&lt;=&gt;</code>). It is allowed only for scalars, <code>null</code>, dates and arrays of them; for enums and other objects <code>&lt;=&gt;</code> gives no meaningful order, so these methods throw <code>NotComparable</code>. Sort by a scalar key instead: <code>sortBy(fn(Status $s) =&gt; $s-&gt;value)</code>."
+msgstr "<code>sort()</code>, <code>sortBy()</code> ключі, та <code>sortByKey()</code>/<code>sortByValue()</code> без компаратора використовують природний порядок (<code>&lt;=&gt;</code>). Це дозволяється лише для скалярів, <code>null</code>, дат та масивів з них; для перелічень та інших об'єктів <code>&lt;=&gt;</code> не дає сенсового порядку, тому ці методи викликають <code>NotComparable</code>. Сортуйте за скалярним ключем: <code>sortBy(fn(Status $s) =&gt; $s-&gt;value)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Ready-made scalar lists: <code>IntList</code> and <code>FloatList</code> (<code>sum</code>, <code>average</code>, <code>min</code>, <code>max</code>), and <code>StringList</code> (<code>join</code>)."
+msgstr "Готові списки скалярів: <code>IntList</code> та <code>FloatList</code> (<code>sum</code>, <code>average</code>, <code>min</code>, <code>max</code>), і <code>StringList</code> (<code>join</code>)."
+
+#. heading
+#, fuzzy
+msgid "ImmutableSet"
+msgstr "ImmutableSet"
+
+#. paragraph
+#, fuzzy
+msgid "Unique elements in order of first appearance. Adding an element that is already there changes nothing."
+msgstr "Унікальні елементи в порядку першого з'явлення. Додавання елемента, який вже є там, нічого не змінює."
+
+#. paragraph
+#, fuzzy
+msgid "Equality is the same as everywhere in the library: strict, and by <code>identity()</code> for objects that implement <code>Hashable</code>. Elements must be hashable: int, string, float, bool, null or objects, not arrays."
+msgstr "Рівність та сама, як і у всьому бібліотеці: сувора, і за <code>identity()</code> для об'єктів, які реалізують <code>Hashable</code>. Елементи повинні бути хешованими: int, string, float, bool, null або об'єкти, не масиви."
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>of</code>, <code>fromIterable</code>, <code>empty</code>, <code>builder</code>, <code>contains</code>, <code>containsAll</code>, <code>containsAny</code>, <code>isSubsetOf</code>, <code>equals</code>, <code>with</code>, <code>without</code>, <code>union</code>, <code>intersect</code>, <code>diff</code>, <code>filter</code>, <code>reject</code>, <code>map</code> → <code>ImmutableSet&lt;U&gt;</code>, <code>mapInto</code>, <code>find</code>, <code>findOrNull</code>, <code>any</code>, <code>all</code>, <code>reduce</code>, <code>lazy</code>, <code>toList</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+msgstr "Методи: <code>of</code>, <code>fromIterable</code>, <code>empty</code>, <code>builder</code>, <code>contains</code>, <code>containsAll</code>, <code>containsAny</code>, <code>isSubsetOf</code>, <code>equals</code>, <code>with</code>, <code>without</code>, <code>union</code>, <code>intersect</code>, <code>diff</code>, <code>filter</code>, <code>reject</code>, <code>map</code> → <code>ImmutableSet&lt;U&gt;</code>, <code>mapInto</code>, <code>find</code>, <code>findOrNull</code>, <code>any</code>, <code>all</code>, <code>reduce</code>, <code>lazy</code>, <code>toList</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+
+#. heading
+#, fuzzy
+msgid "ImmutableMap"
+msgstr "ImmutableMap"
+
+#. paragraph
+#, fuzzy
+msgid "Keys keep their exact type: <code>\"1\"</code>, <code>1</code>, <code>1.0</code> and <code>true</code> are four different keys, and an object can be a key."
+msgstr "Ключі зберігають свій точний тип: <code>\"1\"</code>, <code>1</code>, <code>1.0</code> та <code>true</code> — це чотири різні ключі, і об'єкт може бути ключем."
+
+#. paragraph
+#, fuzzy
+msgid "Objects are compared by instance, and objects that implement <code>Hashable</code> are compared by <code>identity()</code>. The same rule applies in sets and in <code>contains()</code>, <code>indexOf()</code>, <code>unique()</code>, <code>uniqueBy()</code> and <code>equals()</code>."
+msgstr "Об'єкти порівнюються за екземпляром, а об'єкти, які реалізують <code>Hashable</code>, порівнюються за <code>identity()</code>. Те саме правило поширюється на множини та на <code>contains()</code>, <code>indexOf()</code>, <code>unique()</code>, <code>uniqueBy()</code> та <code>equals()</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>fromIterable</code>, <code>fromPairs</code>, <code>empty</code>, <code>builder</code>, <code>get</code>, <code>getOrNull</code>, <code>has</code>, <code>keys</code>, <code>values</code>, <code>pairs</code>, <code>with</code>, <code>withMerged</code>, <code>withAll</code>, <code>without</code>, <code>merge</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>mapInto</code>, <code>mapKeys</code>, <code>sortByKey</code>, <code>sortByValue</code>, <code>reduce</code>, <code>any</code>, <code>all</code>, <code>equals</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+msgstr "Методи: <code>fromIterable</code>, <code>fromPairs</code>, <code>empty</code>, <code>builder</code>, <code>get</code>, <code>getOrNull</code>, <code>has</code>, <code>keys</code>, <code>values</code>, <code>pairs</code>, <code>with</code>, <code>withMerged</code>, <code>withAll</code>, <code>without</code>, <code>merge</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>mapInto</code>, <code>mapKeys</code>, <code>sortByKey</code>, <code>sortByValue</code>, <code>reduce</code>, <code>any</code>, <code>all</code>, <code>equals</code>, <code>toArray</code>, <code>count</code>, <code>isEmpty</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>toArray()</code> and <code>json_encode()</code> throw <code>UnsupportedKey</code> when a key is not <code>int|string</code>, or when two keys merge into one array key (<code>1</code> and <code>\"1\"</code>)."
+msgstr "<code>toArray()</code> та <code>json_encode()</code> викликають <code>UnsupportedKey</code>, коли ключ не є <code>int|string</code>, або коли два ключі об'єднуються в один ключ масиву (<code>1</code> та <code>\"1\"</code>)."
+
+#. heading
+#, fuzzy
+msgid "LazyList"
+msgstr "LazyList"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$users-&gt;lazy()</code> starts a chain that runs only when its result is read, one element at a time. It keeps no intermediate lists and stops as soon as the result is known:"
+msgstr "<code>$users-&gt;lazy()</code> починає ланцюжок, який виконується лише тоді, коли його результат читається, по одному елементу. Він не зберігає проміжних списків і зупиняється, як тільки результат відомий:"
+
+#. paragraph
+#, fuzzy
+msgid "Methods: <code>from</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>flatMap</code>, <code>take</code>, <code>takeWhile</code>, <code>drop</code>, <code>first</code>, <code>firstOrNull</code>, <code>reduce</code>, <code>into</code>, <code>toList</code>, <code>toArray</code>. It checks no types until <code>into()</code>, and reading it again runs the chain again. A generator can be read once; pass a closure that makes a new one to read it again."
+msgstr "Методи: <code>from</code>, <code>filter</code>, <code>reject</code>, <code>map</code>, <code>flatMap</code>, <code>take</code>, <code>takeWhile</code>, <code>drop</code>, <code>first</code>, <code>firstOrNull</code>, <code>reduce</code>, <code>into</code>, <code>toList</code>, <code>toArray</code>. Він не перевіряє типи до <code>into()</code>, і повторне читання виконує ланцюжок знову. Генератор можна прочитати один раз; передайте замикання, яке створює новий, щоб прочитати його знову."
+
+#. heading
+#, fuzzy
+msgid "Exceptions"
+msgstr "Винятки"
+
+#. paragraph
+#, fuzzy
+msgid "All of them implement <code>EugeneErg\\Collections\\Exception\\CollectionException</code>:"
+msgstr "Усі вони реалізують <code>EugeneErg\\Collections\\Exception\\CollectionException</code>:"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidElementType</code>: an element or key has the wrong type;"
+msgstr "<code>InvalidElementType</code>: елемент або ключ має неправильний тип;"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidTypeDeclaration</code>: <code>TYPE</code> is wrong (a programming error);"
+msgstr "<code>InvalidTypeDeclaration</code>: <code>TYPE</code> неправильний (помилка програмування);"
+
+#. list item
+#, fuzzy
+msgid "<code>ElementNotFound</code>: no such index or key, the collection is empty, or <code>find()</code> found no match;"
+msgstr "<code>ElementNotFound</code>: немає такого індексу або ключа, колекція порожня, або <code>find()</code> не знайшов збігу;"
+
+#. list item
+#, fuzzy
+msgid "<code>UnsupportedKey</code>: the key cannot be used, or cannot be converted to an array key;"
+msgstr "<code>UnsupportedKey</code>: ключ не може бути використаний, або не може бути перетворений на ключ масиву;"
+
+#. list item
+#, fuzzy
+msgid "<code>InvalidSerializedData</code>: <code>unserialize()</code> got data that is not a serialized collection;"
+msgstr "<code>InvalidSerializedData</code>: <code>unserialize()</code> отримав дані, які не є серіалізованою колекцією;"
+
+#. list item
+#, fuzzy
+msgid "<code>NotComparable</code>: natural order was requested for values that have none;"
+msgstr "<code>NotComparable</code>: запитано природний порядок для значень, які його не мають;"
+
+#. list item
+#, fuzzy
+msgid "<code>UncheckedInstanceEscaped</code>: <code>assertInvariants()</code> kept a temporary of its own class;"
+msgstr "<code>UncheckedInstanceEscaped</code>: <code>assertInvariants()</code> зберігав тимчасовий екземпляр свого класу;"
+
+#. list item
+#, fuzzy
+msgid "<code>NotACollection</code>: <code>CollectionShape::of()</code> got a class that is not a collection;"
+msgstr "<code>NotACollection</code>: <code>CollectionShape::of()</code> отримав клас, який не є колекцією;"
+
+#. list item
+#, fuzzy
+msgid "<code>HydrationFailed</code>: <code>Hydrator</code> got data that is not iterable."
+msgstr "<code>HydrationFailed</code>: <code>Hydrator</code> отримав дані, які не є ітеруваними."
+
+#. heading
+#, fuzzy
+msgid "Static analysis"
+msgstr "Статичний аналіз"
+
+#. paragraph
+#, fuzzy
+msgid "Generics work in PHPStan and Psalm. The PHPStan extension also checks <code>TYPE</code>, <code>KEY_TYPE</code> and <code>VALUE_TYPE</code> against <code>@extends</code>; include it by hand:"
+msgstr "Генерики працюють в PHPStan та Psalm. Розширення PHPStan також перевіряє <code>TYPE</code>, <code>KEY_TYPE</code> та <code>VALUE_TYPE</code> проти <code>@extends</code>; підключіть його вручну:"
+
+#. paragraph
+#, fuzzy
+msgid "See <a href=\"https://eugeneerg.github.io/docs/collections/static-analysis\">Static analysis</a>."
+msgstr "Див. <a href=\"https://eugeneerg.github.io/docs/collections/static-analysis\">Статичний аналіз</a>."
+
+#. heading
+#, fuzzy
+msgid "Versioning"
+msgstr "Версіонування"
+
+#. paragraph
+#, fuzzy
+msgid "The package follows <a href=\"https://semver.org/\">Semantic Versioning</a>; changes are listed in <a href=\"https://github.com/EugeneErg/Collections/blob/main/CHANGELOG.md\">CHANGELOG.md</a>."
+msgstr "Пакет дотримується <a href=\"https://semver.org/\">Семантичного версіонування</a>; зміни перераховані в <a href=\"https://github.com/EugeneErg/Collections/blob/main/CHANGELOG.md\">CHANGELOG.md</a>."
+
+#. paragraph
+#, fuzzy
+msgid "The public API, which does not break within a major version, is everything in the <code>EugeneErg\\Collections</code> namespace except:"
+msgstr "Публічний API, який не ламається в межах мажорної версії, — це все в просторі імен <code>EugeneErg\\Collections</code> крім:"
+
+#. list item
+#, fuzzy
+msgid "the <code>EugeneErg\\Collections\\Internal</code> namespace;"
+msgstr "простору імен <code>EugeneErg\\Collections\\Internal</code>;"
+
+#. list item
+#, fuzzy
+msgid "elements marked <code>@internal</code>, such as the builder constructors (get builders from <code>X::builder()</code>)."
+msgstr "елементів, позначених <code>@internal</code>, таких як конструктори будівельників (отримуйте будівельники з <code>X::builder()</code>)."
+
+#. paragraph
+#, fuzzy
+msgid "The extension points are part of the public API: the <code>TYPE</code>, <code>KEY_TYPE</code> and <code>VALUE_TYPE</code> constants, and the protected <code>elementType()</code>, <code>keyType()</code>, <code>valueType()</code> and <code>assertInvariants()</code> methods."
+msgstr "Точки розширення є частиною публічного API: константи <code>TYPE</code>, <code>KEY_TYPE</code> та <code>VALUE_TYPE</code>, а також захищені методи <code>elementType()</code>, <code>keyType()</code>, <code>valueType()</code> та <code>assertInvariants()</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Not covered: the wording of exception messages, and more precise PHPStan/Psalm types, which a minor version may add. The minimum PHP version is raised only in a major version."
+msgstr "Не охоплюється: формулювання повідомлень про винятки та точніші типи PHPStan/Psalm, які мінорна версія може додати. Мінімальна версія PHP підвищується лише в мажорній версії."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Розробка"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs the tests on PHP 8.2–8.5, including a run with the lowest dependencies, and measures coverage. Mutation testing with Infection must reach 100% MSI."
+msgstr "CI запускає тести на PHP 8.2–8.5, включаючи запуск з найнижчими залежностями, і вимірює покриття. Мутаційне тестування з Infection повинно досягти 100% MSI."
+
+#. paragraph
+#, fuzzy
+msgid "The <code>tests/PHPStan</code> test runs PHPStan on fixtures and compares its errors with the <code>// error: &lt;identifier&gt;</code> markers in them. This protects the <code>TYPE</code> ↔ <code>@extends</code> check and generics inference from regressions when PHPStan is upgraded."
+msgstr "Тест <code>tests/PHPStan</code> запускає PHPStan на фікстурах і порівнює його помилки з маркерами <code>// error: &lt;identifier&gt;</code> в них. Це захищає перевірку <code>TYPE</code> ↔ <code>@extends</code> та виведення генериків від регресій при оновленні PHPStan."
+
+#. paragraph
+#, fuzzy
+msgid "The design and the decision log are in <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/concept.md\">docs/concept.md</a> and <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/decisions.md\">docs/decisions.md</a> (in Russian)."
+msgstr "Дизайн та журнал рішень знаходяться в <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/concept.md\">docs/concept.md</a> та <a href=\"https://github.com/EugeneErg/Collections/blob/main/docs/decisions.md\">docs/decisions.md</a> (російською мовою)."

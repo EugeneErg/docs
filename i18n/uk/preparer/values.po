@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "JSON, arrays and other types"
+msgstr "JSON, масиви та інші типи"
+
+#. paragraph
+#, fuzzy
+msgid "Some types are native in one database only. The column is made of what the other one has, with a check, and in queries it means the same."
+msgstr "Деякі типи існують лише в одній базі даних. Складений стовпчик бере те, що є в іншій, з перевіркою, а в запитах означає те саме."
+
+#. heading
+#, fuzzy
+msgid "Enums of PHP"
+msgstr "Перелічення PHP"
+
+#. paragraph
+#, fuzzy
+msgid "A column may have the cases of an enum. They are written into a query and come back as they are in PHP:"
+msgstr "Стовпчик може містити випадки перелічення. Вони записуються в запит і повертаються так само, як у PHP:"
+
+#. list item
+#, fuzzy
+msgid "<code>Column::enum(Mood::class)</code> is <code>ENUM</code> of the database: it holds nothing else, and sorts in the order of the cases."
+msgstr "<code>Column::enum(Mood::class)</code> — це <code>ENUM</code> бази даних: він не містить нічого іншого і сортується за порядком випадків."
+
+#. list item
+#, fuzzy
+msgid "<code>Column::integer()-&gt;cases(Level::class)</code> is an ordinary column, whose values are cases. An enum of numbers is kept so."
+msgstr "<code>Column::integer()-&gt;cases(Level::class)</code> — звичайний стовпець, значення якого — випадки. Перелік чисел зберігається так."
+
+#. list item
+#, fuzzy
+msgid "A case of another enum is an error, and so is a text from the database that is no case: it is not turned into something silently."
+msgstr "Випадок іншого перелічення є помилкою, і так само — текст з бази даних, який не є випадком: він не перетворюється на щось автоматично."
+
+#. heading
+#, fuzzy
+msgid "JSON"
+msgstr "JSON"
+
+#. paragraph
+#, fuzzy
+msgid "What JSON holds is described as columns are, and read as they are:"
+msgstr "Що містить JSON, описується так, як описуються стовпчики, і читається так само:"
+
+#. paragraph
+#, fuzzy
+msgid "A member that is not there is NULL, one of another kind fails. The description says how JSON is read; what is written is not checked."
+msgstr "Відсутній член — це NULL, член іншого типу призводить до помилки. Опис каже, як читається JSON; те, що записується, не перевіряється."
+
+#. paragraph
+#, fuzzy
+msgid "A list of JSON is an array: one element is taken by its number, from 1, or all of them are made rows."
+msgstr "Список JSON — це масив: один елемент береться за його номером, з 1, або всі вони робляться рядками."
+
+#. heading
+#, fuzzy
+msgid "Whether JSON has another in it"
+msgstr "Чи має JSON інший у собі"
+
+#. paragraph
+#, fuzzy
+msgid "In a string:"
+msgstr "У рядку:"
+
+#. paragraph
+#, fuzzy
+msgid "Members that are not named do not matter, neither does the place in a list. The answers are PostgreSQL's in both databases."
+msgstr "Члени без імен не мають значення, так само, як і місце в списку. Відповіді однакові в обох базах даних, як у PostgreSQL."
+
+#. heading
+#, fuzzy
+msgid "Change a part of JSON"
+msgstr "Змінити частину JSON"
+
+#. paragraph
+#, fuzzy
+msgid "<code>merge()</code> names what changes. All the rest stays as it was:"
+msgstr "<code>merge()</code> вказує, що змінюється. Все інше залишається як було:"
+
+#. list item
+#, fuzzy
+msgid "An array goes inside; <code>Sql::json([…])</code> and a list, <code>['a', 'b']</code>, are written whole."
+msgstr "Масив входить всередину; <code>Sql::json([…])</code> і список, <code>['a', 'b']</code>, записуються цілком."
+
+#. list item
+#, fuzzy
+msgid "<code>[1 =&gt; …]</code> is the first element. Which one may be counted, <code>\"{$carts-&gt;id}\" =&gt; ['price' =&gt; 6]</code>, in a string <code>data.items[id].price</code>."
+msgstr "<code>[1 =&gt; …]</code> — перший елемент. Що підраховувати, <code>\"{$carts-&gt;id}\" =&gt; ['price' =&gt; 6]</code>, у рядку <code>data.items[id].price</code>."
+
+#. list item
+#, fuzzy
+msgid "A member that is not there is added, an element that is not there is an error. So are a name that is not described and a value of another kind."
+msgstr "Відсутній член додається, відсутній елемент — це помилка. Так само — неописане ім'я та значення іншого типу."
+
+#. heading
+#, fuzzy
+msgid "Take away, count, go through"
+msgstr "Видалити, порахувати, пройтись"
+
+#. list item
+#, fuzzy
+msgid "<code>remove('to', 'zip')</code> goes inside, <code>remove('items', 0)</code> takes an element, from 0. What is not there changes nothing. In a string it is <code>JSON_REMOVE(data, '$.to.zip')</code>."
+msgstr "<code>remove('to', 'zip')</code> входить всередину, <code>remove('items', 0)</code> бере елемент, з 0. Те, чого немає, нічого не змінює. У рядку це <code>JSON_REMOVE(data, '$.to.zip')</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>length()</code> is <code>JSON_ARRAY_LENGTH(…)</code>, <code>keys()</code> is <code>JSON_KEYS(…)</code>, <code>stripNulls()</code> is <code>JSON_STRIP_NULLS(…)</code>."
+msgstr "<code>length()</code> — це <code>JSON_ARRAY_LENGTH(…)</code>, <code>keys()</code> — це <code>JSON_KEYS(…)</code>, <code>stripNulls()</code> — це <code>JSON_STRIP_NULLS(…)</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>length()</code> of what is no list and <code>keys()</code> of what is no object fail in both databases."
+msgstr "<code>length()</code> для того, що не є списком, і <code>keys()</code> для того, що не є об'єктом, призводять до помилки в обох базах даних."
+
+#. paragraph
+#, fuzzy
+msgid "When the names are not known beforehand, the members are made rows:"
+msgstr "Коли імена не відомі заздалегідь, члени робляться рядками:"
+
+#. heading
+#, fuzzy
+msgid "JSON that is not described"
+msgstr "JSON, що не описаний"
+
+#. paragraph
+#, fuzzy
+msgid "A member is said where it is read, <code>$rooms-&gt;options-&gt;column('floor', Column::integer())</code>. The name may come from the row, a language of the user for one:"
+msgstr "Член вказується там, де він читається, <code>$rooms-&gt;options-&gt;column('floor', Column::integer())</code>. Ім'я може походити з рядка, мови користувача для одного:"
+
+#. paragraph
+#, fuzzy
+msgid "In a string a part of JSON is taken by an arrow, <code>texts -&gt; lang</code>, <code>texts -&gt; ('title_' || lang)</code>; it is JSON still. The functions of the standard are there as well: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> is <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
+msgstr "У рядку частина JSON береться за допомогою стрілки, <code>texts -&gt; lang</code>, <code>texts -&gt; ('title_' || lang)</code>; це все ще JSON. Функції стандарту також є там: <code>$rooms-&gt;options-&gt;path('beds')-&gt;value(SqlType::Integer)</code> — це <code>JSON_VALUE(options, '$.beds' RETURNING integer ERROR ON ERROR)</code>."
+
+#. heading
+#, fuzzy
+msgid "JSON of rows"
+msgstr "JSON рядків"
+
+#. paragraph
+#, fuzzy
+msgid "JSON can be made of rows. An order with its items as one row:"
+msgstr "JSON можна зробити з рядків. Замовлення з його позиціями як один рядок:"
+
+#. heading
+#, fuzzy
+msgid "Arrays"
+msgstr "Масиви"
+
+#. paragraph
+#, fuzzy
+msgid "An array is a list in PHP, both ways. Elements are counted from 1:"
+msgstr "Масив — це список в PHP, в обидва боки. Елементи рахуються з 1:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>contains()</code>, <code>overlaps()</code>, <code>concat()</code>, <code>trim()</code>; <code>Unnest::of($rooms-&gt;tags)</code> in <code>from()</code> makes a row of each element. More: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/arrays.md\">arrays.md</a> (in Russian)."
+msgstr "<code>contains()</code>, <code>overlaps()</code>, <code>concat()</code>, <code>trim()</code>; <code>Unnest::of($rooms-&gt;tags)</code> в <code>from()</code> створює рядок з кожного елемента. Більше: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/arrays.md\">arrays.md</a> (рос.)."
+
+#. heading
+#, fuzzy
+msgid "Ranges"
+msgstr "Діапазони"
+
+#. paragraph
+#, fuzzy
+msgid "What is free between two dates is one condition:"
+msgstr "Що вільне між двома датами — це одна умова:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>contains()</code>, <code>within()</code>, <code>before()</code>, <code>after()</code>, <code>adjacent()</code>, <code>lower()</code>, <code>upper()</code>, <code>union()</code>, <code>intersect()</code>, <code>minus()</code>. Ranges are of numbers, dates and times; <code>multirange()</code> holds several."
+msgstr "<code>contains()</code>, <code>within()</code>, <code>before()</code>, <code>after()</code>, <code>adjacent()</code>, <code>lower()</code>, <code>upper()</code>, <code>union()</code>, <code>intersect()</code>, <code>minus()</code>. Діапазони можуть бути з чисел, дат і часів; <code>multirange()</code> містить кілька."
+
+#. heading
+#, fuzzy
+msgid "Search in texts"
+msgstr "Пошук у текстах"
+
+#. paragraph
+#, fuzzy
+msgid "Words in any order, a phrase in <code>\"double quotes\"</code>, <code>-without</code>, <code>this or that</code>. In PostgreSQL a second argument is the language, with the forms of its words. <code>Sql::search([$posts-&gt;title, $posts-&gt;body], '…')</code> searches several columns as one."
+msgstr "Слова у будь-якому порядку, фраза в <code>\"double quotes\"</code>, <code>-without</code>, <code>this or that</code>. У PostgreSQL другим аргументом є мова, з формами її слів. <code>Sql::search([$posts-&gt;title, $posts-&gt;body], '…')</code> шукає кілька стовпців як один."
+
+#. heading
+#, fuzzy
+msgid "Intervals"
+msgstr "Інтервали"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Column::months()</code> and <code>Column::duration()</code> are the two kinds of the standard, <code>Column::interval()</code> holds both; all are <code>DateInterval</code> in PHP. A month has no length in days, so what depends on the date is not guessed: \"is a month longer than 30 days\" is NULL."
+msgstr "<code>Column::months()</code> і <code>Column::duration()</code> — це два види стандарту, <code>Column::interval()</code> містить обидва; всі вони — <code>DateInterval</code> в PHP. Місяць не має довжини в днях, тому те, що залежить від дати, не вгадується: \"чи місяць довший за 30 днів\" — це NULL."
+
+#. heading
+#, fuzzy
+msgid "Others"
+msgstr "Інше"
+
+#. table cell
+#, fuzzy
+msgid "addresses: <code>-&gt;within('10.0.0.0/8')</code>, <code>-&gt;network()</code>"
+msgstr "адреси: <code>-&gt;within('10.0.0.0/8')</code>, <code>-&gt;network()</code>"
+
+#. table cell
+#, fuzzy
+msgid "a set of named values: <code>-&gt;has('a')</code>, <code>-&gt;with('b')</code>; a list in PHP"
+msgstr "набір іменованих значень: <code>-&gt;has('a')</code>, <code>-&gt;with('b')</code>; список в PHP"
+
+#. table cell
+#, fuzzy
+msgid "figures: <code>-&gt;distance()</code>, <code>-&gt;contains()</code>; PostGIS for <code>geometry</code> in PostgreSQL"
+msgstr "цифри: <code>-&gt;distance()</code>, <code>-&gt;contains()</code>; PostGIS для <code>geometry</code> в PostgreSQL"
+
+#. table cell
+#, fuzzy
+msgid "bytes, a string in PHP; by hand <code>Sql::bytes($body)</code>"
+msgstr "байти, рядок в PHP; вручну <code>Sql::bytes($body)</code>"
+
+#. paragraph
+#, fuzzy
+msgid "Each has a page in <a href=\"https://github.com/EugeneErg/Preparer/tree/master/docs\">the documentation of the package</a> (in Russian)."
+msgstr "Кожен має сторінку в <a href=\"https://github.com/EugeneErg/Preparer/tree/master/docs\">документації пакету</a> (російською)."

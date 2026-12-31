@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "eugeneerg/preparer-pdo"
+msgstr "eugeneerg/preparer-pdo"
+
+#. paragraph
+#, fuzzy
+msgid "Runs the queries of <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> on PDO: PostgreSQL and MySQL 8.0, nested transactions, cursors, rows with PHP types."
+msgstr "Виконує запити <a href=\"https://github.com/EugeneErg/Preparer\">eugeneerg/preparer</a> на PDO: PostgreSQL і MySQL 8.0, вкладені транзакції, курсори, рядки з типами PHP."
+
+#. paragraph
+#, fuzzy
+msgid "PHP 8.2+, <code>pdo_pgsql</code> or <code>pdo_mysql</code>."
+msgstr "PHP 8.2+, <code>pdo_pgsql</code> або <code>pdo_mysql</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Values for <code>:name</code> are numbers, texts, dates, enums, and lists for <code>IN (:ids)</code>."
+msgstr "Значення для <code>:name</code> — числа, тексти, дати, перелічення та списки для <code>IN (:ids)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The same types come from both databases: integer → <code>int</code>, numeric → <code>string</code> (no float rounding), boolean → <code>bool</code>, date and time → <code>DateTimeImmutable</code>, interval → <code>DateInterval</code>."
+msgstr "Те самі типи з обох баз даних: integer → <code>int</code>, numeric → <code>string</code> (без округлення float), boolean → <code>bool</code>, дата і час → <code>DateTimeImmutable</code>, інтервал → <code>DateInterval</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What a database cannot do by one query is done by several, in one transaction: <code>RETURNING</code> and <code>MERGE</code> in MySQL. What to send is said by the core, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">as plans</a>; this package sends it and holds the transactions. For another driver, write your own runner instead of it."
+msgstr "Те, що база даних не може зробити одним запитом, робить кількома в одній транзакції: <code>RETURNING</code> і <code>MERGE</code> в MySQL. Що надіслати, каже ядро, <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/plan.md\">як плани</a>; цей пакет надсилає це і тримає транзакції. Для іншого драйвера напишіть свій раннер замість нього."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Транзакції"
+
+#. list item
+#, fuzzy
+msgid "It is committed when the function returns, and rolled back when it throws; the exception goes on."
+msgstr "Фіксується, коли функція повертається, і скасовується, коли вона викидає виняток; виняток далі передається."
+
+#. list item
+#, fuzzy
+msgid "A nested transaction is a savepoint: its failure undoes only its own changes."
+msgstr "Вкладення транзакція — це точковий збереження: її помилка скасовує лише свої зміни."
+
+#. list item
+#, fuzzy
+msgid "<code>attempts</code>: after a deadlock or a serialization failure (SQLSTATE 40001, 40P01) the whole transaction is run again, up to so many times. Of the outermost one only: when the database aborts a transaction, a savepoint in it has nothing to return to."
+msgstr "<code>attempts</code>: після блокування або помилки серіалізації (SQLSTATE 40001, 40P01) вся транзакція виконується знову, стільки разів, скільки вказано. З лише найзовнішньої: коли база даних скасовує транзакцію, точка збереження в ніч не має куди повертатися."
+
+#. list item
+#, fuzzy
+msgid "A deadlock in MySQL undoes the whole transaction, not the last savepoint. If the exception is caught on the way, the next query of that transaction is an error: otherwise it would be saved alone, without what was before it."
+msgstr "Блокування в MySQL скасовує всю транзакцію, а не останню точку збереження. Якщо виняток перехоплюється по ходу, наступний запит цієї транзакції буде помилкою: інакше він би зберегся сам по собі, без того, що було до нього."
+
+#. list item
+#, fuzzy
+msgid "The isolation level and <code>readOnly</code> are of the outermost transaction."
+msgstr "Рівень ізоляції і <code>readOnly</code> належать найзовнішній транзакції."
+
+#. list item
+#, fuzzy
+msgid "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code> do the same by hand."
+msgstr "<code>begin()</code>, <code>commit()</code>, <code>rollBack()</code> роблять те саме вручну."
+
+#. list item
+#, fuzzy
+msgid "MySQL commits an open transaction at any DDL. So DDL inside one is refused; <code>$db-&gt;isTransactional($statement)</code> tells beforehand, <code>$db-&gt;isAtomic($statement)</code> — whether after an error nothing of it is left, so it can be run again."
+msgstr "MySQL фіксує відкриту транзакцію при будь-якому DDL. Отже, DDL всередині неї заборонено; <code>$db-&gt;isTransactional($statement)</code> повідомляє це заздалегідь, <code>$db-&gt;isAtomic($statement)</code> — чи залишилося щось після помилки, щоб можна було виконати знову."
+
+#. list item
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">variable of the connection</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>, lives as long as the connection. Set it before a transaction: undone, PostgreSQL gives its old value back and MySQL does not."
+msgstr "Змінна з'єднання <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/routines.md\">з'єднання</a>, <code>$db-&gt;execute($user-&gt;set(5))</code>, живе стільки, скільки триває з'єднання. Встановіть її перед транзакцією: при скасуванні PostgreSQL повертає старе значення, а MySQL — ні."
+
+#. heading
+#, fuzzy
+msgid "Many rows"
+msgstr "Багато рядків"
+
+#. paragraph
+#, fuzzy
+msgid "<code>fetchAll()</code> holds the whole result in memory. There are two ways not to, and they mean different things:"
+msgstr "<code>fetchAll()</code> тримає весь результат в пам'яті. Є два способи не робити цього, і вони означають різне:"
+
+#. table cell
+#, fuzzy
+msgid "Sees"
+msgstr "Бачить"
+
+#. table cell
+#, fuzzy
+msgid "the rows as they were at the start"
+msgstr "рядки такими, якими вони були на початок"
+
+#. table cell
+#, fuzzy
+msgid "each portion as it is when read: rows changed in between may come or go"
+msgstr "кожну частину такою, якою вона є при читанні: рядки, змінені між ними, можуть з'явитися або зникнути"
+
+#. table cell
+#, fuzzy
+msgid "Connection"
+msgstr "З'єднання"
+
+#. table cell
+#, fuzzy
+msgid "busy until the loop is over or left: another query through it is an error"
+msgstr "зайняте до кінця циклу або його виходу: інший запит через нього — помилка"
+
+#. table cell
+#, fuzzy
+msgid "free between portions, no long transaction"
+msgstr "вільне між частинами, без довгої транзакції"
+
+#. table cell
+#, fuzzy
+msgid "Takes"
+msgstr "Потребує"
+
+#. table cell
+#, fuzzy
+msgid "any SELECT"
+msgstr "будь-який SELECT"
+
+#. table cell
+#, fuzzy
+msgid "a unique NOT NULL column of a described table"
+msgstr "унікальний стовпець NOT NULL описаної таблиці"
+
+#. table cell
+#, fuzzy
+msgid "PostgreSQL"
+msgstr "PostgreSQL"
+
+#. table cell
+#, fuzzy
+msgid "<code>DECLARE … CURSOR</code>, <code>FETCH</code> in a transaction"
+msgstr "<code>DECLARE … CURSOR</code>, <code>FETCH</code> в транзакції"
+
+#. table cell
+#, fuzzy
+msgid "MySQL"
+msgstr "MySQL"
+
+#. table cell
+#, fuzzy
+msgid "an unbuffered result"
+msgstr "небуферизований результат"
+
+#. table cell
+#, fuzzy
+msgid "the same"
+msgstr "те саме"
+
+#. heading
+#, fuzzy
+msgid "Why a query is slow"
+msgstr "Чому запит повільний"
+
+#. heading
+#, fuzzy
+msgid "One at a time"
+msgstr "Один за раз"
+
+#. paragraph
+#, fuzzy
+msgid "The lock is given back when the function returns or throws, and by itself when the connection is lost. Transactions go inside: a lock given back before <code>COMMIT</code> would let the next one in too early, so <code>withLock()</code> inside a transaction is an error."
+msgstr "Блокування повертається, коли функція повертається або викидає виняток, і саме собою, коли з'єднання втрачено. Транзакції йдуть всередині: блокування, повернуте до <code>COMMIT</code>, би пустило наступне занадто рано, тому <code>withLock()</code> всередині транзакції — помилка."
+
+#. paragraph
+#, fuzzy
+msgid "To keep others from writing into a table: <code>$db-&gt;execute(new LockTable($orders))</code> in a transaction (<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/locks.md\">more</a>)."
+msgstr "Щоб затримати інших від запису в таблицю: <code>$db-&gt;execute(new LockTable($orders))</code> в транзакції (<a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/locks.md\">більше</a>)."
+
+#. heading
+#, fuzzy
+msgid "Messages"
+msgstr "Повідомлення"
+
+#. paragraph
+#, fuzzy
+msgid "PostgreSQL only. A worker is woken at once instead of asking a table every second:"
+msgstr "Лише PostgreSQL. Працівник будиться відразу, а не питає таблицю кожну секунду:"
+
+#. list item
+#, fuzzy
+msgid "It listens from the call on, and stops when the loop is over or left. Several channels: <code>listen(['a', 'b'])</code>, <code>$message-&gt;channel</code>."
+msgstr "Він слухає з моменту виклику і припиняє, коли цикл закінчується або покидається. Декілька каналів: <code>listen(['a', 'b'])</code>, <code>$message-&gt;channel</code>."
+
+#. list item
+#, fuzzy
+msgid "A message no one listens to is lost. Keep what matters in a table, look there first, then wait for messages."
+msgstr "Повідомлення, якому ніхто не слухає, втрачається. Зберігайте те, що важливо, в таблиці, дивіться там перш за все, а потім чекайте повідомлень."
+
+#. list item
+#, fuzzy
+msgid "The connection may run queries inside the loop."
+msgstr "З'єднання може виконувати запити всередині циклу."
+
+#. heading
+#, fuzzy
+msgid "Rows as objects"
+msgstr "Рядки як об'єкти"
+
+#. paragraph
+#, fuzzy
+msgid "<code>RowMapper</code> is one method, <code>map(array $row, string $class): object</code>."
+msgstr "<code>RowMapper</code> — це один метод, <code>map(array $row, string $class): object</code>."
+
+#. heading
+#, fuzzy
+msgid "Errors"
+msgstr "Помилки"
+
+#. paragraph
+#, fuzzy
+msgid "What the database refuses is <code>EugeneErg\\Preparer\\Exception\\QueryException</code>: the SQL, its parameters and <code>sqlState()</code>. Values made with <code>Sql::secret()</code> are shown as <code>'***'</code>."
+msgstr "Те, що база даних відхиляє, — це <code>EugeneErg\\Preparer\\Exception\\QueryException</code>: SQL, його параметри і <code>sqlState()</code>. Значення, створені за допомогою <code>Sql::secret()</code>, показуються як <code>'***'</code>."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Розробка"

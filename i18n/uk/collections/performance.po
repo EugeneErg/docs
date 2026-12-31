@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Performance"
+msgstr "Продуктивність"
+
+#. paragraph
+#, fuzzy
+msgid "A collection is an object around an array, with a type check when elements enter and an invariant check for every new instance. This page shows what that costs, measured with <a href=\"https://github.com/phpbench/phpbench\">phpbench</a>; the benchmarks are in the repository, in <a href=\"https://github.com/EugeneErg/Collections/tree/main/benchmarks\"><code>benchmarks/</code></a>. How this compares with other libraries: <a href=\"./comparison#speed\">Comparison</a>."
+msgstr "Колекція — це об'єкт навколо масиву з перевіркою типу при введенні елементів та інваріантною перевіркою для кожного нового екземпляру. На цій сторінці показано, що це коштує, заміряно за допомогою <a href=\"https://github.com/phpbench/phpbench\">phpbench</a>; бенчмарки знаходяться в репозиторії, в <a href=\"https://github.com/EugeneErg/Collections/tree/main/benchmarks\"><code>benchmarks/</code></a>. Як це порівнюється з іншими бібліотеками: <a href=\"./comparison#speed\">Порівняння</a>."
+
+#. paragraph
+#, fuzzy
+msgid "Setup: eugeneerg/collections 1.4.2, PHP 8.3.6, no OPcache JIT, a two-core cloud VM, December 2026. Each number is the better of two runs; a run is the mode of 3 iterations × 20 revolutions after a warm-up, repeated until they agree within 6%. Compare them with each other, not with your hardware."
+msgstr "Налаштування: eugeneerg/collections 1.4.2, PHP 8.3.6, без OPcache JIT, хмарна ВВ з двома ядрами, грудень 2026 року. Кожне число — краще з двох запусків; запуск — це мода 3 ітерацій × 20 обертів після розігріву, повторюється до тих пір, поки вони не збігуться в межах 6%. Порівнюйте їх між собою, а не зі своїм обладнанням."
+
+#. heading
+#, fuzzy
+msgid "Building"
+msgstr "Побудова"
+
+#. paragraph
+#, fuzzy
+msgid "A list of <code>Item</code> objects:"
+msgstr "Список об'єктів <code>Item</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Array, <code>$copy[] = $item</code>"
+msgstr "Масив, <code>$copy[] = $item</code>"
+
+#. table cell
+#, fuzzy
+msgid "&lt; 1 µs"
+msgstr "&lt; 1 мкс"
+
+#. table cell
+#, fuzzy
+msgid "12 µs"
+msgstr "12 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.1 ms"
+msgstr "2.1 мс"
+
+#. table cell
+#, fuzzy
+msgid "1 µs"
+msgstr "1 мкс"
+
+#. table cell
+#, fuzzy
+msgid "37 µs"
+msgstr "37 мкс"
+
+#. table cell
+#, fuzzy
+msgid "3.5 ms"
+msgstr "3.5 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>Items::builder()</code>, <code>add()</code> per item"
+msgstr "<code>Items::builder()</code>, <code>add()</code> на кожен елемент"
+
+#. table cell
+#, fuzzy
+msgid "3 µs"
+msgstr "3 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.25 ms"
+msgstr "0.25 мс"
+
+#. table cell
+#, fuzzy
+msgid "16 ms"
+msgstr "16 мс"
+
+#. table cell
+#, fuzzy
+msgid "ramsey/collection, <code>new RamseyItems($array)</code>"
+msgstr "ramsey/collection, <code>new RamseyItems($array)</code>"
+
+#. table cell
+#, fuzzy
+msgid "109 µs"
+msgstr "109 мкс"
+
+#. table cell
+#, fuzzy
+msgid "12 ms"
+msgstr "12 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>append()</code> in a loop"
+msgstr "<code>append()</code> в циклі"
+
+#. table cell
+#, fuzzy
+msgid "9 µs"
+msgstr "9 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.5 ms"
+msgstr "2.5 мс"
+
+#. table cell
+#, fuzzy
+msgid "— (O(n²))"
+msgstr "— (O(n²))"
+
+#. list item
+#, fuzzy
+msgid "<b>From an array, use <code>fromIterable()</code></b>: two to three times the cost of copying an array, the type check included. The collection shares the memory of the array."
+msgstr "<b>З масиву використовуйте <code>fromIterable()</code></b>: у два-три рази дорожче, ніж копіювання масиву, з урахуванням перевірки типу. Колекція спільно використовує пам'ять масиву."
+
+#. list item
+#, fuzzy
+msgid "<b>The builder is for collecting one element at a time</b> (a loop with conditions, two results at once). It is linear, but each <code>add()</code> is a method call; if you already have an array, <code>fromIterable()</code> is about five times faster."
+msgstr "<b>Будівельник призначений для збирання по одному елементу за раз</b> (цикл з умовами, два результати одночасно). Він лінійний, але кожен виклик <code>add()</code> — це виклик методу; якщо у вас вже є масив, <code>fromIterable()</code> швидше приблизно в п'ять разів."
+
+#. list item
+#, fuzzy
+msgid "<b>Never <code>append()</code> in a loop</b>: every call copies the collection."
+msgstr "<b>Ніколи не використовуйте <code>append()</code> в циклі</b>: кожен виклик копіює колекцію."
+
+#. heading
+#, fuzzy
+msgid "A chain"
+msgstr "Ланцюжок"
+
+#. table cell
+#, fuzzy
+msgid "Arrays: <code>array_filter</code>, <code>usort</code>, <code>array_slice</code>, <code>array_map</code>"
+msgstr "Масиви: <code>array_filter</code>, <code>usort</code>, <code>array_slice</code>, <code>array_map</code>"
+
+#. table cell
+#, fuzzy
+msgid "2 µs"
+msgstr "2 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.33 ms"
+msgstr "0.33 мс"
+
+#. table cell
+#, fuzzy
+msgid "67 ms"
+msgstr "67 мс"
+
+#. table cell
+#, fuzzy
+msgid "4 µs"
+msgstr "4 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.13 ms"
+msgstr "0.13 мс"
+
+#. table cell
+#, fuzzy
+msgid "33 ms"
+msgstr "33 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>Cart</code>: the same with an O(n) invariant (one line per SKU)"
+msgstr "<code>Cart</code>: те саме з інваріантом O(n) (один рядок на SKU)"
+
+#. table cell
+#, fuzzy
+msgid "0.37 ms"
+msgstr "0.37 мс"
+
+#. table cell
+#, fuzzy
+msgid "84 ms"
+msgstr "84 мс"
+
+#. table cell
+#, fuzzy
+msgid "ramsey/collection: <code>filter</code>, <code>sort('price')</code>"
+msgstr "ramsey/collection: <code>filter</code>, <code>sort('price')</code>"
+
+#. table cell
+#, fuzzy
+msgid "10 µs"
+msgstr "10 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.0 ms"
+msgstr "2.0 мс"
+
+#. table cell
+#, fuzzy
+msgid "404 ms"
+msgstr "404 мс"
+
+#. list item
+#, fuzzy
+msgid "<b>The chain is not slower than typical array code</b>, here even faster: <code>sortBy()</code> computes each key once and sorts with <code>array_multisort()</code>, where the usual <code>usort()</code> calls a comparator about n log n times. Hand-written arrays with <code>array_multisort()</code> would win back the difference."
+msgstr "<b>Ланцюжок не повільніший, ніж типовий код з масивами</b>, тут навіть швидший: <code>sortBy()</code> обчислює кожен ключ один раз і сортує за допомогою <code>array_multisort()</code>, де звичайний <code>usort()</code> викликає компаратор приблизно n log n разів. Масиви, написані вручну з <code>array_multisort()</code>, відновили б різницю."
+
+#. list item
+#, fuzzy
+msgid "<b>An invariant runs for every intermediate result.</b> The <code>Cart</code> invariant is O(n), so the chain of three operations costs about three times more. For a domain collection of tens or hundreds of elements this is microseconds; for 100 000 elements keep invariants cheap, or check the expensive ones once, at the boundary."
+msgstr "<b>Інваріант перевіряється для кожного проміжного результату.</b> Інваріант <code>Cart</code> є O(n), тому ланцюжок з трьох операцій коштує приблизно в три рази більше. Для доменної колекції з декількох десятків або сотень елементів це мікросекунди; для 100 000 елементів тримайте інваріанти дешевими, або перевіряйте дорогі один раз, на межі."
+
+#. heading
+#, fuzzy
+msgid "A map by value object"
+msgstr "Мапа за об'єктом-значенням"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ItemsById</code>, keyed by <code>Sku implements Hashable</code>, against an array keyed by the SKU string:"
+msgstr "<code>ItemsById</code>, ключований за <code>Sku implements Hashable</code>, проти масиву, ключованого рядком SKU:"
+
+#. table cell
+#, fuzzy
+msgid "Array index"
+msgstr "Індекс масиву"
+
+#. table cell
+#, fuzzy
+msgid "34 µs"
+msgstr "34 мкс"
+
+#. table cell
+#, fuzzy
+msgid "6.4 ms"
+msgstr "6.4 мс"
+
+#. table cell
+#, fuzzy
+msgid "<code>ItemsById::builder()</code>, <code>put()</code> per item"
+msgstr "<code>ItemsById::builder()</code>, <code>put()</code> на кожен елемент"
+
+#. table cell
+#, fuzzy
+msgid "5 µs"
+msgstr "5 мкс"
+
+#. table cell
+#, fuzzy
+msgid "0.36 ms"
+msgstr "0.36 мс"
+
+#. table cell
+#, fuzzy
+msgid "49 ms"
+msgstr "49 мс"
+
+#. table cell
+#, fuzzy
+msgid "n lookups in the array"
+msgstr "n пошуків в масиві"
+
+#. table cell
+#, fuzzy
+msgid "21 µs"
+msgstr "21 мкс"
+
+#. table cell
+#, fuzzy
+msgid "2.2 ms"
+msgstr "2,2 мс"
+
+#. table cell
+#, fuzzy
+msgid "n lookups with <code>$map-&gt;get(new Sku(...))</code>"
+msgstr "n пошуків за допомогою <code>$map-&gt;get(new Sku(...))</code>"
+
+#. table cell
+#, fuzzy
+msgid "0.20 ms"
+msgstr "0.20 мс"
+
+#. table cell
+#, fuzzy
+msgid "22 ms"
+msgstr "22 мс"
+
+#. paragraph
+#, fuzzy
+msgid "A lookup by an object key is about 10 times slower than by a string in an array: <code>identity()</code> is called and hashed for every key. The price buys exact keys: <code>\"1\"</code>, <code>1</code> and <code>1.0</code> stay different keys, and two equal <code>Sku</code> instances are one key. For hot paths over plain strings, a plain array is the right tool."
+msgstr "Пошук за об'єктним ключем приблизно в 10 разів повільніший, ніж за рядком в масиві: <code>identity()</code> викликається і хешується для кожного ключа. Ця ціна купує точні ключі: <code>\"1\"</code>, <code>1</code> і <code>1.0</code> залишаються різними ключами, а два однакові екземпляри <code>Sku</code> є одним ключем. Для гарячих шляхів над простими рядками простий масив — правильний інструмент."
+
+#. heading
+#, fuzzy
+msgid "Memory"
+msgstr "Пам'ять"
+
+#. paragraph
+#, fuzzy
+msgid "A list or a map made from an array shares its memory, until PHP has a reason to copy it. A map of 100 000 <code>string =&gt; int</code> takes nothing on top of the array it is made from. Object keys and strings such as <code>\"1\"</code>, which PHP arrays would turn into an int, are stored next to the values."
+msgstr "Список або мапа, зроблені з масиву, спільно використовують його пам'ять, доки PHP не має причини скопіювати його. Мапа з 100 000 <code>string =&gt; int</code> нічого не коштує на додаток до масиву, з якого вона зроблена. Об'єктні ключі та рядки, такі як <code>\"1\"</code>, які масиви PHP перетворили б на int, зберігаються поруч із значеннями."
+
+#. heading
+#, fuzzy
+msgid "Summary"
+msgstr "Підсумок"
+
+#. list item
+#, fuzzy
+msgid "Building and chains cost a small constant factor over arrays, and are linear."
+msgstr "Побудова та ланцюжки коштують невеликий постійний фактор над масивами і є лінійними."
+
+#. list item
+#, fuzzy
+msgid "Domain collections of up to a few thousand elements: the overhead is microseconds, below anything a request does with a database."
+msgstr "Доменні колекції до кількох тисяч елементів: накладні витрати — мікросекунди, менше, ніж будь-що, що запит робить з базою даних."
+
+#. list item
+#, fuzzy
+msgid "Large data: build with <code>fromIterable()</code>, keep invariants O(1) or check them once, prefer string keys for big lookup tables."
+msgstr "Великі дані: будуйте за допомогою <code>fromIterable()</code>, тримайте інваріанти O(1) або перевіряйте їх один раз, віддавайте перевагу рядковим ключам для великих таблиць пошуку."
+
+#. title of a box
+#, fuzzy
+msgid "Found by these benchmarks"
+msgstr "Знайдено цим бенчмарком"
+
+#. paragraph
+#, fuzzy
+msgid "Until 1.4.1, <code>MapBuilder</code> and <code>SetBuilder</code> copied every entry collected so far on each <code>put()</code>/<code>add()</code>: building a map of 100 000 entries took about two minutes. Update if you build large maps or sets. Until 1.4.2, every map entry was an array of its own, and a map of 100 000 <code>string =&gt; int</code> took 30 MB."
+msgstr "До 1.4.1, <code>MapBuilder</code> і <code>SetBuilder</code> копіювали кожен зібраний до цього моменту запис при кожному <code>put()</code>/<code>add()</code>: побудова мапи з 100 000 записів займала приблизно дві хвилини. Оновіться, якщо будуєте великі мапи або множини. До 1.4.2 кожен запис мапи був власним масивом, і мапа з 100 000 <code>string =&gt; int</code> займала 30 МБ."

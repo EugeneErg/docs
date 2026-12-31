@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Channels and delivery"
+msgstr "Канали та доставка"
+
+#. paragraph
+#, fuzzy
+msgid "A channel sends to one messenger. For <a href=\"./telegram\">Telegram</a> there is one ready, for others write yours. It knows nothing of what is said:"
+msgstr "Канал надсилає одному месенджеру. Для <a href=\"./telegram\">Telegram</a> є готовий, для інших пишіть свій. Нічого не знає про те, що сказано:"
+
+#. paragraph
+#, fuzzy
+msgid "An <code>Outgoing</code> is exactly one message of the messenger, already within its limits."
+msgstr "<code>Outgoing</code> — це саме одне повідомлення месенджера, вже в межах його обмежень."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Sent</code></b> has the id of the message: by it a reply finds its question."
+msgstr "<b><code>Sent</code></b> має ідентифікатор повідомлення: за ним відповідь знаходить своє питання."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Later</code></b>: the messenger asks to wait. Other chats do not wait."
+msgstr "<b><code>Later</code></b>: месенджер просить зачекати. Інші чати не чекають."
+
+#. list item
+#, fuzzy
+msgid "<b><code>Rejected</code></b>: there is no sense to try again. The scenario <a href=\"./time#a-question-that-has-not-come\">is told</a>."
+msgstr "<b><code>Rejected</code></b>: немає сенсу спробувати ще раз. Сценарій <a href=\"./time#a-question-that-has-not-come\">розповідається</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>An exception</b>: nobody knows whether it has come. It is sent again, for a day."
+msgstr "<b>Виняток</b>: ніхто не знає, чи дійшов він. Надсилається знову, на добу."
+
+#. paragraph
+#, fuzzy
+msgid "A channel for <a href=\"./telegram\">Telegram</a> is a package of its own."
+msgstr "Канал для <a href=\"./telegram\">Telegram</a> — це власний пакет."
+
+#. heading
+#, fuzzy
+msgid "What comes from a messenger"
+msgstr "Що надходить від месенджера"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReceiverInterface</code> reads a webhook into events. One request may bring several:"
+msgstr "<code>ReceiverInterface</code> зчитує вебхук у події. Один запит може принести кілька:"
+
+#. paragraph
+#, fuzzy
+msgid "A press of a button has <code>button</code>, the mark the channel was given, and no <code>messageId</code>. A mark is at most 29 bytes and cannot be guessed."
+msgstr "Натискання кнопки має <code>button</code>, позначку, яку отримав канал, і немає <code>messageId</code>. Позначка не більше 29 байт і не може бути вгадана."
+
+#. paragraph
+#, fuzzy
+msgid "Check that it is the messenger who has sent the request, and throw <code>ForgedRequestException</code> if it is not: the library believes what you give it."
+msgstr "Перевірте, що запит надіслав саме месенджер, і викиньте <code>ForgedRequestException</code>, якщо ні: бібліотека повіряє тому, що ви даєте їй."
+
+#. heading
+#, fuzzy
+msgid "Saved first, sent after"
+msgstr "Спочатку зберегти, потім надіслати"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Engine</code> sends nothing. It saves the message in the transaction of the dialog, and <code>Outbox</code> sends it:"
+msgstr "<code>Engine</code> нічого не надсилає. Він зберігає повідомлення в транзакції діалогу, а <code>Outbox</code> надсилає його:"
+
+#. list item
+#, fuzzy
+msgid "<b>The network fails:</b> the message goes again after a minute, and the later ones of the chat wait for it. Other chats do not. The exceptions are in <code>Delivery::$exceptions</code>, for a log."
+msgstr "<b>Мережа збоїла:</b> повідомлення йде знову через хвилину, а пізніші чату чекають на нього. Інші чати не чекають. Винятки в <code>Delivery::$exceptions</code>, для журналу."
+
+#. list item
+#, fuzzy
+msgid "<b>It fails in the middle of a long text:</b> the parts that have gone are not sent again."
+msgstr "<b>Збоїть у середині довгого тексту:</b> частини, що вже пішли, не надсилаються знову."
+
+#. list item
+#, fuzzy
+msgid "<b>The process dies between sending and marking it sent:</b> the person gets it twice. No sender without the help of the messenger can do better; the library prefers twice to never."
+msgstr "<b>Процес помер між надсиланням та позначкою про надіслане:</b> людина отримує його двічі. Жоден відправник без допомоги месенджера не може зробити краще; бібліотека віддає перевагу двічі, ніж ніколи."
+
+#. paragraph
+#, fuzzy
+msgid "Sending longer than a minute needs a longer lease, or another worker takes the message too:"
+msgstr "Надсилання довше хвилини потребує довшої оренди, або інший робітник забирає повідомлення занадто:"
+
+#. heading
+#, fuzzy
+msgid "A scenario that fails"
+msgstr "Сценарій, що збоїть"
+
+#. paragraph
+#, fuzzy
+msgid "A method throws: all is rolled back, <code>receive()</code> throws too, and the messenger repeats the webhook. After the third failure the event is put aside with <code>OutcomeStatus::Failed</code> and the last exception, so that one bad message does not lock the bot for ever. The dialog stays on its question."
+msgstr "Метод викидає виняток: все відкочується, <code>receive()</code> теж викидає, і месенджер повторює вебхук. Після третьої помилки подія відкладається з <code>OutcomeStatus::Failed</code> та останнім винятком, щоб одне погане повідомлення не блокувало бота назавжди. Діалог залишається на своєму питанні."
+
+#. heading
+#, fuzzy
+msgid "What to look at"
+msgstr "На що звернути увагу"
+
+#. paragraph
+#, fuzzy
+msgid "Nothing of it is thrown, so write it to a log yourself:"
+msgstr "Нічого з цього не викидається, тому запишіть це до журналу самі:"
+
+#. table cell
+#, fuzzy
+msgid "it will be tried again by itself"
+msgstr "спробує знову самостійно"
+
+#. table cell
+#, fuzzy
+msgid "pairs of a message and a <code>Rejected</code>: it will never come to the person, and <code>Rejected::$details</code> says why"
+msgstr "пари повідомлення та <code>Rejected</code>: воно ніколи не дійде до людини, і <code>Rejected::$details</code> каже чому"
+
+#. table cell
+#, fuzzy
+msgid "the event was put aside, or a model has failed"
+msgstr "подія була відкладена, або модель збоїла"
+
+#. paragraph
+#, fuzzy
+msgid "What is thrown has <code>DialogsExceptionInterface</code>:"
+msgstr "Виняток має <code>DialogsExceptionInterface</code>:"
+
+#. table cell
+#, fuzzy
+msgid "Exception"
+msgstr "Виняток"
+
+#. table cell
+#, fuzzy
+msgid "When"
+msgstr "Коли"
+
+#. table cell
+#, fuzzy
+msgid "What to do"
+msgstr "Що робити"
+
+#. table cell
+#, fuzzy
+msgid "<code>Scenarios</code> is created"
+msgstr "<code>Scenarios</code> створено"
+
+#. table cell
+#, fuzzy
+msgid "correct the scenarios: all mistakes are in the text"
+msgstr "виправте сценарії: всі помилки в тексті"
+
+#. table cell
+#, fuzzy
+msgid "a question has a button no method takes"
+msgstr "питання має кнопку, яку жоден метод не обробляє"
+
+#. table cell
+#, fuzzy
+msgid "add a method, or take the button away"
+msgstr "додайте метод, або приберіть кнопку"
+
+#. table cell
+#, fuzzy
+msgid "the data of a step, a start or a result cannot be stored or read"
+msgstr "дані кроку, початку або результату неможливо зберегти або прочитати"
+
+#. table cell
+#, fuzzy
+msgid "see <a href=\"./versions\">Changing a scenario</a>"
+msgstr "дивись <a href=\"./versions\">Зміна сценарію</a>"
+
+#. table cell
+#, fuzzy
+msgid "there is no class for a start or for a stored name"
+msgstr "немає класу для початку або для збереженого імені"
+
+#. table cell
+#, fuzzy
+msgid "add the scenario to <code>Scenarios</code>, or name the old one in <code>was</code>"
+msgstr "додайте сценарій до <code>Scenarios</code>, або надайте старий в <code>was</code>"
+
+#. table cell
+#, fuzzy
+msgid "scenarios pass a person to each other without end"
+msgstr "сценарії передають людину один одному без кінця"
+
+#. table cell
+#, fuzzy
+msgid "break the circle"
+msgstr "зривіть коло"
+
+#. table cell
+#, fuzzy
+msgid "<code>Outbox</code> has no channel with the name of <code>Chat::$channel</code>"
+msgstr "<code>Outbox</code> не має каналу з іменем <code>Chat::$channel</code>"
+
+#. table cell
+#, fuzzy
+msgid "add it"
+msgstr "додайте його"
+
+#. table cell
+#, fuzzy
+msgid "a receiver does not trust a request"
+msgstr "отримувач не довіряє запиту"
+
+#. table cell
+#, fuzzy
+msgid "answer 403"
+msgstr "відповісти 403"
+
+#. heading
+#, fuzzy
+msgid "Several messengers"
+msgstr "Кілька месенджерів"
+
+#. paragraph
+#, fuzzy
+msgid "The name is that of <code>Chat::$channel</code>. Scenarios do not change."
+msgstr "Ім'я таке, як <code>Chat::$channel</code>. Сценарії не змінюються."

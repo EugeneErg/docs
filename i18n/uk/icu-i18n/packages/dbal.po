@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "dbal-icu-i18n-translator"
+msgstr "dbal-icu-i18n-translator"
+
+#. paragraph
+#, fuzzy
+msgid "Storage for <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> on <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: the translation memory in MySQL, MariaDB, PostgreSQL or SQLite, in any PHP project. The Symfony bundle uses it; Laravel has its own Eloquent storage."
+msgstr "Сховище для <a href=\"https://github.com/EugeneErg/icu-i18n-translator\">eugene-erg/icu-i18n-translator</a> на <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a>: пам’ять перекладів у MySQL, MariaDB, PostgreSQL або SQLite, у будь-якому проєкті на PHP. Symfony-бандл використовує його; Laravel має власне сховище Eloquent."
+
+#. paragraph
+#, fuzzy
+msgid "A <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/providers.md#glossary\">glossary</a> of the project goes there too: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+msgstr "Туда ж потрапляє <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/providers.md#glossary\">глосарій</a> проєкту: <code>glossary: new Glossary(keep: ['Acme Pay'])</code>."
+
+#. paragraph
+#, fuzzy
+msgid "With a PSR-3 logger, <code>logger: $logger</code>, a provider that fails (an expired key, a service that is down) is told of though the next one translates."
+msgstr "З PSR-3 логером, <code>logger: $logger</code>, провайдеру, що не спрацював (прострочений ключ, сервіс не працює), повідомляють через лог, хоча наступний перекладає."
+
+#. paragraph
+#, fuzzy
+msgid "Requires PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+msgstr "Потрібне PHP 8.2+, <code>doctrine/dbal</code> 4.5+."
+
+#. heading
+#, fuzzy
+msgid "Tables"
+msgstr "Таблиці"
+
+#. table cell
+#, fuzzy
+msgid "Table"
+msgstr "Таблиця"
+
+#. table cell
+#, fuzzy
+msgid "Holds"
+msgstr "Містить"
+
+#. table cell
+#, fuzzy
+msgid "messages: one row per text, context and language"
+msgstr "messages: один рядок на текст, контекст і мову"
+
+#. table cell
+#, fuzzy
+msgid "translations: one row per text and language, shared by every message that has it"
+msgstr "translations: один рядок на текст і мову, спільний для кожного повідомлення, яке його має"
+
+#. table cell
+#, fuzzy
+msgid "which translation a message has for each variant and plural form, and whether a provider made it (<code>source_id</code>)"
+msgstr "який переклад має повідомлення для кожного варіанту і множини, і чи створив його провайдер (<code>source_id</code>)"
+
+#. table cell
+#, fuzzy
+msgid "the key trees of files: a root per file, keys under it, messages at the leaves"
+msgstr "дерева ключів файлів: корінь на файл, ключі під ним, повідомлення на листах"
+
+#. paragraph
+#, fuzzy
+msgid "Long texts — messages, translations and keys of files, which can be whole sentences — are found by their md5 hashes, so no index limit is hit. <code>new Tables('app_i18n_')</code> puts the tables under another prefix; pass it to <code>DbalStorage</code>."
+msgstr "Довгі тексти — повідомлення, переклади і ключі файлів, які можуть бути цілими реченнями — знаходяться за їх хешами md5, тому не перевищується ліміт індексу. <code>new Tables('app_i18n_')</code> розміщує таблиці під іншим префіксом; передайте його в <code>DbalStorage</code>."
+
+#. heading
+#, fuzzy
+msgid "Creating the tables"
+msgstr "Створення таблиць"
+
+#. list item
+#, fuzzy
+msgid "<b>By itself:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> creates the missing tables and brings existing ones up to date; other tables are not looked at. <code>sql($connection)</code> returns the statements without running them."
+msgstr "<b>Саме по собі:</b> <code>$storage-&gt;schema()-&gt;install($connection)</code> створює відсутні таблиці та оновлює існуючі; інші таблиці не перевіряються. <code>sql($connection)</code> повертає вирази без їх виконання."
+
+#. list item
+#, fuzzy
+msgid "<b>With your migrations:</b> <code>$storage-&gt;schema()-&gt;tables()</code> are DBAL <code>Table</code> objects and <code>addTo($schema)</code> returns your schema with them, for Doctrine Migrations or <code>doctrine:schema:update</code>."
+msgstr "<b>З вашими міграціями:</b> <code>$storage-&gt;schema()-&gt;tables()</code> — це об’єкти DBAL <code>Table</code>, а <code>addTo($schema)</code> повертає вашу схему з ними, для Doctrine Migrations або <code>doctrine:schema:update</code>."
+
+#. paragraph
+#, fuzzy
+msgid "Run it again after an update of the package that changes the tables (see <a href=\"#upgrading-to-23\">Upgrading</a>)."
+msgstr "Запустіть знову після оновлення пакета, що змінює таблиці (див. <a href=\"#upgrading-to-23\">Оновлення</a>)."
+
+#. paragraph
+#, fuzzy
+msgid "On MySQL and MariaDB the tables are <code>utf8mb4</code> whatever the database's default: a <code>latin1</code> database would refuse or mangle every text outside it. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> gives other DBAL table options; other platforms ignore them."
+msgstr "На MySQL і MariaDB таблиці є <code>utf8mb4</code> незалежно від замовчування бази даних: база <code>latin1</code> відхилить або пошкодить будь-який текст поза ним. <code>$storage-&gt;schema(['charset' =&gt; 'utf8mb4', 'collation' =&gt; 'utf8mb4_unicode_ci'])</code> надає інші опції таблиць DBAL; інші платформи їх ігнорують."
+
+#. heading
+#, fuzzy
+msgid "Long lists"
+msgstr "Довгі списки"
+
+#. paragraph
+#, fuzzy
+msgid "The translator reads and writes in lists, a file at a time. Lists longer than a database takes in one statement are split into several of up to 900 parameters. A message, translation or key that another process has created meanwhile is taken as it is instead of failing on the unique index."
+msgstr "Перекладач читає і пише списками, по одному файлу за раз. Списки, довші за те, що база приймає в одному виразі, діляться на кілька по не більше 900 параметрів. Повідомлення, переклад або ключ, який створив інший процес за цей час, беруться як є, замість того щоб викликати помилку унікального індексу."
+
+#. heading
+#, fuzzy
+msgid "Transactions"
+msgstr "Транзакції"
+
+#. paragraph
+#, fuzzy
+msgid "What belongs together is written in one transaction: the old translations of a message go only when the new ones are in, and a file changes whole. The message or the file is locked for that time (<code>SELECT … FOR UPDATE</code>; SQLite locks the database), so a translation that a person saves while a provider is still answering is not lost. Providers are asked outside of transactions. After a deadlock the work is run again, up to three times."
+msgstr "Те, що належить разом, пишеться в одній транзакції: старі переклади повідомлення видаляються лише тоді, коли нові вже на місці, і файл змінюється цілком. Повідомлення або файл блокується на цей час (<code>SELECT … FOR UPDATE</code>; SQLite блокує всю базу даних), тому переклад, який людина зберігає, поки провайдер ще відповідає, не втрачається. Провайдери запитуються поза транзакціями. Після дедлока робота повторюється, до трьох разів."
+
+#. paragraph
+#, fuzzy
+msgid "Within a transaction of yours (<code>$connection-&gt;transactional(…)</code>) it is a savepoint."
+msgstr "Всередині вашої транзакції (<code>$connection-&gt;transactional(…)</code>) це є точкою збереження."
+
+#. heading
+#, fuzzy
+msgid "Deleting"
+msgstr "Видалення"
+
+#. paragraph
+#, fuzzy
+msgid "Deletes clean up after themselves in code, not only through foreign keys (which SQLite enforces only when told to): a deleted translation leaves no links, and messages translated from it keep no source; a deleted message leaves its file keys without a message. The translator itself never deletes messages: they are memory shared by every file."
+msgstr "Видалення прибирає за собою в коді, а не лише через зовнішні ключі (які SQLite вимагає лише на вимогу): видалений переклад не залишає посилань, а повідомлення, перекладені з нього, не тримають джерело; видалене повідомлення залишає ключі файлів без повідомлення. Сам перекладач ніколи не видаляє повідомлення: вони є спільною пам’яттю кожного файлу."
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Розробка"
+
+#. paragraph
+#, fuzzy
+msgid "CI runs them on SQLite, PostgreSQL 16, MySQL 8.4 and MariaDB 11."
+msgstr "CI запускає їх на SQLite, PostgreSQL 16, MySQL 8.4 і MariaDB 11."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.3"
+msgstr "Оновлення до 2.3"
+
+#. paragraph
+#, fuzzy
+msgid "The table of paths has a new column with a unique index, so that two processes that add the same new file at once make one. Bring the tables up to date, before or after the update: <code>$storage-&gt;schema()-&gt;install($connection)</code>, the install command of your framework's package (<code>icu-i18n:install</code>), or a migration of yours. Nothing stored is changed. Until then the files already stored work, and a new one throws <code>OutdatedTablesException</code>."
+msgstr "Таблиця шляхів має новий стовпець з унікальним індексом, щоб два процеси, що додають один і той же новий файл одночасно, створили один. Оновіть таблиці, до або після оновлення: <code>$storage-&gt;schema()-&gt;install($connection)</code>, команду інсталяції пакету вашого фреймворку (<code>icu-i18n:install</code>) або власну міграцію. Нічого збереженого не змінюється. До тих пір вже збережені файли працюють, а новий викличе <code>OutdatedTablesException</code>."
+
+#. heading
+#, fuzzy
+msgid "Upgrading to 2.x"
+msgstr "Оновлення до 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "For <code>eugene-erg/icu-i18n-translator</code> 5. The use of <code>DbalStorage</code> stays as it is. The methods of the repositories are those of the new interfaces (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), see <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/upgrading.md#upgrading-to-5x\">Upgrading to 5.x</a> of the translator."
+msgstr "Для <code>eugene-erg/icu-i18n-translator</code> 5. Використання <code>DbalStorage</code> залишається таким же. Методи репозиторіїв — це методи нових інтерфейсів (<code>createMany()</code>, <code>findMany()</code>, <code>links()</code>…), див. <a href=\"https://github.com/EugeneErg/ICU-i18n-translator/blob/main/docs/upgrading.md#upgrading-to-5x\">Оновлення до 5.x</a> перекладача."
+
+#. heading
+#, fuzzy
+msgid "Supported versions"
+msgstr "Підтримувані версії"
+
+#. table cell
+#, fuzzy
+msgid "Version"
+msgstr "Версія"
+
+#. table cell
+#, fuzzy
+msgid "Since"
+msgstr "З"
+
+#. table cell
+#, fuzzy
+msgid "Bug fixes"
+msgstr "Виправлення помилок"
+
+#. table cell
+#, fuzzy
+msgid "Security fixes"
+msgstr "Виправлення в безпеці"
+
+#. table cell
+#, fuzzy
+msgid "2.x — LTS"
+msgstr "2.x — LTS"
+
+#. table cell
+#, fuzzy
+msgid "until 3.0"
+msgstr "до 3.0"
+
+#. table cell
+#, fuzzy
+msgid "until 2028-12-22"
+msgstr "до 2028-12-22"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "until 2027-12-02"
+msgstr "до 2027-12-02"
+
+#. paragraph
+#, fuzzy
+msgid "What the rows promise, and how to report a vulnerability: the <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">support policy</a> and the <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">security policy</a>."
+msgstr "Що обіцяють рядки і як повідомити про вразливість: <a href=\"https://github.com/EugeneErg/.github/blob/main/SUPPORT.md\">політика підтримки</a> та <a href=\"https://github.com/EugeneErg/.github/blob/main/SECURITY.md\">політика безпеки</a>."
+
+#. paragraph
+#, fuzzy
+msgid "What changed in each version: <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator/releases\">releases</a>."
+msgstr "Що змінилося в кожній версії: <a href=\"https://github.com/EugeneErg/dbal-icu-i18n-translator/releases\">релізи</a>."
+
+#. heading
+#, fuzzy
+msgid "License"
+msgstr "Ліцензія"
+
+#. paragraph
+#, fuzzy
+msgid "MIT"
+msgstr "MIT"

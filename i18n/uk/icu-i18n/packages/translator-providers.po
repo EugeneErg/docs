@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Providers"
+msgstr "Провайдери"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"./translator\">← Readme</a>"
+msgstr "<a href=\"./translator\">← Readme</a>"
+
+#. heading
+#, fuzzy
+msgid "Writing one"
+msgstr "Створення одного"
+
+#. paragraph
+#, fuzzy
+msgid "Ready ones are packages: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (any OpenAI-compatible model), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (free, for drafts). Over HTTP, <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a> gives what they share. Writing one — here over DeepL's own client:"
+msgstr "Готові пакети: <a href=\"https://github.com/EugeneErg/deepl-icu-i18n-translator\">deepl</a>, <a href=\"https://github.com/EugeneErg/google-cloud-icu-i18n-translator\">google-cloud</a>, <a href=\"https://github.com/EugeneErg/azure-icu-i18n-translator\">azure</a>, <a href=\"https://github.com/EugeneErg/amazon-icu-i18n-translator\">amazon</a>, <a href=\"https://github.com/EugeneErg/libretranslate-icu-i18n-translator\">libretranslate</a>, <a href=\"https://github.com/EugeneErg/claude-icu-i18n-translator\">claude</a>, <a href=\"https://github.com/EugeneErg/llm-icu-i18n-translator\">llm</a> (будь-яка модель, сумісна з OpenAI), <a href=\"https://github.com/EugeneErg/google-informal-icu-i18n-translator\">google-informal</a> (безкоштовно, для чернеток). Через HTTP, <a href=\"https://github.com/EugeneErg/http-provider-icu-i18n-translator\">http-provider</a> надає те, що вони спільно використовують. Написання власного — тут через власний клієнт DeepL:"
+
+#. list item
+#, fuzzy
+msgid "<code>$request-&gt;texts</code> are all the texts to translate at once, each once; the result names them by the same numbers."
+msgstr "<code>$request-&gt;texts</code> — це всі тексти для перекладу одразу, кожен один раз; результат називає їх тими ж номерами."
+
+#. list item
+#, fuzzy
+msgid "A text it could not translate goes to <code>failures</code> with the reason, or is left out: the others are kept, and only that one goes to the next provider. Throw only when the whole request failed (the service is down, a wrong key), from <code>canTranslate()</code> as well when it asks the service: the next provider is tried. When every provider throws, so does <code>getFile()</code>."
+msgstr "Текст, який не вдалося перекласти, потрапляє в <code>failures</code> з причиною, або пропускається: інші залишаються, і лише той один передається наступному провайдеру. Викидайте виняток лише коли весь запит не вдався (сервіс не працює, неправильний ключ), з <code>canTranslate()</code> також, коли він звертається до сервісу: спробується наступний провайдер. Коли кожен провайдер викидає виняток, так само робить і <code>getFile()</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>$request-&gt;fromLocale</code> is null when the language is not known (<code>translateText('Hello', 'de')</code>): detect it and return it in <code>Translated::$locale</code>."
+msgstr "<code>$request-&gt;fromLocale</code> дорівнює null, коли мова невідома (<code>translateText('Hello', 'de')</code>): виявіть її та поверніть в <code>Translated::$locale</code>."
+
+#. list item
+#, fuzzy
+msgid "<code>SourceText</code> has what is known of the text: <code>context</code>, <code>note</code> (what the file explains to translators) and <code>keys</code> (its names in the file), <code>terms</code> (those of your <a href=\"#glossary\">glossary</a> it has). Use what your service has a place for."
+msgstr "<code>SourceText</code> містить те, що відомо про текст: <code>context</code>, <code>note</code> (що файл пояснює перекладачам) та <code>keys</code> (його імена в файлі), <code>terms</code> (ті з вашого <a href=\"#glossary\">глосарію</a>, які він має). Використовуйте те, що ваш сервіс може обробляти."
+
+#. heading
+#, fuzzy
+msgid "Several in order"
+msgstr "Декілька за порядком"
+
+#. paragraph
+#, fuzzy
+msgid "If you have multiple API keys or want a fallback chain, register several translators. They are tried in order among those whose <code>canTranslate()</code> returns <code>true</code>, text by text: a text that a provider fails, leaves out or spoils (loses or invents an argument placeholder: the translated <code>{count}</code> must come back exactly) goes to the next one, the rest is kept. So does everything when a provider throws, in <code>canTranslate()</code> too: a wrong key, a service that is down. If every suitable provider fails, <code>TranslationFailedException</code> is thrown with the last failure as <code>getPrevious()</code>:"
+msgstr "Якщо у вас кілька ключів API або ви хочете ланцюжок резервування, зареєструйте кілька перекладачів. Вони пробуються по порядку серед тих, у яких <code>canTranslate()</code> повертає <code>true</code>, по тексту: текст, який провайдер не вдалося перекласти, пропустив або пошкодив (втратив або вигадав аргумент-місцезаповнювач: перекладений <code>{count}</code> має повернутися точно так само), передається наступному, решту залишається. Так само і все, коли провайдер викидає виняток, в <code>canTranslate()</code> також: неправильний ключ, сервіс, який не працює. Якщо кожен підходящий провайдер не вдається, викидається <code>TranslationFailedException</code> з останнім помилковим винятком як <code>getPrevious()</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "The next provider hides the failure of the one before it. Give the translator a PSR-3 logger to learn of an expired key or a service that is down: <code>new Translator(…, logger: $logger)</code> gets a warning with the provider and the reason."
+msgstr "Наступний провайдер приховує помилку попереднього. Дайте перекладачу PSR-3 логер, щоб дізнатися про прострочений ключ або сервіс, який не працює: <code>new Translator(…, logger: $logger)</code> отримує попередження з провайдером і причиною."
+
+#. heading
+#, fuzzy
+msgid "Whole messages"
+msgstr "Цілі повідомлення"
+
+#. paragraph
+#, fuzzy
+msgid "A provider that understands ICU — a language model, say — can translate a message whole: every plural form and select branch at once, agreed with the grammar of the target language, including forms the source language lacks (Russian <code>few</code> and <code>many</code> for an English <code>one</code>/<code>other</code>). It implements <code>MessageTranslatorInterface</code> and goes into the same <code>translators</code> list; one object may implement both interfaces:"
+msgstr "Провайдер, який розуміє ICU — наприклад, мовна модель — може перекласти повідомлення цілком: кожну форму множини і гілку select одразу, узгоджену з граматикою цільової мови, включаючи форми, яких немає у вихідній мові (російські <code>few</code> та <code>many</code> для англійського <code>one</code>/<code>other</code>). Він реалізує <code>MessageTranslatorInterface</code> і потрапляє в той же список <code>translators</code>; один об'єкт може реалізувати обидва інтерфейси:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>getFile()</code>, <code>updateFile()</code> and <code>translateMessage()</code> ask these providers first, for the messages that miss variants in the language. Every answer is checked like an imported translation: the same arguments, the same selectors, plural forms of the target language. A variant that lost an argument of its own (a <code>{name}</code>, or the number where the form has several) is translated by itself, when there is a provider of texts. An answer that fails the check, is left out or comes from a provider that throws goes to the next provider of messages, and in the end to the <code>TranslatorInterface</code> providers variant by variant. Answers are stored as machine translations; manual translations of the message stay. <code>translateText()</code> does not use them: plain text has no forms to agree."
+msgstr "<code>getFile()</code>, <code>updateFile()</code> та <code>translateMessage()</code> звертаються до цих провайдерів першими, для повідомлень, яких не вистачає варіантів у мові. Кожна відповідь перевіряється як імпортований переклад: ті ж аргументи, ті ж селектори, форми множини цільової мови. Варіант, який втратив власний аргумент (а <code>{name}</code>, або число, де форма має кілька), перекладається окремо, коли є провайдер текстів. Відповідь, яка не пройшла перевірку, пропущена або надійшла від провайдера, який викинув виняток, передається наступному провайдеру повідомлень, а в кінці — провайдерам <code>TranslatorInterface</code> варіант за варіантом. Відповіді зберігаються як машинний переклад; ручні переклади повідомлення залишаються. <code>translateText()</code> не використовує їх: простий текст не має форм для узгодження."
+
+#. paragraph
+#, fuzzy
+msgid "The keys tell a model what a short text is where the file explains nothing (PHP arrays, JSON): \"Open\" under <code>menu.open</code> is a verb. They are a hint and not part of what a translation is stored under: renaming a key keeps the translation, and one text under several keys has one translation, given all of them; a <a href=\"./translator-files#contexts\">context</a> tells such texts apart. A key that is the text itself (gettext, the JSON files of Laravel) is not given, nor are keys in <code>translateMessage()</code>, which has none."
+msgstr "Ключі повідомляють моделi, що такий короткий текст собіє, де файл нічого не пояснює (масиви PHP, JSON): \"Open\" під <code>menu.open</code> — це дієслово. Це підказка, а не частина того, під чим зберігається переклад: перейменування ключа зберігає переклад, і один текст під декількома ключами має один переклад, якщо надано всі вони; <a href=\"./translator-files#contexts\">контекст</a> розрізняє такі тексти. Ключ, який є самим текстом (gettext, JSON-файли Laravel), не надається, ні ключі в <code>translateMessage()</code>, де їх немає."
+
+#. heading
+#, fuzzy
+msgid "Glossary"
+msgstr "Глосарій"
+
+#. paragraph
+#, fuzzy
+msgid "Say once how the words of your project are translated:"
+msgstr "Скажіть один раз, як перекладаються слова вашого проєкту:"
+
+#. list item
+#, fuzzy
+msgid "<b>Names</b> (<code>keep</code>) are guaranteed with every provider: a name goes as a placeholder, like an argument, and is put back as it was. A provider of whole messages sees the name; an answer without it is not taken."
+msgstr "<b>Імена</b> (<code>keep</code>) гарантовані кожним провайдером: ім'я передається як місцезаповнювач, як аргумент, і повертається як було. Провайдер цілкових повідомлень бачить ім'я; відповідь без нього не приймається."
+
+#. list item
+#, fuzzy
+msgid "<b>Terms</b> are a request: a provider gets the terms each text has (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), and only it can write them in the case and the number of the sentence. Language models follow them; a provider with glossaries of its own (DeepL, Google Cloud Advanced, Amazon) takes the one you made in its service; the others do not know terms."
+msgstr "<b>Терміни</b> — це прохання: провайдер отримує терміни кожного тексту (<code>SourceText::$terms</code>, <code>SourceMessage::$terms</code>), і лише він може записати їх у відмінку та числі речення. Мовні моделі дотримуються їх; провайдер з власними глосариями (DeepL, Google Cloud Advanced, Amazon) бере той, який ви створили в його сервісі; інші не знають термінів."
+
+#. list item
+#, fuzzy
+msgid "Names are found as they are written, terms in any case; both as whole words: \"checkouts\" is another word. A translation for <code>pt</code> is for <code>pt_BR</code> too, when that has none of its own."
+msgstr "Імена знаходяться як написано, терміни — у будь-якому регістрі; обидва як цілі слова: \"checkouts\" — це інше слово. Переклад для <code>pt</code> поширюється на <code>pt_BR</code>, коли там немає власного."
+
+#. list item
+#, fuzzy
+msgid "A changed glossary changes nothing that is translated already. Have the messages of a word translated again:"
+msgstr "Змінений глосарій нічого не змінює в вже перекладеному. Перекладіть повідомлення слова знову:"

@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Storage"
+msgstr "Зберігання"
+
+#. paragraph
+#, fuzzy
+msgid "The library has no storage of its own, only contracts and tests for them:"
+msgstr "Бібліотека не має власного сховища, лише контракти та тести для них:"
+
+#. table cell
+#, fuzzy
+msgid "dialogs, messages, events, invitations"
+msgstr "діалоги, повідомлення, події, запрошення"
+
+#. table cell
+#, fuzzy
+msgid "gives messages to those who send them"
+msgstr "надає повідомлення тим, хто їх надсилає"
+
+#. table cell
+#, fuzzy
+msgid "<a href=\"./privacy\">deletes</a> what is no longer needed; the engine never calls it"
+msgstr "<a href=\"./privacy\">видаляє</a> те, що більше не потрібне; движок ніколи не викликає це"
+
+#. paragraph
+#, fuzzy
+msgid "One class can be all three. States and messages are JSON strings, a storage does not look into them."
+msgstr "Один клас може бути усіма трьома. Стани та повідомлення — рядки JSON, сховище не заглядає всередину них."
+
+#. heading
+#, fuzzy
+msgid "What the engine relies on"
+msgstr "Що використовує движок"
+
+#. list item
+#, fuzzy
+msgid "<b><code>atomically()</code></b> is a transaction with a lock of the chat. In PostgreSQL:"
+msgstr "<b><code>atomically()</code></b> — це транзакція з блокуванням чату. У PostgreSQL:"
+
+#. paragraph
+#, fuzzy
+msgid "When the database gives up because of a conflict, try again inside: an exception that comes out counts as a failure of the event."
+msgstr "Коли база даних відмовляє через конфлікт, спробуйте знову всередині: виняток, що виходить, рахується як помилка події."
+
+#. list item
+#, fuzzy
+msgid "<b><code>countFailure()</code></b> is outside of it: the count must outlive the rollback."
+msgstr "<b><code>countFailure()</code></b> знаходиться поза нею: лічильник має пережити відкат."
+
+#. list item
+#, fuzzy
+msgid "<b><code>findActive()</code></b> has the last saved dialog first. Order by a number that grows with every change: two changes in one moment are common."
+msgstr "<b><code>findActive()</code></b> має останній збережений діалог першим. Сортуйте за числом, яке зростає з кожною зміною: дві зміни в один момент — це поширене явище."
+
+#. list item
+#, fuzzy
+msgid "<b><code>lease()</code></b> gives a message to one worker, and never one that has an earlier unsent message in its chat:"
+msgstr "<b><code>lease()</code></b> надає повідомлення одному працівнику, і ніколи тому, у якого є раніше не надіслане повідомлення в його чаті:"
+
+#. list item
+#, fuzzy
+msgid "<b><code>takeInvitation()</code></b> gives an invitation to one, though two may ask from two chats, where the lock of a chat does not help: <code>DELETE … RETURNING *</code>."
+msgstr "<b><code>takeInvitation()</code></b> надає запрошення одному, хоча двоє можуть попросити з двох чатів, де блокування чату не допомагає: <code>DELETE … RETURNING *</code>."
+
+#. heading
+#, fuzzy
+msgid "Checking yours"
+msgstr "Перевірка власних"
+
+#. paragraph
+#, fuzzy
+msgid "<code>StoragePromises</code> is a trait for PHPUnit with all of it, also with four processes at the same moment (they need <code>pcntl</code> and <code>posix</code>):"
+msgstr "<code>StoragePromises</code> — це трейт для PHPUnit з усім цим, також з чотирма процесами одночасно ( їм потрібні <code>pcntl</code> та <code>posix</code>):"
+
+#. heading
+#, fuzzy
+msgid "One to look at"
+msgstr "На що подивитися"
+
+#. paragraph
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> of the example. SQLite has one writer at a time, which is stricter than needed and enough for a small bot. With another database lock the chat, and let <code>StoragePromises</code> tell what is missing."
+msgstr "<a href=\"https://github.com/EugeneErg/dialogs/blob/main/examples/telegram-sign-in/src/SqliteDialogs.php\">SqliteDialogs</a> з прикладу. SQLite має одного записувача одночасно, що суворіше, ніж потрібно, і достатньо для малого бота. З іншою базою даних заблокуйте чат, і нехай <code>StoragePromises</code> скаже, чого не вистачає."

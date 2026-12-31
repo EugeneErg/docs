@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Queries as strings"
+msgstr "Запити як рядки"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Sql::select()</code> takes SQL and gives the same objects that you would build by hand. The string is parsed, so a mistake in it has a line and a column, and it goes to both databases: each gets it in its own words."
+msgstr "<code>Sql::select()</code> береть SQL і повертає ті ж об'єкти, що ви б створили вручну. Рядок парситься, тому помилка в ньому має рядок і стовпець, і вона надходить до обох баз даних: кожна отримує його своїми словами."
+
+#. table cell
+#, fuzzy
+msgid "Gives"
+msgstr "Дає"
+
+#. table cell
+#, fuzzy
+msgid "a query to run"
+msgstr "запит для виконання"
+
+#. table cell
+#, fuzzy
+msgid "rows for <a href=\"./subqueries#read-a-query\">another query</a>, without a list"
+msgstr "рядки для <a href=\"./subqueries#read-a-query\">іншого запиту</a>, без списку"
+
+#. table cell
+#, fuzzy
+msgid "a change"
+msgstr "зміна"
+
+#. table cell
+#, fuzzy
+msgid "any of them, and DDL, rights, <code>MERGE</code>"
+msgstr "будь-який з них, і DDL, права, <code>MERGE</code>"
+
+#. heading
+#, fuzzy
+msgid "Objects in a string"
+msgstr "Об'єкти в рядку"
+
+#. paragraph
+#, fuzzy
+msgid "An object goes into the string as it is, <code>{$users}</code>. No name is made up for it: a column is <code>{$users}.name</code>. A name can be given as usual, and a table without a description can be named by a word:"
+msgstr "Об'єкт потрапляє в рядок як є, <code>{$users}</code>. Для нього не придумується ім'я: стовпець — <code>{$users}.name</code>. Ім'я можна задати як зазвичай, а таблицю без опису можна назвати словом:"
+
+#. paragraph
+#, fuzzy
+msgid "A part built of objects, as the condition here, and a part written in SQL are of one query."
+msgstr "Частина, побудована з об'єктів, як умову тут, і частина, написана на SQL, є частинами одного запиту."
+
+#. paragraph
+#, fuzzy
+msgid "A table may stand twice, under two names:"
+msgstr "Таблиця може зустрічатися двічі, під двома іменами:"
+
+#. heading
+#, fuzzy
+msgid "Values"
+msgstr "Значення"
+
+#. paragraph
+#, fuzzy
+msgid "A value is a parameter by its name, never a part of the text:"
+msgstr "Значення — це параметр за ім'ям, ніколи частина тексту:"
+
+#. paragraph
+#, fuzzy
+msgid "A name that is not given is asked for when the query is run. So one query is compiled once and run many times:"
+msgstr "Ім'я, яке не дано, запитується при виконанні запиту. Отже, один запит компілюється один раз і виконується багато разів:"
+
+#. paragraph
+#, fuzzy
+msgid "A list is for <code>IN</code>. An empty one finds nothing:"
+msgstr "Список — для <code>IN</code>. Порожній нічого не знаходить:"
+
+#. paragraph
+#, fuzzy
+msgid "A date and <a href=\"./values#enums-of-php\">an enum</a> of PHP are values too: <code>['since' =&gt; new DateTimeImmutable('2026-01-01'), 'status' =&gt; Status::Paid]</code>."
+msgstr "Дата та <a href=\"./values#enums-of-php\">enum</a> PHP теж є значеннями: <code>['since' =&gt; new DateTimeImmutable('2026-01-01'), 'status' =&gt; Status::Paid]</code>."
+
+#. paragraph
+#, fuzzy
+msgid "PHP puts an ordinary variable into a string before anyone sees it: <code>\"… WHERE name = '$name'\"</code> is an injection here as anywhere. <a href=\"./phpstan\">The rule for PHPStan</a> finds these places."
+msgstr "PHP підставляє звичайну змінну в рядок ще до того, як хтось його побачить: <code>\"… WHERE name = '$name'\"</code> — це ін'єкція, як і де завжди. <a href=\"./phpstan\">Правило для PHPStan</a> знаходить такі місця."
+
+#. heading
+#, fuzzy
+msgid "What is added to SQL"
+msgstr "Що додано до SQL"
+
+#. paragraph
+#, fuzzy
+msgid "A nested query stands where rows stand, in <code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code> and <code>WITH</code>, and has no <code>SELECT</code>: what is needed of it is seen from outside."
+msgstr "Вкладення запиту стоїть там, де рядки, в <code>FROM</code>, <code>JOIN</code>, <code>CORRELATE</code> і <code>WITH</code>, і не має <code>SELECT</code>: те, що потрібно з нього, видно ззовні."
+
+#. table cell
+#, fuzzy
+msgid "Instead of"
+msgstr "Замість"
+
+#. table cell
+#, fuzzy
+msgid "Write"
+msgstr "Напишіть"
+
+#. table cell
+#, fuzzy
+msgid "<code>(SELECT MAX(total) FROM orders WHERE …)</code> as a value"
+msgstr "<code>(SELECT MAX(total) FROM orders WHERE …)</code> як значення"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o ON o.user_id = u.id</code>, then <code>o.max(o.total)</code>"
+msgstr "<code>CORRELATE orders o ON o.user_id = u.id</code>, потім <code>o.max(o.total)</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>(FROM orders o WHERE …) x</code>, then <code>x.total</code>"
+msgstr "<code>(FROM orders o WHERE …) x</code>, потім <code>x.total</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>CORRELATE orders o</code>, then <code>u.id IN o.user_id</code>"
+msgstr "<code>CORRELATE orders o</code>, потім <code>u.id IN o.user_id</code>"
+
+#. table cell
+#, fuzzy
+msgid "<code>EXISTS (FROM orders o WHERE …)</code>, or <code>EXISTS o</code>"
+msgstr "<code>EXISTS (FROM orders o WHERE …)</code>, або <code>EXISTS o</code>"
+
+#. paragraph
+#, fuzzy
+msgid "A nested <code>SELECT</code> is an error that says what to write:"
+msgstr "Вкладення <code>SELECT</code> — це помилка, яка каже, що писати:"
+
+#. heading
+#, fuzzy
+msgid "One spelling"
+msgstr "Один спосіб написання"
+
+#. paragraph
+#, fuzzy
+msgid "For each operation there is one: the standard's; if it has none, PostgreSQL's; if that has none, ours. The others are known and refused with the right one:"
+msgstr "Для кожної операції є один: стандартний; якщо його немає, PostgreSQL; якщо того немає, наш. Інші відомі і відхиляються з правильним:"
+
+#. paragraph
+#, fuzzy
+msgid "So a query looks the same whoever wrote it. <code>LIMIT n OFFSET m</code> is the only exception: it is taken beside <code>FETCH FIRST n ROWS ONLY</code>."
+msgstr "Отже, запит виглядає однаково, хто б його не написав. <code>LIMIT n OFFSET m</code> — єдине виняткове: він розглядається разом з <code>FETCH FIRST n ROWS ONLY</code>."
+
+#. heading
+#, fuzzy
+msgid "Mistakes"
+msgstr "Помилки"
+
+#. paragraph
+#, fuzzy
+msgid "Comments are <code>-- to the end of the line</code> and <code>/* … */</code>."
+msgstr "Коментарі є <code>-- to the end of the line</code> та <code>/* … */</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The whole list of what is added, spelling by spelling: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (in Russian)."
+msgstr "Повний список доданого, по способах написання: <a href=\"https://github.com/EugeneErg/Preparer/blob/master/docs/syntax.md\">syntax.md</a> (російською)."

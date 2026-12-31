@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "Why a typed query builder"
+msgstr "Чому варто використовувати типізований конструктор запитів"
+
+#. paragraph
+#, fuzzy
+msgid "SQL written by hand is honest, and it is a string. A column renamed in the table stays in it until the query is run. A value taken out of a subquery has to be named inside, listed, and named again outside. A join added for one number doubles another. And the same text gives 0.6667 in MySQL and 0 in PostgreSQL."
+msgstr "SQL, написаний вручну, — це чесно, і це рядок. Перейменований стовпець у таблиці залишається в ньому до тих пір, поки запит не буде виконано. Значення, витягнуте з підзапиту, має бути іменоване всередині, перелічене та іменоване зновузовні. Джойн, доданий для одного числа, подвоює інше. І одна й та ж текстова конструкція дає 0.6667 в MySQL і 0 в PostgreSQL."
+
+#. paragraph
+#, fuzzy
+msgid "The usual builders do not change that. They glue the same strings, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, and know nothing of what is in them."
+msgstr "Звичайні конструктори не змінюють цього. Вони склеюють ті ж рядки, <code>-&gt;where('o.status', …)</code>, <code>-&gt;selectRaw('SUM(o.total)')</code>, і нічого не знають про те, що в них міститься."
+
+#. paragraph
+#, fuzzy
+msgid "Here tables, values and queries are objects. This is a customer with the number of orders and their sum. SQL needs a subquery, a group and aliases for it; you need to say what you want:"
+msgstr "Ось таблиці, значення та запити — це об'єкти. Ось клієнт з кількістю замовлень та їх сумою. SQL потребує підзапиту, групування та псевдонімів для нього; вам потрібно сказати, що ви хочете:"
+
+#. list item
+#, fuzzy
+msgid "<b>A value knows its type.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> and <code>$users-&gt;email-&gt;plus(1)</code> are errors in the editor, in <a href=\"./phpstan\">PHPStan</a> and in PHP, not in production."
+msgstr "<b>Значення знає свій тип.</b> <a href=\"./tables#reading-a-column\"><code>$users-&gt;emial</code></a> і <code>$users-&gt;email-&gt;plus(1)</code> — це помилки в редакторі, в <a href=\"./phpstan\">PHPStan</a> та в PHP, а не на продакшені."
+
+#. list item
+#, fuzzy
+msgid "<b>You name the value, the compiler carries it.</b> Through <a href=\"./subqueries\">subqueries</a>, groupings and unions, with <code>LATERAL</code>, <code>HAVING</code> and <code>WITH</code> where they are needed."
+msgstr "<b>Ви іменуєте значення, компілятор переносить його.</b> Через <a href=\"./subqueries\">підзапити</a>, групування та об'єднання, з <code>LATERAL</code>, <code>HAVING</code> та <code>WITH</code> там, де це потрібно."
+
+#. list item
+#, fuzzy
+msgid "<b>It does not guess.</b> Where a query can be read in two ways, it is <a href=\"./subqueries#what-is-refused\">refused</a> with what to add."
+msgstr "<b>Воно не вгадує.</b> Де запит можна прочитати двома способами, він <a href=\"./subqueries#what-is-refused\">відхиляється</a> з поясненням, що додати."
+
+#. list item
+#, fuzzy
+msgid "<b>One query, one answer.</b> The same in <a href=\"./databases\">PostgreSQL and MySQL</a>: division, NULLs in an order, case of letters. What cannot be made the same is refused, not replaced."
+msgstr "<b>Один запит, одна відповідь.</b> Те саме в <a href=\"./databases\">PostgreSQL і MySQL</a>: ділення, NULL у порядку сортування, регістр літер. Те, що неможливо зробити однаковим, відхиляється, а не замінюється."
+
+#. list item
+#, fuzzy
+msgid "<b>SQL is not forbidden.</b> <a href=\"./strings\">Strings</a> are parsed into the same objects and mix with them."
+msgstr "<b>SQL не заборонено.</b> <a href=\"./strings\">Рядки</a> парсяться в ті ж об'єкти і поєднуються з ними."
+
+#. list item
+#, fuzzy
+msgid "<b>One description of a table</b> for queries, <a href=\"./schema\"><code>CREATE TABLE</code> and its changes</a>, rights, triggers."
+msgstr "<b>Один опис таблиці</b> для запитів, <a href=\"./schema\"><code>CREATE TABLE</code> та його змін</a>, прав, тригерів."
+
+#. heading
+#, fuzzy
+msgid "When not to use it"
+msgstr "Коли не слід його використовувати"
+
+#. list item
+#, fuzzy
+msgid "<b>You want an ORM</b>: objects that load their relations and save themselves. That is <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> or <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+msgstr "<b>Ви хочете ORM</b>: об'єкти, які завантажують свої зв'язки та зберігають себе. Це <a href=\"https://www.doctrine-project.org/projects/orm.html\">Doctrine ORM</a>, <a href=\"https://laravel.com/docs/eloquent\">Eloquent</a> або <a href=\"https://cycle-orm.dev/\">Cycle</a>."
+
+#. list item
+#, fuzzy
+msgid "<b>SQLite, SQL Server, Oracle.</b> Only PostgreSQL and MySQL 8 are here; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> has them all."
+msgstr "<b>SQLite, SQL Server, Oracle.</b> Тут лише PostgreSQL і MySQL 8; <a href=\"https://www.doctrine-project.org/projects/dbal.html\">Doctrine DBAL</a> має їх усі."
+
+#. list item
+#, fuzzy
+msgid "<b>A handful of plain queries.</b> PDO with prepared statements is enough."
+msgstr "<b>Декілька простих запитів.</b> PDO з підготовленими виразами достатньо."
+
+#. list item
+#, fuzzy
+msgid "<b>You need something settled for years.</b> The library is young, and until 1.0 a minor version may change what is public."
+msgstr "<b>Вам потрібно щось стабільне на роки.</b> Бібліотека молода, і до версії 1.0 мінорна версія може змінити те, що є публічним."
+
+#. paragraph
+#, fuzzy
+msgid "How it differs from other builders, feature by feature: <a href=\"/preparer/comparison\">Comparison</a>."
+msgstr "Чим він відрізняється від інших конструкторів, функція за функцією: <a href=\"/preparer/comparison\">Порівняння</a>."

@@ -1,0 +1,962 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. heading
+#, fuzzy
+msgid "regular-expression"
+msgstr "регулярний вираз"
+
+#. paragraph
+#, fuzzy
+msgid "Random strings from PCRE patterns, for tests: strings a pattern matches, of the length you ask for, and strings it does not match — near misses that find the bugs in validation. It reads the whole PCRE2 syntax PHP uses (lookarounds, backreferences, recursion, conditionals, verbs) and finds a string for every pattern of the PCRE2 test suite that has one. Around it, patterns as objects: matching, replacing and splitting with exceptions instead of <code>preg_*</code>'s silent <code>false</code> and <code>null</code>, and the syntax tree of a pattern."
+msgstr "Випадкові рядки з шаблонів PCRE, для тестів: рядки, які відповідають шаблону, довжини, яку ви просите, і рядки, які не відповідають — майже збіги, що знаходять помилки у валідації. Він читає весь синтаксис PCRE2, який використовує PHP (lookarounds, backreferences, recursion, conditionals, verbs) і знаходить рядок для кожного шаблону з набору тестів PCRE2, який має такий рядок. навколо нього, шаблони як об'єкти: відповідність, заміна та розділення з винятками замість мовчання <code>preg_*</code> <code>false</code> та <code>null</code>, і синтаксичне дерево шаблону."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Documentation:</b> https://eugeneerg.github.io/docs/regex/ — guides, recipes and a comparison with composer/pcre, spatie/regex, T-Regx, PHPRegex and ReverseRegex."
+msgstr "<b>Документація:</b> https://eugeneerg.github.io/docs/regex/ — посібники, рецепти та порівняння з composer/pcre, spatie/regex, T-Regx, PHPRegex та ReverseRegex."
+
+#. paragraph
+#, fuzzy
+msgid "The pattern is the object, the tools take it: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Each is a class of its own, with what it can be given — rules, passes, a random source — and none is a method of the pattern."
+msgstr "Шаблон — це об'єкт, інструменти беруть його: <code>StringGenerator</code>, <code>Lint\\Linter</code>, <code>Optimize\\Optimizer</code>, <code>ReDoS\\Detector</code>, <code>Explain\\Explainer</code>, <code>Pcre\\Requirements</code>. Кожен — це власний клас, з тим, що йому можна передати — правила, прохід, джерело випадковості — і жоден не є методом шаблону."
+
+#. heading
+#, fuzzy
+msgid "Generating strings"
+msgstr "Генерація рядків"
+
+#. paragraph
+#, fuzzy
+msgid "A string the whole pattern matches: the tree is walked with random choices (a branch, a repeat count, a character of a class), backreferences repeat what their group made, subroutine calls and recursion make the group again, conditionals follow their condition. Characters come from printable ASCII first, then from the rest of Latin-1 or Unicode when a class (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) allows none of those."
+msgstr "Рядок, який відповідає всьому шаблону: дерево обходить з випадковими виборами (галузь, кількість повторів, символ класу), backreferences повторюють те, що створила їх група, виклики підпрограм та рекурсія створюють групу знову, умовні конструкції дотримуються своєї умови. Символи беруться з друкованих ASCII перш, а потім з решти Latin-1 або Unicode, коли клас (<code>\\p{Linear_B}</code>, <code>[^\\x00-\\x7f]</code>) не дозволяє жодного з тих перших."
+
+#. paragraph
+#, fuzzy
+msgid "Lookarounds, <code>\\b</code>, <code>^</code> and <code>$</code> are checked where they stand, and a sequence that breaks one is made again; a positive lookbehind may also write its text over the end of what came before it, so <code>(?&gt;.*)(?&lt;=abcd)</code> or <code>([ab])...(?&lt;=\\1)z</code> is met at once. A branch with an end anchor that more text must follow (<code>(\\s|$)</code> before <code>\\w+</code>) is not taken. <code>(*ACCEPT)</code> ends the subroutine call or the match it is in. Every string is matched against the whole pattern before it is returned. A pattern no string matches as a whole (<code>a^b</code>, <code>(?&lt;=a)b</code>, endless recursion) throws <code>Generation\\NoStringFoundException</code> after <code>attempts</code> tries, and one longer than <code>maxLength</code> at once. On the PCRE2 test suite, a string is found for every one of the 1 378 patterns that some subject of the suite matches as a whole."
+msgstr "Lookarounds, <code>\\b</code>, <code>^</code> та <code>$</code> перевіряються там, де вони стоять, і послідовність, що порушує один з них, створюється знову; позитивний lookbehind також може записати свій текст через кінець того, що було перед ним, тому <code>(?&gt;.*)(?&lt;=abcd)</code> або <code>([ab])...(?&lt;=\\1)z</code> зустрічається одразу. Галузь з кінцевою якорицею, після якої повинно йти ще більше тексту (<code>(\\s|$)</code> перед <code>\\w+</code>), не береться. <code>(*ACCEPT)</code> закінчує виклик підпрограми або відповідність, в якій він знаходиться. Кожен рядок перевіряється на відповідність всьому шаблону перед тим, як бути поверненим. Шаблон, який жоден рядок не відповідає як ціле (<code>a^b</code>, <code>(?&lt;=a)b</code>, безкінечна рекурсія), кидає <code>Generation\\NoStringFoundException</code> після <code>attempts</code> спроб, а той, що довший за <code>maxLength</code>, — одразу. На наборі тестів PCRE2 рядок знайдено для кожного з 1 378 шаблонів, які якесь з предметів набору відповідають як ціле."
+
+#. heading
+#, fuzzy
+msgid "Patterns for searching"
+msgstr "Шаблони для пошуку"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern made to search a text may match no string as a whole: <code>(And|Or)(?=[A-Z])</code> wants a letter after the match. <code>generateContaining()</code> makes a string the pattern finds a match in, as <code>preg_match()</code> searches — the lookaheads at its end and the lookbehinds at its start made into text around the match:"
+msgstr "Шаблон, створений для пошуку в тексті, може не відповідати жодному рядку як ціле: <code>(And|Or)(?=[A-Z])</code> хоче літеру після збігу. <code>generateContaining()</code> створює рядок, в якому шаблон знаходить збіг, як <code>preg_match()</code> шукає — lookaheads в кінці та lookbehinds на початку перетворюються на текст навколо збігу:"
+
+#. heading
+#, fuzzy
+msgid "With Faker"
+msgstr "З Faker"
+
+#. paragraph
+#, fuzzy
+msgid "<code>$faker-&gt;seed()</code> makes the strings repeat. <code>fakerphp/faker</code> is not a dependency: install it yourself."
+msgstr "<code>$faker-&gt;seed()</code> робить рядки повторюваними. <code>fakerphp/faker</code> не є залежністю: встановіть його самі."
+
+#. heading
+#, fuzzy
+msgid "The simplest string, for people to read"
+msgstr "Найпростіший рядок, для читання людьми"
+
+#. paragraph
+#, fuzzy
+msgid "The first branch, the fewest repeats, the plainest character of each class — a small letter, a capital, a digit, other printable ASCII — and the case as written. Where a lookaround or a backreference refuses that string, the search goes on with a fixed seed and any character. No randomness: a pattern gives the same string every time and in every 3.x release, held by a test over 671 real patterns. For examples in documentation and in messages. A pattern that cannot match throws <code>Generation\\NoStringFoundException</code>."
+msgstr "Перша галузь, найменша кількість повторів, найпростіший символ кожного класу — мала літера, велика, цифра, інший друкований ASCII — і регістр, як написано. Де lookaround або backreference відхиляє цей рядок, пошук продовжується з фіксованим зерном та будь-яким символом. Без випадковості: шаблон дає той самий рядок кожен раз і в кожному релізі 3.x, що підтверджується тестом понад 671 реальних шаблонів. Для прикладів у документації та повідомленнях. Шаблон, який не може відповідати, кидає <code>Generation\\NoStringFoundException</code>."
+
+#. heading
+#, fuzzy
+msgid "Length, several strings, strings that do not match"
+msgstr "Довжина, кілька рядків, рядки, які не відповідають"
+
+#. paragraph
+#, fuzzy
+msgid "Lengths are in characters: code points in UTF mode, bytes otherwise. With a length the walk aims at it: a length is picked between the bounds, and branches and repeat counts are picked so the parts add up to it. Subroutine calls and backreferences count with the lengths of their groups, so <code>/(..)\\1/</code> is known to make only 4 characters and asking it for 3 throws at once. On the PCRE2 test suite, every length a pattern was seen to make was hit."
+msgstr "Довжини в символах: кодові точки в режимі UTF, інакше — байти. З довжиною прохід націлюється на неї: довжина вибирається між межами, а галузі та кількість повторів обираються так, щоб частини додавалися до неї. Виклики підпрограм та backreferences рахуються за довжинами своїх груп, тому <code>/(..)\\1/</code> відомо, що створює лише 4 символи, і прохання про 3 кидається одразу. На наборі тестів PCRE2 кожна довжина, яку шаблон бачили створювати, була досягнута."
+
+#. paragraph
+#, fuzzy
+msgid "A non-matching string is most often a matching one with a character taken out, put in, changed or moved — a near miss, the kind that finds bugs in validation — and sometimes a random one, made from characters of the pattern and printable ASCII. A pattern that matches every string (<code>/.*/s</code>) throws after <code>attempts</code> tries."
+msgstr "Не відповідаючий рядок — це зазвичай відповідаючий рядок з вилученим, доданим, зміненим або переміщеним символом — майше збіг, тип, що знаходить помилки у валідації — і іноді випадковий, створений з символів шаблону та друкованого ASCII. Шаблон, який відповідає кожному рядку (<code>/.*/s</code>), кидає після <code>attempts</code> спроб."
+
+#. paragraph
+#, fuzzy
+msgid "<code>generateMany()</code> returns different strings; when <code>attempts</code> strings in a row repeat ones already found (<code>/a|b/</code> has only two), it throws and says how many it found."
+msgstr "<code>generateMany()</code> повертає різні рядки; коли <code>attempts</code> рядків підряд повторюють вже знайдені (<code>/a|b/</code> має лише два), він кидає виняток і каже, скільки знайшов."
+
+#. heading
+#, fuzzy
+msgid "Checked against PCRE"
+msgstr "Перевірено на PCRE"
+
+#. paragraph
+#, fuzzy
+msgid "<code>PcreConformanceTest</code> reads the 3 000+ patterns of the PCRE2 test suite (see <code>tests/Fixtures</code>) as normal and as extended patterns, and checks every one the installed PCRE compiles against PCRE itself: the groups are PCRE's; the pattern written back compiles, reads back to itself and matches each of the suite's 6 600 subjects exactly as the original; every match is within the computed lengths."
+msgstr "<code>PcreConformanceTest</code> читає понад 3 000 шаблонів з набору тестів PCRE2 (див. <code>tests/Fixtures</code>) як звичайні, так і розширені шаблони, і перевіряє кожен, який встановлений PCRE компілює, проти самого PCRE: групи — це групи PCRE; шаблон, записаний знову, компілюється, читається назад до себе і відповідає кожному з 6 600 предметів набору точно як оригінал; кожен збіг знаходиться в обчислених довжинах."
+
+#. paragraph
+#, fuzzy
+msgid "The grammar is a PEG grammar of <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>."
+msgstr "Граматика — це PEG-граматика <a href=\"https://github.com/EugeneErg/peg-parser\">eugene-erg/peg-parser</a>."
+
+#. heading
+#, fuzzy
+msgid "Matching and replacing"
+msgstr "Пошук та заміна"
+
+#. list item
+#, fuzzy
+msgid "A match holds only the groups that took part in it: an optional group that did not is missing (<code>group()</code> gives null, <code>has()</code> false), not <code>''</code>. <code>capture()</code> gives a group's text with its offset in bytes."
+msgstr "Збіг містить лише групи, що брали в ньому участь: опціональна група, що не взяла, відсутня (<code>group()</code> дає null, <code>has()</code> false), а не <code>''</code>. <code>capture()</code> дає текст групи з її зміщенням у байтах."
+
+#. list item
+#, fuzzy
+msgid "Every <code>preg_*</code> error — the backtrack limit, broken UTF-8 — throws <code>RegularExpressionException</code>; it is never taken for \"no match\"."
+msgstr "Кожна помилка <code>preg_*</code> — ліміт відстеження, пошкоджений UTF-8 — кидає <code>RegularExpressionException</code>; вона ніколи не трактується як \"немає збігу\"."
+
+#. list item
+#, fuzzy
+msgid "An invalid pattern or modifier throws <code>InvalidPatternException</code> (a <code>RegularExpressionException</code>) when the object is created."
+msgstr "Недійсний шаблон або модифікатор кидає <code>InvalidPatternException</code> (це <code>RegularExpressionException</code>) при створенні об'єкта."
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::literal('a.b')</code> is a pattern that matches exactly that text; <code>quote()</code> gives the escaped text."
+msgstr "<code>RegularExpression::literal('a.b')</code> — це шаблон, який відповідає саме цьому тексту; <code>quote()</code> дає екранізований текст."
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code> puts values from users into a pattern as plain text — escaped for every mode, the <code>x</code> modifier and character classes included; a list of values matches any one of them. A placeholder without a value, or a value without a placeholder, throws."
+msgstr "<code>RegularExpression::template('^{{user}}@{{domain}}$', ['user' =&gt; $input, 'domain' =&gt; 'example.com'])</code> вставляє значення від користувачів у шаблон як простий текст — екранізований для кожного режиму, модифікатора <code>x</code> та класів символів включно; список значень відповідає будь-якому з них. Плейсхолдер без значення, або значення без плейсхолдера, кидає виняток."
+
+#. list item
+#, fuzzy
+msgid "<code>RegularExpressions</code> applies several patterns one after another, with one replacement for all or one each (strings and callbacks mixed)."
+msgstr "<code>RegularExpressions</code> застосовує кілька шаблонів один за одним, з однією заміною для всіх або по одній на кожен (рядки та функції зворотного виклику змішані)."
+
+#. heading
+#, fuzzy
+msgid "A pattern made of patterns"
+msgstr "Шаблон із шаблонів"
+
+#. paragraph
+#, fuzzy
+msgid "A <code>RegularExpression</code> given to <code>template()</code> goes in as a part of the pattern, not as text. Gluing patterns as strings breaks them without a word — <code>\\1</code> of the second points at a group of the first, an <code>i</code> spills over or is lost, two <code>(?&lt;h&gt;…)</code> do not compile; here each part keeps its meaning:"
+msgstr "<code>RegularExpression</code>, переданий у <code>template()</code>, входить як частина шаблону, а не як текст. Склеювання шаблонів як рядків ламає їх без слова — <code>\\1</code> другого вказує на групу першого, <code>i</code> випливає або втрачається, два <code>(?&lt;h&gt;…)</code> не компілюються; тут кожна частина зберігає своє значення:"
+
+#. list item
+#, fuzzy
+msgid "A part is grouped where it needs to be, so <code>{{part}}+</code> repeats it whole and <code>a|b</code> stays apart. Its options (<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>) hold inside it only, and the template's do not reach in."
+msgstr "Частина групується там, де це потрібно, тому <code>{{part}}+</code> повторює її цілком, а <code>a|b</code> залишається окремо. Її опції (<code>i</code>, <code>m</code>, <code>s</code>, <code>x</code>, <code>n</code>, <code>U</code>) дійсні лише всередині неї, а опції шаблону не проникають всередину."
+
+#. list item
+#, fuzzy
+msgid "Group numbers move to where the groups now stand — in the parts, and in the template after them: the date's groups are 2–4 now, and a number in the template is a group of the template. Names stay; refer to a group of a part by its name."
+msgstr "Номери груп переміщуються туди, де тепер стоять групи — в частинах, і в шаблоні після них: групи дати тепер 2–4, а номер в шаблоні — це група шаблону. Імена залишаються; посилайтеся на групу частини за її ім'ям."
+
+#. list item
+#, fuzzy
+msgid "It throws, rather than build something else: a part in a character class or <code>(?|…)</code>, a part that calls the whole pattern with <code>(?R)</code> or has start options such as <code>(*UTF)</code>, a part that disagrees with the template on <code>u</code>, <code>D</code> or <code>A</code>, a group name given twice (unless the template has <code>J</code>)."
+msgstr "Він кидає виняток, а не будує щось інше: частина в класі символів або <code>(?|…)</code>, частина, яка викликає весь шаблон за допомогою <code>(?R)</code> або має початкові опції, такі як <code>(*UTF)</code>, частина, яка не узгоджується з шаблоном за <code>u</code>, <code>D</code> або <code>A</code>, ім'я групи, дане двічі (якщо шаблон не має <code>J</code>)."
+
+#. list item
+#, fuzzy
+msgid "Anchors stay as written: a validator <code>/^\\d{4}$/</code> keeps its <code>^</code> and <code>$</code> inside the template. The linter points out an anchor that can no longer match where it stands."
+msgstr "Якорі залишаються як написано: валідатор <code>/^\\d{4}$/</code> зберігає свої <code>^</code> та <code>$</code> всередині шаблону. Linter вказує на якори, які більше не можуть відповідати там, де стоять."
+
+#. list item
+#, fuzzy
+msgid "A list may mix parts and text: <code>['x' =&gt; [$date, 'today']]</code> is one of them."
+msgstr "Список може мішати частини та текст: <code>['x' =&gt; [$date, 'today']]</code> — один з них."
+
+#. list item
+#, fuzzy
+msgid "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> and <code>(*THEN)</code> hang on PCRE's start-of-match optimizations, which what stands before a part changes: <code>/a?(?=b(*COMMIT)c|)d/</code> finds <code>d</code> in <code>bd</code>, and with <code>(*NO_START_OPT)</code> nothing."
+msgstr "<code>(*COMMIT)</code>, <code>(*PRUNE)</code>, <code>(*SKIP)</code> та <code>(*THEN)</code> залежать від оптимізацій початку збігу PCRE, які змінює те, що стоїть перед частиною: <code>/a?(?=b(*COMMIT)c|)d/</code> знаходить <code>d</code> в <code>bd</code>, а з <code>(*NO_START_OPT)</code> — нічого."
+
+#. list item
+#, fuzzy
+msgid "PHPStan and Psalm know the groups of a template made of constants, parts given as variables included."
+msgstr "PHPStan та Psalm знають групи шаблону, зробленого з констант, частини, дані як змінні, включені."
+
+#. paragraph
+#, fuzzy
+msgid "The pattern, modifiers and delimiter are kept apart: <code>new RegularExpression('a/b', 'i')</code> is written as <code>/a\\/b/i</code> — the delimiter is escaped where the pattern has it unescaped. <code>fromPattern()</code> reads one written with any delimiter, <code>{…}</code> and the other mirrored pairs too."
+msgstr "Шаблон, модифікатори та розділювач зберігаються окремо: <code>new RegularExpression('a/b', 'i')</code> записується як <code>/a\\/b/i</code> — розділювач екранується там, де у шаблоні він не екранізований. <code>fromPattern()</code> читає той, що записаний з будь-яким розділювачем, <code>{…}</code> та іншими дзеркальними парами."
+
+#. heading
+#, fuzzy
+msgid "The syntax tree"
+msgstr "Дерево синтаксису"
+
+#. paragraph
+#, fuzzy
+msgid "To read or rewrite the tree, <code>Syntax\\Walker</code> visits its nodes and <code>Syntax\\Transformer</code> rebuilds it, each node with its <code>Syntax\\Context</code>: the nodes around it and its neighbours, the options in effect (<code>(?i)</code> and <code>(?i:…)</code> counted, as PCRE2 does), whether it is inside a lookaround or a repeat, and whether it ends the match."
+msgstr "Щоб прочитати або переписати дерево, <code>Syntax\\Walker</code> відвідує його вузли, а <code>Syntax\\Transformer</code> відновлює його, кожен вузол зі своїм <code>Syntax\\Context</code>: вузли навколо і його сусіди, опції в дії (<code>(?i)</code> та <code>(?i:…)</code> рахуються, як робить PCRE2), чи знаходиться він всередині lookaround або повтору, і чи закінчує він збіг."
+
+#. paragraph
+#, fuzzy
+msgid "The linter and the optimizer are built on them."
+msgstr "Linter та оптимізатор побудовані на них."
+
+#. paragraph
+#, fuzzy
+msgid "The tree knows where the parser found each node: an offset and a length in characters of the pattern without its delimiters (code points when the pattern is UTF-8), the same in bytes, and the text written there. A node built later, by a <code>Transformer</code> callable or by hand, has no position; the nodes the callable keeps keep theirs."
+msgstr "Дерево знає, де парсер знайшов кожен вузол: зміщення та довжину в символах шаблону без розділювачів (кодові точки, коли шаблон UTF-8), те саме в байтах, і текст, написаний там. Вузол, створений пізніше, викликом <code>Transformer</code> або вручну, не має позиції; вузли, які залишає виклик, зберігають свої."
+
+#. paragraph
+#, fuzzy
+msgid "A recursive pattern, with <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> or <code>(?R)</code>, can be made a parser that gives the tree of a subject, which PCRE cannot: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>."
+msgstr "Рекурсивний шаблон, з <code>(?(DEFINE)…)</code>, <code>(?&amp;name)</code> або <code>(?R)</code>, можна зробити парсером, який дає дерево предмета, чого не може PCRE: <a href=\"https://github.com/EugeneErg/regex-grammar\">eugene-erg/regex-grammar</a>."
+
+#. heading
+#, fuzzy
+msgid "ReDoS"
+msgstr "ReDoS"
+
+#. paragraph
+#, fuzzy
+msgid "<code>ReDoS\\Detector</code> finds the repeats that make PCRE backtrack without end, and proves each one with an input:"
+msgstr "<code>ReDoS\\Detector</code> знаходить повтори, які роблять PCRE безкінечно відстежувати, і доводить кожен з них вхідними даними:"
+
+#. paragraph
+#, fuzzy
+msgid "Every repeat that can run long is a suspect. For each, inputs are built the way ReDoS inputs are — text leading to the repeat, a piece that it and a repeat after it can share, many times, an ending that breaks the match — and PCRE itself runs them, without its JIT and with the default backtrack limit; then longer ones with the JIT. A repeat is reported only when PCRE gives up, so its own optimisations (a required character missing, auto-possessification) never raise a false alarm. An empty list is not a proof of safety; the search stops after <code>find($regex, seconds: 5.0)</code>."
+msgstr "Кожен повтор, який може тривати довго, є підозрілим. Для кожного будуються вхідні дані, як для ReDoS — текст, що веде до повтору, шматок, який він і повтор після нього можуть спільно використовувати, багато разів, закінчення, що ламає збіг — і сам PCRE запускає їх, без своєї JIT і зі стандартним лімітом відстеження; потім довші — з JIT. Повтор повідомляється лише тоді, коли PCRE здається, тому його власні оптимізації (відсутній необхідний символ, автопосесивність) ніколи не викликають хибну тривогу. Порожній список не є доказом безпеки; пошук зупиняється після <code>find($regex, seconds: 5.0)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The linter, <code>regex scan</code> and the analysers warn when a text of 1,000 bytes or less is enough. <code>^(.+)\\[(.+)\\]$</code> takes 1,500 and more, and is a note: PHP gives up on such a text in milliseconds, and <code>preg_match()</code> returns <code>false</code>."
+msgstr "Linter, <code>regex scan</code> та аналізатори попереджають, коли текст в 1 000 байт або менше достатній. <code>^(.+)\\[(.+)\\]$</code> займає 1 500 і більше, і є приміткою: PHP здається на такому тексті в мілісекундах, і <code>preg_match()</code> повертає <code>false</code>."
+
+#. paragraph
+#, fuzzy
+msgid "On 10,403 patterns of 27 open-source projects, Symfony, Laravel, WordPress, Drupal and Moodle among them, it finds 612 that PCRE gives up on, 135 of them with 1,000 bytes or less."
+msgstr "На 10 403 шаблонах 27 відкритих проєктів, серед яких Symfony, Laravel, WordPress, Drupal та Moodle, він знаходить 612, на яких PCRE здається, 135 з них з 1 000 байт або менше."
+
+#. heading
+#, fuzzy
+msgid "Linting and optimizing"
+msgstr "Перевірка та оптимізація"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Lint\\Linter</code> finds the parts of a pattern that are most likely mistakes, and those that can be written plainer:"
+msgstr "<code>Lint\\Linter</code> знаходить частини шаблону, які найімовірніше є помилками, і ті, що можна написати простіше:"
+
+#. list item
+#, fuzzy
+msgid "<b>Errors</b>: a character of several bytes in a class or repeated, without <code>u</code> — <code>[é]</code>, <code>é+</code>."
+msgstr "<b>Помилки</b>: символ з кількох байт у класі або повторюваний, без <code>u</code> — <code>[é]</code>, <code>é+</code>."
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes</b>: anchors that bind one branch (<code>^a|b|c$</code>), ranges across punctuation (<code>[A-z]</code>), words in a class (<code>[jpg|png]</code>), <code>\\1</code> in a class (a character, not a reference), <code>\\p{L}</code> without <code>u</code>; parts that never match — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> before group 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> at the end; a lazy repeat ending the pattern, a repeat of what can match nothing, a repeated assertion, <code>(.|\\n)</code>, a branch written twice, <code>{0}</code>, ReDoS; an emoji or an accented letter of several characters in a class (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> and <code>a{ 1, 3 }</code>, which are text before PCRE2 10.43 and repeats since; the dot of a host or an extension (<code>/www.example.com/</code>, <code>/.php$/</code>), numbers in a class (<code>[1-12]</code> is 1 or 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, where <code>\\b</code> is the backspace, <code>\\x{e9}</code> without <code>u</code>, a byte and not é."
+msgstr "<b>Ймовірні помилки</b>: якори, що зв'язують одну гілку (<code>^a|b|c$</code>), діапазони через пунктуацію (<code>[A-z]</code>), слова в класі (<code>[jpg|png]</code>), <code>\\1</code> в класі (символ, а не посилання), <code>\\p{L}</code> без <code>u</code>; частини, що ніколи не збігаються — <code>a^b</code>, <code>a$b</code>, <code>a\\bb</code>, <code>\\1</code> перед групою 1, <code>a*+a</code>, <code>(?=a)b</code>, <code>(?:dog|dogs)</code> в кінці; ліниве повторення в кінці шаблону, повтор того, що може не збігатися ні з чим, повторене твердження, <code>(.|\\n)</code>, гілка, написана двічі, <code>{0}</code>, ReDoS; емодзі або акцентована літера з кількох символів в класі (<code>[👨‍👩‍👧]</code>), <code>a{,3}</code> та <code>a{ 1, 3 }</code>, які є текстом до PCRE2 10.43 та повтореннями з того часу; крапка хоста або розширення (<code>/www.example.com/</code>, <code>/.php$/</code>), числа в класі (<code>[1-12]</code> — це 1 або 2), <code>\\d{1-3}</code>, <code>[\\s\\b]</code>, де <code>\\b</code> — це backspace, <code>\\x{e9}</code> без <code>u</code>, байт, а не é."
+
+#. list item
+#, fuzzy
+msgid "<b>Likely mistakes, by <a href=\"#comparing-patterns\">proof</a></b>, however far apart their reasons are: a pattern no string matches (<code>^(?=.*\\d)[a-z]+$</code>), a branch that changes nothing (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, where the class takes the <code>%</code> already), a group that is always empty (<code>^\\w+(\\d*)$</code>)."
+msgstr "<b>Ймовірні помилки, за <a href=\"#comparing-patterns\">доведенням</a></b>, наскільки б віддалені не були їхні причини: шаблон, з яким не збігається жоден рядок (<code>^(?=.*\\d)[a-z]+$</code>), гілка, що нічого не змінює (<code>(?:[\\w%]|%[0-9A-F]{2})*</code>, де клас вже бере <code>%</code>), група, яка завжди порожня (<code>^\\w+(\\d*)$</code>)."
+
+#. list item
+#, fuzzy
+msgid "<b>Notes</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, members a class has twice, <code>[a-a]</code>, <code>{1}</code>, a class of one member, modifiers that change nothing or are on already, a repeated group that keeps only its last repetition, a group that only captures nothing, invisible characters written as they are, a lookaround that changes nothing (<code>(?!a)b</code>), the end of a lookahead that repeats (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> and a lazy repeat that need not be, where proven, spaces in a row, and <code>^…$</code> letting a final line break through (<code>\\z</code> does not)."
+msgstr "<b>Примітки</b> (<code>info</code>): <code>[0-9]</code> → <code>\\d</code>, <code>\\d\\d\\d\\d</code> → <code>\\d{4}</code>, <code>(?:a|b)</code> → <code>[ab]</code>, <code>(?:ab)c</code> → <code>abc</code>, <code>(?:ab|)</code> → <code>(?:ab)?</code>, подвійні елементи класу, <code>[a-a]</code>, <code>{1}</code>, клас з одним елементом, модифікатори, що нічого не змінюють або вже є, повторена група, що залишає лише останнє повторення, група, що лише захоплює нічого, невидимі символи, написані як є, lookaround, що нічого не змінює (<code>(?!a)b</code>), кінець lookahead, що повторюється (<code>(?=.*\\d.*)</code>), <code>\".*?\"</code> → <code>\"[^\"\\n]*\"</code> та ліниве повторення, яке не потрібне, де доведено, пробіли підряд, та <code>^…$</code>, що пропускає кінцевий перенес рядка (<code>\\z</code> не пропускає)."
+
+#. paragraph
+#, fuzzy
+msgid "50 rules in all. A rule says something only when it is sure. Tested on the PCRE2 test suite and on 671 patterns from real code: each part said never to match changes nothing when made <code>(*FAIL)</code>, and each simplification matches the same."
+msgstr "50 правил усього. Правило каже щось лише тоді, коли є впевнене. Протестовано на наборі тестів PCRE2 та на 671 шаблонах з реального коду: кожна частина, про яку кажуть, що ніколи не збігається, нічого не змінює, коли стає <code>(*FAIL)</code>, і кожне спрощення збігається з тим же."
+
+#. paragraph
+#, fuzzy
+msgid "The rules are classes of <code>Lint\\Rules</code>, each reporting the codes its <code>codes()</code> lists. Leave codes out, or add a rule of your own — a <code>NodeRule</code> judges each node of the tree with its <code>Syntax\\Context</code>, a <code>PatternRule</code> the pattern as a whole:"
+msgstr "Правила — це класи <code>Lint\\Rules</code>, кожен з яких повідомляє коди, які перераховує його <code>codes()</code>. Виключайте коди, або додайте своє правило — <code>NodeRule</code> судить кожен вузол дерева з його <code>Syntax\\Context</code>, <code>PatternRule</code> шаблон як ціле:"
+
+#. paragraph
+#, fuzzy
+msgid "A finding tells its place in the pattern too: <code>$finding-&gt;offset</code> and <code>$finding-&gt;length</code>, in characters, without the delimiters — null where a finding is of the pattern as a whole."
+msgstr "Знаходження повідомляє своє місце в шаблоні: <code>$finding-&gt;offset</code> та <code>$finding-&gt;length</code>, в символах, без розділювачів — null, коли знаходження стосується шаблону як цілого."
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lint</code> and <code>scan</code> take <code>--without=class.single,redos</code>; the PHPStan extension and the Psalm plugin <code>lintWithout</code>."
+msgstr "<code>vendor/bin/regex lint</code> та <code>scan</code> приймають <code>--without=class.single,redos</code>; розширення PHPStan та плагін Psalm <code>lintWithout</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<code>Optimize\\Optimizer</code> makes the simplifications:"
+msgstr "<code>Optimize\\Optimizer</code> робить спрощення:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite keeps what the pattern matches, groups and offsets included: it is <a href=\"#comparing-patterns\">proven</a> for every subject, and <code>$o-&gt;proven</code> says so. Where a pattern is beyond proof (a backreference, recursion), PCRE checks the rewrite on strings made from both patterns and their near misses. A rewrite that fails either is dropped."
+msgstr "Кожне перезаписування зберігає те, що збігається шаблону, включаючи групи та зміщення: це <a href=\"#comparing-patterns\">доведено</a> для кожного суб'єкта, і <code>$o-&gt;proven</code> це підтверджує. Де шаблон не піддається доведенню (backreference, рекурсія), PCRE перевіряє перезаписування на рядках, зроблених з обох шаблонів та їхніх близьких варіантів. Перезаписування, яке не пройде будь-яку перевірку, відкидається."
+
+#. paragraph
+#, fuzzy
+msgid "The rewrites are passes of <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Leave some out, or add your own — a <code>NodePass</code> rewrites nodes from the leaves up with their <code>Syntax\\Context</code>, a <code>ModifierPass</code> the modifiers; a pass that changes what the pattern matches is dropped by the same check:"
+msgstr "Перезаписування — це проходи <code>Optimize\\Passes</code>: <code>branches</code>, <code>characters</code>, <code>groups</code>, <code>quantifiers</code>, <code>lazy end</code>, <code>classes</code>, <code>digits</code>, <code>modifiers</code>. Виключайте деякі, або додайте власне — <code>NodePass</code> перезаписує вузли від листьях вгору за допомогою їх <code>Syntax\\Context</code>, <code>ModifierPass</code> модифікатори; прохід, що змінює те, що збігається шаблону, відкидається тією ж перевіркою:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>same()</code> is about <code>$matches</code>: with <code>true</code>, <code>preg_match()</code> from any offset, <code>preg_match_all()</code>, <code>preg_replace()</code> and <code>preg_split()</code> give the same with either pattern, groups included. Both are followed over all subjects at once, in the order PCRE tries things, so <code>a|ab</code> and <code>ab|a</code> differ; lookarounds, atomic groups, possessive and lazy repeats, <code>\\b</code>, anchors and <code>$</code> before a last line break count."
+msgstr "<code>same()</code> стосується <code>$matches</code>: з <code>true</code>, <code>preg_match()</code> з будь-якого зсуву, <code>preg_match_all()</code>, <code>preg_replace()</code> та <code>preg_split()</code> дають те саме з будь-яким шаблоном, групи включно. Обидва відслідковуються по всіх суб'єктах одночасно, в тому порядку, в якому PCRE спробує речі, тому <code>a|ab</code> та <code>ab|a</code> відрізняються; lookarounds, атомарні групи, possessive та lazy repeats, <code>\\b</code>, якори та <code>$</code> перед останнім переносом рядка рахуються."
+
+#. list item
+#, fuzzy
+msgid "<code>holds</code> is <code>true</code>, <code>false</code> or <code>null</code>, unknown, with the <code>reason</code>: backreferences, recursion, conditions on groups, <code>\\X</code>, <code>\\K</code>, verbs such as <code>(*SKIP)</code>, groups captured in a lookaround, one pattern with <code>u</code> and one without, or more <code>steps</code> than given (200 000)."
+msgstr "<code>holds</code> — це <code>true</code>, <code>false</code> або <code>null</code>, невідомо, з <code>reason</code>: backreferences, рекурсія, умови на групи, <code>\\X</code>, <code>\\K</code>, верби такі як <code>(*SKIP)</code>, групи, захоплені в lookaround, один шаблон з <code>u</code> та один без, або більше <code>steps</code> ніж задано (200 000)."
+
+#. list item
+#, fuzzy
+msgid "A <code>false</code> is confirmed by PCRE on the subject before it is given."
+msgstr "<code>false</code> підтверджується PCRE на суб'єкті перед тим, як його надати."
+
+#. list item
+#, fuzzy
+msgid "The proof is of what the patterns mean for the characters of the PCRE in use; it does not say PCRE stays within <code>pcre.backtrack_limit</code>."
+msgstr "Доведення стосується того, що шаблони означають для символів PCRE в використанні; воно не каже, що PCRE залишається в межах <code>pcre.backtrack_limit</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The engine behind it is checked against PCRE itself: on the PCRE2 test suite and 671 patterns from real code, what it matches, with all groups, is what <code>preg_match()</code> does."
+msgstr "Двигун за ним перевіряється проти самого PCRE: на наборі тестів PCRE2 та 671 шаблонах з реального коду, те, що він збігається, з усіма групами, це те, що робить <code>preg_match()</code>."
+
+#. heading
+#, fuzzy
+msgid "PCRE versions"
+msgstr "Версії PCRE"
+
+#. paragraph
+#, fuzzy
+msgid "PHP uses the PCRE2 it was built with: 10.42 in PHP 8.3, newer in PHP 8.4, the system's one in many distributions (<code>PCRE_VERSION</code> says which). <code>Pcre\\Requirements::of()</code> lists the syntax a pattern uses that not every release has, with the release that brought it; <code>minimum()</code> gives the oldest that reads the pattern:"
+msgstr "PHP використовує PCRE2, з яким був зібраний: 10.42 в PHP 8.3, новіша в PHP 8.4, системна в багатьох дистрибутивах (<code>PCRE_VERSION</code> каже, яка). <code>Pcre\\Requirements::of()</code> перераховує синтаксис, який використовує шаблон і який не кожен випуск має, з випуском, який його впровадив; <code>minimum()</code> дає найстаріший, який читає шаблон:"
+
+#. paragraph
+#, fuzzy
+msgid "The versions come from PCRE2's ChangeLog, from 10.23 on. They are checked against PCRE2 10.42 itself on the PCRE2 test suite: every pattern 10.42 compiles needs nothing newer, and every one it rejects that a newer PCRE compiles needs something newer. <code>syntaxTree('10.42')</code> reads a pattern as a given version does."
+msgstr "Версії беруться з ChangeLog PCRE2, з 10.23. Вони перевіряються проти самого PCRE2 10.42 на наборі тестів PCRE2: кожен шаблон, який 10.42 компілює, не потребує нічого новішого, і кожен, який він відхиляє, а новіший PCRE компілює, потребує чогось новішого. <code>syntaxTree('10.42')</code> читає шаблон так, як це робить заданה версія."
+
+#. paragraph
+#, fuzzy
+msgid "A project that runs on several versions of PHP says so, and is told what of its patterns some of them refuse:"
+msgstr "Проєкт, який працює на кількох версіях PHP, каже про це, і йому кажуть, що з його шаблонів деякі з них відхиляють:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>php: '&gt;=8.1'</code> does it in PHPStan's <code>regularExpression</code> parameters, <code>&lt;php&gt;</code> in the Psalm plugin, <code>php</code> in the options of the language server, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> in code. Each version is judged by the PCRE2 it brings (<code>PhpRange::PCRE</code>: 10.39 in PHP 8.1, 10.44 in 8.4 and 8.5); a PHP built with the system's library has that one. The PHP that runs the check must take the pattern itself: run it on the newest."
+msgstr "<code>php: '&gt;=8.1'</code> робить це в параметрах <code>regularExpression</code> PHPStan, <code>&lt;php&gt;</code> в плагіні Psalm, <code>php</code> в опціях мовного сервера, <code>Linter::default()-&gt;forPhp(PhpRange::of('&gt;=8.1'))</code> в коді. Кожна версія судиться за PCRE2, яку вона приносить (<code>PhpRange::PCRE</code>: 10.39 в PHP 8.1, 10.44 в 8.4 та 8.5); PHP, зібраний з системною бібліотекою, має ту саму. PHP, який виконує перевірку, має приймати сам шаблон: запускайте його на найновішій."
+
+#. heading
+#, fuzzy
+msgid "ECMAScript: JavaScript and JSON Schema"
+msgstr "ECMAScript: JavaScript і JSON Schema"
+
+#. paragraph
+#, fuzzy
+msgid "A PCRE pattern written in ECMA-262, matching the same strings — for a JSON Schema <code>pattern</code>, an OpenAPI document, a form checked in the browser:"
+msgstr "Шаблон PCRE, написаний в ECMA-262, що збігається з тими ж рядками — для <code>pattern</code> JSON Schema, документа OpenAPI, форми, перевіряється в браузері:"
+
+#. paragraph
+#, fuzzy
+msgid "What PCRE and ECMA-262 read differently is written out, so the translation needs no flag but <code>u</code>:"
+msgstr "Те, що PCRE та ECMA-262 читають по-різному, записано, тому перекладу не потрібен жоден прапор, окрім <code>u</code>:"
+
+#. list item
+#, fuzzy
+msgid "What a class, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> or a letter under <code>i</code> takes is asked of PCRE itself, character by character: PHP's <code>u</code> makes <code>\\d</code> and <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, where ECMA-262 has ASCII), <code>\\s</code> is the space PCRE counts, <code>i</code> gives the cases PCRE matches (<code>k</code> → <code>[Kk]</code> and the Kelvin sign U+212A)."
+msgstr "Те, що бере клас, <code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>.</code> або літеру під <code>i</code>, запитується у самого PCRE, символ за символом: PHP <code>u</code> робить <code>\\d</code> та <code>\\w</code> Unicode (<code>\\p{Nd}</code>, <code>[\\p{L}\\p{N}_]</code>, де ECMA-262 має ASCII), <code>\\s</code> — це пробіл, який рахує PCRE, <code>i</code> дає випадки, які збігає PCRE (<code>k</code> → <code>[Kk]</code> та знак Кельвіна U+212A)."
+
+#. list item
+#, fuzzy
+msgid "<code>$</code> without <code>D</code> lets a final line break through: <code>(?=\\n?$)</code>; <code>m</code> makes <code>^</code> and <code>$</code> PCRE's, which end lines at <code>\\n</code> only. <code>\\b</code> with <code>u</code> is PCRE's Unicode word boundary."
+msgstr "<code>$</code> без <code>D</code> пропускає кінцевий перенес рядка: <code>(?=\\n?$)</code>; <code>m</code> робить <code>^</code> та <code>$</code> такими, як у PCRE, які закінчують рядки лише на <code>\\n</code>. <code>\\b</code> з <code>u</code> — це Unicode межа слова PCRE."
+
+#. list item
+#, fuzzy
+msgid "Possessive repeats and atomic groups become a lookahead and a backreference, <code>(?=(a+))\\1</code>, the groups after them renumbered; <code>\\R</code> stays atomic; <code>U</code> swaps greedy and lazy; <code>A</code> anchors; <code>(*FAIL)</code> is <code>(?!)</code>."
+msgstr "Possessive repeats та atomic groups стають lookahead та backreference, <code>(?=(a+))\\1</code>, групи після них перенумеровані; <code>\\R</code> залишається атомарним; <code>U</code> міняє greedy та lazy місцями; <code>A</code> закріплює; <code>(*FAIL)</code> — це <code>(?!)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "What has no equivalent is refused, all of it at once, in the order of the pattern, with offsets in characters:"
+msgstr "Те, чого немає еквіваленту, відхиляється, все одразу, в порядку шаблону, з зміщеннями в символах:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>IssueKind</code> is stable, to decide on; <code>reason</code> is for people. Recursion, conditionals, backtracking verbs, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, duplicate names, a backreference under <code>i</code> to letters or to a group that may not be set, and atomic groups, possessive repeats or backreferences inside a lookbehind (ECMA-262 reads it backwards) are refused. <code>(?a:…)</code> and <code>(?r:…)</code> are refused too. Without <code>u</code> PCRE reads bytes, so whatever can take one byte of a character (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, a byte above 0x7F) is refused too: add <code>u</code>, or pass <code>assumeUtf8: true</code> to read the pattern as if it had it. <code>modifiers: true</code> writes letters under <code>i</code> as ES2025 <code>(?i:…)</code> groups."
+msgstr "<code>IssueKind</code> стабільний, щоб вирішувати; <code>reason</code> — для людей. Рекурсія, умовні конструкції, верби backtracking, <code>\\G</code>, <code>\\K</code>, <code>\\X</code>, <code>\\C</code>, callouts, branch resets, подвійні імена, backreference під <code>i</code> до літер або до групи, яка може не бути встановленою, та атомарні групи, possessive repeats або backreferences всередині lookbehind (ECMA-262 читає його назад) відхиляються. <code>(?a:…)</code> та <code>(?r:…)</code> також відхиляються. Без <code>u</code> PCRE читає байти, тому все, що може взяти один байт символу (<code>.</code>, <code>[^a]</code>, <code>\\W</code>, байт вище 0x7F) відхиляється також: додайте <code>u</code>, або передайте <code>assumeUtf8: true</code>, щоб читати шаблон, ніби у нього є. <code>modifiers: true</code> пише літери під <code>i</code> як групи ES2025 <code>(?i:…)</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The other way, a pattern from JavaScript or a JSON Schema, as <code>RegExp</code> takes it with its flags:"
+msgstr "Інший спосіб, шаблон з JavaScript або JSON Schema, як <code>RegExp</code> бере його з його прапорами:"
+
+#. paragraph
+#, fuzzy
+msgid "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> and <code>$</code> are written as ECMA-262 has them, <code>i</code> as the cases ECMA-262 matches (simple case folding with <code>u</code>, upper case without), and a backreference to a group not set matches nothing, as in JavaScript. A pattern <code>RegExp</code> refuses throws <code>InvalidPatternException</code>; what PCRE cannot do throws <code>UntranslatableException</code>, with the same <code>Issue</code>s: a backreference to a group in a repeat (ECMA-262 clears it at each round, PCRE keeps it), a lookbehind PCRE cannot take, <code>\\p{…}</code> PCRE does not know, a group name beyond ASCII, the set operations of <code>v</code>, Annex B syntax and, without <code>u</code>, what takes half a character beyond U+FFFF."
+msgstr "\\d, \\w, \\s, \\b, <code>.</code>, <code>^</code> та <code>$</code> пишуться так, як їх має ECMA-262, <code>i</code> як випадки, які збігає ECMA-262 (просте перетворення регістру з <code>u</code>, верхній регістр без), а backreference до групи, яка не встановлена, не збігається ні з чим, як у JavaScript. Шаблон, який <code>RegExp</code> відхиляє, кидає <code>InvalidPatternException</code>; те, чого не може PCRE, кидає <code>UntranslatableException</code>, з тими ж <code>Issue</code>s: backreference до групи в повторі (ECMA-262 очищає його на кожному колі, PCRE зберігає), lookbehind, який PCRE не може взяти, <code>\\p{…}</code>, якого PCRE не знає, ім'я групи поза ASCII, операції наборів <code>v</code>, синтаксис Annex B та, без <code>u</code>, те, що бере половину символа поза U+FFFF."
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running both engines: <code>Ecma262\\DifferentialTest</code> translates the patterns of both corpora and has Node run each on the subjects of the PCRE2 test suite and on generated strings, each also with a line break, a letter beyond ASCII and a character beyond U+FFFF around it — 2 490 patterns and 200 000 subjects, with no difference. The other way, the same patterns read as ECMA-262 with and without <code>u</code>: 6 500 translated, 400 000 subjects, and every pattern <code>RegExp</code> refuses refused too; the only differences are characters of a newer Unicode version. Unicode properties written as <code>\\p{…}</code> use the engine's Unicode version, which may be newer than PCRE's."
+msgstr "Перевірено запуском обох двигунів: <code>Ecma262\\DifferentialTest</code> перекладає шаблони обох корпусів і має Node запустити кожен на суб'єктах набору тестів PCRE2 та на згенерованих рядках, кожен також з переносом рядка, літерою поза ASCII та символом поза U+FFFF навколо нього — 2 490 шаблонів і 200 000 суб'єктів, без різниці. Інший спосіб, ті самі шаблони прочитані як ECMA-262 з <code>u</code> та без: 6 500 перекладених, 400 000 суб'єктів, і кожен шаблон, який <code>RegExp</code> відхиляє, відхиляється також; єдина різниця — символи нової версії Unicode. Unicode властивості, написані як <code>\\p{…}</code>, використовують версію Unicode двигуна, яка може бути новішою, ніж у PCRE."
+
+#. heading
+#, fuzzy
+msgid "Python, Go, Rust and JavaScript"
+msgstr "Python, Go, Rust і JavaScript"
+
+#. paragraph
+#, fuzzy
+msgid "A pattern written for the regular expressions of another language, matching the same strings at the same places:"
+msgstr "Шаблон, написаний для регулярних виразів іншої мови, що збігається з тими ж рядками на тих же місцях:"
+
+#. paragraph
+#, fuzzy
+msgid "What the languages read otherwise is written out: <code>\\d</code> and <code>\\w</code> are Unicode in Python and Rust and ASCII in Go, <code>$</code> is the very end in Go and Rust, <code>(?i)</code> folds other letters, <code>\\B</code> does not match an empty string in Python before 3.14. What a language does not have is refused, all of it at once, with an <code>UntranslatableException</code> as for <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a>:"
+msgstr "Те, що мови читають інакше, записано: <code>\\d</code> та <code>\\w</code> є Unicode в Python та Rust та ASCII в Go, <code>$</code> — це самий кінець в Go та Rust, <code>(?i)</code> перетворює інші літери, <code>\\B</code> не збігається з порожнім рядком в Python до 3.14. Те, чого немає у мові, відхиляється, все одразу, з <code>UntranslatableException</code> як для <a href=\"#ecmascript-javascript-and-json-schema\">ECMA-262</a>:"
+
+#. list item
+#, fuzzy
+msgid "<b>Python</b> has nearly all of PCRE but recursion, verbs, <code>\\G</code> and <code>\\K</code>; a lookbehind of several widths becomes several, <code>(?(?=a)…|…)</code> two branches."
+msgstr "<b>Python</b> має майже все з PCRE, але не рекурсію, верби, <code>\\G</code> та <code>\\K</code>; lookbehind кількох ширин стає декількома, <code>(?(?=a)…|…)</code> — двома гілками."
+
+#. list item
+#, fuzzy
+msgid "<b>Go</b> and <b>Rust</b> have no lookarounds and no backreferences. They have nothing atomic either: <code>a++b</code> is written <code>a+b</code> where that is <a href=\"#comparing-patterns\">proven</a> to match the same, and refused where it is not (<code>a++ab</code>). <code>$</code> without <code>D</code> is <code>\\n?\\z</code> at the end of a pattern, and the match takes the line break; <code>$notes</code> says so."
+msgstr "<b>Go</b> та <b>Rust</b> не мають lookarounds та backreferences. У них нічого атомарного також немає: <code>a++b</code> пишеться як <code>a+b</code> там, де це <a href=\"#comparing-patterns\">доведено</a>, що збігається з тим же, і відхиляється там, де це не так (<code>a++ab</code>). <code>$</code> без <code>D</code> — це <code>\\n?\\z</code> в кінці шаблону, і збіг бере перенес рядка; <code>$notes</code> каже це."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern without <code>u</code> that takes parts of characters, as <code>.</code> does, is read as one of characters, <code>\\d</code>, <code>\\w</code> and <code>\\s</code> staying ASCII; <code>$assumedUtf8</code> says so, and <code>new Transpiler(assumeUtf8: false)</code> refuses it."
+msgstr "Шаблон без <code>u</code>, який бере частини символів, як робить <code>.</code>, сприймається як один із символів, <code>\\d</code>, <code>\\w</code> і <code>\\s</code> залишаються ASCII; <code>$assumedUtf8</code> це каже, а <code>new Transpiler(assumeUtf8: false)</code> відхиляє це."
+
+#. paragraph
+#, fuzzy
+msgid "Checked by running the engines: <code>Transpile\\DifferentialTest</code> translates the patterns of both corpora and has Python, Go and Rust find each in the subjects of the PCRE2 test suite and in generated strings: the same matches, places and groups. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> does it from the command line."
+msgstr "Перевіряється запуском движків: <code>Transpile\\DifferentialTest</code> перекладає шаблони обох корпусів і має Python, Go і Rust знайти кожен у предметах тестового набору PCRE2 і у згенерованих рядках: однакові збіги, місця та групи. <code>vendor/bin/regex transpile '/^\\d++$/D' --to=go --code</code> робить це з командного рядка."
+
+#. heading
+#, fuzzy
+msgid "Patterns from users"
+msgstr "Шаблони від користувачів"
+
+#. paragraph
+#, fuzzy
+msgid "A filter in an admin panel, a rule of an alert: a pattern somebody typed may be mistaken, and may be made to keep the server busy. <code>Guard\\PatternGuard</code> takes it or says what is wrong:"
+msgstr "Фільтр в панелі адміністратора, правило сповіщення: шаблон, який хтось ввів, може бути помилковим і може бути зроблений таким, щоб тримати сервер в завантаженні. <code>Guard\\PatternGuard</code> бере його або каже, що не так:"
+
+#. paragraph
+#, fuzzy
+msgid "It refuses what PCRE does not compile, what is too long, modifiers not allowed, a pattern PCRE gives up on for a text of <code>textLength</code> bytes, 1,000 if not said, and, unless <code>advanced: true</code>, recursion, verbs, callouts, start options and <code>\\C</code>. The pattern it gives is matched without PCRE's JIT, <code>(*NO_JIT)</code>: errors in it let a pattern made for them write past PCRE's memory, one of them in every release before PCRE2 10.49, and PHP brings 10.44 or older (<code>jit: true</code> keeps the JIT). No check finds every slow pattern: match with <code>$regex-&gt;matches()</code>, which throws where PCRE gives up, and texts of a bounded length."
+msgstr "Відхиляє те, що не компілює PCRE, те, що занадто довге, недозволені модифікатори, шаблон, на який PCRE здається для тексту розміром <code>textLength</code> байт (1000, якщо не вказано), і, якщо не <code>advanced: true</code>, рекурсію, діє, виклики (callouts), початкові опції та <code>\\C</code>. Шаблон, який він надає, обробляється без JIT PCRE, <code>(*NO_JIT)</code>: помилки в ньому дозволяють шаблону, створеному для них, записувати за межі пам'яті PCRE, одна з них була у кожному випуску до PCRE2 10.49, а PHP поставляє версію 10.44 або старішу (<code>jit: true</code> залишає JIT). Жодна перевірка не знаходить кожен повільний шаблон: збіг з <code>$regex-&gt;matches()</code>, який викликає помилку там, де PCRE здається, і тексти обмеженої довжини."
+
+#. paragraph
+#, fuzzy
+msgid "In a form, as a constraint of Symfony's validator or a rule of Laravel's:"
+msgstr "У формі, як обмеження валідатора Symfony або правило Laravel:"
+
+#. heading
+#, fuzzy
+msgid "Command line"
+msgstr "Командний рядок"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex</code> does it for one pattern, with no analyser:"
+msgstr "<code>vendor/bin/regex</code> робить це для одного шаблону, без аналізатора:"
+
+#. paragraph
+#, fuzzy
+msgid "<code>-</code> reads the pattern from the input. The exit code is 1 when <code>lint</code> finds an error or a likely mistake or <code>redos</code> a vulnerability or <code>compare</code> a difference, 2 for a pattern PCRE does not compile or a comparison that cannot be decided — for scripts and CI."
+msgstr "<code>-</code> читає шаблон з введення. Код виходу 1, коли <code>lint</code> знаходить помилку або можливу помилку або <code>redos</code> вразливість або <code>compare</code> різницю, 2 для шаблону, який PCRE не компілює, або порівняння, яке неможливо вирішити — для скриптів та CI."
+
+#. paragraph
+#, fuzzy
+msgid "<code>scan</code> checks the patterns of a whole codebase, still with no analyser. It reads the code with <code>nikic/php-parser</code> 5, which PHPStan, Psalm and Rector already bring: <code>composer require --dev nikic/php-parser</code> otherwise. The patterns are those given to"
+msgstr "<code>scan</code> перевіряє шаблони всього кодбазу, все ще без аналізатора. Він читає код за допомогою <code>nikic/php-parser</code> 5, який PHPStan, Psalm і Rector вже мають: <code>composer require --dev nikic/php-parser</code> інакше. Шаблони — це ті, що надані"
+
+#. list item
+#, fuzzy
+msgid "<code>preg_*</code>, <code>filter_var()</code> with <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code>, and this library;"
+msgstr "<code>preg_*</code>, <code>filter_var()</code> з <code>FILTER_VALIDATE_REGEXP</code>, <code>RegexIterator</code> і цю бібліотеку;"
+
+#. list item
+#, fuzzy
+msgid "composer/pcre, nette/utils, spatie/regex, the strings of Laravel (<code>Str</code>, <code>Str::of()</code>) and Symfony, Symfony's Finder;"
+msgstr "composer/pcre, nette/utils, spatie/regex, рядки Laravel (<code>Str</code>, <code>Str::of()</code>) і Symfony, Finder Symfony;"
+
+#. list item
+#, fuzzy
+msgid "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation and eugene-erg/assert;"
+msgstr "PHPUnit, Pest, webmozart/assert, beberlei/assert, Respect\\Validation і eugene-erg/assert;"
+
+#. list item
+#, fuzzy
+msgid "Laravel's routes and validation rules, Symfony's <code>Regex</code> constraint and route requirements;"
+msgstr "маршрути та правила валідації Laravel, обмеження <code>Regex</code> Symfony та вимоги маршруту;"
+
+#. list item
+#, fuzzy
+msgid "calls of your own, named: <code>--call='App\\Str::matches#1'</code>, <code>#1</code> when the pattern is the second argument."
+msgstr "виклики ваші власні, іменовані: <code>--call='App\\Str::matches#1'</code>, <code>#1</code>, коли шаблон є другим аргументом."
+
+#. table cell
+#, fuzzy
+msgid "for"
+msgstr "для"
+
+#. table cell
+#, fuzzy
+msgid "people and scripts"
+msgstr "люди та скрипти"
+
+#. table cell
+#, fuzzy
+msgid "annotations of GitHub Actions"
+msgstr "аннотації GitHub Actions"
+
+#. table cell
+#, fuzzy
+msgid "GitHub's code scanning (<code>github/codeql-action/upload-sarif</code>) and other services that take SARIF 2.1.0"
+msgstr "сканування коду GitHub (<code>github/codeql-action/upload-sarif</code>) та інші сервіси, які приймають SARIF 2.1.0"
+
+#. table cell
+#, fuzzy
+msgid "Code Quality of GitLab: <code>artifacts: reports: codequality:</code>"
+msgstr "Якість коду GitLab: <code>artifacts: reports: codequality:</code>"
+
+#. table cell
+#, fuzzy
+msgid "Jenkins, reviewdog, IDEs, test reports"
+msgstr "Jenkins, reviewdog, IDE, звіти про тестування"
+
+#. paragraph
+#, fuzzy
+msgid "In a project that has findings already, keep them and be told of the new ones only:"
+msgstr "У проекті, який вже має знайдені результати, залиште їх і повідомляйте лише про нові:"
+
+#. paragraph
+#, fuzzy
+msgid "It exits with 1 when it finds an error or a likely mistake, not for notes, and with 2 when a file does not parse."
+msgstr "Він виходить з кодом 1, коли знаходить помилку або можливу помилку, не для нотаток, і з кодом 2, коли файл не парситься."
+
+#. paragraph
+#, fuzzy
+msgid "A pattern is read where it is written: in the call, a constant of any file scanned, a private property never written, a variable written once, an array walked by <code>foreach</code>, and what is put together of these. Of <code>'/^' . preg_quote($name, '/') . '[A-z]/'</code> all is read but the name, which is shown as <code>…</code>: only what holds whatever it is is reported. The calls whose pattern is known only at run time are counted, and <code>--unread</code> lists them; in those <code>preg_quote($value)</code> without the delimiter, which a value with a <code>/</code> breaks, is still found (<code>quote.delimiter</code>). PHPStan and Psalm, which know the types, read more."
+msgstr "Шаблон читається там, де він написаний: у виклику, константі будь-якого сканованого файлу, приватному властивості, ніколи не записуваній, змінній, записаній один раз, масиві, який обходить <code>foreach</code>, і тому, що збито з цього. З <code>'/^' . preg_quote($name, '/') . '[A-z]/'</code> все читається, окрім імені, яке показується як <code>…</code>: повідомляється лише те, що тримає будь-що. Виклики, чий шаблон відомий лише під час виконання, підраховуються, а <code>--unread</code> перелічує їх; в них <code>preg_quote($value)</code> без розділювача, який значення з <code>/</code> ламає, все ще знаходиться (<code>quote.delimiter</code>). PHPStan і Psalm, які знають типи, читають більше."
+
+#. paragraph
+#, fuzzy
+msgid "A call that asks only whether a pattern matches is asked too whether it can say no: <code>preg_match('/[0-9]*/', $code)</code> matches every string (<code>test.always</code>, by proof), <code>preg_match('/^admin|root$/', $name)</code> takes <code>administrator</code>."
+msgstr "Виклик, який питає лише, чи відповідає шаблон, питається також, чи може він сказати ні: <code>preg_match('/[0-9]*/', $code)</code> відповідає кожному рядку (<code>test.always</code>, за доведенням), <code>preg_match('/^admin|root$/', $name)</code> бере <code>administrator</code>."
+
+#. paragraph
+#, fuzzy
+msgid "A finding that is meant to be is left out by a comment on its line or the one above: <code>// @regex-ignore</code>, or <code>// @regex-ignore class.single, redos</code> for these codes only."
+msgstr "Знаходження, яке має бути, виключається коментарем на його рядку або на рядку вище: <code>// @regex-ignore</code>, або <code>// @regex-ignore class.single, redos</code> лише для цих кодів."
+
+#. heading
+#, fuzzy
+msgid "In the editor"
+msgstr "У редакторі"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex lsp</code> is a language server: an editor that speaks the <a href=\"https://microsoft.github.io/language-server-protocol/\">Language Server Protocol</a> shows, as you write PHP,"
+msgstr "<code>vendor/bin/regex lsp</code> — це мовний сервер: редактор, який говорить за протоколом <a href=\"https://microsoft.github.io/language-server-protocol/\">Language Server Protocol</a>, показує, як ви пишете PHP,"
+
+#. list item
+#, fuzzy
+msgid "the findings of the <a href=\"#linting-and-optimizing\">linter</a> and <a href=\"#redos\">ReDoS</a> under the very characters they are about, patterns that do not compile, and replacements that name a group the pattern has not;"
+msgstr "знаходження <a href=\"#linting-and-optimizing\">лінтера</a> та <a href=\"#redos\">ReDoS</a> під самими символами, про які вони йдуть, шаблони, які не компілюються, та заміни, які називають групу, якої шаблон не має;"
+
+#. list item
+#, fuzzy
+msgid "on hover, the pattern <a href=\"#explaining\">in words</a>, with strings it matches and strings it does not;"
+msgstr "при наведенні курсора, шаблон <a href=\"#explaining\">словами</a>, з рядками, які він відповідає, та рядками, які він не відповідає;"
+
+#. list item
+#, fuzzy
+msgid "as quick fixes, the fixes of the linter, and \"Simplify\" where the shorter pattern is <a href=\"#comparing-patterns\">proven</a> to match the same;"
+msgstr "як швидкі виправлення, виправлення лінтера та \"Спростити\", де коротший шаблон <a href=\"#comparing-patterns\">доведено</a>, що відповідає тому ж;"
+
+#. list item
+#, fuzzy
+msgid "as you type, what may follow: escapes after <code>\\</code>, properties in <code>\\p{</code>, classes in <code>[:</code>, groups after <code>(?</code>, the names of the pattern's own groups in <code>\\k&lt;</code> and <code>(?&amp;</code>, modifiers after the closing delimiter, each with what it means."
+msgstr "під час введення, що може піти далі: екранування після <code>\\</code>, властивості в <code>\\p{</code>, класи в <code>[:</code>, групи після <code>(?</code>, імена власних груп шаблону в <code>\\k&lt;</code> та <code>(?&amp;</code>, модифікатори після закриваючого розділювача, кожен зі своїм значенням."
+
+#. paragraph
+#, fuzzy
+msgid "It looks where <a href=\"#command-line\"><code>regex scan</code></a> does; <code>calls</code> in the options names calls of your own. Nothing leaves the machine. It needs <code>composer require --dev nikic/php-parser</code>."
+msgstr "Він дивиться там, де <a href=\"#command-line\"><code>regex scan</code></a> дивиться; <code>calls</code> в опціях називає ваші власні виклики. Нічого не виходить за межі машини. Йому потрібен <code>composer require --dev nikic/php-parser</code>."
+
+#. paragraph
+#, fuzzy
+msgid "<b>PhpStorm</b>: install the free plugin <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>, then add a language server with <b>+</b> in its settings: the command <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, and in <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> with the language id <code>php</code>."
+msgstr "<b>PhpStorm</b>: встановіть безкоштовний плагін <a href=\"https://plugins.jetbrains.com/plugin/23257-lsp4ij\">LSP4IJ</a>, потім додайте мовний сервер за допомогою <b>+</b> в його налаштуваннях: команда <code>php $PROJECT_DIR$/vendor/bin/regex lsp</code>, і в <i>Mappings</i>, <i>File name patterns</i>, <code>*.php</code> з ідентифікатором мови <code>php</code>."
+
+#. paragraph
+#, fuzzy
+msgid "The configurations below start the server of the project the editor was opened in."
+msgstr "Конфігурації нижче запускають сервер проекту, в якому відкритий редактор."
+
+#. paragraph
+#, fuzzy
+msgid "<b>Neovim</b> 0.11 and later:"
+msgstr "<b>Neovim</b> 0.11 і пізніші:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Helix</b>, <code>.helix/languages.toml</code> — name the servers you have already as well:"
+msgstr "<b>Helix</b>, <code>.helix/languages.toml</code> — назвіть сервери, які у вас вже є, також:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>Sublime Text</b>, the settings of the package LSP:"
+msgstr "<b>Sublime Text</b>, налаштування пакету LSP:"
+
+#. paragraph
+#, fuzzy
+msgid "<b>VS Code</b> starts a language server only from an extension, and there is none for this one yet. An extension that starts any server, such as <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, takes the command <code>vendor/bin/regex lsp</code> for PHP files in its settings."
+msgstr "<b>VS Code</b> запускає мовний сервер лише з розширення, і для цього ще немає розширення. Розширення, яке запускає будь-який сервер, наприклад <a href=\"https://github.com/llllvvuu/vscode-glspc\">Generic LSP Client</a>, бере команду <code>vendor/bin/regex lsp</code> для файлів PHP у своїх налаштуваннях."
+
+#. paragraph
+#, fuzzy
+msgid "The settings go in the initialization options; these are the defaults:"
+msgstr "Налаштування йдуть в параметрах ініціалізації; ось значення за замовчуванням:"
+
+#. heading
+#, fuzzy
+msgid "For coding agents"
+msgstr "Для кодових агентів"
+
+#. paragraph
+#, fuzzy
+msgid "<code>vendor/bin/regex mcp</code> is a server of the <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: an agent that writes PHP asks it instead of guessing what a pattern does."
+msgstr "<code>vendor/bin/regex mcp</code> — це сервер <a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a>: агент, який пише PHP, запитує його замість того, щоб гадати, що робить шаблон."
+
+#. table cell
+#, fuzzy
+msgid "Tool"
+msgstr "Інструмент"
+
+#. table cell
+#, fuzzy
+msgid "Answers"
+msgstr "Відповіді"
+
+#. table cell
+#, fuzzy
+msgid "does PHP compile it, likely mistakes with fixes, strings that make PCRE give up"
+msgstr "чи компілює PHP його, можливі помилки з виправленнями, рядки, через які PCRE здається"
+
+#. table cell
+#, fuzzy
+msgid "what it matches in the strings given, with groups and offsets"
+msgstr "що він знаходить у заданих рядках, з групами та зміщеннями"
+
+#. table cell
+#, fuzzy
+msgid "do two patterns match the same: <a href=\"#comparing-patterns\">proven</a>, or the shortest string that tells them apart"
+msgstr "чи відповідають два шаблони однаково: <a href=\"#comparing-patterns\">доведено</a>, або найкоротший рядок, який розрізняє їх"
+
+#. table cell
+#, fuzzy
+msgid "strings it matches and near misses, for understanding it or for a test"
+msgstr "рядки, які він відповідає, і майже збіги, для розуміння або для тесту"
+
+#. table cell
+#, fuzzy
+msgid "the pattern in plain English"
+msgstr "шаблон простими англійськими словами"
+
+#. table cell
+#, fuzzy
+msgid "the same pattern shorter"
+msgstr "той самий шаблон коротше"
+
+#. table cell
+#, fuzzy
+msgid "a long pattern over lines, each in words"
+msgstr "довгий шаблон по рядках, кожен словами"
+
+#. table cell
+#, fuzzy
+msgid "the pattern <a href=\"#python-go-rust-and-javascript\">for JavaScript, Python, Go or Rust</a>"
+msgstr "шаблон <a href=\"#python-go-rust-and-javascript\">для JavaScript, Python, Go або Rust</a>"
+
+#. table cell
+#, fuzzy
+msgid "a pattern of JavaScript, JSON Schema or OpenAPI for PHP"
+msgstr "шаблон JavaScript, JSON Schema або OpenAPI для PHP"
+
+#. paragraph
+#, fuzzy
+msgid "The tools read no files, change nothing and use no network. <b>Claude Code</b>, in the project:"
+msgstr "Інструменти не читають файли, нічого не змінюють і не використовують мережу. <b>Claude Code</b>, в проекті:"
+
+#. paragraph
+#, fuzzy
+msgid "Other clients (Cursor, Claude Desktop) take the same command in their configuration; one that does not start it in the project needs the full path:"
+msgstr "Інші клієнти (Cursor, Claude Desktop) беруть ту ж команду у своїй конфігурації; той, що не запускає його в проекті, потребує повного шляху:"
+
+#. paragraph
+#, fuzzy
+msgid "It speaks revision 2026-07-28 of the protocol and those with a handshake before it, over stdio."
+msgstr "Він говорить ревізією 2026-07-28 протоколу і тими, що мають стискання перед нею, через stdio."
+
+#. heading
+#, fuzzy
+msgid "PHPStan"
+msgstr "PHPStan"
+
+#. paragraph
+#, fuzzy
+msgid "The package has a PHPStan extension; with <code>phpstan/extension-installer</code> it is on by itself, otherwise include <code>vendor/eugene-erg/regular-expression/extension.neon</code>. For patterns written as constant strings:"
+msgstr "Пакет має розширення PHPStan; з <code>phpstan/extension-installer</code> воно увімкнене самостійно, інакше підключіть <code>vendor/eugene-erg/regular-expression/extension.neon</code>. Для шаблонів, написаних як константні рядки:"
+
+#. list item
+#, fuzzy
+msgid "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> and an untyped <code>replace()</code> callback parameter get types that know the groups: <code>string</code> for a group in every match, <code>string|null</code> for an optional one. A pattern built by <code>template()</code> of constants, its parts included, and <code>prefixed()</code> are known too."
+msgstr "<code>match()</code>, <code>matchAll()</code>, <code>group()</code>, <code>capture()</code>, <code>has()</code> та нетипізований параметр зворотного виклику <code>replace()</code> отримують типи, які знають про групи: <code>string</code> для групи в кожному збізі, <code>string|null</code> для опціональної. Шаблон, побудований за допомогою <code>template()</code> з констант, його частини включно, і <code>prefixed()</code> відомі також."
+
+#. list item
+#, fuzzy
+msgid "The patterns given to <code>preg_*()</code> and to <a href=\"#command-line\">other libraries</a> are checked too: likely mistakes, ReDoS, the references of a replacement, <code>preg_quote()</code> without the delimiter. Calls of your own are named in <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code>; off with <code>preg: false</code>."
+msgstr "Шаблони, надані <code>preg_*()</code> та до <a href=\"#command-line\">інших бібліотек</a>, перевіряються також: можливі помилки, ReDoS, посилання заміни, <code>preg_quote()</code> без розділювача. Ваші власні виклики називаються в <code>parameters: regularExpression: {calls: ['App\\Str::matches#1']}</code>; вимкнено за допомогою <code>preg: false</code>."
+
+#. list item
+#, fuzzy
+msgid "The ReDoS check runs the patterns through PCRE at analysis (1 s each at most). Switch it off or give it more time: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
+msgstr "Перевірка ReDoS пропускає шаблони через PCRE під час аналізу (1 с кожного максимум). Вимкніть її або дайте більше часу: <code>parameters: regularExpression: {reDoS: false, reDoSSeconds: 1.0}</code>."
+
+#. heading
+#, fuzzy
+msgid "Patterns of Laravel, Symfony and Assert"
+msgstr "Шаблони Laravel, Symfony та Assert"
+
+#. paragraph
+#, fuzzy
+msgid "Frameworks and validation libraries keep patterns in plain strings, where nothing tells PHPStan they are patterns. The extension knows where to look, and checks them as it checks its own — compiling, lint, ReDoS:"
+msgstr "Фреймворки та бібліотеки валідації тримають шаблони в простих рядках, де нічого не говорить PHPStan, що це шаблони. Розширення знає, де шукати, і перевіряє їх, як перевіряє власні — компіляція, лінт, ReDoS:"
+
+#. list item
+#, fuzzy
+msgid "Laravel: <code>where()</code> of a route, <code>Route::pattern()</code> and <code>patterns()</code>, <code>regex:</code> and <code>not_regex:</code> rules — split at <code>|</code> as Laravel splits a field's rules given as a string."
+msgstr "Laravel: <code>where()</code> маршруту, <code>Route::pattern()</code> та <code>patterns()</code>, правила <code>regex:</code> та <code>not_regex:</code> — розділені за <code>|</code>, як Laravel розділяє правила поля, задані як рядок."
+
+#. list item
+#, fuzzy
+msgid "Symfony: the <code>Regex</code> constraint (attribute or <code>new</code>), the <code>requirements</code> of a route attribute."
+msgstr "Symfony: обмеження <code>Regex</code> (атрибут або <code>new</code>), <code>requirements</code> атрибута маршруту."
+
+#. list item
+#, fuzzy
+msgid "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, <code>regex()</code> in a rule chain, the <code>#[Regex]</code> attribute. A pattern that is not a constant string, such as <code>Assert::ref(…)</code>, is left alone."
+msgstr "<a href=\"https://github.com/EugeneErg/Assert\">eugene-erg/assert</a>: <code>Assert::regex()</code>, <code>regex()</code> в ланцюжку правил, атрибут <code>#[Regex]</code>. Шаблон, який не є константним рядком, наприклад <code>Assert::ref(…)</code>, залишається без змін."
+
+#. list item
+#, fuzzy
+msgid "A route's part is checked as the router compiles it: anchored, with <code>sDu</code>."
+msgstr "Частина маршруту перевіряється, як компілює її маршрутизатор: закріплений, з <code>sDu</code>."
+
+#. list item
+#, fuzzy
+msgid "The frameworks need not be installed with this package, nor this package know their versions: their classes are known by name. Off with <code>parameters: regularExpression: {frameworks: false}</code>."
+msgstr "Фреймворкам не потрібно встановлюватися з цим пакетом, ani цей пакет не повинен знати їхні версії: їхні класи відомі за назвою. Вимкнено за допомогою <code>parameters: regularExpression: {frameworks: false}</code>."
+
+#. heading
+#, fuzzy
+msgid "Psalm"
+msgstr "Psalm"
+
+#. paragraph
+#, fuzzy
+msgid "The same checks run in Psalm: patterns that do not compile, ReDoS, what the linter finds, the patterns given to <code>preg_*()</code> and <a href=\"#command-line\">other libraries</a>, their replacements, and the patterns of Laravel and Symfony."
+msgstr "Те самі перевірки запускаються в Psalm: шаблони, які не компілюються, ReDoS, те, що знаходить лінтер, шаблони, надані <code>preg_*()</code> та <a href=\"#command-line\">іншим бібліотекам</a>, їхні заміни та шаблони Laravel і Symfony."
+
+#. paragraph
+#, fuzzy
+msgid "or in <code>psalm.xml</code>, with the settings of the PHPStan extension, all optional:"
+msgstr "або в <code>psalm.xml</code>, з налаштуваннями розширення PHPStan, всі опціональні:"
+
+#. paragraph
+#, fuzzy
+msgid "The issues are <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> and <code>UnknownRegularExpressionGroup</code>, to suppress or set to <code>info</code> as any other."
+msgstr "Проблеми — <code>InvalidRegularExpression</code>, <code>RegularExpressionReDoS</code>, <code>RegularExpressionLint</code> та <code>UnknownRegularExpressionGroup</code>, щоб придушити або встановити в <code>info</code>, як будь-які інші."
+
+#. paragraph
+#, fuzzy
+msgid "The groups are typed as in PHPStan: for Psalm, <code>RegularExpression</code> and <code>MatchResult</code> take the pattern as a template, <code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>, which <code>match()</code> and <code>matchAll()</code> carry on, so <code>group('user')</code> is <code>string</code> and an optional group <code>string|null</code>. <code>RegularExpression</code> alone still means any pattern. The callback of <code>replace()</code> gets the same <code>MatchResult&lt;…&gt;</code>, whether its parameter is untyped or typed <code>MatchResult</code>."
+msgstr "Групи типізуються, як у PHPStan: для Psalm, <code>RegularExpression</code> та <code>MatchResult</code> беруть шаблон як шаблон, <code>RegularExpression&lt;'/(?&lt;user&gt;\\w+)@/'&gt;</code>, який <code>match()</code> та <code>matchAll()</code> переносять далі, тому <code>group('user')</code> є <code>string</code>, а опціональна група — <code>string|null</code>. <code>RegularExpression</code> сам по собі все ще означає будь-який шаблон. Зворотний виклик <code>replace()</code> отримує те саме <code>MatchResult&lt;…&gt;</code>, чи є його параметр нетипізованим чи типізованим <code>MatchResult</code>."
+
+#. heading
+#, fuzzy
+msgid "Rector"
+msgstr "Rector"
+
+#. paragraph
+#, fuzzy
+msgid "Two Rector rules rewrite the patterns written in the code:"
+msgstr "Два правила Rector переписують шаблони, написані в коді:"
+
+#. list item
+#, fuzzy
+msgid "<code>OptimizeRegularExpressionRector</code> writes literal patterns as <code>optimize()</code> does — in <code>preg_*</code> calls, <code>RegularExpression::fromPattern()</code> and <code>new RegularExpression()</code>:"
+msgstr "<code>OptimizeRegularExpressionRector</code> пише буквальні шаблони як робить <code>optimize()</code> — в викликах <code>preg_*</code>, <code>RegularExpression::fromPattern()</code> та <code>new RegularExpression()</code>:"
+
+#. paragraph
+#, fuzzy
+msgid "Every rewrite is one PCRE matches the same on; patterns built from variables or constants are left alone."
+msgstr "Кожне переписування — це те, що однакові відповідає PCRE; шаблони, побудовані з змінних або констант, залишаються без змін."
+
+#. list item
+#, fuzzy
+msgid "<code>LiteralPregToStringFunctionRector</code> takes the regular expression out of plain text: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>, <code>/…/i</code> on ASCII → <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>. Only where nothing can differ: no <code>u</code>, a replacement without <code>$</code> or <code>\\</code>, no limit, no flags."
+msgstr "<code>LiteralPregToStringFunctionRector</code> бере регулярний вираз з простого тексту: <code>preg_replace('/, /', '; ', $s)</code> → <code>str_replace(', ', '; ', $s)</code>, <code>/…/i</code> на ASCII → <code>str_ireplace()</code>, <code>preg_split('/::/', $s)</code> → <code>explode('::', $s)</code>. Лише там, де нічого не може відрізнятися: без <code>u</code>, заміна без <code>$</code> або <code>\\</code>, без ліміту, без прапорів."
+
+#. heading
+#, fuzzy
+msgid "Explaining"
+msgstr "Пояснення"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Explain\\Explainer</code> reads the pattern out in plain English, one part per line:"
+msgstr "<code>Explain\\Explainer</code> читає шаблон простими англійськими словами, по одній частині на рядок:"
+
+#. paragraph
+#, fuzzy
+msgid "The tree is made of immutable nodes (<code>Syntax\\Nodes</code>): <code>Alternation</code> of <code>Sequence</code>s of <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (with <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (capturing with number and name, non-capturing with options, atomic, branch reset, lookarounds, script runs), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Each writes itself back with <code>__toString()</code> and knows its minimal and maximal length."
+msgstr "Дерево складається з незмінних вузлів (<code>Syntax\\Nodes</code>): <code>Alternation</code> з <code>Sequence</code>s з <code>Literal</code>, <code>CharacterType</code> (<code>\\d</code>, <code>.</code>, <code>\\R</code> …), <code>UnicodeProperty</code>, <code>CharacterClass</code> (з <code>Range</code>, <code>PosixClass</code>), <code>Quantified</code>, <code>Group</code> (захоплення з номером та ім'ям, незахоплення з опціями, атомарне, скидання гілки, lookarounds, script runs), <code>Conditional</code>, <code>Backreference</code>, <code>Subroutine</code>, <code>Assertion</code>, <code>OptionSetting</code>, <code>Verb</code>, <code>Callout</code>. Кожен записує себе назад за допомогою <code>__toString()</code> і знає свою мінімальну та максимальну довжину."
+
+#. paragraph
+#, fuzzy
+msgid "It covers the PCRE2 syntax PHP uses: escapes in every form (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, octal or backreference by the PCRE rules), <code>\\Q…\\E</code>, classes with POSIX names, all quantifier forms, named groups in the three syntaxes, branch reset, relative references, recursion and subroutine calls, conditionals, verbs, callouts, start-of-pattern options, comments, and the <code>x</code>/<code>xx</code> modes — also switched on inside a pattern with <code>(?x)</code>. Relative references are resolved to numbers, <code>n</code> (no auto capture) is honoured in numbering."
+msgstr "Він охоплює синтаксис PCRE2, який використовує PHP: екранування у всіх формах (<code>\\x{…}</code>, <code>\\o{…}</code>, <code>\\cX</code>, <code>\\N{U+…}</code>, вісімкове або посилання за правилами PCRE), <code>\\Q…\\E</code>, класи з іменами POSIX, всі форми квантифікаторів, іменовані групи у трьох синтаксисах, скидання гілки, відносні посилання, рекурсія та виклики підпрограм, умовні конструкції, верби, колбеки, опції початку шаблону, коментарі та режими <code>x</code>/<code>xx</code> — також увімкнені всередині шаблону за допомогою <code>(?x)</code>. Відносні посилання перетворюються на номери, <code>n</code> (без автоматичного захоплення) дотримується при нумерації."
+
+#. list item
+#, fuzzy
+msgid "The pattern written back is canonical: comments and extended-mode spaces are dropped, escapes are normalised (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), and it means the same in every mode. <code>normalize()</code> gives it back with the original delimiter and modifiers."
+msgstr "Запис шаблону назад є канонічним: коментарі та пробіли розширеного режиму видаляються, екранування нормалізується (<code>\\x41</code> → <code>A</code>, <code>a{0,}</code> → <code>a*</code>, <code>\\k'n'</code> → <code>\\k&lt;n&gt;</code>), і воно має однакове значення у кожному режимі. <code>normalize()</code> повертає його з оригінальним розділювачем та модифікаторами."
+
+#. list item
+#, fuzzy
+msgid "Lengths are in characters (bytes without <code>u</code>). Backreferences and recursion count as 0 to unlimited; <code>\\K</code> and <code>(*ACCEPT)</code> are not taken into account."
+msgstr "Довжини вимірюються в символах (байтах без <code>u</code>). Посилання та рекурсія рахуються як 0 до необмеженої кількості; <code>\\K</code> та <code>(*ACCEPT)</code> не враховуються."
+
+#. list item
+#, fuzzy
+msgid "<code>{,3}</code> and spaces inside braces are quantifiers since PCRE2 10.43 and text before: the installed version decides, or pass one: <code>syntaxTree('10.43')</code>."
+msgstr "<code>{,3}</code> та пробіли всередині фігурних дужок є квантифікаторами з PCRE2 10.43 і текстом перед ними: вирішує встановлена версія, або передайте одну: <code>syntaxTree('10.43')</code>."
+
+#. heading
+#, fuzzy
+msgid "As a diagram"
+msgstr "Як діаграма"
+
+#. paragraph
+#, fuzzy
+msgid "<code>Diagram\\Diagram</code> draws a railroad diagram: a string matches when it goes from the left end to the right."
+msgstr "<code>Diagram\\Diagram</code> малює залізничну діаграму: рядок відповідає, якщо він проходить з лівого краю до правого."
+
+#. paragraph
+#, fuzzy
+msgid "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+msgstr "<m>![start, group 1 \"year\" of four digits, a hyphen, group 2 of two digits that may be left out, end](https://eugeneerg.github.io/docs/regex/diagram.svg)</m>"
+
+#. paragraph
+#, fuzzy
+msgid "One SVG file with no scripts, for a page, a README or a review; dark where the reader's system is. Every construct of PCRE2 has a shape; a box says in words what it takes when it is pointed at. A long pattern goes on in the next row, <code>new Diagram(width: 700)</code> sooner."
+msgstr "Один SVG-файл без скриптів, для сторінки, README або рецензії; темний, якщо така система читача. Кожна конструкція PCRE2 має свою форму; блок говорить словами, що він робить, коли на нього вказують. Довгий шаблон продовжується в наступному рядку, <code>new Diagram(width: 700)</code> раніше."
+
+#. heading
+#, fuzzy
+msgid "Laying a pattern out"
+msgstr "Розмітка шаблону"
+
+#. paragraph
+#, fuzzy
+msgid "A long pattern over lines, with the <code>x</code> modifier, and in words beside it if asked:"
+msgstr "Довгий шаблон через рядки, з модифікатором <code>x</code>, і словами поруч, якщо потрібно:"
+
+#. paragraph
+#, fuzzy
+msgid "What is laid out is read again and has to give the same syntax tree, or the pattern is given back as it was. Its own comments are kept, and none are added to them; <code>\\x41</code> and <code>(?P&lt;n&gt;</code> stay as they are written. <code>width: 60</code>, <code>indent: 4</code> and <code>margin: 0</code>, for a pattern inside code. On the command line <code>vendor/bin/regex format '/…/' --comments</code>; in an editor, an action on the pattern."
+msgstr "То, що розмічено, знову зчитується і повинно давати те саме синтаксичне дерево, інакше шаблон повертається як був. Власні коментарі зберігаються, і до них нічого не додається; <code>\\x41</code> та <code>(?P&lt;n&gt;</code> залишаються як написано. <code>width: 60</code>, <code>indent: 4</code> та <code>margin: 0</code>, для шаблону всередині коду. У командному рядку <code>vendor/bin/regex format '/…/' --comments</code>; в редакторі — дія над шаблоном."
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 2.x"
+msgstr "Оновлення з 2.x"
+
+#. paragraph
+#, fuzzy
+msgid "3.0 takes the tools out of the pattern: each is a class that takes it. See <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a> for every method; in short:"
+msgstr "3.0 виймає інструменти з шаблону: кожен — це клас, який приймає його. Див. <a href=\"https://github.com/EugeneErg/RegularExpression/blob/main/UPGRADE.md\">UPGRADE.md</a> про кожен метод; коротко:"
+
+#. table cell
+#, fuzzy
+msgid "2.x"
+msgstr "2.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>(new StringGenerator())-&gt;generate($re)</code> and the same names"
+msgstr "<code>(new StringGenerator())-&gt;generate($re)</code> і ті самі імена"
+
+#. heading
+#, fuzzy
+msgid "Upgrading from 1.x"
+msgstr "Оновлення з 1.x"
+
+#. table cell
+#, fuzzy
+msgid "1.x"
+msgstr "1.x"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+msgstr "<code>match()</code>, <code>matchOffsetCapture()</code> → array"
+
+#. table cell
+#, fuzzy
+msgid "<code>match()</code> → <code>MatchResult</code> or null"
+msgstr "<code>match()</code> → <code>MatchResult</code> або null"
+
+#. table cell
+#, fuzzy
+msgid "<code>replace($subject, string\\|callable)</code> → string or array, <code>count:</code> by reference"
+msgstr "<code>replace($subject, string\\|callable)</code> → рядок або масив, <code>count:</code> за посиланням"
+
+#. table cell
+#, fuzzy
+msgid "plain arrays and strings"
+msgstr "звичайні масиви та рядки"
+
+#. table cell
+#, fuzzy
+msgid "a <code>preg_*</code> error: <code>[]</code>, <code>null</code> or an exception"
+msgstr "помилка <code>preg_*</code>: <code>[]</code>, <code>null</code> або виняток"
+
+#. table cell
+#, fuzzy
+msgid "always <code>RegularExpressionException</code>"
+msgstr "завжди <code>RegularExpressionException</code>"
+
+#. heading
+#, fuzzy
+msgid "Development"
+msgstr "Розробка"
